@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../services/review_prompt_service.dart';
 import '../../../shared/widgets/fasting_art_slot.dart';
 
 class CompletionOverlay extends StatefulWidget {
@@ -57,6 +60,14 @@ class _CompletionOverlayState extends State<CompletionOverlay>
     _scaleController.forward();
   }
 
+  void _dismiss() {
+    widget.onDismiss();
+    // Ask after the celebration closes, and only for fasts that hit the target.
+    if (widget.durationMinutes >= widget.targetMinutes) {
+      unawaited(ReviewPromptService.onTargetReached());
+    }
+  }
+
   Future<void> _playCompletionHaptic() async {
     await HapticFeedback.lightImpact();
     if (widget.durationMinutes >= widget.targetMinutes) {
@@ -104,7 +115,7 @@ class _CompletionOverlayState extends State<CompletionOverlay>
                     Align(
                       alignment: Alignment.centerRight,
                       child: IconButton(
-                        onPressed: widget.onDismiss,
+                        onPressed: _dismiss,
                         icon: const Icon(Icons.close_rounded),
                       ),
                     ),
@@ -210,7 +221,7 @@ class _CompletionOverlayState extends State<CompletionOverlay>
                           ),
                         ),
                         if (successful) const SizedBox(width: 10),
-                        Expanded(child: FilledButton(onPressed: widget.onDismiss, child: Text(l10n.common_ok))),
+                        Expanded(child: FilledButton(onPressed: _dismiss, child: Text(l10n.common_ok))),
                       ],
                     ),
               ],
