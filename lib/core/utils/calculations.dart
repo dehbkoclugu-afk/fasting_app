@@ -5,6 +5,8 @@ class Calculations {
 
   /// BMI hesaplama: kg / (m * m)
   static double calculateBMI(double weightKg, double heightCm) {
+    // A missing or zero height must not render Infinity/NaN.
+    if (heightCm <= 0) return 0;
     final heightM = heightCm / 100;
     return weightKg / (heightM * heightM);
   }

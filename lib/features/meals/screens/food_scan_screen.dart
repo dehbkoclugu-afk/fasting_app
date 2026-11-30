@@ -616,9 +616,9 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
                       ),
                     ),
                   Text(
-                    'P:${item.protein.toStringAsFixed(0)}g '
-                    'K:${item.carbs.toStringAsFixed(0)}g '
-                    'Y:${item.fat.toStringAsFixed(0)}g',
+                    '${AppLocalizations.of(context)!.meals_protein} ${item.protein.toStringAsFixed(0)}g · '
+                    '${AppLocalizations.of(context)!.meals_carbs} ${item.carbs.toStringAsFixed(0)}g · '
+                    '${AppLocalizations.of(context)!.meals_fat} ${item.fat.toStringAsFixed(0)}g',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurface.withValues(alpha: .4),
                       fontSize: 11,

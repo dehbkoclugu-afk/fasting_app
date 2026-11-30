@@ -260,7 +260,7 @@ class MealsScreen extends ConsumerWidget {
                             '${meal.dateTime_.hour.toString().padLeft(2, '0')}:${meal.dateTime_.minute.toString().padLeft(2, '0')}',
                         name: meal.name,
                         description:
-                            'P:${meal.protein.toStringAsFixed(0)}g K:${meal.carbs.toStringAsFixed(0)}g Y:${meal.fat.toStringAsFixed(0)}g',
+                            '${l10n.meals_protein} ${meal.protein.toStringAsFixed(0)}g · ${l10n.meals_carbs} ${meal.carbs.toStringAsFixed(0)}g · ${l10n.meals_fat} ${meal.fat.toStringAsFixed(0)}g',
                         calories: meal.calories,
                         icon: mealIcon,
                         color: mealColor,
@@ -274,7 +274,8 @@ class MealsScreen extends ConsumerWidget {
               // Suggestions
               SectionHeader(title: l10n.meals_breakfastSuggestions),
               SizedBox(
-                height: 168,
+                // Matches the 184 px recipe card so it is not squeezed.
+                height: 184,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   children: [

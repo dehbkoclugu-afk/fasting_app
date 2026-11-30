@@ -621,7 +621,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     if (_saving) return;
     final l10n = AppLocalizations.of(context)!;
     final name = _nameController.text.trim();
-    final calories = int.tryParse(_caloriesController.text) ?? 0;
+    final calories = int.tryParse(_caloriesController.text.trim()) ?? 0;
     final protein = _parseMacro(_proteinController.text);
     final carbs = _parseMacro(_carbsController.text);
     final fat = _parseMacro(_fatController.text);

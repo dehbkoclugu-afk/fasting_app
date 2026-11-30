@@ -339,13 +339,16 @@ class ProfileScreen extends ConsumerWidget {
                       onTap:
                           () => _openUrl(context, BuildConfig.privacyPolicyUrl),
                     ),
-                    const Divider(height: 1),
-                    _buildSettingsTile(
-                      context,
-                      icon: PhosphorIcons.slidersHorizontal(),
-                      title: l10n.profile_privacyChoices,
-                      onTap: () => _privacyChoices(context),
-                    ),
+                    // Ad consent choices only exist where this build shows ads.
+                    if (AdmobService.hasAdUnits) ...[
+                      const Divider(height: 1),
+                      _buildSettingsTile(
+                        context,
+                        icon: PhosphorIcons.slidersHorizontal(),
+                        title: l10n.profile_privacyChoices,
+                        onTap: () => _privacyChoices(context),
+                      ),
+                    ],
                     const Divider(height: 1),
                     _buildSettingsTile(
                       context,

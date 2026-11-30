@@ -79,17 +79,6 @@ class MealNotifier extends StateNotifier<DailyMealState> {
     await _db.deleteMeal(id);
     await loadToday();
   }
-
-  void setCalorieGoal(int goal) {
-    state = DailyMealState(
-      meals: state.meals,
-      totalCalories: state.totalCalories,
-      totalProtein: state.totalProtein,
-      totalCarbs: state.totalCarbs,
-      totalFat: state.totalFat,
-      calorieGoal: goal,
-    );
-  }
 }
 
 final mealProvider = StateNotifierProvider<MealNotifier, DailyMealState>((ref) {

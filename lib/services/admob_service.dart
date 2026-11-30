@@ -116,14 +116,16 @@ class AdmobService {
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
+        // A newer loadBannerAd() call may have replaced this ad already;
+        // only the current one may update or clear _bannerAd.
         onAdLoaded: (ad) {
-          _bannerAd = ad as BannerAd;
-          onLoaded?.call(_bannerAd!);
+          if (!identical(_bannerAd, ad)) return;
+          onLoaded?.call(ad as BannerAd);
         },
         onAdFailedToLoad: (ad, error) {
           debugPrint('Banner ad failed to load: $error');
           ad.dispose();
-          _bannerAd = null;
+          if (identical(_bannerAd, ad)) _bannerAd = null;
         },
       ),
     )..load();

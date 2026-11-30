@@ -181,6 +181,7 @@ class BackgroundService implements FastingTimerService {
 String _resolveLocale(SharedPreferences prefs) {
   return
       prefs.getString('locale') ??
-      PlatformDispatcher.instance.locale.languageCode;
+      // Full tag keeps zh_TW / es_419 apart; resolveNotificationLocale maps it.
+      PlatformDispatcher.instance.locale.toLanguageTag();
 }
 
