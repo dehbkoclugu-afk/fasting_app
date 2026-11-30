@@ -53,10 +53,6 @@ class WaterNotifier extends StateNotifier<WaterState> {
     await _db.deleteWater(id);
     await loadToday();
   }
-
-  Future<void> setGoal(int ml) async {
-    state = state.copyWith(goalMl: ml);
-  }
 }
 
 final databaseProvider = Provider<AppDatabase>((ref) {

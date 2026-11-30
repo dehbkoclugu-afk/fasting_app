@@ -41,6 +41,21 @@ class _MainShellState extends ConsumerState<MainShell>
       const Duration(minutes: 1),
       (_) => _refreshDay(),
     );
+    // A fast that ended while the app was closed can complete during restore,
+    // before this shell's listener exists; refresh once it is on screen.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && ref.read(timerProvider).status == TimerStatus.completed) {
+        _refreshFastingData();
+      }
+    });
+  }
+
+  void _refreshFastingData() {
+    ref.read(fastingSessionProvider.notifier).loadSessions();
+    for (final period in const [7, 30, 365]) {
+      ref.invalidate(statsProvider(period));
+    }
+    ref.invalidate(heatmapProvider);
   }
 
   DateTime _day(DateTime date) => DateTime(date.year, date.month, date.day);
@@ -103,13 +118,9 @@ class _MainShellState extends ConsumerState<MainShell>
   @override
   Widget build(BuildContext context) {
     ref.listen<TimerState>(timerProvider, (previous, next) {
-      if (previous?.status == TimerStatus.running &&
+      if (previous?.status != TimerStatus.completed &&
           next.status == TimerStatus.completed) {
-        ref.read(fastingSessionProvider.notifier).loadSessions();
-        for (final period in const [7, 30, 365]) {
-          ref.invalidate(statsProvider(period));
-        }
-        ref.invalidate(heatmapProvider);
+        _refreshFastingData();
       }
     });
     final currentIndex = _currentIndex(context);

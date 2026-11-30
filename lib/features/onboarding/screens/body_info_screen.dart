@@ -1,13 +1,17 @@
 import 'dart:async';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
+import '../../../core/utils/calculations.dart';
 import '../../../core/utils/fasting_safety.dart';
+import '../../../data/database/app_database.dart';
 import '../../../shared/widgets/gradient_button.dart';
 import '../../../shared/widgets/editorial_screen_hero.dart';
 import '../../profile/providers/settings_provider.dart';
+import '../../timer/providers/water_provider.dart';
 import '../widgets/onboarding_progress.dart';
 import 'safety_screen.dart';
 
@@ -63,7 +67,27 @@ class _BodyInfoScreenState extends ConsumerState<BodyInfoScreen> {
           targetWeight: target,
           age: age,
         );
+    unawaited(_recordStartingWeight(weight, height));
     context.go('/onboarding/permissions');
+  }
+
+  /// The weight chart reads body metrics; without this first entry it stays
+  /// empty until the user logs a weight again.
+  Future<void> _recordStartingWeight(double weight, double height) async {
+    try {
+      final db = ref.read(databaseProvider);
+      if ((await db.getAllMetrics()).isNotEmpty) return;
+      await db.insertMetric(
+        BodyMetricsCompanion(
+          weight: Value(weight),
+          height: Value(height),
+          bmi: Value(Calculations.calculateBMI(weight, height)),
+          date: Value(DateTime.now()),
+        ),
+      );
+    } catch (_) {
+      // Onboarding must not fail because the first chart point could not be saved.
+    }
   }
 
   @override

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -95,10 +94,8 @@ class QuickStatsRow extends ConsumerWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
-                    onPressed: () {
-                      HapticFeedback.lightImpact();
-                      onAddWater();
-                    },
+                    // onAddWater already gives haptic feedback.
+                    onPressed: onAddWater,
                     icon: Icon(PhosphorIcons.plus(), size: 17),
                     label: const Text('+250 ml'),
                   ),

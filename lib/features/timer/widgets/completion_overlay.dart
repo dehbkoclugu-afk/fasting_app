@@ -221,17 +221,9 @@ class _CompletionOverlayState extends State<CompletionOverlay>
     );
   }
 
-  String _durationLabel(int hours, int minutes) {
-    final language = Localizations.localeOf(context).languageCode;
-    if (language == 'tr') {
-      if (hours == 0) return '$minutes dk';
-      if (minutes == 0) return '$hours sa';
-      return '$hours sa $minutes dk';
-    }
-    if (hours == 0) return '$minutes min';
-    if (minutes == 0) return '$hours hr';
-    return '$hours hr $minutes min';
-  }
+  // Shared localized "{hours}h {minutes}m" string; was tr/en only.
+  String _durationLabel(int hours, int minutes) =>
+      AppLocalizations.of(context)!.notification_time(hours, minutes);
 
   Widget _buildStat(BuildContext context, String value, String label) {
     final theme = Theme.of(context);

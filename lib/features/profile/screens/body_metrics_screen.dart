@@ -47,7 +47,10 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
           metrics
               .where((m) => m.weight != null)
               .map((m) => {'date': m.date, 'weight': m.weight!})
-              .toList();
+              .toList()
+            // Newest first for the history list; the chart sorts by date itself.
+            ..sort((a, b) =>
+                (b['date'] as DateTime).compareTo(a['date'] as DateTime));
     });
   }
 
@@ -165,7 +168,7 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
               ...List.generate(
                 _weightHistory.length > 10 ? 10 : _weightHistory.length,
                 (i) {
-                  final entry = _weightHistory[_weightHistory.length - 1 - i];
+                  final entry = _weightHistory[i];
                   final date = entry['date'] as DateTime;
                   final weight = entry['weight'] as double;
                   return Padding(
