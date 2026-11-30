@@ -34,6 +34,8 @@ encrypted on-device database. Data processed only on the device is not
 | App interactions (ad interactions) | Yes | Yes, Google | Advertising, analytics | No (free tier) | AdMob |
 | Crash logs / diagnostics | Yes | Yes, Google | Analytics, fraud prevention | No (free tier) | AdMob SDK diagnostics |
 | Photos (meal photo) | Yes, not ephemeral | Yes, Google | App functionality | Yes | Gemini API food scan |
+| Device or other IDs (advertising ID) | Yes | Yes, Meta | Advertising (install attribution) | No | Meta SDK (added 2026-11-30) |
+| App activity (app installs, app opens) | Yes | Yes, Meta | Advertising (install attribution) | No | Meta SDK (added 2026-11-30) |
 
 Photos are shared, not just processed for us: on the unpaid Gemini tier Google
 may use them to improve its products and human reviewers may see them. Do not
@@ -54,6 +56,7 @@ messages, files. The calories estimated from a photo stay on the device.
 | Purchases | Purchase History | App Functionality |
 | Location | Coarse Location | Third-Party Advertising |
 | Usage Data | Advertising Data, Product Interaction | Third-Party Advertising, Analytics |
+| Usage Data (Meta SDK, added 2026-11-30) | Product Interaction (app installs/opens) | Third-Party Advertising |
 | Diagnostics | Other Diagnostic Data | Analytics |
 | User Content | Photos or Videos | App Functionality |
 
