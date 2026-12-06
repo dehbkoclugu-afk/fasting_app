@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/constants/glp_medications.dart';
+import '../../../core/utils/glp_pharmacokinetics.dart';
 import '../../../services/notification_service.dart';
 
 class AppSettings {
@@ -21,6 +23,22 @@ class AppSettings {
   final double? targetWeight;
   final int? age;
   final bool isMale;
+
+  // --- GLP-1 Companion Settings ---
+  final String medicationId;
+  final String medicationLabel;
+  final double currentDoseMg;
+  final int shotIntervalDays;
+  final int preferredShotWeekday; // 1 = Monday .. 7 = Sunday
+  final int shotReminderHour;
+  final int shotReminderMinute;
+  final int proteinGoalGrams;
+  final int fiberGoalGrams;
+  final int waterGoalMl;
+  final int penDosesRemaining;
+  final int penDosesPerPen;
+  final bool medicalDisclaimerAccepted;
+  final bool showCompanion;
 
   /// Null means follow the device language.
   final String? locale;
@@ -40,8 +58,24 @@ class AppSettings {
     this.targetWeight,
     this.age,
     this.isMale = true,
+    this.medicationId = 'semaglutide',
+    this.medicationLabel = 'Semaglutide',
+    this.currentDoseMg = 0.25,
+    this.shotIntervalDays = 7,
+    this.preferredShotWeekday = DateTime.monday,
+    this.shotReminderHour = 9,
+    this.shotReminderMinute = 0,
+    this.proteinGoalGrams = 100,
+    this.fiberGoalGrams = 28,
+    this.waterGoalMl = 2500,
+    this.penDosesRemaining = 4,
+    this.penDosesPerPen = 4,
+    this.medicalDisclaimerAccepted = false,
+    this.showCompanion = true,
     this.locale,
   });
+
+  GlpMedication get medication => GlpMedication.byId(medicationId);
 
   AppSettings copyWith({
     ThemeMode? themeMode,
@@ -58,6 +92,20 @@ class AppSettings {
     double? targetWeight,
     int? age,
     bool? isMale,
+    String? medicationId,
+    String? medicationLabel,
+    double? currentDoseMg,
+    int? shotIntervalDays,
+    int? preferredShotWeekday,
+    int? shotReminderHour,
+    int? shotReminderMinute,
+    int? proteinGoalGrams,
+    int? fiberGoalGrams,
+    int? waterGoalMl,
+    int? penDosesRemaining,
+    int? penDosesPerPen,
+    bool? medicalDisclaimerAccepted,
+    bool? showCompanion,
     Object? locale = _unset,
   }) {
     return AppSettings(
@@ -75,20 +123,40 @@ class AppSettings {
       targetWeight: targetWeight ?? this.targetWeight,
       age: age ?? this.age,
       isMale: isMale ?? this.isMale,
+      medicationId: medicationId ?? this.medicationId,
+      medicationLabel: medicationLabel ?? this.medicationLabel,
+      currentDoseMg: currentDoseMg ?? this.currentDoseMg,
+      shotIntervalDays: shotIntervalDays ?? this.shotIntervalDays,
+      preferredShotWeekday: preferredShotWeekday ?? this.preferredShotWeekday,
+      shotReminderHour: shotReminderHour ?? this.shotReminderHour,
+      shotReminderMinute: shotReminderMinute ?? this.shotReminderMinute,
+      proteinGoalGrams: proteinGoalGrams ?? this.proteinGoalGrams,
+      fiberGoalGrams: fiberGoalGrams ?? this.fiberGoalGrams,
+      waterGoalMl: waterGoalMl ?? this.waterGoalMl,
+      penDosesRemaining: penDosesRemaining ?? this.penDosesRemaining,
+      penDosesPerPen: penDosesPerPen ?? this.penDosesPerPen,
+      medicalDisclaimerAccepted:
+          medicalDisclaimerAccepted ?? this.medicalDisclaimerAccepted,
+      showCompanion: showCompanion ?? this.showCompanion,
       locale: identical(locale, _unset) ? this.locale : locale as String?,
     );
   }
 }
 
 class SettingsNotifier extends StateNotifier<AppSettings> {
+  late final Future<void> ready;
+
   SettingsNotifier() : super(const AppSettings()) {
-    _load();
+    ready = _load();
   }
 
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
+    final medId = prefs.getString('glp_medication_id') ?? 'semaglutide';
+    final med = GlpMedication.byId(medId);
+    final weight = prefs.getDouble('weight');
     state = AppSettings(
-      themeMode: ThemeMode.values[prefs.getInt('themeMode') ?? 0],
+      themeMode: ThemeMode.values[(prefs.getInt('themeMode') ?? 0).clamp(0, 2)],
       notificationsEnabled: prefs.getBool('notificationsEnabled') ?? true,
       waterReminders: prefs.getBool('waterReminders') ?? true,
       phaseNotifications: prefs.getBool('phaseNotifications') ?? true,
@@ -98,10 +166,32 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
       selectedPlanId: prefs.getString('selectedPlanId') ?? '16_8',
       userName: prefs.getString('userName') ?? '',
       height: prefs.getDouble('height'),
-      weight: prefs.getDouble('weight'),
+      weight: weight,
       targetWeight: prefs.getDouble('targetWeight'),
       age: prefs.getInt('age'),
       isMale: prefs.getBool('isMale') ?? true,
+      medicationId: medId,
+      medicationLabel: prefs.getString('glp_medication_label') ?? med.genericName,
+      currentDoseMg:
+          prefs.getDouble('glp_current_dose_mg') ?? med.presetDosesMg.first,
+      shotIntervalDays:
+          prefs.getInt('glp_shot_interval_days') ?? med.defaultIntervalDays,
+      preferredShotWeekday:
+          prefs.getInt('glp_preferred_shot_weekday') ?? DateTime.monday,
+      shotReminderHour: prefs.getInt('glp_reminder_hour') ?? 9,
+      shotReminderMinute: prefs.getInt('glp_reminder_minute') ?? 0,
+      proteinGoalGrams:
+          prefs.getInt('glp_protein_goal_g') ??
+          GlpPharmacokinetics.recommendedDailyProteinGrams(weight),
+      fiberGoalGrams: prefs.getInt('glp_fiber_goal_g') ?? 28,
+      waterGoalMl:
+          prefs.getInt('glp_water_goal_ml') ??
+          GlpPharmacokinetics.recommendedDailyWaterMl(weight),
+      penDosesRemaining: prefs.getInt('glp_pen_doses_remaining') ?? 4,
+      penDosesPerPen: prefs.getInt('glp_pen_doses_per_pen') ?? 4,
+      medicalDisclaimerAccepted:
+          prefs.getBool('glp_disclaimer_accepted') ?? false,
+      showCompanion: prefs.getBool('glp_show_companion') ?? true,
       locale: prefs.getString('locale'),
     );
   }
@@ -124,6 +214,23 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     }
     if (state.age != null) await prefs.setInt('age', state.age!);
     await prefs.setBool('isMale', state.isMale);
+    await prefs.setString('glp_medication_id', state.medicationId);
+    await prefs.setString('glp_medication_label', state.medicationLabel);
+    await prefs.setDouble('glp_current_dose_mg', state.currentDoseMg);
+    await prefs.setInt('glp_shot_interval_days', state.shotIntervalDays);
+    await prefs.setInt('glp_preferred_shot_weekday', state.preferredShotWeekday);
+    await prefs.setInt('glp_reminder_hour', state.shotReminderHour);
+    await prefs.setInt('glp_reminder_minute', state.shotReminderMinute);
+    await prefs.setInt('glp_protein_goal_g', state.proteinGoalGrams);
+    await prefs.setInt('glp_fiber_goal_g', state.fiberGoalGrams);
+    await prefs.setInt('glp_water_goal_ml', state.waterGoalMl);
+    await prefs.setInt('glp_pen_doses_remaining', state.penDosesRemaining);
+    await prefs.setInt('glp_pen_doses_per_pen', state.penDosesPerPen);
+    await prefs.setBool(
+      'glp_disclaimer_accepted',
+      state.medicalDisclaimerAccepted,
+    );
+    await prefs.setBool('glp_show_companion', state.showCompanion);
     if (state.locale == null) {
       await prefs.remove('locale');
     } else {
@@ -163,7 +270,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
 
   void completeOnboarding() {
     state = state.copyWith(onboardingCompleted: true);
-    _save();
+    unawaited(_saveAndRefreshNotifications());
   }
 
   void setSelectedPlan(String planId) {
@@ -193,6 +300,75 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     _save();
   }
 
+  void setGlpPlan({
+    String? medicationId,
+    String? medicationLabel,
+    double? currentDoseMg,
+    int? shotIntervalDays,
+    int? preferredShotWeekday,
+    int? shotReminderHour,
+    int? shotReminderMinute,
+    int? penDosesRemaining,
+    int? penDosesPerPen,
+  }) {
+    final effectivePerPen = penDosesPerPen ?? state.penDosesPerPen;
+    final effectiveRemaining =
+        penDosesRemaining ??
+        (state.penDosesRemaining > effectivePerPen
+            ? effectivePerPen
+            : state.penDosesRemaining);
+    state = state.copyWith(
+      medicationId: medicationId,
+      medicationLabel: medicationLabel,
+      currentDoseMg: currentDoseMg,
+      shotIntervalDays: shotIntervalDays,
+      preferredShotWeekday: preferredShotWeekday,
+      shotReminderHour: shotReminderHour,
+      shotReminderMinute: shotReminderMinute,
+      penDosesRemaining: effectiveRemaining,
+      penDosesPerPen: effectivePerPen,
+    );
+    unawaited(_saveAndRefreshNotifications());
+  }
+
+  void setDailyTargets({
+    int? proteinGoalGrams,
+    int? fiberGoalGrams,
+    int? waterGoalMl,
+  }) {
+    state = state.copyWith(
+      proteinGoalGrams: proteinGoalGrams,
+      fiberGoalGrams: fiberGoalGrams,
+      waterGoalMl: waterGoalMl,
+    );
+    _save();
+  }
+
+  void decrementPenDose() {
+    if (state.penDosesRemaining <= 0) return;
+    state = state.copyWith(penDosesRemaining: state.penDosesRemaining - 1);
+    _save();
+  }
+
+  void startNewPen({int? dosesPerPen}) {
+    final total = (dosesPerPen ?? state.penDosesPerPen).clamp(1, 30);
+    state = state.copyWith(
+      penDosesPerPen: total,
+      penDosesRemaining: total,
+    );
+    _save();
+  }
+
+  void acceptMedicalDisclaimer() {
+    state = state.copyWith(medicalDisclaimerAccepted: true);
+    _save();
+  }
+
+  void setShowCompanion(bool show) {
+    state = state.copyWith(showCompanion: show);
+    _save();
+  }
+
   void setLocale(String? locale) {
     state = state.copyWith(locale: locale);
     unawaited(_saveAndRefreshNotifications());
@@ -202,27 +378,37 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     await _save();
     final prefs = await SharedPreferences.getInstance();
     final notifications = NotificationService();
-    final locale = state.locale ?? WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag();
+    final locale =
+        state.locale ??
+        WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag();
     notifications.setLocale(locale);
     if (!state.notificationsEnabled) {
       await notifications.cancelAll();
       return;
     }
-    final active = prefs.getBool('fasting_active') ?? false;
-    final startMs = prefs.getInt('fasting_start_time');
-    final targetMinutes = prefs.getInt('fasting_target_minutes');
-    final planName = prefs.getString('fasting_plan_name');
-    if (!active || startMs == null || targetMinutes == null || planName == null) return;
-    await notifications.scheduleFastingNotifications(
-      startTime: DateTime.fromMillisecondsSinceEpoch(startMs),
-      targetMinutes: targetMinutes,
-      planName: planName,
-      phaseNotifications: state.phaseNotifications,
-      waterReminders: state.waterReminders,
+    final lastShotMs = prefs.getInt('glp_last_shot_ms');
+    final lastShot = lastShotMs != null
+        ? ShotRecord(
+          id: 0,
+          medicationId: state.medicationId,
+          doseMg: state.currentDoseMg,
+          site: InjectionSite.abdomenLeft,
+          injectedAt: DateTime.fromMillisecondsSinceEpoch(lastShotMs),
+        )
+        : null;
+    final nextShot = GlpPharmacokinetics.nextShotTime(
+      lastShot: lastShot,
+      intervalDays: state.shotIntervalDays,
+      preferredWeekday: state.preferredShotWeekday,
+      reminderHour: state.shotReminderHour,
+      reminderMinute: state.shotReminderMinute,
+      now: DateTime.now(),
     );
-    await notifications.showActiveFastingNotification(
-      planName: planName,
-      targetMinutes: targetMinutes,
+    await notifications.scheduleGlpShotReminder(
+      nextShotTime: nextShot,
+      medicationName: state.medicationLabel,
+      doseMg: state.currentDoseMg,
+      waterReminders: state.waterReminders,
     );
   }
 }

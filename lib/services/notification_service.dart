@@ -41,6 +41,8 @@ class NotificationService {
   static const windowClosingId = 5;
   static const waterReminderId = 100; // 100-199 for water
   static const streakId = 200;
+  static const glpShotDueId = 300;
+  static const glpShotEveId = 301;
 
   Future<void> initialize() async {
     if (_initialized) return;
@@ -221,6 +223,64 @@ class NotificationService {
         body: _l10n.notification_streakBody,
         scheduledTime: morningTime,
       );
+    }
+  }
+
+  /// Schedules the next GLP-1 dose reminder + optional day-before reminder
+  /// and gentle hydration reminders.
+  Future<void> scheduleGlpShotReminder({
+    required DateTime nextShotTime,
+    required String medicationName,
+    required double doseMg,
+    bool waterReminders = true,
+  }) async {
+    await initialize();
+    if (!_initialized) return;
+
+    await _plugin.cancel(glpShotDueId);
+    await _plugin.cancel(glpShotEveId);
+    for (var id = waterReminderId + 1; id <= waterReminderId + 12; id++) {
+      await _plugin.cancel(id);
+    }
+
+    final now = DateTime.now();
+    final doseStr = doseMg == doseMg.roundToDouble()
+        ? doseMg.toStringAsFixed(0)
+        : doseMg.toString();
+
+    if (nextShotTime.isAfter(now)) {
+      await _scheduleNotification(
+        id: glpShotDueId,
+        title: _l10n.glp_notifShotDueTitle,
+        body: _l10n.glp_notifShotDueBody(medicationName, doseStr),
+        scheduledTime: nextShotTime,
+      );
+    }
+
+    final eveTime = nextShotTime.subtract(const Duration(hours: 12));
+    if (eveTime.isAfter(now)) {
+      await _scheduleNotification(
+        id: glpShotEveId,
+        title: _l10n.glp_notifShotSoonTitle,
+        body: _l10n.glp_notifShotSoonBody(medicationName),
+        scheduledTime: eveTime,
+      );
+    }
+
+    if (waterReminders) {
+      const hours = [10, 14, 18];
+      for (var i = 0; i < hours.length; i++) {
+        var target = DateTime(now.year, now.month, now.day, hours[i]);
+        if (!target.isAfter(now)) {
+          target = target.add(const Duration(days: 1));
+        }
+        await _scheduleNotification(
+          id: waterReminderId + 1 + i,
+          title: _l10n.notification_waterTitle,
+          body: _l10n.notification_waterBody,
+          scheduledTime: target,
+        );
+      }
     }
   }
 

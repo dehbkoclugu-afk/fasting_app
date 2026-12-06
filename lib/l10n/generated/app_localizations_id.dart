@@ -9,7 +9,7 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Selamat pagi';
@@ -189,7 +189,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get meals_noMeals => 'Belum ada makanan yang ditambahkan';
 
   @override
-  String get meals_breakfastSuggestions => 'Saran Berbuka Puasa';
+  String get meals_breakfastSuggestions => 'Ide Makanan Tinggi Protein GLP-1';
 
   @override
   String get meals_addMeal => 'Tambah Makanan';
@@ -209,7 +209,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get profile_upgradePremium => 'Tingkatkan ke Premium';
 
   @override
-  String get profile_premiumDesc => 'Semua program puasa, tanpa iklan';
+  String get profile_premiumDesc =>
+      'Wawasan GLP-1, pemindai AI protein & ringkasan dokter';
 
   @override
   String get profile_bodyMetrics => 'Ukuran Tubuh';
@@ -381,7 +382,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get paywall_title => 'Tingkatkan ke Premium';
 
   @override
-  String get paywall_subtitle => 'Buka semua program puasa dan hapus iklan';
+  String get paywall_subtitle =>
+      'Buka kurva 30/90h, pemindai AI & laporan dokter';
 
   @override
   String get paywall_allPlans => 'Semua program puasa';
@@ -421,7 +423,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Semua program puasa terbuka dan iklan dinonaktifkan';
+      'Semua grafik GLP-1, pemindai AI & laporan aktif';
 
   @override
   String get water_title => 'Asupan Air';
@@ -967,7 +969,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'Jangan lupa minum cukup air selama berpuasa!';
+      'Tetap terhidrasi untuk mendukung pencernaan harian!';
 
   @override
   String get notification_windowTitle => 'Jendela Makan Akan Ditutup ⏰';
@@ -1556,7 +1558,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Membuka 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat, dan Warrior';
+      'Kurva 30/90h, pemindai AI protein & ringkasan dokter';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1694,4 +1696,487 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Foto makanan dan catat kalori serta makronya dalam hitungan detik';
+
+  @override
+  String get glp_continue => 'Lanjutkan';
+
+  @override
+  String get glp_weekdayMon => 'Sen';
+
+  @override
+  String get glp_weekdayTue => 'Sel';
+
+  @override
+  String get glp_weekdayWed => 'Rab';
+
+  @override
+  String get glp_weekdayThu => 'Kam';
+
+  @override
+  String get glp_weekdayFri => 'Jum';
+
+  @override
+  String get glp_weekdaySat => 'Sab';
+
+  @override
+  String get glp_weekdaySun => 'Min';
+
+  @override
+  String get glp_notifShotDueTitle => 'Pengingat Hari Dosis';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Saatnya mencatat dosis $medication ($dose mg) Anda.';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Dosis Berikutnya Segera Tiba';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Dosis $medication berikutnya dijadwalkan dalam 12 jam.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Mulai Perjalanan';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Pendamping GLP-1 Pribadi Anda';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Catat dosis mingguan, estimasi kadar, gejala, dan protein harian — 100% di perangkat Anda.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Kurva Estimasi Kadar';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Lihat puncak dan penurunan sepanjang siklus mingguan.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'Pemindai AI Protein & Serat';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Foto makanan lokal untuk menjaga otot dan pencernaan.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% Lokal & Privat';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Tanpa akun. Jurnal kesehatan tetap di ponsel Anda.';
+
+  @override
+  String get glp_onboardingMedTitle => 'GLP-1 apa yang Anda catat?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Hanya untuk menyesuaikan jadwal dan estimasi waktu paruh.';
+
+  @override
+  String get glp_currentDoseLabel => 'Dosis Saat Ini';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Jadwal Dosis Anda';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Pilih hari rutin dan waktu pengingat.';
+
+  @override
+  String get glp_shotDayLabel => 'Hari Dosis Pilihan';
+
+  @override
+  String get glp_reminderTimeLabel => 'Waktu Pengingat';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Dosis per Pena / Vial';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Tubuh & Target Harian';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Target awal protein, serat, dan air dapat diubah kapan saja.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Target Harian GLP-1';
+
+  @override
+  String get glp_fiberLabel => 'Serat';
+
+  @override
+  String get glp_fiberShort => 'Srt';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Rencana Pribadi Anda Siap';
+
+  @override
+  String get glp_medicationLabel => 'Obat';
+
+  @override
+  String get glp_perDay => 'hari';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Pemberitahuan Jurnal Kesehatan';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Aplikasi ini adalah jurnal kesehatan pribadi untuk informasi saja. Tidak memberikan nasihat medis, diagnosis, pengobatan, atau rekomendasi dosis. Kurva estimasi adalah model farmakokinetik umum. Selalu ikuti arahan dokter Anda.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Saya paham ini jurnal kesehatan pribadi, bukan nasihat medis.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Aplikasi independen — tidak berafiliasi dengan Novo Nordisk, Eli Lilly, atau perusahaan farmasi mana pun.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Hanya jurnal kesehatan pribadi — bukan nasihat medis.';
+
+  @override
+  String get glp_paywallFeatCurveTitle => 'Grafik Kadar & Berat Multi-Minggu';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      'Kurva 30 & 90 hari plus tren berat berwarna per dosis.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle =>
+      'Wawasan Siklus & Ringkasan Dokter';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Pantau gejala & food noise harian plus ringkasan 1 halaman.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Perut Kiri';
+
+  @override
+  String get glp_siteAbdomenRight => 'Perut Kanan';
+
+  @override
+  String get glp_siteThighLeft => 'Paha Kiri';
+
+  @override
+  String get glp_siteThighRight => 'Paha Kanan';
+
+  @override
+  String get glp_siteArmLeft => 'Lengan Kiri';
+
+  @override
+  String get glp_siteArmRight => 'Lengan Kanan';
+
+  @override
+  String get glp_siteOral => 'Tablet Oral';
+
+  @override
+  String get glp_phaseNoShots => 'Siap Mulai';
+
+  @override
+  String get glp_phaseAbsorption => 'Penyerapan';
+
+  @override
+  String get glp_phasePeak => 'Puncak';
+
+  @override
+  String get glp_phaseSteady => 'Stabil';
+
+  @override
+  String get glp_phaseTrough => 'Menurun';
+
+  @override
+  String get glp_phaseShotDue => 'Waktunya Dosis';
+
+  @override
+  String get glp_editShotTitle => 'Edit Catatan Dosis';
+
+  @override
+  String get glp_logShotTitle => 'Catat Dosis';
+
+  @override
+  String get glp_doseMgLabel => 'Dosis (mg)';
+
+  @override
+  String get glp_customDoseHint => 'Dosis khusus / terbagi';
+
+  @override
+  String get glp_injectionSiteLabel => 'Lokasi Suntikan';
+
+  @override
+  String get glp_recommended => 'Disarankan';
+
+  @override
+  String get glp_dateTimeLabel => 'Tanggal & Waktu';
+
+  @override
+  String get glp_decrementPenLabel => 'Kurangi 1 dosis dari stok pena';
+
+  @override
+  String get glp_notesOptionalLabel => 'Catatan (opsional)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Check-In Harian';
+
+  @override
+  String get glp_foodNoiseLabel => 'Food Noise';
+
+  @override
+  String get glp_foodNoiseHint => '0 = tenang · 5 = terus ingin makan';
+
+  @override
+  String get glp_appetiteLabel => 'Nafsu Makan';
+
+  @override
+  String get glp_appetiteHint => '0 = tidak ada · 5 = sangat lapar';
+
+  @override
+  String get glp_sideEffectsTitle => 'Efek Samping';
+
+  @override
+  String get glp_symptomNausea => 'Mual';
+
+  @override
+  String get glp_symptomFatigue => 'Lelah';
+
+  @override
+  String get glp_symptomConstipation => 'Sembelit';
+
+  @override
+  String get glp_symptomReflux => 'Refluks';
+
+  @override
+  String get glp_symptomHeadache => 'Sakit Kepala';
+
+  @override
+  String get glp_sevNone => 'Tidak';
+
+  @override
+  String get glp_sevMild => 'Ringan';
+
+  @override
+  String get glp_sevModerate => 'Sedang';
+
+  @override
+  String get glp_sevSevere => 'Berat';
+
+  @override
+  String get glp_logFirstShot => 'Catat Dosis Pertama';
+
+  @override
+  String get glp_shotDueNow => 'Hari Dosis!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '${days}h ${hours}j';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '${hours}j';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return 'Sisa $count dosis';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Dosis Terjadwal Berikutnya';
+
+  @override
+  String get glp_estLevelShort => 'Est. Kadar';
+
+  @override
+  String get glp_nextSiteShort => 'Lokasi berikut';
+
+  @override
+  String get glp_logShotBtn => 'Catat Dosis';
+
+  @override
+  String get glp_checkInBtn => 'Check-In';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Estimasi Kadar Aktif';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Estimasi edukatif waktu paruh — bukan pengukuran klinis.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Kebutuhan Harian GLP-1';
+
+  @override
+  String get glp_scanProteinBtn => 'Pindai Piring AI';
+
+  @override
+  String get glp_todayFeelTitle => 'Food Noise & Gejala Hari Ini';
+
+  @override
+  String get glp_todayFeelEmpty => 'Ketuk untuk mencatat perasaan hari ini';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Food Noise: $foodNoise/5 · Nafsu Makan: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Dosis';
+
+  @override
+  String get glp_shotsTabTitle => 'Dosis & Jurnal';
+
+  @override
+  String get glp_siteRotationTitle => 'Rotasi Lokasi Suntikan';
+
+  @override
+  String get glp_neverUsed => 'Belum digunakan';
+
+  @override
+  String get glp_penSupplyTitle => 'Stok Pena';
+
+  @override
+  String get glp_penLowWarning => 'Stok menipis — rencanakan isi ulang.';
+
+  @override
+  String get glp_newPenBtn => 'Pena Baru';
+
+  @override
+  String get glp_shotHistoryTitle => 'Riwayat Dosis';
+
+  @override
+  String get glp_noShotsYet => 'Belum ada dosis dicatat. Ketuk Catat Dosis.';
+
+  @override
+  String get glp_editAction => 'Edit';
+
+  @override
+  String get glp_symptomLogTitle => 'Riwayat Check-In';
+
+  @override
+  String get glp_progressTabTitle => 'Progres & Wawasan';
+
+  @override
+  String get glp_logWeightTitle => 'Catat Berat';
+
+  @override
+  String get glp_logWeightBtn => 'Berat';
+
+  @override
+  String get glp_range7d => '7H';
+
+  @override
+  String get glp_range30d => '30H';
+
+  @override
+  String get glp_range90d => '90H';
+
+  @override
+  String get glp_weightStart => 'Awal';
+
+  @override
+  String get glp_weightCurrent => 'Saat Ini';
+
+  @override
+  String get glp_weightChangeLabel => 'Perubahan';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Catat minimal 2 berat badan untuk melihat grafik.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Pola Siklus Dosis';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Rata-rata food noise dan gejala tiap hari pasca-dosis.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'Hari $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => 'Ringkasan Dokter 1 Halaman';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Salin ringkasan 30 hari dosis, berat, protein & gejala.';
+
+  @override
+  String get glp_copyReportBtn => 'Salin Ringkasan';
+
+  @override
+  String get glp_copiedToClipboard => 'Disalin ke papan klip';
+
+  @override
+  String get glp_planSettingsTitle => 'Obat & Jadwal';
+
+  @override
+  String get glp_proCardSubtitle =>
+      'Buka kurva 30/90h, pemindai AI & laporan dokter';
+
+  @override
+  String get glp_privacyLocalTitle => 'Privasi 100% di Perangkat';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Tanpa akun atau cloud. Ekspor cadangan kapan saja.';
+
+  @override
+  String get glp_exportBackupBtn => 'Salin Cadangan JSON Lokal';
+
+  @override
+  String get glp_backupCopied => 'Cadangan JSON disalin';
+
+  @override
+  String get glp_restoreBackupTitle => 'Pulihkan Cadangan JSON';
+
+  @override
+  String get glp_restoreBackupHint => 'Tempel cadangan JSON Anda di sini';
+
+  @override
+  String get glp_restoreBackupBtn => 'Pulihkan';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '$count catatan berhasil dipulihkan';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Gagal membaca cadangan JSON';
+
+  @override
+  String get glp_showCompanionLabel => 'Tampilkan Teman Kesehatan';
+
+  @override
+  String get glp_companionHappy =>
+      'Mantap hari ini! Terus minum air dan penuhi target proteinmu.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Kerja bagus! Target hidrasi dan proteinmu berjalan mulus.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Waktunya minum air — hidrasi baik membantu meredakan efek GLP-1.';
+
+  @override
+  String get glp_companionHungry =>
+      'Saatnya jaga ototmu! Catat makanan kaya protein atau serat.';
+
+  @override
+  String get glp_companionResting =>
+      'Santai saja hari ini. Minum teh hangat, istirahat, dan jaga perutmu.';
+
+  @override
+  String get glp_companionShotDay =>
+      'Hari dosis! Kamu pasti bisa — catat dosis saat sudah siap.';
 }

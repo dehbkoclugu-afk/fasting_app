@@ -1,29 +1,30 @@
-NOM
-FastTrack : Jeûne
+APP NAME
+Lumi: Suivi GLP-1
 
-SOUS-TITRE
-Créez un rythme durable
+SUBTITLE
+Doses, niveau et protéines IA
 
-DESCRIPTION COURTE
-Suivez jeûne, eau, poids et progrès dans une app calme et privée.
+PLAY STORE SHORT DESCRIPTION
+Suivez doses GLP-1, niveau estimé, symptômes et protéines IA 100% sur votre appareil.
 
-DESCRIPTION
-Créez avec FastTrack une routine de jeûne adaptée à votre quotidien.
+FULL DESCRIPTION
+Suivez votre routine GLP-1 sereinement et en toute confidentialité avec Lumi.
 
-Consultez le temps écoulé et restant, découvrez les étapes métaboliques générales, enregistrez l’eau et le poids, puis suivez vos progrès sans pression.
+Notez vos doses hebdomadaires ou quotidiennes, consultez une courbe éducative de niveau estimé, alternez les sites d'injection, notez vos symptômes et votre bruit alimentaire, et scannez vos repas par IA pour vos objectifs de protéines et fibres — sans compte, 100% sur votre téléphone.
 
-L’application comprend les programmes 12:12, 14:10, 16:8, 18:6, 20:4 et OMAD, des rapports lisibles, des rappels facultatifs, ainsi que les thèmes clair et sombre.
+FONCTIONNALITÉS
+• Planning de doses, rotation sur 6 sites et suivi du stylo
+• Courbe éducative de niveau actif estimé
+• Scanner IA protéines & fibres adapté aux plats locaux
+• Journal des effets secondaires et bruit alimentaire par jour de cycle
+• Courbe de poids colorée par dose et résumé médecin 1 page
+• Confidentialité 100% locale avec sauvegarde JSON en 28 langues
 
-Les données principales restent sur votre appareil. FastTrack prend en charge le français, l’anglais, le turc, l’espagnol, le portugais et l’allemand.
+AVIS MÉDICAL ET MARQUES
+Lumi est un journal personnel de bien-être à titre informatif uniquement. Il ne fournit ni avis médical, ni diagnostic, ni conseil posologique. Application indépendante non affiliée à Novo Nordisk, Eli Lilly ou tout laboratoire pharmaceutique.
 
-PREMIUM
-Premium débloque tous les plans de jeûne (18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat, Warrior) et supprime les publicités. Des formules mensuelle, annuelle et à vie peuvent être proposées. Le prix est affiché par la boutique avant l’achat.
+KEYWORDS
+glp1,suivi glp-1,doses,injection,proteines,fibres,poids,symptomes,journal sante
 
-IMPORTANT
-FastTrack fournit des informations générales d’éducation et de bien-être. L’application ne diagnostique, ne traite et ne prévient aucune maladie. Les horaires des étapes métaboliques sont des estimations et les réactions individuelles varient. Consultez un professionnel de santé avant de jeûner en cas de maladie, de traitement, de grossesse, d’allaitement ou de malaise.
-
-MOTS-CLÉS
-jeûne, jeûne intermittent, minuteur, eau, hydratation, poids, bien-être
-
-CATÉGORIE
-Forme et santé
+CATEGORY
+Health & Fitness

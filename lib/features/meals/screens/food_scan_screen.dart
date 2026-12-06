@@ -446,7 +446,13 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
                             context,
                             l10n.meals_protein,
                             analysis.totalProtein,
-                            Colors.blue,
+                            AppColors.secondary,
+                          ),
+                          _macro(
+                            context,
+                            l10n.glp_fiberLabel,
+                            analysis.totalFiber,
+                            AppColors.fiberGreen,
                           ),
                           _macro(
                             context,
@@ -458,7 +464,7 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
                             context,
                             l10n.meals_fat,
                             analysis.totalFat,
-                            Colors.purple,
+                            AppColors.levelViolet,
                           ),
                         ],
                       ),
@@ -617,8 +623,9 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
                     ),
                   Text(
                     'P:${item.protein.toStringAsFixed(0)}g '
-                    'K:${item.carbs.toStringAsFixed(0)}g '
-                    'Y:${item.fat.toStringAsFixed(0)}g',
+                    '${l10n.glp_fiberShort}:${item.fiber.toStringAsFixed(0)}g '
+                    'C:${item.carbs.toStringAsFixed(0)}g '
+                    'F:${item.fat.toStringAsFixed(0)}g',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurface.withValues(alpha: .4),
                       fontSize: 11,
@@ -753,6 +760,7 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
             name: name,
             calories: analysis.totalCalories,
             protein: analysis.totalProtein,
+            fiber: analysis.totalFiber,
             carbs: analysis.totalCarbs,
             fat: analysis.totalFat,
             mealType: _mealType,

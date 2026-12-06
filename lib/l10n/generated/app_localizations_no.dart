@@ -9,7 +9,7 @@ class AppLocalizationsNo extends AppLocalizations {
   AppLocalizationsNo([String locale = 'no']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'God morgen';
@@ -190,7 +190,7 @@ class AppLocalizationsNo extends AppLocalizations {
   String get meals_noMeals => 'Ingen måltider er lagt til ennå';
 
   @override
-  String get meals_breakfastSuggestions => 'Forslag til å bryte fasten';
+  String get meals_breakfastSuggestions => 'Proteinrike GLP-1 ideer';
 
   @override
   String get meals_addMeal => 'Legg til måltid';
@@ -210,7 +210,8 @@ class AppLocalizationsNo extends AppLocalizations {
   String get profile_upgradePremium => 'Oppgrader til Premium';
 
   @override
-  String get profile_premiumDesc => 'Alle fasteplaner uten reklame';
+  String get profile_premiumDesc =>
+      'GLP-1 innsikt, AI-proteinkamera & legesammendrag';
 
   @override
   String get profile_bodyMetrics => 'Kroppsmål';
@@ -383,7 +384,8 @@ class AppLocalizationsNo extends AppLocalizations {
   String get paywall_title => 'Oppgrader til Premium';
 
   @override
-  String get paywall_subtitle => 'Lås opp alle fasteplaner og fjern reklame';
+  String get paywall_subtitle =>
+      'Lås opp 30/90d-kurver, AI-skanner & legerapport';
 
   @override
   String get paywall_allPlans => 'Alle fasteplaner';
@@ -423,7 +425,7 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Alle fasteplaner er låst opp, og reklame er slått av';
+      'Alle GLP-1 grafer, AI-skanner & rapporter er aktive';
 
   @override
   String get water_title => 'Vanninntak';
@@ -968,7 +970,8 @@ class AppLocalizationsNo extends AppLocalizations {
   String get notification_waterTitle => 'Drikk vann 💧';
 
   @override
-  String get notification_waterBody => 'Husk å drikke nok vann under fasten!';
+  String get notification_waterBody =>
+      'Husk å drikke nok vann for fordøyelse og velvære!';
 
   @override
   String get notification_windowTitle => 'Spisevinduet lukkes ⏰';
@@ -1554,7 +1557,7 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Låser opp 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat og Warrior';
+      '30/90d-kurver, AI-proteinkamera & legesammendrag';
 
   @override
   String get paywall_noAdsDesc => 'Banner- og fullskjermreklame slås helt av';
@@ -1690,4 +1693,487 @@ class AppLocalizationsNo extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Ta bilde av et måltid og registrer kalorier og makronæringsstoffer på få sekunder';
+
+  @override
+  String get glp_continue => 'Fortsett';
+
+  @override
+  String get glp_weekdayMon => 'Man';
+
+  @override
+  String get glp_weekdayTue => 'Tir';
+
+  @override
+  String get glp_weekdayWed => 'Ons';
+
+  @override
+  String get glp_weekdayThu => 'Tor';
+
+  @override
+  String get glp_weekdayFri => 'Fre';
+
+  @override
+  String get glp_weekdaySat => 'Lør';
+
+  @override
+  String get glp_weekdaySun => 'Søn';
+
+  @override
+  String get glp_notifShotDueTitle => 'Påminnelse om dosedag';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Tid for å logge din $medication-dose ($dose mg).';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Neste dose snart';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Din neste $medication-dose er planlagt innen 12 timer.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Start reisen';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Din private GLP-1 følgesvenn';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Spor ukentlige doser, estimert nivå, symptomer og daglig protein — 100 % på enheten din.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Estimert nivåkurve';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Se topper og bunner gjennom ukesyklusen.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'AI Protein- & Fiberskanner';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Ta bilde av måltider for muskler og fordøyelse.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100 % lokalt & privat';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Ingen konto nødvendig. Dagboken blir på mobilen.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Hvilken GLP-1 sporer du?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Brukes kun til å tilpasse din plan og halveringstid.';
+
+  @override
+  String get glp_currentDoseLabel => 'Nåværende dose';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Din doseplan';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Velg fast dag og påminnelsestid.';
+
+  @override
+  String get glp_shotDayLabel => 'Foretrukket dag';
+
+  @override
+  String get glp_reminderTimeLabel => 'Påminnelsestid';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Doser per penn / hetteglass';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Kropp & daglige mål';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Vi beregner startmål for protein, fiber og vann som kan endres.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Daglige GLP-1 mål';
+
+  @override
+  String get glp_fiberLabel => 'Fiber';
+
+  @override
+  String get glp_fiberShort => 'Fib';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Din personlige plan er klar';
+
+  @override
+  String get glp_medicationLabel => 'Medisin';
+
+  @override
+  String get glp_perDay => 'dag';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Merknad om helsedagbok';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Denne appen er en personlig helsedagbok kun til informasjon. Den gir ikke medisinske råd, diagnose eller doseringsråd. Kurvene er generelle estimater. Følg alltid legen din.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Jeg forstår at dette er en personlig dagbok og ikke medisinske råd.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Uavhengig app — ikke tilknyttet Novo Nordisk, Eli Lilly eller noe legemiddelselskap.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Kun personlig helsedagbok — ikke medisinske råd.';
+
+  @override
+  String get glp_paywallFeatCurveTitle => 'Flerukers nivå- & vektkurver';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      '30- og 90-dagerskurver samt dosefargede vekttrender.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => 'Syklusinnsikt & legesammendrag';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Spor bivirkninger og food noise per dag + 1-sides rapport.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Mage venstre';
+
+  @override
+  String get glp_siteAbdomenRight => 'Mage høyre';
+
+  @override
+  String get glp_siteThighLeft => 'Lår venstre';
+
+  @override
+  String get glp_siteThighRight => 'Lår høyre';
+
+  @override
+  String get glp_siteArmLeft => 'Arm venstre';
+
+  @override
+  String get glp_siteArmRight => 'Arm høyre';
+
+  @override
+  String get glp_siteOral => 'Tablett';
+
+  @override
+  String get glp_phaseNoShots => 'Klar';
+
+  @override
+  String get glp_phaseAbsorption => 'Opptak';
+
+  @override
+  String get glp_phasePeak => 'Toppfase';
+
+  @override
+  String get glp_phaseSteady => 'Jevnt nivå';
+
+  @override
+  String get glp_phaseTrough => 'Avtagende';
+
+  @override
+  String get glp_phaseShotDue => 'Dags for dose';
+
+  @override
+  String get glp_editShotTitle => 'Rediger dose';
+
+  @override
+  String get glp_logShotTitle => 'Logg dose';
+
+  @override
+  String get glp_doseMgLabel => 'Dose (mg)';
+
+  @override
+  String get glp_customDoseHint => 'Tilpasset / delt dose';
+
+  @override
+  String get glp_injectionSiteLabel => 'Stikksted';
+
+  @override
+  String get glp_recommended => 'Anbefalt';
+
+  @override
+  String get glp_dateTimeLabel => 'Dato & tid';
+
+  @override
+  String get glp_decrementPenLabel => 'Trekk 1 dose fra pennlager';
+
+  @override
+  String get glp_notesOptionalLabel => 'Notater (valgfritt)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Daglig check-in';
+
+  @override
+  String get glp_foodNoiseLabel => 'Food Noise';
+
+  @override
+  String get glp_foodNoiseHint => '0 = rolig · 5 = konstant sug';
+
+  @override
+  String get glp_appetiteLabel => 'Appetitt';
+
+  @override
+  String get glp_appetiteHint => '0 = ingen · 5 = veldig sulten';
+
+  @override
+  String get glp_sideEffectsTitle => 'Bivirkninger';
+
+  @override
+  String get glp_symptomNausea => 'Kvalme';
+
+  @override
+  String get glp_symptomFatigue => 'Tretthet';
+
+  @override
+  String get glp_symptomConstipation => 'Forstoppelse';
+
+  @override
+  String get glp_symptomReflux => 'Refluks';
+
+  @override
+  String get glp_symptomHeadache => 'Hodepine';
+
+  @override
+  String get glp_sevNone => 'Ingen';
+
+  @override
+  String get glp_sevMild => 'Mild';
+
+  @override
+  String get glp_sevModerate => 'Mod';
+
+  @override
+  String get glp_sevSevere => 'Høy';
+
+  @override
+  String get glp_logFirstShot => 'Logg første dose';
+
+  @override
+  String get glp_shotDueNow => 'Dosedag!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '${days}d ${hours}t';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '${hours}t';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return '$count doser igjen';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Neste planlagte dose';
+
+  @override
+  String get glp_estLevelShort => 'Est. nivå';
+
+  @override
+  String get glp_nextSiteShort => 'Neste sted';
+
+  @override
+  String get glp_logShotBtn => 'Logg dose';
+
+  @override
+  String get glp_checkInBtn => 'Check-in';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Estimert aktivt nivå';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Pedagogisk halveringstidsestimat — ikke klinisk måling.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Daglige GLP-1 mål';
+
+  @override
+  String get glp_scanProteinBtn => 'AI Skann måltid';
+
+  @override
+  String get glp_todayFeelTitle => 'Dagens Food Noise & symptomer';
+
+  @override
+  String get glp_todayFeelEmpty =>
+      'Trykk for å logge hvordan du føler deg i dag';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Food Noise: $foodNoise/5 · Appetitt: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Doser';
+
+  @override
+  String get glp_shotsTabTitle => 'Doser & Dagbok';
+
+  @override
+  String get glp_siteRotationTitle => 'Rotasjon av stikksted';
+
+  @override
+  String get glp_neverUsed => 'Ikke brukt';
+
+  @override
+  String get glp_penSupplyTitle => 'Pennlager';
+
+  @override
+  String get glp_penLowWarning => 'Lavt lager — planlegg påfyll.';
+
+  @override
+  String get glp_newPenBtn => 'Ny penn';
+
+  @override
+  String get glp_shotHistoryTitle => 'Dosehistorikk';
+
+  @override
+  String get glp_noShotsYet => 'Ingen doser logget ennå. Trykk Logg dose.';
+
+  @override
+  String get glp_editAction => 'Rediger';
+
+  @override
+  String get glp_symptomLogTitle => 'Check-in historikk';
+
+  @override
+  String get glp_progressTabTitle => 'Fremgang & Innsikt';
+
+  @override
+  String get glp_logWeightTitle => 'Logg vekt';
+
+  @override
+  String get glp_logWeightBtn => 'Vekt';
+
+  @override
+  String get glp_range7d => '7D';
+
+  @override
+  String get glp_range30d => '30D';
+
+  @override
+  String get glp_range90d => '90D';
+
+  @override
+  String get glp_weightStart => 'Start';
+
+  @override
+  String get glp_weightCurrent => 'Nå';
+
+  @override
+  String get glp_weightChangeLabel => 'Endring';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Logg minst 2 veiinger for å se vektkurven.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Syklusmønster';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Gjennomsnittlig food noise og symptomer per dag etter dose.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'Dag $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1-sides legesammendrag';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Kopier 30-dagers oversikt av doser, vekt, protein & symptomer.';
+
+  @override
+  String get glp_copyReportBtn => 'Kopier rapport';
+
+  @override
+  String get glp_copiedToClipboard => 'Kopiert til utklippstavle';
+
+  @override
+  String get glp_planSettingsTitle => 'Medisin & plan';
+
+  @override
+  String get glp_proCardSubtitle =>
+      'Lås opp 30/90d-kurver, AI-skanner & legerapport';
+
+  @override
+  String get glp_privacyLocalTitle => '100 % lokalt personvern';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Ingen konto eller sky. Eksporter backup når som helst.';
+
+  @override
+  String get glp_exportBackupBtn => 'Kopier lokal JSON-backup';
+
+  @override
+  String get glp_backupCopied => 'JSON-backup kopiert';
+
+  @override
+  String get glp_restoreBackupTitle => 'Gjenopprett JSON-backup';
+
+  @override
+  String get glp_restoreBackupHint => 'Lim inn din eksporterte JSON-backup her';
+
+  @override
+  String get glp_restoreBackupBtn => 'Gjenopprett';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '$count oppføringer gjenopprettet';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Kunne ikke lese JSON-backup';
+
+  @override
+  String get glp_showCompanionLabel => 'Vis velværevenn';
+
+  @override
+  String get glp_companionHappy =>
+      'Flott flyt i dag! Fortsett med vann og proteinmålet ditt.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Kjempebra! Vann- og proteinmålene dine er helt i rute.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Tid for et glass vann — god hydrering demper GLP-1-bivirkninger.';
+
+  @override
+  String get glp_companionHungry =>
+      'Gi musklene næring! Logg et måltid rikt på protein eller fiber.';
+
+  @override
+  String get glp_companionResting =>
+      'Ta det rolig i dag. Drikk varm te, hvil og vær snill mot magen.';
+
+  @override
+  String get glp_companionShotDay =>
+      'Dosedag! Dette klarer du — logg dosen når du er klar.';
 }

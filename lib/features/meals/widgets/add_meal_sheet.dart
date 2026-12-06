@@ -21,6 +21,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
   final _nameController = TextEditingController();
   final _caloriesController = TextEditingController();
   final _proteinController = TextEditingController();
+  final _fiberController = TextEditingController();
   final _carbsController = TextEditingController();
   final _fatController = TextEditingController();
   String _mealType = 'lunch';
@@ -28,98 +29,110 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
 
   final _quickMeals = const [
     {
-      'name': 'Meyveli Yulaf',
+      'name': 'Berry Protein Oats',
       'cal': 320,
-      'p': 12.0,
-      'c': 48.0,
-      'f': 9.0,
+      'p': 16.0,
+      'fib': 7.0,
+      'c': 46.0,
+      'f': 8.0,
       'art': 'assets/images/editorial/v4/quick/oats.webp',
     },
     {
-      'name': 'Yaban Mersinli Yoğurt',
+      'name': 'Greek Yogurt & Berries',
       'cal': 240,
-      'p': 18.0,
-      'c': 26.0,
-      'f': 8.0,
+      'p': 20.0,
+      'fib': 4.0,
+      'c': 24.0,
+      'f': 6.0,
       'art': 'assets/images/editorial/v4/quick/yogurt.webp',
     },
     {
-      'name': 'Yumurtalı Avokado Tost',
+      'name': 'Egg & Avocado Toast',
       'cal': 390,
       'p': 22.0,
-      'c': 32.0,
-      'f': 19.0,
+      'fib': 7.0,
+      'c': 30.0,
+      'f': 18.0,
       'art': 'assets/images/editorial/v4/quick/egg-toast.webp',
     },
     {
-      'name': 'Tavuklu Kinoa Kasesi',
+      'name': 'Chicken Quinoa Bowl',
       'cal': 430,
       'p': 42.0,
+      'fib': 6.0,
       'c': 38.0,
       'f': 11.0,
       'art': 'assets/images/editorial/v4/quick/chicken-quinoa.webp',
     },
     {
-      'name': 'Mercimek Çorbası',
+      'name': 'Red Lentil Soup',
       'cal': 310,
       'p': 18.0,
+      'fib': 10.0,
       'c': 48.0,
       'f': 6.0,
       'art': 'assets/images/editorial/v4/quick/lentil.webp',
     },
     {
-      'name': 'Somon ve Brokoli',
+      'name': 'Salmon & Broccoli',
       'cal': 520,
       'p': 38.0,
-      'c': 42.0,
+      'fib': 5.0,
+      'c': 22.0,
       'f': 21.0,
       'art': 'assets/images/editorial/v4/quick/salmon.webp',
     },
     {
-      'name': 'Sebzeli Hindi Wrap',
+      'name': 'Turkey Veggie Wrap',
       'cal': 360,
       'p': 32.0,
-      'c': 40.0,
+      'fib': 6.0,
+      'c': 38.0,
       'f': 9.0,
       'art': 'assets/images/editorial/v4/quick/turkey-wrap.webp',
     },
     {
-      'name': 'Nohutlu Tahin Kasesi',
+      'name': 'Chickpea Tahini Bowl',
       'cal': 410,
       'p': 19.0,
-      'c': 55.0,
+      'fib': 11.0,
+      'c': 52.0,
       'f': 14.0,
       'art': 'assets/images/editorial/v4/quick/chickpea.webp',
     },
     {
-      'name': 'Ton Balıklı Fasulye Salatası',
+      'name': 'Tuna White Bean Salad',
       'cal': 350,
       'p': 35.0,
+      'fib': 8.0,
       'c': 28.0,
       'f': 10.0,
       'art': 'assets/images/editorial/v4/quick/tuna.webp',
     },
     {
-      'name': 'Elmalı Lor Kasesi',
+      'name': 'Cottage Cheese & Apple',
       'cal': 230,
       'p': 24.0,
+      'fib': 4.0,
       'c': 25.0,
       'f': 5.0,
       'art': 'assets/images/editorial/v4/quick/cottage.webp',
     },
     {
-      'name': 'Humus ve Çıtır Sebze',
+      'name': 'Hummus & Crisp Veggies',
       'cal': 280,
       'p': 12.0,
+      'fib': 8.0,
       'c': 34.0,
       'f': 12.0,
       'art': 'assets/images/editorial/v4/quick/hummus.webp',
     },
     {
-      'name': 'Kefirli Muz Kasesi',
+      'name': 'Kefir & Chia Bowl',
       'cal': 300,
-      'p': 15.0,
-      'c': 42.0,
+      'p': 16.0,
+      'fib': 7.0,
+      'c': 36.0,
       'f': 9.0,
       'art': 'assets/images/editorial/v4/quick/kefir.webp',
     },
@@ -130,6 +143,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     _nameController.dispose();
     _caloriesController.dispose();
     _proteinController.dispose();
+    _fiberController.dispose();
     _carbsController.dispose();
     _fatController.dispose();
     super.dispose();
@@ -359,6 +373,13 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 12),
+                    _field(
+                      l10n.glp_fiberLabel,
+                      _fiberController,
+                      TextInputType.number,
+                      suffix: 'g',
                     ),
                     const SizedBox(height: 16),
                     GradientButton(
@@ -590,6 +611,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
             name: meal['name']! as String,
             calories: meal['cal']! as int,
             protein: meal['p']! as double,
+            fiber: (meal['fib'] as double?) ?? 0.0,
             carbs: meal['c']! as double,
             fat: meal['f']! as double,
             mealType: _mealType,
@@ -619,6 +641,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     final name = _nameController.text.trim();
     final calories = int.tryParse(_caloriesController.text) ?? 0;
     final protein = _parseMacro(_proteinController.text);
+    final fiber = _parseMacro(_fiberController.text) ?? 0;
     final carbs = _parseMacro(_carbsController.text);
     final fat = _parseMacro(_fatController.text);
     if (name.isEmpty ||
@@ -640,6 +663,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
             name: name,
             calories: calories,
             protein: protein,
+            fiber: fiber,
             carbs: carbs,
             fat: fat,
             mealType: _mealType,

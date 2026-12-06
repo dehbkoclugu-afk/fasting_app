@@ -1,0 +1,650 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:fasting_app/l10n/generated/app_localizations.dart';
+
+import '../../../core/constants/glp_medications.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/glp_l10n_helpers.dart';
+import '../../../core/utils/glp_pharmacokinetics.dart';
+import '../../../data/database/app_database.dart';
+import '../../profile/providers/settings_provider.dart';
+import '../providers/glp_provider.dart';
+import '../widgets/log_shot_sheet.dart';
+import '../widgets/log_symptom_sheet.dart';
+
+class GlpShotsScreen extends ConsumerWidget {
+  const GlpShotsScreen({super.key});
+
+  Future<void> _openShotSheet(
+    BuildContext context, {
+    GlpInjection? existing,
+    InjectionSite? site,
+  }) async {
+    await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => LogShotSheet(existing: existing, initialSite: site),
+    );
+  }
+
+  Future<bool> _confirmDelete(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.common_delete),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.common_cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.common_delete),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
+  }
+
+  Future<void> _openSymptomSheet(
+    BuildContext context, {
+    SymptomLog? existing,
+  }) async {
+    await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => LogSymptomSheet(existing: existing),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final glp = ref.watch(glpProvider);
+    final settings = ref.watch(settingsProvider);
+    final localeTag = Localizations.localeOf(context).toLanguageTag();
+
+    final recommendedSite = GlpPharmacokinetics.recommendNextSite(
+      glp.shotRecords,
+      isOral: settings.medication.isOral,
+    );
+    final lastUsedBySite = glp.lastUsedBySite;
+    final penRatio = settings.penDosesPerPen > 0
+        ? (settings.penDosesRemaining / settings.penDosesPerPen).clamp(0.0, 1.0)
+        : 0.0;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.glp_shotsTabTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.glp_checkInBtn,
+            onPressed: () => _openSymptomSheet(context),
+            icon: const Icon(PhosphorIconsRegular.heartbeat),
+          ),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 12),
+            child: FilledButton.icon(
+              onPressed: () => _openShotSheet(context),
+              icon: const Icon(PhosphorIconsBold.plus, size: 16),
+              label: Text(l10n.glp_logShotBtn),
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                minimumSize: const Size(0, 38),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          // 1. 6-SITE ROTATION MAP
+          if (!settings.medication.isOral) ...[
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          PhosphorIconsDuotone.arrowsClockwise,
+                          color: AppColors.primary,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l10n.glp_siteRotationTitle,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    GridView(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            mainAxisExtent: 68,
+                            mainAxisSpacing: 8,
+                            crossAxisSpacing: 8,
+                          ),
+                      children: [
+                        for (final site in InjectionSite.subcutaneousSites)
+                          _SiteRotationTile(
+                            name: localizedSiteName(l10n, site),
+                            lastUsed: lastUsedBySite[site],
+                            isRecommended: site == recommendedSite,
+                            recommendedLabel: l10n.glp_recommended,
+                            neverLabel: l10n.glp_neverUsed,
+                            localeTag: localeTag,
+                            onTap: () => _openShotSheet(context, site: site),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+
+          // 2. PEN / SUPPLY TRACKER CARD
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        PhosphorIconsDuotone.eyedropperSample,
+                        color: settings.penDosesRemaining <= 1
+                            ? AppColors.warning
+                            : AppColors.primary,
+                        size: 20,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          l10n.glp_penSupplyTitle,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        '${settings.penDosesRemaining} / ${settings.penDosesPerPen}',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: settings.penDosesRemaining <= 1
+                              ? AppColors.warning
+                              : AppColors.primary,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(
+                      value: penRatio,
+                      minHeight: 8,
+                      backgroundColor: cs.surfaceContainerHigh,
+                      valueColor: AlwaysStoppedAnimation(
+                        settings.penDosesRemaining <= 1
+                            ? AppColors.warning
+                            : AppColors.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          settings.penDosesRemaining <= 1
+                              ? l10n.glp_penLowWarning
+                              : l10n.glp_penDosesLeft(
+                                settings.penDosesRemaining,
+                              ),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: cs.onSurface.withValues(alpha: 0.7),
+                          ),
+                        ),
+                      ),
+                      TextButton.icon(
+                        onPressed: () {
+                          HapticFeedback.lightImpact();
+                          ref.read(settingsProvider.notifier).startNewPen();
+                        },
+                        icon: const Icon(
+                          PhosphorIconsRegular.arrowsCounterClockwise,
+                          size: 16,
+                        ),
+                        label: Text(l10n.glp_newPenBtn),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+
+          // 3. SHOT HISTORY
+          Text(
+            l10n.glp_shotHistoryTitle,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (glp.injections.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    Icon(
+                      PhosphorIconsDuotone.syringe,
+                      size: 36,
+                      color: cs.onSurface.withValues(alpha: 0.35),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.glp_noShotsYet,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: cs.onSurface.withValues(alpha: 0.65),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else
+            for (final inj in glp.injections) ...[
+              _ShotHistoryCard(
+                injection: inj,
+                localeTag: localeTag,
+                siteLabel: localizedSiteName(
+                  l10n,
+                  InjectionSite.fromKey(inj.site),
+                ),
+                onEdit: () => _openShotSheet(context, existing: inj),
+                onDelete: () async {
+                  if (await _confirmDelete(context)) {
+                    await ref.read(glpProvider.notifier).deleteShot(inj.id);
+                  }
+                },
+              ),
+              const SizedBox(height: 8),
+            ],
+
+          const SizedBox(height: 18),
+
+          // 4. SIDE EFFECTS & FOOD NOISE LOGS
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.glp_symptomLogTitle,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () => _openSymptomSheet(context),
+                icon: const Icon(PhosphorIconsRegular.plus, size: 16),
+                label: Text(l10n.glp_checkInBtn),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (glp.symptoms.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Text(
+                  l10n.glp_todayFeelEmpty,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.65),
+                  ),
+                ),
+              ),
+            )
+          else
+            for (final log in glp.symptoms.take(15)) ...[
+              _SymptomHistoryCard(
+                log: log,
+                localeTag: localeTag,
+                l10n: l10n,
+                onEdit: () => _openSymptomSheet(context, existing: log),
+                onDelete: () async {
+                  if (await _confirmDelete(context)) {
+                    await ref.read(glpProvider.notifier).deleteSymptom(log.id);
+                  }
+                },
+              ),
+              const SizedBox(height: 8),
+            ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SiteRotationTile extends StatelessWidget {
+  final String name;
+  final DateTime? lastUsed;
+  final bool isRecommended;
+  final String recommendedLabel;
+  final String neverLabel;
+  final String localeTag;
+  final VoidCallback onTap;
+
+  const _SiteRotationTile({
+    required this.name,
+    required this.lastUsed,
+    required this.isRecommended,
+    required this.recommendedLabel,
+    required this.neverLabel,
+    required this.localeTag,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final dateText = lastUsed == null
+        ? neverLabel
+        : DateFormat.MMMd(localeTag).format(lastUsed!);
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: isRecommended
+              ? AppColors.primary.withValues(alpha: 0.12)
+              : cs.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: isRecommended ? AppColors.primary : Colors.transparent,
+            width: isRecommended ? 1.5 : 1,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: isRecommended ? AppColors.primary : null,
+                    ),
+                  ),
+                ),
+                if (isRecommended)
+                  const Icon(
+                    PhosphorIconsFill.starFour,
+                    size: 14,
+                    color: AppColors.primary,
+                  ),
+              ],
+            ),
+            const SizedBox(height: 3),
+            Text(
+              isRecommended ? '$recommendedLabel · $dateText' : dateText,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: cs.onSurface.withValues(alpha: 0.6),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShotHistoryCard extends StatelessWidget {
+  final GlpInjection injection;
+  final String localeTag;
+  final String siteLabel;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  const _ShotHistoryCard({
+    required this.injection,
+    required this.localeTag,
+    required this.siteLabel,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final doseColor = GlpMedication.colorForDose(
+      injection.medicationId,
+      injection.doseMg,
+    );
+    final dateStr = DateFormat.yMMMd(
+      localeTag,
+    ).add_Hm().format(injection.injectedAt);
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+        leading: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            color: doseColor.withValues(alpha: 0.14),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            '${formatDoseMg(injection.doseMg)} mg',
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: doseColor,
+              fontWeight: FontWeight.w800,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+        title: Text(
+          injection.brandLabel.isNotEmpty
+              ? injection.brandLabel
+              : GlpMedication.byId(injection.medicationId).genericName,
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        subtitle: Text(
+          '$dateStr · $siteLabel${injection.notes.isNotEmpty ? '\n${injection.notes}' : ''}',
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: cs.onSurface.withValues(alpha: 0.68),
+          ),
+        ),
+        isThreeLine: injection.notes.isNotEmpty,
+        trailing: PopupMenuButton<String>(
+          onSelected: (action) {
+            if (action == 'edit') onEdit();
+            if (action == 'delete') onDelete();
+          },
+          itemBuilder: (context) {
+            final l10n = AppLocalizations.of(context)!;
+            return [
+              PopupMenuItem(value: 'edit', child: Text(l10n.glp_editAction)),
+              PopupMenuItem(
+                value: 'delete',
+                child: Text(l10n.common_delete),
+              ),
+            ];
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _SymptomHistoryCard extends StatelessWidget {
+  final SymptomLog log;
+  final String localeTag;
+  final AppLocalizations l10n;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  const _SymptomHistoryCard({
+    required this.log,
+    required this.localeTag,
+    required this.l10n,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final dateStr = DateFormat.yMMMd(localeTag).format(log.loggedAt);
+    final activeSymptoms = <String>[
+      if (log.nausea > 0) '${l10n.glp_symptomNausea} ${log.nausea}/3',
+      if (log.fatigue > 0) '${l10n.glp_symptomFatigue} ${log.fatigue}/3',
+      if (log.constipation > 0)
+        '${l10n.glp_symptomConstipation} ${log.constipation}/3',
+      if (log.reflux > 0) '${l10n.glp_symptomReflux} ${log.reflux}/3',
+      if (log.headache > 0) '${l10n.glp_symptomHeadache} ${log.headache}/3',
+    ];
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: InkWell(
+        onTap: onEdit,
+        borderRadius: BorderRadius.circular(22),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      dateStr,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.levelViolet.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text(
+                        '${l10n.glp_foodNoiseLabel}: ${log.foodNoise}/5',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: AppColors.levelViolet,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    onPressed: onDelete,
+                    icon: Icon(
+                      PhosphorIconsRegular.trash,
+                      size: 16,
+                      color: cs.onSurface.withValues(alpha: 0.5),
+                    ),
+                  ),
+                ],
+              ),
+              if (activeSymptoms.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final s in activeSymptoms)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.warning.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          s,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+              if (log.notes.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(
+                  log.notes,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.7),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

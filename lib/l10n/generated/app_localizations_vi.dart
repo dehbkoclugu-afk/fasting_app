@@ -9,7 +9,7 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Chào buổi sáng';
@@ -190,7 +190,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get meals_noMeals => 'Chưa thêm bữa ăn nào';
 
   @override
-  String get meals_breakfastSuggestions => 'Gợi ý kết thúc nhịn ăn';
+  String get meals_breakfastSuggestions => 'Gợi ý bữa ăn GLP-1 giàu đạm';
 
   @override
   String get meals_addMeal => 'Thêm bữa ăn';
@@ -210,7 +210,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get profile_upgradePremium => 'Nâng cấp lên Premium';
 
   @override
-  String get profile_premiumDesc => 'Mọi kế hoạch nhịn ăn, không quảng cáo';
+  String get profile_premiumDesc =>
+      'Phân tích GLP-1, quét đạm AI & tóm tắt bác sĩ';
 
   @override
   String get profile_bodyMetrics => 'Chỉ số cơ thể';
@@ -384,7 +385,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywall_subtitle =>
-      'Mở khóa mọi kế hoạch nhịn ăn và loại bỏ quảng cáo';
+      'Mở khóa biểu đồ 30/90n, quét AI & tóm tắt bác sĩ';
 
   @override
   String get paywall_allPlans => 'Mọi kế hoạch nhịn ăn';
@@ -424,7 +425,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Mọi kế hoạch nhịn ăn đã được mở khóa và quảng cáo đã tắt';
+      'Đã mở khóa toàn bộ biểu đồ GLP-1, quét AI & báo cáo';
 
   @override
   String get water_title => 'Lượng nước uống';
@@ -969,7 +970,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get notification_waterTitle => 'Uống nước 💧';
 
   @override
-  String get notification_waterBody => 'Đừng quên uống đủ nước khi nhịn ăn!';
+  String get notification_waterBody =>
+      'Đừng quên uống đủ nước để hỗ trợ tiêu hóa mỗi ngày!';
 
   @override
   String get notification_windowTitle => 'Khung giờ ăn sắp kết thúc ⏰';
@@ -1557,7 +1559,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Mở khóa 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat và Warrior';
+      'Biểu đồ 30/90n, quét đạm AI & tóm tắt bác sĩ';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1694,4 +1696,487 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Chụp bữa ăn và ghi lại calo cùng chất dinh dưỡng đa lượng trong vài giây';
+
+  @override
+  String get glp_continue => 'Tiếp tục';
+
+  @override
+  String get glp_weekdayMon => 'T2';
+
+  @override
+  String get glp_weekdayTue => 'T3';
+
+  @override
+  String get glp_weekdayWed => 'T4';
+
+  @override
+  String get glp_weekdayThu => 'T5';
+
+  @override
+  String get glp_weekdayFri => 'T6';
+
+  @override
+  String get glp_weekdaySat => 'T7';
+
+  @override
+  String get glp_weekdaySun => 'CN';
+
+  @override
+  String get glp_notifShotDueTitle => 'Nhắc lịch dùng liều';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Đã đến lúc ghi lại liều $medication ($dose mg) của bạn.';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Sắp đến liều tiếp theo';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Liều $medication tiếp theo dự kiến trong vòng 12 giờ.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Bắt đầu hành trình';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Người bạn đồng hành GLP-1 riêng tư';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Theo dõi liều hàng tuần, mức ước tính, triệu chứng và đạm hàng ngày — 100% trên thiết bị.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Biểu đồ mức ước tính';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Xem đỉnh và đáy theo chu kỳ hàng tuần.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'Quét AI Đạm & Chất xơ';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Chụp ảnh món ăn để bảo vệ cơ bắp và tiêu hóa.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% cục bộ & riêng tư';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Không cần tài khoản. Dữ liệu luôn ở trên điện thoại.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Bạn đang theo dõi GLP-1 nào?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Chỉ dùng để tùy chỉnh lịch và mô hình bán thải.';
+
+  @override
+  String get glp_currentDoseLabel => 'Liều hiện tại';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Lịch dùng liều';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Chọn ngày quen thuộc và giờ nhắc nhở.';
+
+  @override
+  String get glp_shotDayLabel => 'Ngày ưu tiên';
+
+  @override
+  String get glp_reminderTimeLabel => 'Giờ nhắc nhở';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Số liều mỗi bút / lọ';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Cơ thể & mục tiêu ngày';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Tự động tính mục tiêu đạm, chất xơ và nước, chỉnh sửa bất cứ lúc nào.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Mục tiêu GLP-1 hàng ngày';
+
+  @override
+  String get glp_fiberLabel => 'Chất xơ';
+
+  @override
+  String get glp_fiberShort => 'Xơ';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Kế hoạch của bạn đã sẵn sàng';
+
+  @override
+  String get glp_medicationLabel => 'Thuốc';
+
+  @override
+  String get glp_perDay => 'ngày';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Lưu ý nhật ký sức khỏe';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Ứng dụng này chỉ là nhật ký sức khỏe cá nhân mang tính tham khảo. Không cung cấp tư vấn y tế, chẩn đoán, điều trị hay khuyến nghị liều lượng. Đường cong chỉ là mô hình ước tính. Luôn tuân theo chỉ dẫn của bác sĩ.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Tôi hiểu đây là nhật ký cá nhân, không phải tư vấn y tế.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Ứng dụng độc lập — không liên kết với Novo Nordisk, Eli Lilly hay bất kỳ hãng dược nào.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Chỉ là nhật ký sức khỏe cá nhân — không phải tư vấn y tế.';
+
+  @override
+  String get glp_paywallFeatCurveTitle => 'Biểu đồ mức & cân nặng nhiều tuần';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      'Đường cong 30/90 ngày và cân nặng theo màu liều.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle =>
+      'Phân tích chu kỳ & tóm tắt bác sĩ';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Theo dõi triệu chứng & food noise theo ngày + bản tóm tắt 1 trang.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Bụng trái';
+
+  @override
+  String get glp_siteAbdomenRight => 'Bụng phải';
+
+  @override
+  String get glp_siteThighLeft => 'Đùi trái';
+
+  @override
+  String get glp_siteThighRight => 'Đùi phải';
+
+  @override
+  String get glp_siteArmLeft => 'Tay trái';
+
+  @override
+  String get glp_siteArmRight => 'Tay phải';
+
+  @override
+  String get glp_siteOral => 'Viên uống';
+
+  @override
+  String get glp_phaseNoShots => 'Sẵn sàng';
+
+  @override
+  String get glp_phaseAbsorption => 'Hấp thu';
+
+  @override
+  String get glp_phasePeak => 'Đỉnh tác dụng';
+
+  @override
+  String get glp_phaseSteady => 'Ổn định';
+
+  @override
+  String get glp_phaseTrough => 'Giảm dần';
+
+  @override
+  String get glp_phaseShotDue => 'Đến lịch';
+
+  @override
+  String get glp_editShotTitle => 'Sửa bản ghi liều';
+
+  @override
+  String get glp_logShotTitle => 'Ghi liều';
+
+  @override
+  String get glp_doseMgLabel => 'Liều (mg)';
+
+  @override
+  String get glp_customDoseHint => 'Liều tùy chỉnh / chia nhỏ';
+
+  @override
+  String get glp_injectionSiteLabel => 'Vị trí tiêm';
+
+  @override
+  String get glp_recommended => 'Gợi ý';
+
+  @override
+  String get glp_dateTimeLabel => 'Ngày & giờ';
+
+  @override
+  String get glp_decrementPenLabel => 'Trừ 1 liều khỏi bút hiện tại';
+
+  @override
+  String get glp_notesOptionalLabel => 'Ghi chú (tùy chọn)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Ghi nhận hàng ngày';
+
+  @override
+  String get glp_foodNoiseLabel => 'Food Noise';
+
+  @override
+  String get glp_foodNoiseHint => '0 = yên tĩnh · 5 = thèm ăn liên tục';
+
+  @override
+  String get glp_appetiteLabel => 'Cảm giác đói';
+
+  @override
+  String get glp_appetiteHint => '0 = không · 5 = rất đói';
+
+  @override
+  String get glp_sideEffectsTitle => 'Tác dụng phụ';
+
+  @override
+  String get glp_symptomNausea => 'Buồn nôn';
+
+  @override
+  String get glp_symptomFatigue => 'Mệt mỏi';
+
+  @override
+  String get glp_symptomConstipation => 'Táo bón';
+
+  @override
+  String get glp_symptomReflux => 'Trào ngược';
+
+  @override
+  String get glp_symptomHeadache => 'Đau đầu';
+
+  @override
+  String get glp_sevNone => 'Không';
+
+  @override
+  String get glp_sevMild => 'Nhẹ';
+
+  @override
+  String get glp_sevModerate => 'Vừa';
+
+  @override
+  String get glp_sevSevere => 'Nặng';
+
+  @override
+  String get glp_logFirstShot => 'Ghi liều đầu tiên';
+
+  @override
+  String get glp_shotDueNow => 'Ngày dùng liều!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '${days}n ${hours}g';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '${hours}g';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return 'Còn $count liều';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Liều tiếp theo dự kiến';
+
+  @override
+  String get glp_estLevelShort => 'Mức ước tính';
+
+  @override
+  String get glp_nextSiteShort => 'Vị trí kế tiếp';
+
+  @override
+  String get glp_logShotBtn => 'Ghi liều';
+
+  @override
+  String get glp_checkInBtn => 'Check-in';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Mức hoạt động ước tính';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Ước tính bán thải tham khảo — không phải xét nghiệm lâm sàng.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Chỉ số GLP-1 hôm nay';
+
+  @override
+  String get glp_scanProteinBtn => 'Quét món bằng AI';
+
+  @override
+  String get glp_todayFeelTitle => 'Food Noise & triệu chứng hôm nay';
+
+  @override
+  String get glp_todayFeelEmpty => 'Chạm để ghi lại cảm nhận hôm nay';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Food Noise: $foodNoise/5 · Đói: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Liều';
+
+  @override
+  String get glp_shotsTabTitle => 'Liều & Nhật ký';
+
+  @override
+  String get glp_siteRotationTitle => 'Luân phiên vị trí tiêm';
+
+  @override
+  String get glp_neverUsed => 'Chưa dùng';
+
+  @override
+  String get glp_penSupplyTitle => 'Theo dõi bút thuốc';
+
+  @override
+  String get glp_penLowWarning => 'Sắp hết liều — hãy chuẩn bị bổ sung.';
+
+  @override
+  String get glp_newPenBtn => 'Bút mới';
+
+  @override
+  String get glp_shotHistoryTitle => 'Lịch sử liều';
+
+  @override
+  String get glp_noShotsYet => 'Chưa có liều nào. Nhấn Ghi liều để bắt đầu.';
+
+  @override
+  String get glp_editAction => 'Sửa';
+
+  @override
+  String get glp_symptomLogTitle => 'Lịch sử check-in';
+
+  @override
+  String get glp_progressTabTitle => 'Tiến trình & Phân tích';
+
+  @override
+  String get glp_logWeightTitle => 'Ghi cân nặng';
+
+  @override
+  String get glp_logWeightBtn => 'Cân nặng';
+
+  @override
+  String get glp_range7d => '7N';
+
+  @override
+  String get glp_range30d => '30N';
+
+  @override
+  String get glp_range90d => '90N';
+
+  @override
+  String get glp_weightStart => 'Bắt đầu';
+
+  @override
+  String get glp_weightCurrent => 'Hiện tại';
+
+  @override
+  String get glp_weightChangeLabel => 'Thay đổi';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Ghi ít nhất 2 lần cân để xem biểu đồ theo liều.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Xu hướng theo chu kỳ';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Trung bình food noise và triệu chứng theo ngày sau liều.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'Ngày $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => 'Tóm tắt bác sĩ 1 trang';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Sao chép bản tổng hợp 30 ngày về liều, cân nặng, đạm & triệu chứng.';
+
+  @override
+  String get glp_copyReportBtn => 'Sao chép tóm tắt';
+
+  @override
+  String get glp_copiedToClipboard => 'Đã sao chép';
+
+  @override
+  String get glp_planSettingsTitle => 'Thuốc & lịch trình';
+
+  @override
+  String get glp_proCardSubtitle =>
+      'Mở khóa biểu đồ 30/90n, quét AI & tóm tắt bác sĩ';
+
+  @override
+  String get glp_privacyLocalTitle => 'Riêng tư 100% trên máy';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Không tài khoản, không đám mây. Sao lưu bất cứ lúc nào.';
+
+  @override
+  String get glp_exportBackupBtn => 'Sao chép bản sao lưu JSON';
+
+  @override
+  String get glp_backupCopied => 'Đã sao chép JSON';
+
+  @override
+  String get glp_restoreBackupTitle => 'Khôi phục bản sao lưu JSON';
+
+  @override
+  String get glp_restoreBackupHint => 'Dán dữ liệu JSON đã xuất tại đây';
+
+  @override
+  String get glp_restoreBackupBtn => 'Khôi phục';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return 'Đã khôi phục $count bản ghi';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Không đọc được bản sao lưu JSON';
+
+  @override
+  String get glp_showCompanionLabel => 'Hiển thị bạn đồng hành';
+
+  @override
+  String get glp_companionHappy =>
+      'Hôm nay rất ổn! Tiếp tục uống nước và đủ đạm nhé.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Tuyệt vời! Mục tiêu nước và protein của bạn đang rất tốt.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Đến giờ uống nước rồi — đủ nước giúp giảm tác dụng phụ GLP-1.';
+
+  @override
+  String get glp_companionHungry =>
+      'Nuôi dưỡng cơ bắp nào! Ghi lại một bữa ăn giàu đạm hoặc chất xơ.';
+
+  @override
+  String get glp_companionResting =>
+      'Hôm nay cứ nhẹ nhàng nhé. Uống trà ấm, nghỉ ngơi và chăm sóc dạ dày.';
+
+  @override
+  String get glp_companionShotDay =>
+      'Ngày dùng liều! Cố lên — hãy ghi lại ngay khi bạn sẵn sàng.';
 }

@@ -1,0 +1,645 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:fasting_app/l10n/generated/app_localizations.dart';
+
+import '../../../core/config/build_config.dart';
+import '../../../core/constants/glp_medications.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/glp_l10n_helpers.dart';
+import '../../paywall/providers/subscription_provider.dart';
+import '../../profile/providers/settings_provider.dart';
+import '../providers/glp_provider.dart';
+
+class GlpProfileScreen extends ConsumerWidget {
+  const GlpProfileScreen({super.key});
+
+  static const _languageOptions = <(String?, String)>[
+    (null, 'System'),
+    ('en', 'English'),
+    ('ar', 'العربية'),
+    ('tr', 'Türkçe'),
+    ('de', 'Deutsch'),
+    ('es', 'Español'),
+    ('es_ES', 'Español (España)'),
+    ('es_419', 'Español (Latinoamérica)'),
+    ('fr', 'Français'),
+    ('it', 'Italiano'),
+    ('pt_BR', 'Português (Brasil)'),
+    ('pt', 'Português'),
+    ('pl', 'Polski'),
+    ('nl', 'Nederlands'),
+    ('ru', 'Русский'),
+    ('uk', 'Українська'),
+    ('ja', '日本語'),
+    ('ko', '한국어'),
+    ('zh', '中文'),
+    ('zh_CN', '简体中文'),
+    ('hi', 'हिन्दी'),
+    ('id', 'Bahasa Indonesia'),
+    ('vi', 'Tiếng Việt'),
+    ('th', 'ไทย'),
+    ('he', 'עברית'),
+    ('sv', 'Svenska'),
+    ('no', 'Norsk'),
+    ('da', 'Dansk'),
+    ('fi', 'Suomi'),
+    ('cs', 'Čeština'),
+    ('sk', 'Slovenčina'),
+    ('hu', 'Magyar'),
+    ('ro', 'Română'),
+  ];
+
+  String _languageDisplayName(String? code, AppLocalizations l10n) {
+    if (code == null) return l10n.language_system;
+    for (final item in _languageOptions) {
+      if (item.$1 == code) return item.$2;
+    }
+    return code.toUpperCase();
+  }
+
+  Future<void> _openUrl(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri != null) {
+      try {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+      } catch (_) {
+        // Ignore platform launcher errors (e.g. headless environments).
+      }
+    }
+  }
+
+  Future<void> _editPlanDialog(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final settings = ref.read(settingsProvider);
+    var medId = settings.medicationId;
+    var dose = settings.currentDoseMg;
+    var interval = settings.shotIntervalDays;
+    var penSize = settings.penDosesPerPen;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setState) {
+          final med = GlpMedication.byId(medId);
+          return AlertDialog(
+            title: Text(l10n.glp_planSettingsTitle),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.glp_medicationLabel),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final m in GlpMedication.all)
+                        ChoiceChip(
+                          label: Text(m.genericName),
+                          selected: m.id == medId,
+                          onSelected: (_) => setState(() {
+                            medId = m.id;
+                            dose = m.presetDosesMg.first;
+                            interval = m.defaultIntervalDays;
+                          }),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(l10n.glp_currentDoseLabel),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final d in med.presetDosesMg)
+                        ChoiceChip(
+                          label: Text('${formatDoseMg(d)} mg'),
+                          selected: (dose - d).abs() < 0.001,
+                          onSelected: (_) => setState(() => dose = d),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Text(l10n.glp_penDosesPerPenLabel),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    children: [
+                      for (final c in const [4, 5, 6, 8, 10])
+                        ChoiceChip(
+                          label: Text('$c'),
+                          selected: penSize == c,
+                          onSelected: (_) => setState(() => penSize = c),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(l10n.common_cancel),
+              ),
+              FilledButton(
+                onPressed: () {
+                  ref.read(settingsProvider.notifier).setGlpPlan(
+                    medicationId: medId,
+                    medicationLabel: med.genericName,
+                    currentDoseMg: dose,
+                    shotIntervalDays: interval,
+                    penDosesPerPen: penSize,
+                  );
+                  Navigator.pop(ctx);
+                },
+                child: Text(l10n.common_save),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _editTargetsDialog(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final settings = ref.read(settingsProvider);
+    final proteinCtrl = TextEditingController(
+      text: '${settings.proteinGoalGrams}',
+    );
+    final fiberCtrl = TextEditingController(text: '${settings.fiberGoalGrams}');
+    final waterCtrl = TextEditingController(text: '${settings.waterGoalMl}');
+    final targetWCtrl = TextEditingController(
+      text: settings.targetWeight?.toStringAsFixed(1) ?? '',
+    );
+
+    try {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l10n.glp_dailyTargetsTitle),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: proteinCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: '${l10n.meals_protein} (g)',
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: fiberCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: '${l10n.glp_fiberLabel} (g)',
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: waterCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: '${l10n.water_title} (ml)',
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: targetWCtrl,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: '${l10n.profile_targetWeight} (kg)',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l10n.common_cancel),
+            ),
+            FilledButton(
+              onPressed: () {
+                final p = int.tryParse(proteinCtrl.text);
+                final f = int.tryParse(fiberCtrl.text);
+                final w = int.tryParse(waterCtrl.text);
+                final tw = double.tryParse(
+                  targetWCtrl.text.replaceAll(',', '.'),
+                );
+                ref.read(settingsProvider.notifier).setDailyTargets(
+                  proteinGoalGrams: p?.clamp(30, 300),
+                  fiberGoalGrams: f?.clamp(10, 100),
+                  waterGoalMl: w?.clamp(1000, 6000),
+                );
+                if (tw != null && tw > 25 && tw < 350) {
+                  ref.read(settingsProvider.notifier).setBodyInfo(
+                    targetWeight: tw,
+                  );
+                }
+                Navigator.pop(ctx);
+              },
+              child: Text(l10n.common_save),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      proteinCtrl.dispose();
+      fiberCtrl.dispose();
+      waterCtrl.dispose();
+      targetWCtrl.dispose();
+    }
+  }
+
+  Future<void> _exportBackup(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final jsonStr = await ref.read(glpProvider.notifier).exportBackupJson();
+    await Clipboard.setData(ClipboardData(text: jsonStr));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.glp_backupCopied)),
+    );
+  }
+
+  Future<void> _importBackup(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final ctrl = TextEditingController();
+    String? jsonInput;
+    try {
+      jsonInput = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l10n.glp_restoreBackupTitle),
+          content: TextField(
+            controller: ctrl,
+            maxLines: 6,
+            decoration: InputDecoration(hintText: l10n.glp_restoreBackupHint),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l10n.common_cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
+              child: Text(l10n.glp_restoreBackupBtn),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      ctrl.dispose();
+    }
+    if (jsonInput == null || jsonInput.isEmpty || !context.mounted) return;
+    try {
+      final count =
+          await ref.read(glpProvider.notifier).importBackupJson(jsonInput);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.glp_restoreSuccess(count))),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.glp_restoreFailed)),
+      );
+    }
+  }
+
+  Future<void> _showLanguageSheet(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final current = ref.read(settingsProvider).locale;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.7,
+        maxChildSize: 0.9,
+        builder: (_, controller) => Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                l10n.profile_language,
+                style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                controller: controller,
+                itemCount: _languageOptions.length,
+                itemBuilder: (_, i) {
+                  final item = _languageOptions[i];
+                  final selected = item.$1 == current;
+                  return ListTile(
+                    title: Text(
+                      item.$1 == null ? l10n.language_system : item.$2,
+                    ),
+                    trailing: selected
+                        ? const Icon(
+                          PhosphorIconsFill.checkCircle,
+                          color: AppColors.primary,
+                        )
+                        : null,
+                    onTap: () {
+                      ref.read(settingsProvider.notifier).setLocale(item.$1);
+                      Navigator.pop(ctx);
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _showMedicalSources(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.glp_medicalDisclaimerTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l10n.glp_medicalDisclaimerBody),
+              const SizedBox(height: 12),
+              Text(
+                l10n.glp_trademarkNotice,
+                style: Theme.of(ctx).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 12),
+              for (final med in GlpMedication.all)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    '• ${med.genericName}: ${med.sourceReference}',
+                    style: Theme.of(ctx).textTheme.bodySmall,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.common_ok),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final settings = ref.watch(settingsProvider);
+    final isPremium = ref.watch(isPremiumProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.profile_title)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        children: [
+          // Premium Banner
+          if (!isPremium)
+            Card(
+              color: AppColors.primary.withValues(alpha: 0.1),
+              child: ListTile(
+                contentPadding: const EdgeInsets.all(14),
+                leading: const Icon(
+                  PhosphorIconsFill.crownSimple,
+                  color: AppColors.primary,
+                  size: 28,
+                ),
+                title: Text(
+                  l10n.profile_upgradePremium,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                subtitle: Text(l10n.glp_proCardSubtitle),
+                trailing: const Icon(PhosphorIconsRegular.caretRight),
+                onTap: () => context.push('/paywall'),
+              ),
+            ),
+          const SizedBox(height: 12),
+
+          // GLP-1 Plan & Targets
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    PhosphorIconsDuotone.syringe,
+                    color: AppColors.primary,
+                  ),
+                  title: Text(l10n.glp_planSettingsTitle),
+                  subtitle: Text(
+                    '${settings.medicationLabel} · ${formatDoseMg(settings.currentDoseMg)} mg · ${settings.shotIntervalDays}d',
+                  ),
+                  trailing: const Icon(PhosphorIconsRegular.caretRight),
+                  onTap: () => _editPlanDialog(context, ref),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(
+                    PhosphorIconsDuotone.target,
+                    color: AppColors.secondary,
+                  ),
+                  title: Text(l10n.glp_dailyTargetsTitle),
+                  subtitle: Text(
+                    '${settings.proteinGoalGrams}g ${l10n.meals_protein} · ${settings.fiberGoalGrams}g ${l10n.glp_fiberLabel} · ${settings.waterGoalMl} ml',
+                  ),
+                  trailing: const Icon(PhosphorIconsRegular.caretRight),
+                  onTap: () => _editTargetsDialog(context, ref),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // Preferences
+          Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  secondary: const Icon(PhosphorIconsDuotone.bellRinging),
+                  title: Text(l10n.profile_notifications),
+                  value: settings.notificationsEnabled,
+                  onChanged:
+                      ref.read(settingsProvider.notifier).setNotifications,
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  secondary: const Icon(PhosphorIconsDuotone.drop),
+                  title: Text(l10n.profile_waterReminder),
+                  value: settings.waterReminders,
+                  onChanged:
+                      ref.read(settingsProvider.notifier).setWaterReminders,
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  secondary: const Icon(PhosphorIconsDuotone.pawPrint),
+                  title: Text(l10n.glp_showCompanionLabel),
+                  value: settings.showCompanion,
+                  onChanged:
+                      ref.read(settingsProvider.notifier).setShowCompanion,
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(PhosphorIconsDuotone.globe),
+                  title: Text(l10n.profile_language),
+                  subtitle: Text(
+                    _languageDisplayName(settings.locale, l10n),
+                  ),
+                  trailing: const Icon(PhosphorIconsRegular.caretRight),
+                  onTap: () => _showLanguageSheet(context, ref),
+                ),
+                const Divider(height: 1),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.profile_theme,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: SegmentedButton<ThemeMode>(
+                          showSelectedIcon: false,
+                          segments: [
+                            ButtonSegment(
+                              value: ThemeMode.system,
+                              label: Text(
+                                l10n.theme_system,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            ButtonSegment(
+                              value: ThemeMode.light,
+                              label: Text(
+                                l10n.theme_light,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            ButtonSegment(
+                              value: ThemeMode.dark,
+                              label: Text(
+                                l10n.theme_dark,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                          selected: {settings.themeMode},
+                          onSelectionChanged: (v) => ref
+                              .read(settingsProvider.notifier)
+                              .setThemeMode(v.first),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // Local Privacy & Backup
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    PhosphorIconsDuotone.lockKey,
+                    color: AppColors.fiberGreen,
+                  ),
+                  title: Text(l10n.glp_privacyLocalTitle),
+                  subtitle: Text(
+                    l10n.glp_privacyLocalDesc,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: cs.onSurface.withValues(alpha: 0.68),
+                    ),
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(PhosphorIconsRegular.export),
+                  title: Text(l10n.glp_exportBackupBtn),
+                  onTap: () => _exportBackup(context, ref),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(PhosphorIconsRegular.downloadSimple),
+                  title: Text(l10n.glp_restoreBackupTitle),
+                  onTap: () => _importBackup(context, ref),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // Medical Disclaimer & Legal
+          Card(
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    PhosphorIconsDuotone.info,
+                    color: AppColors.warning,
+                  ),
+                  title: Text(l10n.glp_medicalDisclaimerTitle),
+                  trailing: const Icon(PhosphorIconsRegular.caretRight),
+                  onTap: () => _showMedicalSources(context),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(PhosphorIconsRegular.shieldCheck),
+                  title: Text(l10n.profile_privacyPolicy),
+                  trailing: const Icon(PhosphorIconsRegular.arrowSquareOut),
+                  onTap: () => _openUrl(BuildConfig.privacyPolicyUrl),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(PhosphorIconsRegular.fileText),
+                  title: Text(l10n.paywall_terms),
+                  trailing: const Icon(PhosphorIconsRegular.arrowSquareOut),
+                  onTap: () => _openUrl(BuildConfig.termsOfUseUrl),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

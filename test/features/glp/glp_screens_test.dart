@@ -1,0 +1,318 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:drift/drift.dart' show Value;
+import 'package:drift/native.dart';
+import 'package:fasting_app/core/theme/app_theme.dart';
+import 'package:fasting_app/data/database/app_database.dart';
+import 'package:fasting_app/features/glp/screens/glp_onboarding_screen.dart';
+import 'package:fasting_app/features/glp/screens/glp_profile_screen.dart';
+import 'package:fasting_app/features/glp/screens/glp_progress_screen.dart';
+import 'package:fasting_app/features/glp/screens/glp_shots_screen.dart';
+import 'package:fasting_app/features/glp/screens/glp_today_screen.dart';
+import 'package:fasting_app/features/glp/widgets/glp_companion_card.dart';
+import 'package:fasting_app/features/glp/widgets/log_shot_sheet.dart';
+import 'package:fasting_app/features/glp/widgets/log_symptom_sheet.dart';
+import 'package:fasting_app/features/paywall/providers/subscription_provider.dart';
+import 'package:fasting_app/features/timer/providers/water_provider.dart';
+import 'package:fasting_app/l10n/generated/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _TestSubscription extends SubscriptionNotifier {
+  _TestSubscription({bool premium = false})
+    : super(initialState: SubscriptionState(isPremium: premium));
+}
+
+void main() {
+  setUpAll(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    GoogleFonts.config.allowRuntimeFetching = false;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMessageHandler('flutter/assets', (ByteData? message) async {
+          final key = utf8.decode(message!.buffer.asUint8List());
+          if (key == 'AssetManifest.json') {
+            return ByteData.sublistView(utf8.encode('{}'));
+          }
+          return null;
+        });
+  });
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({
+      'onboardingCompleted': true,
+      'glp_disclaimer_accepted': true,
+      'glp_medication_id': 'tirzepatide',
+      'glp_medication_label': 'Tirzepatide',
+      'glp_current_dose_mg': 5.0,
+      'notificationsEnabled': false,
+    });
+  });
+
+  Widget wrap(
+    AppDatabase db,
+    Widget screen, {
+    Locale locale = const Locale('en'),
+    Key? scopeKey,
+  }) {
+    return ProviderScope(
+      key: scopeKey,
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        subscriptionProvider.overrideWith((_) => _TestSubscription()),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        locale: locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: screen,
+      ),
+    );
+  }
+
+  testWidgets(
+    'All 4 core GLP-1 screens render cleanly on 360px (empty & populated, EN/TR/DE/AR)',
+    (tester) async {
+      tester.view.physicalSize = const Size(360 * 2, 740 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(() async => db.close());
+
+      final now = DateTime.now();
+
+      for (final populated in const [false, true]) {
+        if (populated) {
+          await db.insertInjection(
+            GlpInjectionsCompanion(
+              medicationId: const Value('tirzepatide'),
+              brandLabel: const Value('Tirzepatide'),
+              doseMg: const Value(5.0),
+              site: const Value('abdomen_left'),
+              injectedAt: Value(now.subtract(const Duration(days: 2))),
+              notes: const Value('Smooth injection'),
+            ),
+          );
+          await db.insertSymptomLog(
+            SymptomLogsCompanion(
+              loggedAt: Value(now),
+              nausea: const Value(1),
+              fatigue: const Value(2),
+              constipation: const Value(0),
+              reflux: const Value(1),
+              headache: const Value(0),
+              foodNoise: const Value(2),
+              appetite: const Value(2),
+              notes: const Value('Mild nausea after lunch'),
+            ),
+          );
+          await db.insertMetric(
+            BodyMetricsCompanion(
+              weight: const Value(88.5),
+              date: Value(now.subtract(const Duration(days: 14))),
+            ),
+          );
+          await db.insertMetric(
+            BodyMetricsCompanion(
+              weight: const Value(85.2),
+              date: Value(now),
+            ),
+          );
+        }
+
+        for (final locale in const [
+          Locale('en'),
+          Locale('tr'),
+          Locale('de'),
+          Locale('ar'),
+        ]) {
+          for (final screen in const [
+            GlpTodayScreen(),
+            GlpShotsScreen(),
+            GlpProgressScreen(),
+            GlpProfileScreen(),
+          ]) {
+            await tester.pumpWidget(
+              wrap(
+                db,
+                screen,
+                locale: locale,
+                scopeKey: ValueKey('${populated}_${locale}_$screen'),
+              ),
+            );
+            await tester.pump(const Duration(milliseconds: 250));
+            final err = tester.takeException();
+            expect(
+              err,
+              isNull,
+              reason:
+                  'Exception rendering $screen (populated=$populated) in $locale: $err',
+            );
+          }
+        }
+      }
+    },
+  );
+
+  testWidgets('LogShotSheet & LogSymptomSheet render cleanly on 360px (EN/DE/AR)', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360 * 2, 740 * 2);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+
+    final db = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(() async => db.close());
+
+    for (final locale in const [Locale('en'), Locale('de'), Locale('ar')]) {
+      for (final sheet in const [LogShotSheet(), LogSymptomSheet()]) {
+        await tester.pumpWidget(
+          wrap(
+            db,
+            Scaffold(body: sheet),
+            locale: locale,
+            scopeKey: ValueKey('${locale}_$sheet'),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 250));
+        final err = tester.takeException();
+        expect(
+          err,
+          isNull,
+          reason: 'Exception rendering $sheet in $locale: $err',
+        );
+      }
+    }
+  });
+
+  testWidgets('GlpOnboardingScreen steps 1 through 5 require disclaimer acceptance', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360 * 2, 740 * 2);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.reset);
+
+    final db = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(() async => db.close());
+
+    await tester.pumpWidget(wrap(db, const GlpOnboardingScreen()));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(tester.takeException(), isNull);
+
+    // Step 1 -> 2 -> 3 -> 4 -> 5
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.byType(FilledButton));
+      await tester.pumpAndSettle(const Duration(milliseconds: 350));
+      expect(tester.takeException(), isNull, reason: 'Failed at step ${i + 2}');
+    }
+
+    // On Step 5, start button must be disabled until disclaimer is accepted.
+    final startButtonBefore = tester.widget<FilledButton>(
+      find.byType(FilledButton),
+    );
+    expect(startButtonBefore.onPressed, isNull);
+
+    // Scroll to and accept disclaimer checkbox.
+    final checkbox = find.byType(CheckboxListTile);
+    await tester.ensureVisible(checkbox);
+    await tester.pumpAndSettle();
+    await tester.tap(checkbox);
+    await tester.pump();
+
+    final startButtonAfter = tester.widget<FilledButton>(
+      find.byType(FilledButton),
+    );
+    expect(startButtonAfter.onPressed, isNotNull);
+  });
+
+  test('GlpCompanionMood resolves all 6 states and every mascot WebP exists', () {
+    for (final mood in GlpCompanionMood.values) {
+      expect(
+        File(mood.assetPath).existsSync(),
+        isTrue,
+        reason: 'Missing mascot asset: ${mood.assetPath}',
+      );
+    }
+
+    expect(
+      GlpCompanionMood.resolve(
+        hasLoggedShot: false,
+        isShotDue: false,
+        waterProgress: 1,
+        proteinProgress: 1,
+      ),
+      GlpCompanionMood.shotDay,
+    );
+    expect(
+      GlpCompanionMood.resolve(
+        hasLoggedShot: true,
+        isShotDue: false,
+        waterProgress: 0.9,
+        proteinProgress: 0.9,
+        todaySymptom: SymptomLog(
+          id: 1,
+          loggedAt: DateTime.now(),
+          nausea: 2,
+          fatigue: 0,
+          constipation: 0,
+          reflux: 0,
+          headache: 0,
+          foodNoise: 1,
+          appetite: 1,
+          notes: '',
+          createdAt: DateTime.now(),
+        ),
+      ),
+      GlpCompanionMood.resting,
+    );
+    expect(
+      GlpCompanionMood.resolve(
+        hasLoggedShot: true,
+        isShotDue: false,
+        waterProgress: 0.85,
+        proteinProgress: 0.85,
+      ),
+      GlpCompanionMood.celebrate,
+    );
+    expect(
+      GlpCompanionMood.resolve(
+        hasLoggedShot: true,
+        isShotDue: false,
+        waterProgress: 0.2,
+        proteinProgress: 0.8,
+      ),
+      GlpCompanionMood.thirsty,
+    );
+    expect(
+      GlpCompanionMood.resolve(
+        hasLoggedShot: true,
+        isShotDue: false,
+        waterProgress: 0.6,
+        proteinProgress: 0.2,
+      ),
+      GlpCompanionMood.hungry,
+    );
+    expect(
+      GlpCompanionMood.resolve(
+        hasLoggedShot: true,
+        isShotDue: false,
+        waterProgress: 0.6,
+        proteinProgress: 0.6,
+      ),
+      GlpCompanionMood.happy,
+    );
+  });
+}

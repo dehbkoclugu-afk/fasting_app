@@ -70,7 +70,9 @@ void main() async {
     prefs?.getString('locale') ??
         WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag(),
   );
-  final onboardingCompleted = prefs?.getBool('onboardingCompleted') ?? false;
+  final onboardingCompleted =
+      (prefs?.getBool('onboardingCompleted') ?? false) &&
+      (prefs?.getBool('glp_disclaimer_accepted') ?? false);
 
   runApp(
     ProviderScope(
@@ -94,7 +96,15 @@ Future<void> _initializeOptionalServices() async {
     ]),
   );
   await _runOptional('notifications', NotificationService().initialize);
-  await _runOptional('background timer', BackgroundService().initialize);
+  // Clear any legacy v1.x fasting timer state/notifications after GLP-1 upgrade.
+  await _runOptional('legacy fasting cleanup', () async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool('fasting_active') == true) {
+      await prefs.setBool('fasting_active', false);
+      await BackgroundService().stopFastingTimer();
+      await NotificationService().cancelFastingNotifications();
+    }
+  });
   await _runOptional('purchases', RevenueCatService().initialize);
 
   // Ask for tracking only when this build can show ads; a prompt for

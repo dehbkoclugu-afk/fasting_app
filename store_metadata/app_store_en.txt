@@ -1,51 +1,42 @@
 APP NAME
-FastTrack: Fasting Tracker
+Lumi: GLP-1 Shot Tracker
 
 SUBTITLE
-Build a sustainable rhythm
+Shot log, levels & AI protein
 
 PLAY STORE SHORT DESCRIPTION
-Track fasting, hydration, weight and progress in one calm, private app.
+Track GLP-1 shots, estimated levels, side effects & AI protein privately on-device.
 
 FULL DESCRIPTION
-Build a fasting routine that fits your life with FastTrack.
+Stay calm and organized on your GLP-1 wellness journey with Lumi.
 
-Follow your fasting timer, understand general metabolic stages, record water and weight, and review your progress without pressure.
+Log weekly or daily doses, visualize educational estimated medication curves, rotate injection sites, track side effects and food noise, and scan plates with AI for daily protein and fiber targets — all stored privately on your phone with no account required.
 
 FEATURES
 
-• Clear fasting timer
-Choose a fasting plan and see elapsed and remaining time at a glance.
+• Shot schedule & site rotation
+Log weekly or daily doses (including custom and split doses), track remaining pen supply, get gentle reminders, and automatically rotate across 6 injection sites.
 
-• Metabolic journey
-Learn about anabolic, catabolic, fat-burning, ketosis and autophagy stages. Stage times are general estimates, not medical measurements.
+• Estimated active level curve
+Visualize general pharmacokinetic peaks and valleys across your dosing cycle based on published half-life literature. Curves are educational estimates, not clinical blood measurements.
 
-• Flexible fasting plans
-Use familiar schedules such as 12:12, 14:10, 16:8, 18:6, 20:4 and OMAD.
+• AI protein & fiber plate scanner
+Snap a photo of any home-cooked or local dish to estimate protein, dietary fiber, calories, carbs, and fat — helping you support lean muscle and daily digestive comfort.
 
-• Progress reports
-Review completed fasts, consistency, duration and weight trends with readable charts.
+• Side effects & food noise journal
+Record daily nausea, fatigue, constipation, reflux, appetite, and food noise in seconds and see how they relate to each day of your dosing cycle.
 
-• Water and weight tracking
-Record hydration and body-weight entries without leaving the app.
+• Dose-colored weight trends & 1-page doctor summary
+Review your weight progress alongside dose transitions and copy a clean 30-day summary before healthcare appointments.
 
-• Helpful reminders
-Receive optional fasting, phase, hydration and completion notifications.
+• 100% private by design
+No account, no cloud tracking. Your journal stays on your device, with one-tap local JSON backup and 28 languages supported.
 
-• Your language and appearance
-FastTrack follows your system language and light or dark appearance. English, Turkish, Spanish, Portuguese, German and French are supported.
-
-• Private by design
-Core fasting, water, meal and weight records are stored on your device.
-
-PREMIUM
-Premium unlocks every fasting plan (18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat, Warrior) and removes ads. Monthly, yearly and lifetime options may be available. Prices are shown by your store before purchase.
-
-IMPORTANT
-FastTrack provides general educational and wellness information. It does not diagnose, treat or prevent any condition. Metabolic stage times are estimates and individual responses vary. Consult a qualified healthcare professional before fasting if you have a medical condition, take medication, are pregnant or breastfeeding, or feel unwell.
+IMPORTANT MEDICAL & TRADEMARK NOTICE
+Lumi is a personal wellness and logging journal for informational purposes only. It does not provide medical advice, diagnosis, treatment, or dosage recommendations. Always follow the guidance of your qualified healthcare provider. Lumi is an independent application and is not affiliated with, endorsed by, or sponsored by Novo Nordisk, Eli Lilly, or any pharmaceutical company.
 
 KEYWORDS
-fasting, intermittent fasting, fasting timer, hydration, water tracker, weight tracker, wellness, progress
+glp1,glp-1 tracker,shot tracker,peptide log,protein tracker,fiber,side effects,weight journal,pen
 
 CATEGORY
 Health & Fitness

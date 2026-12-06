@@ -9,7 +9,7 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Günaydın';
@@ -189,7 +189,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get meals_noMeals => 'Henüz yemek eklenmedi';
 
   @override
-  String get meals_breakfastSuggestions => 'Oruç Kırma Önerileri';
+  String get meals_breakfastSuggestions => 'Yüksek Proteinli GLP-1 Önerileri';
 
   @override
   String get meals_addMeal => 'Yemek Ekle';
@@ -209,7 +209,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profile_upgradePremium => 'Premium\'a Yükselt';
 
   @override
-  String get profile_premiumDesc => 'Tüm oruç planları ve reklamsız kullanım';
+  String get profile_premiumDesc =>
+      'Tüm GLP-1 analizleri, AI protein tarayıcı ve doktor özeti';
 
   @override
   String get profile_bodyMetrics => 'Vücut Ölçüleri';
@@ -380,7 +381,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywall_title => 'Premium\'a Yükselt';
 
   @override
-  String get paywall_subtitle => 'Tüm oruç planlarını aç, reklamları kaldır';
+  String get paywall_subtitle =>
+      '30/90 günlük eğriler, AI protein tarayıcı ve doktor özeti';
 
   @override
   String get paywall_allPlans => 'Tüm oruç planları';
@@ -420,7 +422,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Tüm oruç planları açık, reklamlar kapalı';
+      'Tüm GLP-1 grafikleri, AI protein tarayıcı ve raporlar açık';
 
   @override
   String get water_title => 'Su Tüketimi';
@@ -963,7 +965,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notification_waterTitle => 'Su İç 💧';
 
   @override
-  String get notification_waterBody => 'Oruç süresince bol su içmeyi unutma!';
+  String get notification_waterBody =>
+      'Sindirimi ve günlük konforu desteklemek için su içmeyi unutma!';
 
   @override
   String get notification_windowTitle => 'Yemek Penceresi Kapanıyor ⏰';
@@ -1547,7 +1550,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      '18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat ve Warrior kilidi açılır';
+      '30/90 günlük eğriler, AI protein tarayıcı ve doktor özeti';
 
   @override
   String get paywall_noAdsDesc => 'Banner ve geçiş reklamları tamamen kapanır';
@@ -1684,4 +1687,490 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Öğünün fotoğrafını çek, kalori ve makrolarını saniyeler içinde kaydet';
+
+  @override
+  String get glp_continue => 'Devam Et';
+
+  @override
+  String get glp_weekdayMon => 'Pzt';
+
+  @override
+  String get glp_weekdayTue => 'Sal';
+
+  @override
+  String get glp_weekdayWed => 'Çar';
+
+  @override
+  String get glp_weekdayThu => 'Per';
+
+  @override
+  String get glp_weekdayFri => 'Cum';
+
+  @override
+  String get glp_weekdaySat => 'Cmt';
+
+  @override
+  String get glp_weekdaySun => 'Paz';
+
+  @override
+  String get glp_notifShotDueTitle => 'Doz Günü Hatırlatması';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return '$medication ($dose mg) dozunu kaydetme zamanı.';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Doz Zamanı Yaklaşıyor';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Sıradaki $medication dozun 12 saat içinde.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Yolculuğuma Başla';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Özel GLP-1 Yol Arkadaşın';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Haftalık dozları, tahmini aktif seviyeyi, yan etkileri ve günlük proteini takip et — %100 cihazında.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Tahmini İlaç Seviyesi Eğrisi';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Haftalık döngüdeki tahmini yükseliş ve düşüşleri görselleştir.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'AI Protein ve Lif Tarayıcı';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Kas kaybını önlemek ve sindirimi desteklemek için tabağını tara.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '%100 Yerel ve Gizli';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Hesap gerekmez. Sağlık günlüğün telefonundan çıkmaz.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Hangi GLP-1\'i takip ediyorsun?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Yalnızca kişisel takvimini ve yarılanma ömrü tahminini uyarlamak için kullanılır.';
+
+  @override
+  String get glp_currentDoseLabel => 'Mevcut Doz';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Doz Takvimin';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Düzenli doz gününü ve hatırlatma saatini seç.';
+
+  @override
+  String get glp_shotDayLabel => 'Tercih Edilen Doz Günü';
+
+  @override
+  String get glp_reminderTimeLabel => 'Hatırlatma Saati';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Kalem / Flakon Başına Doz';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Vücut ve Günlük Hedefler';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Başlangıç protein, lif ve su hedeflerini hesaplıyoruz; istediğin zaman düzenleyebilirsin.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Günlük GLP-1 Hedefleri';
+
+  @override
+  String get glp_fiberLabel => 'Lif';
+
+  @override
+  String get glp_fiberShort => 'Lif';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Kişisel Planın Hazır';
+
+  @override
+  String get glp_medicationLabel => 'İlaç';
+
+  @override
+  String get glp_perDay => 'gün';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Sağlık Günlüğü Bildirimi';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Bu uygulama yalnızca bilgilendirme ve kişisel kayıt amaçlı bir sağlık günlüğüdür. Tıbbi tavsiye, teşhis, tedavi veya doz önerisi sunmaz. Tahmini ilaç seviyesi eğrileri genel farmakokinetik modellerdir, klinik kan testi değildir. Her zaman doktorunun talimatlarına uy.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Bunun tıbbi tavsiye değil, kişisel bir sağlık günlüğü olduğunu anlıyorum.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Bağımsız uygulamadır; Novo Nordisk, Eli Lilly veya herhangi bir ilaç firmasıyla bağlantısı ya da sponsorluğu yoktur.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Yalnızca kişisel sağlık günlüğüdür — tıbbi tavsiye değildir.';
+
+  @override
+  String get glp_paywallFeatCurveTitle =>
+      'Çok Haftalık Seviye ve Kilo Grafikleri';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      '30 ve 90 günlük tahmini ilaç eğrileri ve doz renkli kilo trendleri.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => 'Döngü Analizi ve Doktor Özeti';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Yan etki ve yemek gürültüsü döngüsünü izle, 1 sayfalık doktor özeti çıkar.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Sol Karın';
+
+  @override
+  String get glp_siteAbdomenRight => 'Sağ Karın';
+
+  @override
+  String get glp_siteThighLeft => 'Sol Uyluk';
+
+  @override
+  String get glp_siteThighRight => 'Sağ Uyluk';
+
+  @override
+  String get glp_siteArmLeft => 'Sol Kol';
+
+  @override
+  String get glp_siteArmRight => 'Sağ Kol';
+
+  @override
+  String get glp_siteOral => 'Oral Tablet';
+
+  @override
+  String get glp_phaseNoShots => 'Başlamaya Hazır';
+
+  @override
+  String get glp_phaseAbsorption => 'Emilim';
+
+  @override
+  String get glp_phasePeak => 'Zirve Dönemi';
+
+  @override
+  String get glp_phaseSteady => 'Dengeli Salınım';
+
+  @override
+  String get glp_phaseTrough => 'Azalma Dönemi';
+
+  @override
+  String get glp_phaseShotDue => 'Doz Zamanı';
+
+  @override
+  String get glp_editShotTitle => 'Doz Kaydını Düzenle';
+
+  @override
+  String get glp_logShotTitle => 'Doz Kaydet';
+
+  @override
+  String get glp_doseMgLabel => 'Doz (mg)';
+
+  @override
+  String get glp_customDoseHint => 'Özel / bölünmüş doz';
+
+  @override
+  String get glp_injectionSiteLabel => 'Enjeksiyon Bölgesi';
+
+  @override
+  String get glp_recommended => 'Önerilen';
+
+  @override
+  String get glp_dateTimeLabel => 'Tarih ve Saat';
+
+  @override
+  String get glp_decrementPenLabel => 'Kalem stoğundan 1 doz düş';
+
+  @override
+  String get glp_notesOptionalLabel => 'Notlar (isteğe bağlı)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Günlük Kontrol';
+
+  @override
+  String get glp_foodNoiseLabel => 'Yemek Gürültüsü';
+
+  @override
+  String get glp_foodNoiseHint => '0 = sakin zihin · 5 = sürekli yeme isteği';
+
+  @override
+  String get glp_appetiteLabel => 'İştah';
+
+  @override
+  String get glp_appetiteHint => '0 = yok · 5 = çok aç';
+
+  @override
+  String get glp_sideEffectsTitle => 'Yan Etkiler';
+
+  @override
+  String get glp_symptomNausea => 'Bulantı';
+
+  @override
+  String get glp_symptomFatigue => 'Yorgunluk';
+
+  @override
+  String get glp_symptomConstipation => 'Kabızlık';
+
+  @override
+  String get glp_symptomReflux => 'Reflü';
+
+  @override
+  String get glp_symptomHeadache => 'Baş Ağrısı';
+
+  @override
+  String get glp_sevNone => 'Yok';
+
+  @override
+  String get glp_sevMild => 'Hafif';
+
+  @override
+  String get glp_sevModerate => 'Orta';
+
+  @override
+  String get glp_sevSevere => 'Şiddetli';
+
+  @override
+  String get glp_logFirstShot => 'İlk Dozu Kaydet';
+
+  @override
+  String get glp_shotDueNow => 'Doz Günü!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '${days}g ${hours}s';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '${hours}s';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return '$count doz kaldı';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Sıradaki Planlı Doz';
+
+  @override
+  String get glp_estLevelShort => 'Tahm. Seviye';
+
+  @override
+  String get glp_nextSiteShort => 'Sıradaki bölge';
+
+  @override
+  String get glp_logShotBtn => 'Doz Ekle';
+
+  @override
+  String get glp_checkInBtn => 'Durum Gir';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Tahmini Aktif Seviye';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Eğitim amaçlı yarılanma ömrü tahminidir — klinik ölçüm değildir.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Günlük GLP-1 Temelleri';
+
+  @override
+  String get glp_scanProteinBtn => 'AI Tabak Tara';
+
+  @override
+  String get glp_todayFeelTitle => 'Bugünkü Yemek Gürültüsü ve Belirtiler';
+
+  @override
+  String get glp_todayFeelEmpty =>
+      'Bugün nasıl hissettiğini kaydetmek için dokun';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Yemek Gürültüsü: $foodNoise/5 · İştah: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Dozlar';
+
+  @override
+  String get glp_shotsTabTitle => 'Dozlar ve Günlük';
+
+  @override
+  String get glp_siteRotationTitle => 'Enjeksiyon Bölgesi Rotasyonu';
+
+  @override
+  String get glp_neverUsed => 'Henüz kullanılmadı';
+
+  @override
+  String get glp_penSupplyTitle => 'Kalem / Stok Takibi';
+
+  @override
+  String get glp_penLowWarning => 'Stok azaldı — yenilemeyi planla.';
+
+  @override
+  String get glp_newPenBtn => 'Yeni Kalem';
+
+  @override
+  String get glp_shotHistoryTitle => 'Doz Geçmişi';
+
+  @override
+  String get glp_noShotsYet =>
+      'Henüz doz kaydı yok. Başlamak için Doz Ekle\'ye dokun.';
+
+  @override
+  String get glp_editAction => 'Düzenle';
+
+  @override
+  String get glp_symptomLogTitle => 'Günlük Kontrol Geçmişi';
+
+  @override
+  String get glp_progressTabTitle => 'İlerleme ve Analiz';
+
+  @override
+  String get glp_logWeightTitle => 'Kilo Kaydet';
+
+  @override
+  String get glp_logWeightBtn => 'Kilo';
+
+  @override
+  String get glp_range7d => '7G';
+
+  @override
+  String get glp_range30d => '30G';
+
+  @override
+  String get glp_range90d => '90G';
+
+  @override
+  String get glp_weightStart => 'Başlangıç';
+
+  @override
+  String get glp_weightCurrent => 'Güncel';
+
+  @override
+  String get glp_weightChangeLabel => 'Değişim';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Doz renkli kilo grafiği için en az 2 kilo kaydı ekle.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Doz Döngüsü Deseni';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Doz sonrası günlere göre ortalama yemek gürültüsü ve yan etkiler.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return '$day. Gün';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1 Sayfalık Doktor Özeti';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      '30 günlük doz, kilo, protein ve belirti özetini tek dokunuşla kopyala.';
+
+  @override
+  String get glp_copyReportBtn => 'Özeti Kopyala';
+
+  @override
+  String get glp_copiedToClipboard => 'Panoya kopyalandı';
+
+  @override
+  String get glp_planSettingsTitle => 'İlaç ve Takvim';
+
+  @override
+  String get glp_proCardSubtitle =>
+      '30/90 günlük eğriler, AI protein tarayıcı ve doktor özeti';
+
+  @override
+  String get glp_privacyLocalTitle => '%100 Cihaz İçi Gizlilik';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Hesap veya bulut takibi yok. İstediğin zaman yedek al.';
+
+  @override
+  String get glp_exportBackupBtn => 'Yerel JSON Yedeğini Kopyala';
+
+  @override
+  String get glp_backupCopied => 'Yedek JSON panoya kopyalandı';
+
+  @override
+  String get glp_restoreBackupTitle => 'JSON Yedeğini Geri Yükle';
+
+  @override
+  String get glp_restoreBackupHint =>
+      'Daha önce dışa aktardığın JSON yedeğini buraya yapıştır';
+
+  @override
+  String get glp_restoreBackupBtn => 'Geri Yükle';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '$count kayıt güvenle geri yüklendi';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Yedek JSON okunamadı';
+
+  @override
+  String get glp_showCompanionLabel => 'Yoldaş Maskotu Göster';
+
+  @override
+  String get glp_companionHappy =>
+      'Harika gidiyorsun! Suyunu yudumlamaya ve protein hedefini korumaya devam.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Süpersin! Günlük su ve protein hedeflerin tıkırında ilerliyor.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Bir bardak su zamanı — iyi hidrasyon GLP-1 yan etkilerini hafifletir.';
+
+  @override
+  String get glp_companionHungry =>
+      'Kaslarını besleme vakti! Protein veya lif açısından zengin bir öğün ekle.';
+
+  @override
+  String get glp_companionResting =>
+      'Bugün kendine nazik davran. Ilık bitki çayı iç, dinlen ve mideni yorma.';
+
+  @override
+  String get glp_companionShotDay =>
+      'Doz günü! Hazırsın — yaptığında tek dokunuşla kaydet.';
 }

@@ -9,7 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Доброе утро';
@@ -190,7 +190,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get meals_noMeals => 'Приёмы пищи ещё не добавлены';
 
   @override
-  String get meals_breakfastSuggestions => 'Советы по выходу из голодания';
+  String get meals_breakfastSuggestions => 'Идеи блюд GLP-1 с высоким белком';
 
   @override
   String get meals_addMeal => 'Добавить приём пищи';
@@ -210,7 +210,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profile_upgradePremium => 'Перейти на Premium';
 
   @override
-  String get profile_premiumDesc => 'Все планы голодания без рекламы';
+  String get profile_premiumDesc =>
+      'Аналитика GLP-1, ИИ-сканер белка и отчет для врача';
 
   @override
   String get profile_bodyMetrics => 'Параметры тела';
@@ -385,7 +386,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywall_subtitle =>
-      'Откройте все планы голодания и уберите рекламу';
+      'Кривые 30/90д, ИИ-сканер белка и отчет для врача';
 
   @override
   String get paywall_allPlans => 'Все планы голодания';
@@ -425,7 +426,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Все планы голодания открыты, реклама отключена';
+      'Все графики GLP-1, ИИ-сканер и отчеты открыты';
 
   @override
   String get water_title => 'Потребление воды';
@@ -970,7 +971,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'Не забывайте пить достаточно воды во время голодания!';
+      'Не забывайте пить воду для комфорта и пищеварения!';
 
   @override
   String get notification_windowTitle => 'Окно питания закрывается ⏰';
@@ -1559,7 +1560,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Открывает 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat и Warrior';
+      'Кривые 30/90д, ИИ-сканер белка и сводка для врача';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1695,4 +1696,486 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Сфотографируйте блюдо и запишите калории и макронутриенты за несколько секунд';
+
+  @override
+  String get glp_continue => 'Продолжить';
+
+  @override
+  String get glp_weekdayMon => 'Пн';
+
+  @override
+  String get glp_weekdayTue => 'Вт';
+
+  @override
+  String get glp_weekdayWed => 'Ср';
+
+  @override
+  String get glp_weekdayThu => 'Чт';
+
+  @override
+  String get glp_weekdayFri => 'Пт';
+
+  @override
+  String get glp_weekdaySat => 'Сб';
+
+  @override
+  String get glp_weekdaySun => 'Вс';
+
+  @override
+  String get glp_notifShotDueTitle => 'Напоминание о дозе';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Пора отметить дозу $medication ($dose мг).';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Скоро следующая доза';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Следующая доза $medication запланирована в течение 12 часов.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Начать';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Личный дневник GLP-1';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Учет инъекций, расчетного уровня, симптомов и белка — 100% на вашем устройстве.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Кривая расчетного уровня';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Отслеживайте пики и спады в течение недельного цикла.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'ИИ-сканер белка и клетчатки';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Снимайте блюда для сохранения мышц и комфорта пищеварения.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% локально и приватно';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Без аккаунта. Все данные остаются на телефоне.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Какой GLP-1 вы отмечаете?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Используется только для графика и оценки периода полувыведения.';
+
+  @override
+  String get glp_currentDoseLabel => 'Текущая доза';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'График приема';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Выберите день дозы и время напоминания.';
+
+  @override
+  String get glp_shotDayLabel => 'День инъекции';
+
+  @override
+  String get glp_reminderTimeLabel => 'Время напоминания';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Доз в ручке / флаконе';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Параметры и цели дня';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Мы рассчитаем базовые цели по белку, клетчатке и воде.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Дневные цели GLP-1';
+
+  @override
+  String get glp_fiberLabel => 'Клетчатка';
+
+  @override
+  String get glp_fiberShort => 'Кл';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Ваш личный план готов';
+
+  @override
+  String get glp_medicationLabel => 'Препарат';
+
+  @override
+  String get glp_perDay => 'день';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Уведомление о дневнике';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Приложение является личным дневником исключительно в информационных целях. Оно не дает медицинских советов, диагнозов или рекомендаций по дозировке. Кривые уровня — общие фармакокинетические модели. Всегда следуйте указаниям врача.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Я понимаю, что это личный дневник, а не медицинский совет.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Независимое приложение — не связано с Novo Nordisk, Eli Lilly или фармкомпаниями.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Личный дневник — не является медицинской консультацией.';
+
+  @override
+  String get glp_paywallFeatCurveTitle => 'Графики уровня и веса за 30/90 дней';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      'Долгосрочные кривые уровня и вес с цветами доз.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => 'Анализ цикла и отчет врачу';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Побочные эффекты и пищевой шум по дням цикла + отчет на 1 страницу.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Живот слева';
+
+  @override
+  String get glp_siteAbdomenRight => 'Живот справа';
+
+  @override
+  String get glp_siteThighLeft => 'Бедро слева';
+
+  @override
+  String get glp_siteThighRight => 'Бедро справа';
+
+  @override
+  String get glp_siteArmLeft => 'Рука слева';
+
+  @override
+  String get glp_siteArmRight => 'Рука справа';
+
+  @override
+  String get glp_siteOral => 'Таблетка';
+
+  @override
+  String get glp_phaseNoShots => 'Готов к старту';
+
+  @override
+  String get glp_phaseAbsorption => 'Всасывание';
+
+  @override
+  String get glp_phasePeak => 'Пик действия';
+
+  @override
+  String get glp_phaseSteady => 'Ровный фон';
+
+  @override
+  String get glp_phaseTrough => 'Снижение';
+
+  @override
+  String get glp_phaseShotDue => 'День дозы';
+
+  @override
+  String get glp_editShotTitle => 'Изменить запись';
+
+  @override
+  String get glp_logShotTitle => 'Записать дозу';
+
+  @override
+  String get glp_doseMgLabel => 'Доза (мг)';
+
+  @override
+  String get glp_customDoseHint => 'Своя / дробная доза';
+
+  @override
+  String get glp_injectionSiteLabel => 'Место укола';
+
+  @override
+  String get glp_recommended => 'Рекомендуется';
+
+  @override
+  String get glp_dateTimeLabel => 'Дата и время';
+
+  @override
+  String get glp_decrementPenLabel => 'Списать 1 дозу из запаса';
+
+  @override
+  String get glp_notesOptionalLabel => 'Заметки (необязательно)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Дневная отметка';
+
+  @override
+  String get glp_foodNoiseLabel => 'Пищевой шум';
+
+  @override
+  String get glp_foodNoiseHint => '0 = тишина · 5 = постоянные мысли о еде';
+
+  @override
+  String get glp_appetiteLabel => 'Аппетит';
+
+  @override
+  String get glp_appetiteHint => '0 = нет · 5 = сильный голод';
+
+  @override
+  String get glp_sideEffectsTitle => 'Побочные эффекты';
+
+  @override
+  String get glp_symptomNausea => 'Тошнота';
+
+  @override
+  String get glp_symptomFatigue => 'Усталость';
+
+  @override
+  String get glp_symptomConstipation => 'Запор';
+
+  @override
+  String get glp_symptomReflux => 'Рефлюкс';
+
+  @override
+  String get glp_symptomHeadache => 'Головная боль';
+
+  @override
+  String get glp_sevNone => 'Нет';
+
+  @override
+  String get glp_sevMild => 'Легко';
+
+  @override
+  String get glp_sevModerate => 'Сред.';
+
+  @override
+  String get glp_sevSevere => 'Сильно';
+
+  @override
+  String get glp_logFirstShot => 'Записать 1-ю дозу';
+
+  @override
+  String get glp_shotDueNow => 'День дозы!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '$daysд $hoursч';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '$hoursч';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return 'Осталось $count доз';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Следующая доза';
+
+  @override
+  String get glp_estLevelShort => 'Расч. уровень';
+
+  @override
+  String get glp_nextSiteShort => 'Следующее место';
+
+  @override
+  String get glp_logShotBtn => 'Доза';
+
+  @override
+  String get glp_checkInBtn => 'Самочувствие';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Расчетный активный уровень';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Справочная оценка полувыведения — не клинический анализ.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Основы дня GLP-1';
+
+  @override
+  String get glp_scanProteinBtn => 'ИИ-скан блюда';
+
+  @override
+  String get glp_todayFeelTitle => 'Пищевой шум и симптомы сегодня';
+
+  @override
+  String get glp_todayFeelEmpty => 'Нажмите, чтобы отметить самочувствие';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Пищевой шум: $foodNoise/5 · Аппетит: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Дозы';
+
+  @override
+  String get glp_shotsTabTitle => 'Дозы и дневник';
+
+  @override
+  String get glp_siteRotationTitle => 'Ротация мест уколов';
+
+  @override
+  String get glp_neverUsed => 'Не использовалось';
+
+  @override
+  String get glp_penSupplyTitle => 'Запас ручки';
+
+  @override
+  String get glp_penLowWarning => 'Мало доз — запланируйте пополнение.';
+
+  @override
+  String get glp_newPenBtn => 'Новая ручка';
+
+  @override
+  String get glp_shotHistoryTitle => 'История доз';
+
+  @override
+  String get glp_noShotsYet => 'Записей пока нет. Нажмите Доза, чтобы начать.';
+
+  @override
+  String get glp_editAction => 'Изменить';
+
+  @override
+  String get glp_symptomLogTitle => 'История отметок';
+
+  @override
+  String get glp_progressTabTitle => 'Прогресс и аналитика';
+
+  @override
+  String get glp_logWeightTitle => 'Записать вес';
+
+  @override
+  String get glp_logWeightBtn => 'Вес';
+
+  @override
+  String get glp_range7d => '7Д';
+
+  @override
+  String get glp_range30d => '30Д';
+
+  @override
+  String get glp_range90d => '90Д';
+
+  @override
+  String get glp_weightStart => 'Старт';
+
+  @override
+  String get glp_weightCurrent => 'Сейчас';
+
+  @override
+  String get glp_weightChangeLabel => 'Динамика';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Добавьте минимум 2 взвешивания для графика по дозам.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Паттерн по дням цикла';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Средний пищевой шум и симптомы по дням после дозы.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'День $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => 'Сводка для врача (1 стр.)';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Скопируйте 30-дневный отчет по дозам, весу, белку и симптомам.';
+
+  @override
+  String get glp_copyReportBtn => 'Копировать отчет';
+
+  @override
+  String get glp_copiedToClipboard => 'Скопировано в буфер';
+
+  @override
+  String get glp_planSettingsTitle => 'Препарат и график';
+
+  @override
+  String get glp_proCardSubtitle =>
+      'Кривые 30/90д, ИИ-сканер белка и отчет для врача';
+
+  @override
+  String get glp_privacyLocalTitle => '100% локальная приватность';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Без аккаунта и облака. Резервная копия в любой момент.';
+
+  @override
+  String get glp_exportBackupBtn => 'Копировать JSON-бэкап';
+
+  @override
+  String get glp_backupCopied => 'JSON-бэкап скопирован';
+
+  @override
+  String get glp_restoreBackupTitle => 'Восстановить из JSON';
+
+  @override
+  String get glp_restoreBackupHint => 'Вставьте сюда ранее сохраненный JSON';
+
+  @override
+  String get glp_restoreBackupBtn => 'Восстановить';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return 'Восстановлено записей: $count';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Не удалось прочитать JSON';
+
+  @override
+  String get glp_showCompanionLabel => 'Показывать питомца-помощника';
+
+  @override
+  String get glp_companionHappy =>
+      'Отличный темп сегодня! Пейте воду и держите цель по белку.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Отличная работа! Цели по воде и белку на высоте.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Время выпить воды — гидратация помогает смягчить побочные эффекты GLP-1.';
+
+  @override
+  String get glp_companionHungry =>
+      'Поддержите мышцы! Добавьте блюдо с белком или клетчаткой.';
+
+  @override
+  String get glp_companionResting =>
+      'Сегодня поберегите себя. Тёплый чай, отдых и лёгкая еда.';
+
+  @override
+  String get glp_companionShotDay =>
+      'День дозы! Вы справитесь — запишите укол, когда будете готовы.';
 }

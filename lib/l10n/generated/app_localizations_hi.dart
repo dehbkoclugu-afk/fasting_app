@@ -9,7 +9,7 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'सुप्रभात';
@@ -190,7 +190,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get meals_noMeals => 'अभी कोई भोजन नहीं जोड़ा गया';
 
   @override
-  String get meals_breakfastSuggestions => 'उपवास खोलने के सुझाव';
+  String get meals_breakfastSuggestions => 'हाई-प्रोटीन GLP-1 भोजन सुझाव';
 
   @override
   String get meals_addMeal => 'भोजन जोड़ें';
@@ -210,7 +210,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profile_upgradePremium => 'Premium में अपग्रेड करें';
 
   @override
-  String get profile_premiumDesc => 'सभी उपवास योजनाएँ, बिना विज्ञापन';
+  String get profile_premiumDesc =>
+      'GLP-1 विश्लेषण, AI प्रोटीन स्कैनर और डॉक्टर सारांश';
 
   @override
   String get profile_bodyMetrics => 'शारीरिक माप';
@@ -384,7 +385,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywall_subtitle =>
-      'सभी उपवास योजनाएँ अनलॉक करें और विज्ञापन हटाएँ';
+      '30/90 दिन चार्ट, AI स्कैनर और डॉक्टर रिपोर्ट अनलॉक करें';
 
   @override
   String get paywall_allPlans => 'सभी उपवास योजनाएँ';
@@ -424,7 +425,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'सभी उपवास योजनाएँ अनलॉक हैं और विज्ञापन बंद हैं';
+      'सभी GLP-1 चार्ट, AI स्कैनर और रिपोर्ट अनलॉक हैं';
 
   @override
   String get water_title => 'पानी का सेवन';
@@ -966,7 +967,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'उपवास के दौरान पर्याप्त पानी पीना न भूलें!';
+      'पाचन और दैनिक आराम के लिए पर्याप्त पानी पीना न भूलें!';
 
   @override
   String get notification_windowTitle => 'भोजन अवधि बंद होने वाली है ⏰';
@@ -1550,7 +1551,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      '18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat और Warrior अनलॉक करता है';
+      '30/90 दिन चार्ट, AI प्रोटीन स्कैनर और डॉक्टर सारांश';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1686,4 +1687,488 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'भोजन की तस्वीर लें और सेकंडों में कैलोरी व मैक्रो दर्ज करें';
+
+  @override
+  String get glp_continue => 'जारी रखें';
+
+  @override
+  String get glp_weekdayMon => 'सोम';
+
+  @override
+  String get glp_weekdayTue => 'मंगल';
+
+  @override
+  String get glp_weekdayWed => 'बुध';
+
+  @override
+  String get glp_weekdayThu => 'गुरु';
+
+  @override
+  String get glp_weekdayFri => 'शुक्र';
+
+  @override
+  String get glp_weekdaySat => 'शनि';
+
+  @override
+  String get glp_weekdaySun => 'रवि';
+
+  @override
+  String get glp_notifShotDueTitle => 'डोज़ दिन रिमाइंडर';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'अपनी $medication ($dose mg) डोज़ लॉग करने का समय हो गया है।';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'अगली डोज़ जल्द आ रही है';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'आपकी अगली $medication डोज़ 12 घंटे के भीतर है।';
+  }
+
+  @override
+  String get glp_onboardingStart => 'शुरू करें';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'आपका निजी GLP-1 साथी';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'साप्ताहिक डोज़, अनुमानित स्तर, लक्षण और दैनिक प्रोटीन ट्रैक करें — 100% आपके फ़ोन पर।';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'अनुमानित स्तर ग्राफ़';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'साप्ताहिक चक्र में स्तर के उतार-चढ़ाव देखें।';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'AI प्रोटीन और फाइबर स्कैनर';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'मांसपेशियों और पाचन के लिए किसी भी भोजन की फोटो स्कैन करें।';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% स्थानीय और निजी';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'कोई अकाउंट नहीं। आपका डेटा फ़ोन में ही रहता है।';
+
+  @override
+  String get glp_onboardingMedTitle => 'आप कौन-सा GLP-1 ट्रैक करते हैं?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'केवल आपके शेड्यूल और हाफ-लाइफ अनुमान के लिए उपयोग किया जाता है।';
+
+  @override
+  String get glp_currentDoseLabel => 'वर्तमान डोज़';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'आपका डोज़ शेड्यूल';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'अपना नियमित दिन और रिमाइंडर समय चुनें।';
+
+  @override
+  String get glp_shotDayLabel => 'पसंदीदा दिन';
+
+  @override
+  String get glp_reminderTimeLabel => 'रिमाइंडर समय';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'प्रति पेन / शीशी डोज़';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'शरीर और दैनिक लक्ष्य';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'हम प्रोटीन, फाइबर और पानी के शुरुआती लक्ष्य तय करते हैं, जिन्हें कभी भी बदलें।';
+
+  @override
+  String get glp_dailyTargetsTitle => 'दैनिक GLP-1 लक्ष्य';
+
+  @override
+  String get glp_fiberLabel => 'फाइबर';
+
+  @override
+  String get glp_fiberShort => 'फ़ाइ';
+
+  @override
+  String get glp_onboardingReadyTitle => 'आपकी योजना तैयार है';
+
+  @override
+  String get glp_medicationLabel => 'दवा';
+
+  @override
+  String get glp_perDay => 'दिन';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'वेलनेस जर्नल सूचना';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'यह ऐप केवल व्यक्तिगत ट्रैकिंग और जानकारी के लिए है। यह चिकित्सकीय सलाह, निदान, उपचार या डोज़ सुझाव नहीं देता। अनुमानित ग्राफ़ सामान्य मॉडल हैं, ब्लड टेस्ट नहीं। हमेशा अपने डॉक्टर की सलाह मानें।';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'मैं समझता/समझती हूँ कि यह निजी जर्नल है, चिकित्सकीय सलाह नहीं।';
+
+  @override
+  String get glp_trademarkNotice =>
+      'स्वतंत्र ऐप — Novo Nordisk, Eli Lilly या किसी भी फार्मा कंपनी से संबद्ध नहीं।';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'केवल निजी वेलनेस जर्नल — चिकित्सकीय सलाह नहीं।';
+
+  @override
+  String get glp_paywallFeatCurveTitle => '30 और 90 दिन के स्तर व वज़न चार्ट';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      'लंबे समय की स्तर रेखा और डोज़-रंगीन वज़न ग्राफ़।';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => 'चक्र विश्लेषण और डॉक्टर रिपोर्ट';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'दिन के अनुसार लक्षण व फूड नॉइज़ ट्रैक करें और 1-पेज सारांश कॉपी करें।';
+
+  @override
+  String get glp_siteAbdomenLeft => 'बायाँ पेट';
+
+  @override
+  String get glp_siteAbdomenRight => 'दायाँ पेट';
+
+  @override
+  String get glp_siteThighLeft => 'बाईं जांघ';
+
+  @override
+  String get glp_siteThighRight => 'दाईं जांघ';
+
+  @override
+  String get glp_siteArmLeft => 'बायाँ हाथ';
+
+  @override
+  String get glp_siteArmRight => 'दायाँ हाथ';
+
+  @override
+  String get glp_siteOral => 'ओरल टैबलेट';
+
+  @override
+  String get glp_phaseNoShots => 'शुरू करने को तैयार';
+
+  @override
+  String get glp_phaseAbsorption => 'अवशोषण';
+
+  @override
+  String get glp_phasePeak => 'पीक समय';
+
+  @override
+  String get glp_phaseSteady => 'स्थिर स्तर';
+
+  @override
+  String get glp_phaseTrough => 'कम हो रहा';
+
+  @override
+  String get glp_phaseShotDue => 'डोज़ देय';
+
+  @override
+  String get glp_editShotTitle => 'डोज़ संपादित करें';
+
+  @override
+  String get glp_logShotTitle => 'डोज़ लॉग करें';
+
+  @override
+  String get glp_doseMgLabel => 'डोज़ (mg)';
+
+  @override
+  String get glp_customDoseHint => 'कस्टम / स्प्लिट डोज़';
+
+  @override
+  String get glp_injectionSiteLabel => 'इंजेक्शन स्थान';
+
+  @override
+  String get glp_recommended => 'सुझाया गया';
+
+  @override
+  String get glp_dateTimeLabel => 'दिनांक और समय';
+
+  @override
+  String get glp_decrementPenLabel => 'पेन स्टॉक से 1 डोज़ घटाएँ';
+
+  @override
+  String get glp_notesOptionalLabel => 'नोट्स (वैकल्पिक)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'दैनिक चेक-इन';
+
+  @override
+  String get glp_foodNoiseLabel => 'फूड नॉइज़';
+
+  @override
+  String get glp_foodNoiseHint => '0 = शांत मन · 5 = लगातार क्रेविंग';
+
+  @override
+  String get glp_appetiteLabel => 'भूख';
+
+  @override
+  String get glp_appetiteHint => '0 = बिल्कुल नहीं · 5 = बहुत भूख';
+
+  @override
+  String get glp_sideEffectsTitle => 'लक्षण / साइड इफेक्ट्स';
+
+  @override
+  String get glp_symptomNausea => 'मतली';
+
+  @override
+  String get glp_symptomFatigue => 'थकान';
+
+  @override
+  String get glp_symptomConstipation => 'कब्ज़';
+
+  @override
+  String get glp_symptomReflux => 'एसिडिटी';
+
+  @override
+  String get glp_symptomHeadache => 'सिरदर्द';
+
+  @override
+  String get glp_sevNone => 'नहीं';
+
+  @override
+  String get glp_sevMild => 'हल्का';
+
+  @override
+  String get glp_sevModerate => 'मध्यम';
+
+  @override
+  String get glp_sevSevere => 'तेज़';
+
+  @override
+  String get glp_logFirstShot => 'पहली डोज़ लॉग करें';
+
+  @override
+  String get glp_shotDueNow => 'आज डोज़ का दिन!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '$daysदि $hoursघं';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '$hoursघं';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return '$count डोज़ बाकी';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'अगली निर्धारित डोज़';
+
+  @override
+  String get glp_estLevelShort => 'अनु. स्तर';
+
+  @override
+  String get glp_nextSiteShort => 'अगला स्थान';
+
+  @override
+  String get glp_logShotBtn => 'डोज़ लॉग';
+
+  @override
+  String get glp_checkInBtn => 'चेक-इन';
+
+  @override
+  String get glp_estLevelCurveTitle => 'अनुमानित सक्रिय स्तर';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'शैक्षिक हाफ-लाइफ अनुमान — नैदानिक जाँच नहीं।';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'दैनिक GLP-1 आवश्यक';
+
+  @override
+  String get glp_scanProteinBtn => 'AI भोजन स्कैन';
+
+  @override
+  String get glp_todayFeelTitle => 'आज का फूड नॉइज़ और लक्षण';
+
+  @override
+  String get glp_todayFeelEmpty => 'आज आप कैसा महसूस कर रहे हैं, लॉग करें';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'फूड नॉइज़: $foodNoise/5 · भूख: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'डोज़';
+
+  @override
+  String get glp_shotsTabTitle => 'डोज़ और जर्नल';
+
+  @override
+  String get glp_siteRotationTitle => 'इंजेक्शन स्थान रोटेशन';
+
+  @override
+  String get glp_neverUsed => 'अभी उपयोग नहीं';
+
+  @override
+  String get glp_penSupplyTitle => 'पेन स्टॉक ट्रैकर';
+
+  @override
+  String get glp_penLowWarning => 'स्टॉक कम है — जल्द रिफिल करें।';
+
+  @override
+  String get glp_newPenBtn => 'नया पेन';
+
+  @override
+  String get glp_shotHistoryTitle => 'डोज़ इतिहास';
+
+  @override
+  String get glp_noShotsYet =>
+      'अभी कोई डोज़ लॉग नहीं है। शुरू करने के लिए डोज़ लॉग दबाएँ।';
+
+  @override
+  String get glp_editAction => 'संपादित करें';
+
+  @override
+  String get glp_symptomLogTitle => 'चेक-इन इतिहास';
+
+  @override
+  String get glp_progressTabTitle => 'प्रगति और विश्लेषण';
+
+  @override
+  String get glp_logWeightTitle => 'वज़न लॉग करें';
+
+  @override
+  String get glp_logWeightBtn => 'वज़न';
+
+  @override
+  String get glp_range7d => '7दि';
+
+  @override
+  String get glp_range30d => '30दि';
+
+  @override
+  String get glp_range90d => '90दि';
+
+  @override
+  String get glp_weightStart => 'शुरू';
+
+  @override
+  String get glp_weightCurrent => 'वर्तमान';
+
+  @override
+  String get glp_weightChangeLabel => 'बदलाव';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'ग्राफ़ देखने के लिए कम से कम 2 वज़न लॉग करें।';
+
+  @override
+  String get glp_cycleInsightsTitle => 'चक्र पैटर्न';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'डोज़ के बाद दिन के अनुसार औसत फूड नॉइज़ व लक्षण।';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'दिन $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1-पेज डॉक्टर सारांश';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      '30 दिनों की डोज़, वज़न, प्रोटीन और लक्षणों का सारांश कॉपी करें।';
+
+  @override
+  String get glp_copyReportBtn => 'सारांश कॉपी करें';
+
+  @override
+  String get glp_copiedToClipboard => 'क्लिपबोर्ड पर कॉपी हो गया';
+
+  @override
+  String get glp_planSettingsTitle => 'दवा और शेड्यूल';
+
+  @override
+  String get glp_proCardSubtitle =>
+      '30/90 दिन चार्ट, AI स्कैनर और डॉक्टर रिपोर्ट अनलॉक करें';
+
+  @override
+  String get glp_privacyLocalTitle => '100% डिवाइस प्राइवेसी';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'कोई अकाउंट या क्लाउड नहीं। कभी भी बैकअप लें।';
+
+  @override
+  String get glp_exportBackupBtn => 'स्थानीय JSON बैकअप कॉपी करें';
+
+  @override
+  String get glp_backupCopied => 'JSON बैकअप कॉपी हो गया';
+
+  @override
+  String get glp_restoreBackupTitle => 'JSON बैकअप रिस्टोर करें';
+
+  @override
+  String get glp_restoreBackupHint =>
+      'अपना एक्सपोर्ट किया JSON यहाँ पेस्ट करें';
+
+  @override
+  String get glp_restoreBackupBtn => 'रिस्टोर';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '$count रिकॉर्ड सुरक्षित रिस्टोर हुए';
+  }
+
+  @override
+  String get glp_restoreFailed => 'बैकअप JSON पढ़ा नहीं जा सका';
+
+  @override
+  String get glp_showCompanionLabel => 'वेलनेस साथी दिखाएं';
+
+  @override
+  String get glp_companionHappy =>
+      'आज बढ़िया चल रहा है! पानी पीते रहें और प्रोटीन लक्ष्य पूरा करें।';
+
+  @override
+  String get glp_companionCelebrate =>
+      'शानदार! आपके पानी और प्रोटीन के लक्ष्य सही दिशा में हैं।';
+
+  @override
+  String get glp_companionThirsty =>
+      'एक गिलास पानी का समय — हाइड्रेशन GLP-1 के साइड इफेक्ट कम करने में मदद करता है।';
+
+  @override
+  String get glp_companionHungry =>
+      'मांसपेशियों को पोषण दें! प्रोटीन या फाइबर से भरपूर भोजन लॉग करें।';
+
+  @override
+  String get glp_companionResting =>
+      'आज आराम से चलें। गर्म हर्बल चाय पिएं और पेट को आराम दें।';
+
+  @override
+  String get glp_companionShotDay =>
+      'डोज़ का दिन! आप तैयार हैं — जब सुविधा हो इसे लॉग करें।';
 }

@@ -34,7 +34,10 @@ void main() {
     await tester.pumpWidget(_app(const SubscriptionState()));
 
     expect(find.text('Upgrade to Premium'), findsOneWidget);
-    expect(find.text('Every fasting plan, with no ads'), findsOneWidget);
+    expect(
+      find.text('All GLP-1 insights, AI protein scanner & doctor summary'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('hides the upsell for premium users', (tester) async {

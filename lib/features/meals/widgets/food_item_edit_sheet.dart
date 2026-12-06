@@ -22,6 +22,7 @@ class _FoodItemEditSheetState extends State<FoodItemEditSheet> {
   late final _portion = TextEditingController(text: widget.item.portion);
   late final _calories = TextEditingController(text: '${widget.item.calories}');
   late final _protein = TextEditingController(text: _g(widget.item.protein));
+  late final _fiber = TextEditingController(text: _g(widget.item.fiber));
   late final _carbs = TextEditingController(text: _g(widget.item.carbs));
   late final _fat = TextEditingController(text: _g(widget.item.fat));
   final _invalidFields = <TextEditingController>{};
@@ -36,6 +37,7 @@ class _FoodItemEditSheetState extends State<FoodItemEditSheet> {
     _portion.dispose();
     _calories.dispose();
     _protein.dispose();
+    _fiber.dispose();
     _carbs.dispose();
     _fat.dispose();
     super.dispose();
@@ -107,6 +109,13 @@ class _FoodItemEditSheetState extends State<FoodItemEditSheet> {
                 ),
               ],
             ),
+            const SizedBox(height: 10),
+            _field(
+              l10n.glp_fiberLabel,
+              _fiber,
+              TextInputType.number,
+              'g',
+            ),
             const SizedBox(height: 24),
             GradientButton(
               text: l10n.foodScan_saveEdit,
@@ -142,6 +151,7 @@ class _FoodItemEditSheetState extends State<FoodItemEditSheet> {
   void _submit() {
     final calories = int.tryParse(_calories.text.trim());
     final protein = _parse(_protein.text);
+    final fiber = _parse(_fiber.text);
     final carbs = _parse(_carbs.text);
     final fat = _parse(_fat.text);
     setState(() {
@@ -150,6 +160,7 @@ class _FoodItemEditSheetState extends State<FoodItemEditSheet> {
         ..addAll([
           if (calories == null || calories < 0 || calories > 100000) _calories,
           if (protein == null) _protein,
+          if (fiber == null) _fiber,
           if (carbs == null) _carbs,
           if (fat == null) _fat,
         ]);
@@ -162,6 +173,7 @@ class _FoodItemEditSheetState extends State<FoodItemEditSheet> {
         portion: _portion.text.trim(),
         calories: calories!,
         protein: protein!,
+        fiber: fiber!,
         carbs: carbs!,
         fat: fat!,
       ),

@@ -9,7 +9,7 @@ class AppLocalizationsFi extends AppLocalizations {
   AppLocalizationsFi([String locale = 'fi']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Hyvää huomenta';
@@ -190,7 +190,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get meals_noMeals => 'Aterioita ei ole vielä lisätty';
 
   @override
-  String get meals_breakfastSuggestions => 'Ehdotuksia paaston rikkomiseen';
+  String get meals_breakfastSuggestions => 'Runsasproteiiniset GLP-1 ideat';
 
   @override
   String get meals_addMeal => 'Lisää ateria';
@@ -210,7 +210,8 @@ class AppLocalizationsFi extends AppLocalizations {
   String get profile_upgradePremium => 'Päivitä Premiumiin';
 
   @override
-  String get profile_premiumDesc => 'Kaikki paasto-ohjelmat ilman mainoksia';
+  String get profile_premiumDesc =>
+      'GLP-1 näkymät, AI-proteiiniskanneri & lääkäriyhteenveto';
 
   @override
   String get profile_bodyMetrics => 'Kehon mitat';
@@ -385,7 +386,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paywall_subtitle =>
-      'Avaa kaikki paasto-ohjelmat ja poista mainokset';
+      'Avaa 30/90pv käyrät, AI-skanneri & lääkäriraportti';
 
   @override
   String get paywall_allPlans => 'Kaikki paasto-ohjelmat';
@@ -425,7 +426,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Kaikki paasto-ohjelmat on avattu ja mainokset poistettu';
+      'Kaikki GLP-1 käyrät, AI-skanneri & raportit auki';
 
   @override
   String get water_title => 'Veden saanti';
@@ -970,7 +971,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'Muista juoda runsaasti vettä paaston aikana!';
+      'Muista juoda vettä vatsan ja hyvinvoinnin tueksi!';
 
   @override
   String get notification_windowTitle => 'Syömisikkuna sulkeutuu ⏰';
@@ -1558,7 +1559,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Avaa ohjelmat 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat ja Warrior';
+      '30/90pv käyrät, AI-proteiiniskanneri & lääkäriyhteenveto';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1695,4 +1696,488 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Kuvaa ateria ja kirjaa sen kalorit ja makroravinteet sekunneissa';
+
+  @override
+  String get glp_continue => 'Jatka';
+
+  @override
+  String get glp_weekdayMon => 'Ma';
+
+  @override
+  String get glp_weekdayTue => 'Ti';
+
+  @override
+  String get glp_weekdayWed => 'Ke';
+
+  @override
+  String get glp_weekdayThu => 'To';
+
+  @override
+  String get glp_weekdayFri => 'Pe';
+
+  @override
+  String get glp_weekdaySat => 'La';
+
+  @override
+  String get glp_weekdaySun => 'Su';
+
+  @override
+  String get glp_notifShotDueTitle => 'Annospäivän muistutus';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Aika kirjata $medication-annos ($dose mg).';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Seuraava annos pian';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Seuraava $medication-annoksesi on 12 tunnin sisällä.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Aloita seuranta';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Yksityinen GLP-1 kumppanisi';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Seuraa viikkoannoksia, arvioitua tasoa, oireita ja proteiinia — 100 % laitteellasi.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Arvioitu tasokäyrä';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Näe viikkosyklin huiput ja laskut selkeästi.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'AI Proteiini- & Kuituskanneri';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Kuvaa ateriat lihasten ja vatsan hyvinvoinnin tueksi.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100 % paikallinen & yksityinen';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Ei tiliä tarvita. Tietosi pysyvät puhelimessasi.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Mitä GLP-1-valmistetta seuraat?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Käytetään vain aikataulun ja puoliintumisajan arvioon.';
+
+  @override
+  String get glp_currentDoseLabel => 'Nykyinen annos';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Annosaikataulusi';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Valitse vakituinen päivä ja muistutusaika.';
+
+  @override
+  String get glp_shotDayLabel => 'Suosikkipäivä';
+
+  @override
+  String get glp_reminderTimeLabel => 'Muistutusaika';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Annoksia kynässä';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Keho & päivän tavoitteet';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Laskemme aloitustavoitteet proteiinille, kuidulle ja vedelle.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Päivittäiset GLP-1 tavoitteet';
+
+  @override
+  String get glp_fiberLabel => 'Kuitu';
+
+  @override
+  String get glp_fiberShort => 'Kui';
+
+  @override
+  String get glp_onboardingReadyTitle =>
+      'Henkilökohtainen suunnitelmasi on valmis';
+
+  @override
+  String get glp_medicationLabel => 'Valmiste';
+
+  @override
+  String get glp_perDay => 'pv';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Hyvinvointipäiväkirjan ilmoitus';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Tämä sovellus on henkilökohtainen hyvinvointipäiväkirja vain tiedoksi. Se ei anna lääketieteellisiä neuvoja, diagnoosia tai annossuosituksia. Käyrät ovat yleisiä arvioita. Noudata aina lääkärisi ohjeita.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Ymmärrän, että tämä on henkilökohtainen päiväkirja eikä lääketieteellistä neuvontaa.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Itsenäinen sovellus — ei liity Novo Nordiskiin, Eli Lillyyn tai lääkeyhtiöihin.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Vain henkilökohtainen hyvinvointipäiväkirja — ei lääketieteellistä neuvontaa.';
+
+  @override
+  String get glp_paywallFeatCurveTitle => 'Moniviikkoiset taso- & painokäyrät';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      '30 ja 90 päivän käyrät sekä annosväritetty painokehitys.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => 'Syklinäkymät & lääkäriyhteenveto';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Seuraa oireita ja ruokakohinaa päivittäin + 1 sivun yhteenveto.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Vatsa vasen';
+
+  @override
+  String get glp_siteAbdomenRight => 'Vatsa oikea';
+
+  @override
+  String get glp_siteThighLeft => 'Reisi vasen';
+
+  @override
+  String get glp_siteThighRight => 'Reisi oikea';
+
+  @override
+  String get glp_siteArmLeft => 'Käsivarsi vasen';
+
+  @override
+  String get glp_siteArmRight => 'Käsivarsi oikea';
+
+  @override
+  String get glp_siteOral => 'Tabletti';
+
+  @override
+  String get glp_phaseNoShots => 'Valmis';
+
+  @override
+  String get glp_phaseAbsorption => 'Imeytyminen';
+
+  @override
+  String get glp_phasePeak => 'Huippuvaihe';
+
+  @override
+  String get glp_phaseSteady => 'Tasainen';
+
+  @override
+  String get glp_phaseTrough => 'Laskeva';
+
+  @override
+  String get glp_phaseShotDue => 'Annoksen aika';
+
+  @override
+  String get glp_editShotTitle => 'Muokkaa annosta';
+
+  @override
+  String get glp_logShotTitle => 'Kirjaa annos';
+
+  @override
+  String get glp_doseMgLabel => 'Annos (mg)';
+
+  @override
+  String get glp_customDoseHint => 'Mukautettu / jaettu annos';
+
+  @override
+  String get glp_injectionSiteLabel => 'Pistoskohta';
+
+  @override
+  String get glp_recommended => 'Suositeltu';
+
+  @override
+  String get glp_dateTimeLabel => 'Päivä & aika';
+
+  @override
+  String get glp_decrementPenLabel => 'Vähennä 1 annos kynästä';
+
+  @override
+  String get glp_notesOptionalLabel => 'Muistiinpanot (valinnainen)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Päivittäinen kirjaus';
+
+  @override
+  String get glp_foodNoiseLabel => 'Ruokakohina';
+
+  @override
+  String get glp_foodNoiseHint => '0 = rauhallinen · 5 = jatkuva mieliteko';
+
+  @override
+  String get glp_appetiteLabel => 'Ruokahalu';
+
+  @override
+  String get glp_appetiteHint => '0 = ei lainkaan · 5 = kova nälkä';
+
+  @override
+  String get glp_sideEffectsTitle => 'Sivuvaikutukset';
+
+  @override
+  String get glp_symptomNausea => 'Pahoinvointi';
+
+  @override
+  String get glp_symptomFatigue => 'Väsymys';
+
+  @override
+  String get glp_symptomConstipation => 'Ummetus';
+
+  @override
+  String get glp_symptomReflux => 'Refluksi';
+
+  @override
+  String get glp_symptomHeadache => 'Päänsärky';
+
+  @override
+  String get glp_sevNone => 'Ei';
+
+  @override
+  String get glp_sevMild => 'Lievä';
+
+  @override
+  String get glp_sevModerate => 'Koht.';
+
+  @override
+  String get glp_sevSevere => 'Voim.';
+
+  @override
+  String get glp_logFirstShot => 'Kirjaa 1. annos';
+
+  @override
+  String get glp_shotDueNow => 'Annospäivä!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '${days}pv ${hours}t';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '${hours}t';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return '$count annosta jäljellä';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Seuraava suunniteltu annos';
+
+  @override
+  String get glp_estLevelShort => 'Arv. taso';
+
+  @override
+  String get glp_nextSiteShort => 'Seuraava kohta';
+
+  @override
+  String get glp_logShotBtn => 'Kirjaa annos';
+
+  @override
+  String get glp_checkInBtn => 'Vointi';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Arvioitu aktiivinen taso';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Opetuksellinen puoliintumisaika-arvio — ei kliininen testi.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Päivän GLP-1 perusteet';
+
+  @override
+  String get glp_scanProteinBtn => 'AI Skannaa ateria';
+
+  @override
+  String get glp_todayFeelTitle => 'Tänään: ruokakohina & oireet';
+
+  @override
+  String get glp_todayFeelEmpty => 'Napauta kirjataksesi tämän päivän voinnin';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Ruokakohina: $foodNoise/5 · Ruokahalu: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Annokset';
+
+  @override
+  String get glp_shotsTabTitle => 'Annokset & Päiväkirja';
+
+  @override
+  String get glp_siteRotationTitle => 'Pistoskohtien kierrätys';
+
+  @override
+  String get glp_neverUsed => 'Ei vielä käytetty';
+
+  @override
+  String get glp_penSupplyTitle => 'Kynän saldo';
+
+  @override
+  String get glp_penLowWarning => 'Saldo vähissä — suunnittele täydennys.';
+
+  @override
+  String get glp_newPenBtn => 'Uusi kynä';
+
+  @override
+  String get glp_shotHistoryTitle => 'Annoshistoria';
+
+  @override
+  String get glp_noShotsYet =>
+      'Ei vielä annoksia. Aloita painamalla Kirjaa annos.';
+
+  @override
+  String get glp_editAction => 'Muokkaa';
+
+  @override
+  String get glp_symptomLogTitle => 'Vointihistoria';
+
+  @override
+  String get glp_progressTabTitle => 'Edistyminen & Analyysi';
+
+  @override
+  String get glp_logWeightTitle => 'Kirjaa paino';
+
+  @override
+  String get glp_logWeightBtn => 'Paino';
+
+  @override
+  String get glp_range7d => '7PV';
+
+  @override
+  String get glp_range30d => '30PV';
+
+  @override
+  String get glp_range90d => '90PV';
+
+  @override
+  String get glp_weightStart => 'Alku';
+
+  @override
+  String get glp_weightCurrent => 'Nyt';
+
+  @override
+  String get glp_weightChangeLabel => 'Muutos';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Kirjaa vähintään 2 painoa nähdäksesi käyrän.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Syklin kaava';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Keskimääräinen ruokakohina ja oireet annoksen jälkeen.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'Päivä $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1 sivun lääkäriyhteenveto';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Kopioi 30 pv yhteenveto annoksista, painosta, proteiinista ja oireista.';
+
+  @override
+  String get glp_copyReportBtn => 'Kopioi yhteenveto';
+
+  @override
+  String get glp_copiedToClipboard => 'Kopioitu leikepöydälle';
+
+  @override
+  String get glp_planSettingsTitle => 'Valmiste & aikataulu';
+
+  @override
+  String get glp_proCardSubtitle =>
+      'Avaa 30/90pv käyrät, AI-skanneri & lääkäriraportti';
+
+  @override
+  String get glp_privacyLocalTitle => '100 % paikallinen yksityisyys';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Ei tiliä tai pilveä. Vie varmuuskopio milloin vain.';
+
+  @override
+  String get glp_exportBackupBtn => 'Kopioi paikallinen JSON-varmuuskopio';
+
+  @override
+  String get glp_backupCopied => 'JSON-varmuuskopio kopioitu';
+
+  @override
+  String get glp_restoreBackupTitle => 'Palauta JSON-varmuuskopio';
+
+  @override
+  String get glp_restoreBackupHint => 'Liitä viety JSON-varmuuskopio tähän';
+
+  @override
+  String get glp_restoreBackupBtn => 'Palauta';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '$count merkintää palautettu';
+  }
+
+  @override
+  String get glp_restoreFailed => 'JSON-varmuuskopiota ei voitu lukea';
+
+  @override
+  String get glp_showCompanionLabel => 'Näytä hyvinvointikaveri';
+
+  @override
+  String get glp_companionHappy =>
+      'Hieno tahti tänään! Jatka veden juontia ja proteiinitavoitetta.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Mahtavaa työtä! Vesi- ja proteiinitavoitteesi ovat mallillaan.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Vesilasillisen aika — hyvä nesteytys helpottaa GLP-1-sivuvaikutuksia.';
+
+  @override
+  String get glp_companionHungry =>
+      'Ravitaan lihaksia! Kirjaa proteiini- tai kuitupitoinen ateria.';
+
+  @override
+  String get glp_companionResting =>
+      'Ota tänään rauhallisesti. Juo lämmintä teetä ja lepuuta vatsaa.';
+
+  @override
+  String get glp_companionShotDay =>
+      'Annospäivä! Hienosti menee — kirjaa annos kun olet valmis.';
 }

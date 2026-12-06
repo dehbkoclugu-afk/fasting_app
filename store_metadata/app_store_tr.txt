@@ -1,51 +1,42 @@
-UYGULAMA ADI
-FastTrack: Oruç Takibi
+APP NAME
+Lumi: GLP-1 Doz Takip
 
-ALT BAŞLIK
-Sürdürülebilir ritmini kur
+SUBTITLE
+İğne, seviye ve AI protein
 
-PLAY STORE KISA AÇIKLAMA
-Oruç, su, kilo ve ilerlemeni sakin ve özel bir uygulamada takip et.
+PLAY STORE SHORT DESCRIPTION
+GLP-1 dozlarını, tahmini seviyeyi, yan etkileri ve AI proteini cihazında gizlice takip et.
 
-TAM AÇIKLAMA
-FastTrack ile hayatına uygun, sürdürülebilir bir oruç düzeni oluştur.
+FULL DESCRIPTION
+Lumi ile GLP-1 sağlık günlüğünü sakin, düzenli ve tamamen gizli şekilde takip et.
 
-Oruç süreni takip et, genel metabolik evreleri öğren, su ve kilo kayıtlarını tut, ilerlemeni baskı hissetmeden incele.
+Haftalık veya günlük dozlarını kaydet, yayınlanmış yarılanma ömrü verilerine dayalı tahmini seviye eğrisini gör, enjeksiyon bölgelerini otomatik döndür, yan etkileri ve yemek gürültüsünü (food noise) izle ve tabağını yapay zekâyla tarayıp günlük protein ve lif hedeflerini koru — hesap açmadan, %100 cihazında.
 
 ÖZELLİKLER
 
-• Anlaşılır oruç zamanlayıcısı
-Bir oruç planı seç; geçen ve kalan süreyi tek bakışta gör.
+• Doz takvimi ve bölge rotasyonu
+Haftalık veya günlük dozlarını (özel/bölünmüş dozlar dahil) kaydet, kalem stoğunu izle, nazik hatırlatmalar al ve 6 enjeksiyon bölgesini otomatik döndür.
 
-• Metabolik yolculuk
-Anabolik, katabolik, yağ yakımı, ketozis ve otofaji evreleri hakkında bilgi edin. Evre saatleri genel tahmindir; tıbbi ölçüm değildir.
+• Tahmini aktif seviye eğrisi
+Yayınlanmış yarılanma ömrü modellerine göre haftalık döngüdeki yükseliş ve düşüşleri görselleştir. Eğriler eğitim amaçlı tahminlerdir, klinik kan testi değildir.
 
-• Esnek oruç planları
-12:12, 14:10, 16:8, 18:6, 20:4 ve OMAD gibi bilinen programları kullan.
+• Yerel mutfak uyumlu AI protein ve lif tarayıcı
+Ev yemeklerini ve yerel tabakları fotoğraflayarak tahmini protein, lif, kalori, karbonhidrat ve yağ değerlerini saniyeler içinde kaydet.
 
-• İlerleme raporları
-Tamamlanan oruçlarını, düzenini, sürelerini ve kilo eğilimini anlaşılır grafiklerle incele.
+• Yan etki ve yemek gürültüsü günlüğü
+Bulantı, yorgunluk, kabızlık, reflü, iştah ve yemek gürültüsünü günlük işaretle; doz sonrası günlere göre örüntüyü gör.
 
-• Su ve kilo takibi
-Günlük su tüketimini ve kilo kayıtlarını uygulamadan çıkmadan ekle.
+• Doz renkli kilo grafiği ve 1 sayfalık doktor özeti
+Kilo değişimini doz geçişleriyle birlikte incele ve doktor kontrolü öncesi 30 günlük özeti tek dokunuşla kopyala.
 
-• Yararlı hatırlatmalar
-İsteğe bağlı oruç, evre, su ve tamamlama bildirimleri al.
+• Tasarımdan %100 gizli
+Hesap yok, bulut takibi yok. Verilerin cihazında kalır; istediğin zaman yerel JSON yedeği alabilirsin. 28 dil desteklenir.
 
-• Dilin ve görünümün
-FastTrack sistem dilini ve açık veya karanlık görünümünü izler. Türkçe, İngilizce, İspanyolca, Portekizce, Almanca ve Fransızca desteklenir.
+ÖNEMLİ TIBBİ VE MARKA BİLDİRİMİ
+Lumi yalnızca bilgilendirme ve kişisel kayıt amaçlı bir sağlık günlüğüdür. Tıbbi tavsiye, teşhis, tedavi veya doz önerisi sunmaz. Her zaman doktorunun yönlendirmelerine uy. Bağımsız bir uygulamadır; Novo Nordisk, Eli Lilly veya herhangi bir ilaç firmasıyla bağlantısı ya da sponsorluğu yoktur.
 
-• Gizlilik odaklı
-Temel oruç, su, öğün ve kilo kayıtları cihazında saklanır.
+KEYWORDS
+glp1,glp-1 takip,iğne takip,doz günlüğü,protein sayacı,lif,kilo takip,yan etki,sağlık günlüğü
 
-PREMIUM
-Premium; tüm oruç planlarını (18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat, Warrior) açar ve reklamları kaldırır. Aylık, yıllık ve ömür boyu seçenekler sunulabilir. Fiyat satın alma öncesinde mağazan tarafından gösterilir.
-
-ÖNEMLİ
-FastTrack genel eğitim ve iyi yaşam bilgileri sunar. Herhangi bir hastalığa tanı koymaz, tedavi etmez veya önlemez. Metabolik evre saatleri tahminidir ve kişisel yanıtlar değişebilir. Bir hastalığın varsa, ilaç kullanıyorsan, hamileysen, emziriyorsan veya kendini kötü hissediyorsan oruç tutmadan önce yetkin bir sağlık uzmanına danış.
-
-ANAHTAR KELİMELER
-oruç, aralıklı oruç, oruç sayacı, su takibi, kilo takibi, sağlık, ilerleme
-
-KATEGORİ
-Sağlık ve Fitness
+CATEGORY
+Health & Fitness

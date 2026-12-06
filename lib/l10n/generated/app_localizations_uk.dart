@@ -9,7 +9,7 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Доброго ранку';
@@ -190,7 +190,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get meals_noMeals => 'Прийоми їжі ще не додано';
 
   @override
-  String get meals_breakfastSuggestions => 'Поради щодо виходу з голодування';
+  String get meals_breakfastSuggestions => 'Ідеї страв GLP-1 з високим білком';
 
   @override
   String get meals_addMeal => 'Додати прийом їжі';
@@ -210,7 +210,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get profile_upgradePremium => 'Перейти на Premium';
 
   @override
-  String get profile_premiumDesc => 'Усі плани голодування без реклами';
+  String get profile_premiumDesc =>
+      'Аналітика GLP-1, ШІ-сканер білка та звіт для лікаря';
 
   @override
   String get profile_bodyMetrics => 'Параметри тіла';
@@ -384,8 +385,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get paywall_title => 'Перейти на Premium';
 
   @override
-  String get paywall_subtitle =>
-      'Відкрийте всі плани голодування та приберіть рекламу';
+  String get paywall_subtitle => 'Криві 30/90д, ШІ-сканер білка та звіт лікарю';
 
   @override
   String get paywall_allPlans => 'Усі плани голодування';
@@ -425,7 +425,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Усі плани голодування відкрито, рекламу вимкнено';
+      'Усі графіки GLP-1, ШІ-сканер та звіти відкрито';
 
   @override
   String get water_title => 'Споживання води';
@@ -969,7 +969,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'Не забувайте пити достатньо води під час голодування!';
+      'Не забувайте пити воду для комфорту та травлення!';
 
   @override
   String get notification_windowTitle => 'Вікно харчування зачиняється ⏰';
@@ -1557,7 +1557,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Відкриває 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat і Warrior';
+      'Криві 30/90д, ШІ-сканер білка та звіт для лікаря';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1694,4 +1694,486 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Сфотографуйте страву та запишіть калорії й макронутрієнти за кілька секунд';
+
+  @override
+  String get glp_continue => 'Продовжити';
+
+  @override
+  String get glp_weekdayMon => 'Пн';
+
+  @override
+  String get glp_weekdayTue => 'Вт';
+
+  @override
+  String get glp_weekdayWed => 'Ср';
+
+  @override
+  String get glp_weekdayThu => 'Чт';
+
+  @override
+  String get glp_weekdayFri => 'Пт';
+
+  @override
+  String get glp_weekdaySat => 'Сб';
+
+  @override
+  String get glp_weekdaySun => 'Нд';
+
+  @override
+  String get glp_notifShotDueTitle => 'Нагадування про дозу';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Час записати дозу $medication ($dose мг).';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Незабаром наступна доза';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Наступна доза $medication запланована протягом 12 годин.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Розпочати';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Ваш приватний щоденник GLP-1';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Відстежуйте дози, орієнтовний рівень, симптоми та білок — 100% на пристрої.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Крива орієнтовного рівня';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Переглядайте піки та спади протягом тижневого циклу.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'ШІ-сканер білка та клітковини';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Фотографуйте страви для збереження м\'язів і травлення.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% локально та приватно';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Без облікового запису. Дані залишаються на телефоні.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Який GLP-1 ви відстежуєте?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Використовується лише для графіка та оцінки напіввиведення.';
+
+  @override
+  String get glp_currentDoseLabel => 'Поточна доза';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Графік доз';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Оберіть звичний день і час нагадування.';
+
+  @override
+  String get glp_shotDayLabel => 'День ін\'єкції';
+
+  @override
+  String get glp_reminderTimeLabel => 'Час нагадування';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Доз у ручці / флаконі';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Параметри та цілі дня';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Ми розрахуємо початкові цілі білка, клітковини та води.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Щоденні цілі GLP-1';
+
+  @override
+  String get glp_fiberLabel => 'Клітковина';
+
+  @override
+  String get glp_fiberShort => 'Кл';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Ваш особистий план готовий';
+
+  @override
+  String get glp_medicationLabel => 'Препарат';
+
+  @override
+  String get glp_perDay => 'день';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Повідомлення про щоденник';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Цей застосунок — особистий щоденник лише для інформації. Він не надає медичних порад, діагнозів чи рекомендацій щодо дозування. Криві є загальними моделями. Завжди дотримуйтесь порад лікаря.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Я розумію, що це особистий щоденник, а не медична порада.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Незалежний застосунок — не пов\'язаний із Novo Nordisk, Eli Lilly чи фармкомпаніями.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Особистий щоденник — не є медичною консультацією.';
+
+  @override
+  String get glp_paywallFeatCurveTitle => 'Графіки рівня та ваги (30/90 днів)';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      'Довгострокові криві рівня та вага за кольором дози.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => 'Аналіз циклу та звіт лікарю';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Симптоми й харчовий шум по днях циклу + звіт на 1 сторінку.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Живіт зліва';
+
+  @override
+  String get glp_siteAbdomenRight => 'Живіт справа';
+
+  @override
+  String get glp_siteThighLeft => 'Стегно зліва';
+
+  @override
+  String get glp_siteThighRight => 'Стегно справа';
+
+  @override
+  String get glp_siteArmLeft => 'Рука зліва';
+
+  @override
+  String get glp_siteArmRight => 'Рука справа';
+
+  @override
+  String get glp_siteOral => 'Таблетка';
+
+  @override
+  String get glp_phaseNoShots => 'Готово';
+
+  @override
+  String get glp_phaseAbsorption => 'Всмоктування';
+
+  @override
+  String get glp_phasePeak => 'Пік дії';
+
+  @override
+  String get glp_phaseSteady => 'Стабільний рівень';
+
+  @override
+  String get glp_phaseTrough => 'Зниження';
+
+  @override
+  String get glp_phaseShotDue => 'День дози';
+
+  @override
+  String get glp_editShotTitle => 'Редагувати дозу';
+
+  @override
+  String get glp_logShotTitle => 'Записати дозу';
+
+  @override
+  String get glp_doseMgLabel => 'Доза (мг)';
+
+  @override
+  String get glp_customDoseHint => 'Власна / поділена доза';
+
+  @override
+  String get glp_injectionSiteLabel => 'Місце ін\'єкції';
+
+  @override
+  String get glp_recommended => 'Рекомендовано';
+
+  @override
+  String get glp_dateTimeLabel => 'Дата і час';
+
+  @override
+  String get glp_decrementPenLabel => 'Відняти 1 дозу із запасу';
+
+  @override
+  String get glp_notesOptionalLabel => 'Нотатки (необов\'язково)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Щоденна відмітка';
+
+  @override
+  String get glp_foodNoiseLabel => 'Харчовий шум';
+
+  @override
+  String get glp_foodNoiseHint => '0 = спокій · 5 = постійні думки про їжу';
+
+  @override
+  String get glp_appetiteLabel => 'Апетит';
+
+  @override
+  String get glp_appetiteHint => '0 = немає · 5 = сильний голод';
+
+  @override
+  String get glp_sideEffectsTitle => 'Побічні ефекти';
+
+  @override
+  String get glp_symptomNausea => 'Нудота';
+
+  @override
+  String get glp_symptomFatigue => 'Втома';
+
+  @override
+  String get glp_symptomConstipation => 'Закреп';
+
+  @override
+  String get glp_symptomReflux => 'Рефлюкс';
+
+  @override
+  String get glp_symptomHeadache => 'Головний біль';
+
+  @override
+  String get glp_sevNone => 'Ні';
+
+  @override
+  String get glp_sevMild => 'Легко';
+
+  @override
+  String get glp_sevModerate => 'Сер.';
+
+  @override
+  String get glp_sevSevere => 'Сильно';
+
+  @override
+  String get glp_logFirstShot => 'Записати 1-шу дозу';
+
+  @override
+  String get glp_shotDueNow => 'День дози!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '$daysд $hoursг';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '$hoursг';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return 'Залишилось $count доз';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Наступна доза';
+
+  @override
+  String get glp_estLevelShort => 'Орієнт. рівень';
+
+  @override
+  String get glp_nextSiteShort => 'Наступне місце';
+
+  @override
+  String get glp_logShotBtn => 'Доза';
+
+  @override
+  String get glp_checkInBtn => 'Стан';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Орієнтовний активний рівень';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Орієнтовна модель напіввиведення — не клінічний аналіз.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Основи дня GLP-1';
+
+  @override
+  String get glp_scanProteinBtn => 'ШІ-скан страви';
+
+  @override
+  String get glp_todayFeelTitle => 'Харчовий шум і симптоми сьогодні';
+
+  @override
+  String get glp_todayFeelEmpty => 'Торкніться, щоб записати самопочуття';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Харчовий шум: $foodNoise/5 · Апетит: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Дози';
+
+  @override
+  String get glp_shotsTabTitle => 'Дози та щоденник';
+
+  @override
+  String get glp_siteRotationTitle => 'Ротація місць ін\'єкцій';
+
+  @override
+  String get glp_neverUsed => 'Ще не використовувалось';
+
+  @override
+  String get glp_penSupplyTitle => 'Запас ручки';
+
+  @override
+  String get glp_penLowWarning => 'Малий запас — заплануйте поповнення.';
+
+  @override
+  String get glp_newPenBtn => 'Нова ручка';
+
+  @override
+  String get glp_shotHistoryTitle => 'Історія доз';
+
+  @override
+  String get glp_noShotsYet => 'Ще немає записів. Натисніть Доза, щоб почати.';
+
+  @override
+  String get glp_editAction => 'Редагувати';
+
+  @override
+  String get glp_symptomLogTitle => 'Історія відміток';
+
+  @override
+  String get glp_progressTabTitle => 'Прогрес і аналітика';
+
+  @override
+  String get glp_logWeightTitle => 'Записати вагу';
+
+  @override
+  String get glp_logWeightBtn => 'Вага';
+
+  @override
+  String get glp_range7d => '7Д';
+
+  @override
+  String get glp_range30d => '30Д';
+
+  @override
+  String get glp_range90d => '90Д';
+
+  @override
+  String get glp_weightStart => 'Старт';
+
+  @override
+  String get glp_weightCurrent => 'Зараз';
+
+  @override
+  String get glp_weightChangeLabel => 'Зміна';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Додайте щонайменше 2 зважування для графіка.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Патерн циклу';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Середній харчовий шум і симптоми за днями після дози.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'День $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => 'Звіт для лікаря (1 стор.)';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Скопіюйте 30-денний підсумок доз, ваги, білка та симптомів.';
+
+  @override
+  String get glp_copyReportBtn => 'Копіювати звіт';
+
+  @override
+  String get glp_copiedToClipboard => 'Скопійовано';
+
+  @override
+  String get glp_planSettingsTitle => 'Препарат і графік';
+
+  @override
+  String get glp_proCardSubtitle =>
+      'Криві 30/90д, ШІ-сканер білка та звіт лікарю';
+
+  @override
+  String get glp_privacyLocalTitle => '100% локальна приватність';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Без акаунту та хмари. Резервна копія в будь-який час.';
+
+  @override
+  String get glp_exportBackupBtn => 'Копіювати JSON-бекап';
+
+  @override
+  String get glp_backupCopied => 'JSON-бекап скопійовано';
+
+  @override
+  String get glp_restoreBackupTitle => 'Відновити з JSON';
+
+  @override
+  String get glp_restoreBackupHint => 'Вставте експортований JSON сюди';
+
+  @override
+  String get glp_restoreBackupBtn => 'Відновити';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return 'Відновлено записів: $count';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Не вдалося прочитати JSON';
+
+  @override
+  String get glp_showCompanionLabel => 'Показувати помічника-улюбленця';
+
+  @override
+  String get glp_companionHappy =>
+      'Чудовий темп сьогодні! Пийте воду та тримайте ціль білка.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Молодець! Цілі щодо води та білка йдуть ідеально.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Час склянки води — гідратація пом\'якшує побічні ефекти GLP-1.';
+
+  @override
+  String get glp_companionHungry =>
+      'Підтримайте м\'язи! Додайте страву з білком або клітковиною.';
+
+  @override
+  String get glp_companionResting =>
+      'Сьогодні не поспішайте. Теплий чай, відпочинок і турбота про шлунок.';
+
+  @override
+  String get glp_companionShotDay =>
+      'День дози! У вас все вийде — запишіть дозу, коли будете готові.';
 }

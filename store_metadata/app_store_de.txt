@@ -1,29 +1,30 @@
-NAME
-FastTrack: Fasten
+APP NAME
+Lumi: GLP-1 Tagebuch
 
-UNTERTITEL
-Dein nachhaltiger Rhythmus
+SUBTITLE
+Dosen, Verlauf & KI-Protein
 
-KURZBESCHREIBUNG
-Fasten, Wasser, Gewicht und Fortschritt ruhig und privat verfolgen.
+PLAY STORE SHORT DESCRIPTION
+GLP-1 Dosen, geschätzter Verlauf, Symptome & KI-Protein 100 % lokal auf dem Gerät.
 
-BESCHREIBUNG
-Baue mit FastTrack eine Fastenroutine auf, die zu deinem Alltag passt.
+FULL DESCRIPTION
+Behalte deinen GLP-1 Alltag mit Lumi ruhig, übersichtlich und vollkommen privat im Blick.
 
-Sieh vergangene und verbleibende Zeit, lerne allgemeine Stoffwechselphasen kennen, protokolliere Wasser und Gewicht und verfolge deinen Fortschritt ohne Druck.
+Protokolliere wöchentliche oder tägliche Dosen, sieh dir geschätzte Wirkspiegel-Kurven an, rotiere Injektionsstellen automatisch, erfasse Nebenwirkungen und Food Noise und scanne Mahlzeiten per KI für Protein- und Ballaststoffziele — ganz ohne Konto, 100 % auf deinem Gerät.
 
-Enthalten sind 12:12-, 14:10-, 16:8-, 18:6-, 20:4- und OMAD-Pläne, verständliche Berichte, optionale Erinnerungen sowie helle und dunkle Darstellung.
+FUNKTIONEN
+• Dosisplan, Pen-Vorrat & 6-Stellen-Rotation
+• Geschätzte Wirkspiegel-Kurve (pädagogisches Halbwertszeit-Modell)
+• KI-Foto-Scanner für Protein, Ballaststoffe & lokale Küche
+• Nebenwirkungen & Food Noise im Zyklusverlauf
+• Nach Dosis gefärbte Gewichtskurve & 1-Seiten-Arztbericht
+• 100 % lokale Privatsphäre mit JSON-Backup in 28 Sprachen
 
-Die wichtigsten Einträge bleiben auf deinem Gerät. FastTrack unterstützt Deutsch, Englisch, Türkisch, Spanisch, Portugiesisch und Französisch.
+WICHTIGER HINWEIS
+Lumi ist ein persönliches Wellness-Tagebuch zu Informationszwecken und bietet keine medizinische Beratung, Diagnose, Behandlung oder Dosierungsempfehlung. Unabhängige App ohne Verbindung zu Novo Nordisk, Eli Lilly oder Pharmaunternehmen.
 
-PREMIUM
-Premium schaltet alle Fastenpläne (18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat, Warrior) frei und entfernt die Werbung. Monatliche, jährliche und lebenslange Optionen können angeboten werden. Der Store zeigt den Preis vor dem Kauf an.
+KEYWORDS
+glp1,glp-1 tracker,injektion tagebuch,protein scanner,ballaststoffe,gewicht,nebenwirkungen,pen
 
-WICHTIG
-FastTrack bietet allgemeine Bildungs- und Wellnessinformationen. Die App diagnostiziert, behandelt oder verhindert keine Krankheiten. Zeiten der Stoffwechselphasen sind Schätzungen; individuelle Reaktionen unterscheiden sich. Hole vor dem Fasten medizinischen Rat ein, wenn du erkrankt bist, Medikamente einnimmst, schwanger bist, stillst oder dich unwohl fühlst.
-
-SUCHBEGRIFFE
-Fasten, Intervallfasten, Fastentimer, Wasser, Gewicht, Gesundheit, Fortschritt
-
-KATEGORIE
-Gesundheit und Fitness
+CATEGORY
+Health & Fitness

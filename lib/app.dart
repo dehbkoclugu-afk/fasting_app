@@ -47,7 +47,7 @@ class _FastingAppState extends ConsumerState<FastingApp> {
       recoveredFoodImage: widget.recoveredFoodImage,
       recoveredFoodImageMimeType: widget.recoveredFoodImageMimeType,
     );
-    NotificationService().notificationTapHandler = () => _router.go('/timer');
+    NotificationService().notificationTapHandler = () => _router.go('/today');
   }
 
   @override

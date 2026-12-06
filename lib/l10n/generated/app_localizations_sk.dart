@@ -9,7 +9,7 @@ class AppLocalizationsSk extends AppLocalizations {
   AppLocalizationsSk([String locale = 'sk']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Dobré ráno';
@@ -189,7 +189,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get meals_noMeals => 'Zatiaľ nebolo pridané žiadne jedlo';
 
   @override
-  String get meals_breakfastSuggestions => 'Tipy na prerušenie pôstu';
+  String get meals_breakfastSuggestions => 'Vysokoproteínové GLP-1 tipy';
 
   @override
   String get meals_addMeal => 'Pridať jedlo';
@@ -209,7 +209,8 @@ class AppLocalizationsSk extends AppLocalizations {
   String get profile_upgradePremium => 'Prejsť na Premium';
 
   @override
-  String get profile_premiumDesc => 'Všetky plány pôstu bez reklám';
+  String get profile_premiumDesc =>
+      'GLP-1 prehľady, AI skener bielkovín a súhrn pre lekára';
 
   @override
   String get profile_bodyMetrics => 'Telesné údaje';
@@ -382,7 +383,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get paywall_subtitle =>
-      'Odomknite všetky plány pôstu a odstráňte reklamy';
+      'Odomknite 30/90d grafy, AI skener a správu pre lekára';
 
   @override
   String get paywall_allPlans => 'Všetky plány pôstu';
@@ -422,7 +423,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Všetky plány pôstu sú odomknuté a reklamy vypnuté';
+      'Všetky GLP-1 grafy, AI skener a správy sú aktívne';
 
   @override
   String get water_title => 'Príjem vody';
@@ -966,7 +967,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'Počas pôstu nezabúdajte piť dostatok vody!';
+      'Nezabúdajte piť vodu na podporu trávenia a pohody!';
 
   @override
   String get notification_windowTitle => 'Okno jedenia sa zatvára ⏰';
@@ -1555,7 +1556,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Odomkne 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat a Warrior';
+      '30/90d krivky, AI skener bielkovín a súhrn pre lekára';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1693,4 +1694,485 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Odfoťte jedlo a za pár sekúnd zaznamenajte kalórie a makroživiny';
+
+  @override
+  String get glp_continue => 'Pokračovať';
+
+  @override
+  String get glp_weekdayMon => 'Po';
+
+  @override
+  String get glp_weekdayTue => 'Ut';
+
+  @override
+  String get glp_weekdayWed => 'St';
+
+  @override
+  String get glp_weekdayThu => 'Št';
+
+  @override
+  String get glp_weekdayFri => 'Pi';
+
+  @override
+  String get glp_weekdaySat => 'So';
+
+  @override
+  String get glp_weekdaySun => 'Ne';
+
+  @override
+  String get glp_notifShotDueTitle => 'Pripomienka dňa dávky';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Čas zapísať dávku $medication ($dose mg).';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Ďalšia dávka už čoskoro';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Ďalšia dávka $medication je naplánovaná do 12 hodín.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Začať cestu';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Váš súkromný GLP-1 denník';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Sledujte týždenné dávky, odhad hladiny, príznaky a bielkoviny — 100 % v zariadení.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Krivka odhadovanej hladiny';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Sledujte vrcholy a poklesy počas týždenného cyklu.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'AI skener bielkovín a vlákniny';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Odfoťte jedlo pre ochranu svalov a trávenie.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100 % lokálne & súkromné';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Bez účtu. Váš zdravotný denník zostáva v telefóne.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Aký GLP-1 sledujete?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Slúži iba na nastavenie plánu a odhadu polčasu.';
+
+  @override
+  String get glp_currentDoseLabel => 'Aktuálna dávka';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Váš rozvrh dávok';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Vyberte obvyklý deň a čas pripomienky.';
+
+  @override
+  String get glp_shotDayLabel => 'Preferovaný deň';
+
+  @override
+  String get glp_reminderTimeLabel => 'Čas pripomienky';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Dávok v pere / fľaštičke';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Telo a denné ciele';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Vypočítame úvodné ciele bielkovín, vlákniny a vody.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Denné ciele GLP-1';
+
+  @override
+  String get glp_fiberLabel => 'Vláknina';
+
+  @override
+  String get glp_fiberShort => 'Vl';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Váš osobný plán je pripravený';
+
+  @override
+  String get glp_medicationLabel => 'Prípravok';
+
+  @override
+  String get glp_perDay => 'deň';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Upozornenie k denníku';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Táto aplikácia je osobný wellness denník len na informačné účely. Neposkytuje lekárske rady, diagnózu ani odporúčania dávkovania. Krivky sú všeobecné odhady. Vždy sa riaďte lekárom.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Rozumiem, že ide o osobný denník, nie o lekársku radu.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Nezávislá aplikácia — nie je spojená s Novo Nordisk, Eli Lilly ani farmaceutickými firmami.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Iba osobný wellness denník — nejde o lekársku radu.';
+
+  @override
+  String get glp_paywallFeatCurveTitle => 'Viactýždňové grafy hladiny a váhy';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      '30- a 90-dňové krivky a váha farebne podľa dávky.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => 'Prehľad cyklu a súhrn pre lekára';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Príznaky a food noise podľa dňa cyklu + 1-stranový súhrn.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Brucho vľavo';
+
+  @override
+  String get glp_siteAbdomenRight => 'Brucho vpravo';
+
+  @override
+  String get glp_siteThighLeft => 'Stehno vľavo';
+
+  @override
+  String get glp_siteThighRight => 'Stehno vpravo';
+
+  @override
+  String get glp_siteArmLeft => 'Rameno vľavo';
+
+  @override
+  String get glp_siteArmRight => 'Rameno vpravo';
+
+  @override
+  String get glp_siteOral => 'Tableta';
+
+  @override
+  String get glp_phaseNoShots => 'Pripravené';
+
+  @override
+  String get glp_phaseAbsorption => 'Vstrebávanie';
+
+  @override
+  String get glp_phasePeak => 'Vrchol';
+
+  @override
+  String get glp_phaseSteady => 'Stabilná hladina';
+
+  @override
+  String get glp_phaseTrough => 'Pokles';
+
+  @override
+  String get glp_phaseShotDue => 'Čas na dávku';
+
+  @override
+  String get glp_editShotTitle => 'Upraviť dávku';
+
+  @override
+  String get glp_logShotTitle => 'Zapísať dávku';
+
+  @override
+  String get glp_doseMgLabel => 'Dávka (mg)';
+
+  @override
+  String get glp_customDoseHint => 'Vlastná / delená dávka';
+
+  @override
+  String get glp_injectionSiteLabel => 'Miesto vpichu';
+
+  @override
+  String get glp_recommended => 'Odporúčané';
+
+  @override
+  String get glp_dateTimeLabel => 'Dátum a čas';
+
+  @override
+  String get glp_decrementPenLabel => 'Odpočítať 1 dávku zo zásoby';
+
+  @override
+  String get glp_notesOptionalLabel => 'Poznámky (voliteľné)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Denný záznam';
+
+  @override
+  String get glp_foodNoiseLabel => 'Food Noise';
+
+  @override
+  String get glp_foodNoiseHint => '0 = pokojná myseľ · 5 = stále chute';
+
+  @override
+  String get glp_appetiteLabel => 'Chuť do jedla';
+
+  @override
+  String get glp_appetiteHint => '0 = žiadna · 5 = veľký hlad';
+
+  @override
+  String get glp_sideEffectsTitle => 'Vedľajšie účinky';
+
+  @override
+  String get glp_symptomNausea => 'Nevoľnosť';
+
+  @override
+  String get glp_symptomFatigue => 'Únava';
+
+  @override
+  String get glp_symptomConstipation => 'Zápcha';
+
+  @override
+  String get glp_symptomReflux => 'Reflux';
+
+  @override
+  String get glp_symptomHeadache => 'Bolesť hlavy';
+
+  @override
+  String get glp_sevNone => 'Žiadne';
+
+  @override
+  String get glp_sevMild => 'Mierne';
+
+  @override
+  String get glp_sevModerate => 'Str.';
+
+  @override
+  String get glp_sevSevere => 'Silné';
+
+  @override
+  String get glp_logFirstShot => 'Zapísať 1. dávku';
+
+  @override
+  String get glp_shotDueNow => 'Deň dávky!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '${days}d ${hours}h';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '${hours}h';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return 'Zostáva $count dávok';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Ďalšia plánovaná dávka';
+
+  @override
+  String get glp_estLevelShort => 'Odh. hladina';
+
+  @override
+  String get glp_nextSiteShort => 'Ďalšie miesto';
+
+  @override
+  String get glp_logShotBtn => 'Zapísať';
+
+  @override
+  String get glp_checkInBtn => 'Záznam';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Odhadovaná aktívna hladina';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Orientačný model polčasu — nejde o klinický test.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Denné GLP-1 základy';
+
+  @override
+  String get glp_scanProteinBtn => 'AI sken jedla';
+
+  @override
+  String get glp_todayFeelTitle => 'Dnešný Food Noise a príznaky';
+
+  @override
+  String get glp_todayFeelEmpty => 'Ťuknutím zapíšete dnešný pocit';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Food Noise: $foodNoise/5 · Chuť: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Dávky';
+
+  @override
+  String get glp_shotsTabTitle => 'Dávky a denník';
+
+  @override
+  String get glp_siteRotationTitle => 'Striedanie miest vpichu';
+
+  @override
+  String get glp_neverUsed => 'Zatiaľ nepoužité';
+
+  @override
+  String get glp_penSupplyTitle => 'Zásoba pera';
+
+  @override
+  String get glp_penLowWarning => 'Nízka zásoba — naplánujte doplnenie.';
+
+  @override
+  String get glp_newPenBtn => 'Nové pero';
+
+  @override
+  String get glp_shotHistoryTitle => 'História dávok';
+
+  @override
+  String get glp_noShotsYet => 'Zatiaľ žiadne dávky. Ťuknite na Zapísať.';
+
+  @override
+  String get glp_editAction => 'Upraviť';
+
+  @override
+  String get glp_symptomLogTitle => 'História záznamov';
+
+  @override
+  String get glp_progressTabTitle => 'Pokrok a prehľady';
+
+  @override
+  String get glp_logWeightTitle => 'Zapísať váhu';
+
+  @override
+  String get glp_logWeightBtn => 'Váha';
+
+  @override
+  String get glp_range7d => '7D';
+
+  @override
+  String get glp_range30d => '30D';
+
+  @override
+  String get glp_range90d => '90D';
+
+  @override
+  String get glp_weightStart => 'Štart';
+
+  @override
+  String get glp_weightCurrent => 'Aktuálne';
+
+  @override
+  String get glp_weightChangeLabel => 'Zmena';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Zapíšte aspoň 2 váženia pre zobrazenie grafu.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Priebeh cyklu';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Priemerný food noise a príznaky podľa dňa po dávke.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'Deň $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1-stranový súhrn pre lekára';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Skopírujte 30-dňový prehľad dávok, váhy, bielkovín a príznakov.';
+
+  @override
+  String get glp_copyReportBtn => 'Kopírovať súhrn';
+
+  @override
+  String get glp_copiedToClipboard => 'Skopírované do schránky';
+
+  @override
+  String get glp_planSettingsTitle => 'Prípravok a rozvrh';
+
+  @override
+  String get glp_proCardSubtitle =>
+      'Odomknite 30/90d grafy, AI skener a správu pre lekára';
+
+  @override
+  String get glp_privacyLocalTitle => '100 % súkromie v zariadení';
+
+  @override
+  String get glp_privacyLocalDesc => 'Bez účtu a cloudu. Zálohujte kedykoľvek.';
+
+  @override
+  String get glp_exportBackupBtn => 'Kopírovať lokálnu JSON zálohu';
+
+  @override
+  String get glp_backupCopied => 'JSON záloha skopírovaná';
+
+  @override
+  String get glp_restoreBackupTitle => 'Obnoviť JSON zálohu';
+
+  @override
+  String get glp_restoreBackupHint => 'Sem vložte exportovaný JSON';
+
+  @override
+  String get glp_restoreBackupBtn => 'Obnoviť';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return 'Obnovených $count záznamov';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Nepodarilo sa načítať JSON zálohu';
+
+  @override
+  String get glp_showCompanionLabel => 'Zobraziť wellness parťáka';
+
+  @override
+  String get glp_companionHappy =>
+      'Dnes skvelé tempo! Pite vodu a držte cieľ bielkovín.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Skvelá práca! Vaše ciele vody a bielkovín idú výborne.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Čas na pohár vody — hydratácia zmierňuje vedľajšie účinky GLP-1.';
+
+  @override
+  String get glp_companionHungry =>
+      'Podporte svaly! Zapíšte jedlo bohaté na bielkoviny alebo vlákninu.';
+
+  @override
+  String get glp_companionResting =>
+      'Dnes pokojne. Teplý čaj, oddych a šetrne k žalúdku.';
+
+  @override
+  String get glp_companionShotDay =>
+      'Deň dávky! Zvládnete to — zapíšte dávku, keď budete pripravení.';
 }

@@ -17,6 +17,7 @@ class FoodItem {
     required this.protein,
     required this.carbs,
     required this.fat,
+    this.fiber = 0.0,
   });
 
   final String name;
@@ -29,6 +30,7 @@ class FoodItem {
   final double protein;
   final double carbs;
   final double fat;
+  final double fiber;
 
   FoodItem copyWith({
     String? name,
@@ -37,6 +39,7 @@ class FoodItem {
     double? protein,
     double? carbs,
     double? fat,
+    double? fiber,
   }) {
     return FoodItem(
       name: name ?? this.name,
@@ -45,6 +48,7 @@ class FoodItem {
       protein: protein ?? this.protein,
       carbs: carbs ?? this.carbs,
       fat: fat ?? this.fat,
+      fiber: fiber ?? this.fiber,
     );
   }
 
@@ -58,6 +62,7 @@ class FoodItem {
       protein: _asDouble(json['protein']),
       carbs: _asDouble(json['carbs']),
       fat: _asDouble(json['fat']),
+      fiber: _asDouble(json['fiber']),
     );
   }
 }
@@ -88,6 +93,7 @@ class FoodAnalysis {
   double get totalProtein => items.fold(0.0, (sum, i) => sum + i.protein);
   double get totalCarbs => items.fold(0.0, (sum, i) => sum + i.carbs);
   double get totalFat => items.fold(0.0, (sum, i) => sum + i.fat);
+  double get totalFiber => items.fold(0.0, (sum, i) => sum + i.fiber);
 
   bool get isLowConfidence => confidence > 0 && confidence < 0.5;
 
@@ -136,14 +142,8 @@ class FoodVisionException implements Exception {
   String toString() => 'FoodVisionException(${error.name}: $detail)';
 }
 
-/// Sends a meal photo to Gemini and gets calories and macros back.
-///
-/// Uses the Generative Language API directly over HTTP rather than a Dart SDK:
-/// it is a single request, and it keeps the dependency list to `http`.
-///
-/// The response is constrained with a JSON schema (`responseSchema`), so the
-/// model cannot answer with prose that then needs to be scraped — either it
-/// returns the shape below or the request fails outright.
+/// Sends a meal photo to Gemini and gets calories, protein, fiber, carbs and
+/// fat back — tailored for GLP-1 nutrition logging across global/local cuisines.
 class FoodVisionService {
   FoodVisionService({http.Client? client, String? apiKey, String? model})
     : _client = client ?? http.Client(),
@@ -158,18 +158,11 @@ class FoodVisionService {
   static const _timeout = Duration(seconds: 45);
 
   /// Photos are downscaled before they get here; this is the backstop that
-  /// keeps a pathological image off the wire. 4 MB of JPEG is far more detail
-  /// than the estimate needs.
+  /// keeps a pathological image off the wire.
   static const maxImageBytes = 4 * 1024 * 1024;
 
   bool get isConfigured => _apiKey.isNotEmpty;
 
-  /// Analyses [imageBytes] and returns the estimate.
-  ///
-  /// [languageCode] is the app's current locale — the item names come back in
-  /// that language so they read naturally in the meal list.
-  ///
-  /// Throws [FoodVisionException] for every failure path.
   Future<FoodAnalysis> analyze({
     required Uint8List imageBytes,
     required String languageCode,
@@ -204,13 +197,8 @@ class FoodVisionService {
         'temperature': 0.2,
         'responseMimeType': 'application/json',
         'responseSchema': _responseSchema,
-        // The estimate does not benefit from a reasoning pass, and thinking
-        // tokens are the expensive part of the free tier's budget. Gemini 3.x
-        // rejects `thinkingBudget: 0` with a 400, so use the lowest level.
         'thinkingConfig': {'thinkingLevel': 'minimal'},
       },
-      // Food photos are harmless, but a plated dish occasionally trips the
-      // stricter default thresholds and comes back with no candidate at all.
       'safetySettings': [
         for (final category in const [
           'HARM_CATEGORY_HARASSMENT',
@@ -256,14 +244,11 @@ class FoodVisionService {
     if (status == 429) return FoodVisionError.rateLimited;
     if (status == 401 || status == 403) return FoodVisionError.auth;
     if (status == 404) return FoodVisionError.server;
-    // 400 is almost always a bad or restricted key in a shipped build — the
-    // request shape itself is fixed and covered by tests.
     if (status == 400) return FoodVisionError.auth;
     if (status >= 500) return FoodVisionError.server;
     return FoodVisionError.unreadable;
   }
 
-  /// Pulls the model's JSON out of the API envelope and validates it.
   @visibleForTesting
   static FoodAnalysis parseResponse(String responseBody) =>
       _parse(responseBody);
@@ -278,7 +263,6 @@ class FoodVisionService {
 
     final candidates = envelope['candidates'];
     if (candidates is! List || candidates.isEmpty) {
-      // Happens when every candidate was filtered; promptFeedback says why.
       throw const FoodVisionException(
         FoodVisionError.unreadable,
         'no candidates',
@@ -315,8 +299,6 @@ class FoodVisionService {
         .whereType<FoodItem>()
         .toList();
 
-    // An empty list with isFood true is the model hedging; treat it the same
-    // as "no food" so the user gets the retry hint rather than an empty form.
     if (items.isEmpty) {
       throw const FoodVisionException(FoodVisionError.noFoodFound);
     }
@@ -334,20 +316,21 @@ class FoodVisionService {
 
   static String _prompt(String languageCode) =>
       '''
-You are a nutrition estimator. Look at the photo and identify every food and
-drink on it.
+You are a precision nutrition estimator optimized for protein and fiber tracking
+across local and international cuisines (Middle Eastern, Turkish, European,
+Latin American, Asian, and Western dishes). Look at the photo and identify every
+food and drink visible.
 
 Rules:
 - Estimate the portion actually visible, using plate, cutlery and hand size as
-  scale references. Do not assume a standard serving when the photo shows more
-  or less than one.
+  scale references. Recognise regional/local home-cooked dishes accurately.
 - Give one entry per distinct food. Do not merge a whole plate into one entry
   unless it is a single mixed dish.
-- calories are kcal for the visible portion; protein, carbs and fat are grams
-  for the same portion. They must be consistent with each other
-  (4 kcal/g protein, 4 kcal/g carbs, 9 kcal/g fat, within ~15%).
-- confidence is your own 0-1 estimate of how reliable this reading is. Use a
-  low value for blurry photos, hidden ingredients or unclear portion sizes.
+- calories are kcal for the visible portion; protein, fiber, carbs and fat are
+  grams for the same portion. Be extra careful with protein and dietary fiber
+  grams. Macros must stay consistent with calories (4 kcal/g protein, 4 kcal/g
+  carbs, 9 kcal/g fat, within ~15%).
+- confidence is your own 0-1 estimate of how reliable this reading is.
 - If the photo has no food or drink in it, set isFood to false and return an
   empty items list.
 - Write dishName, every name, portion and note in the language with the
@@ -370,6 +353,7 @@ Rules:
             'portion': {'type': 'STRING'},
             'calories': {'type': 'INTEGER'},
             'protein': {'type': 'NUMBER'},
+            'fiber': {'type': 'NUMBER'},
             'carbs': {'type': 'NUMBER'},
             'fat': {'type': 'NUMBER'},
           },
@@ -378,6 +362,7 @@ Rules:
             'portion',
             'calories',
             'protein',
+            'fiber',
             'carbs',
             'fat',
           ],
@@ -403,8 +388,6 @@ Rules:
     try {
       return jsonDecode(normalized) as Map<String, dynamic>;
     } catch (_) {
-      // Some model versions may add a short sentence around JSON despite JSON
-      // mode. Recover the object rather than rejecting a valid food analysis.
       final start = normalized.indexOf('{');
       final end = normalized.lastIndexOf('}');
       if (start < 0 || end <= start) rethrow;

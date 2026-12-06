@@ -1031,6 +1031,16 @@ class $MealsTable extends Meals with TableInfo<$MealsTable, Meal> {
     type: DriftSqlType.double,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _fiberMeta = const VerificationMeta('fiber');
+  @override
+  late final GeneratedColumn<double> fiber = GeneratedColumn<double>(
+    'fiber',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
   static const VerificationMeta _mealTypeMeta = const VerificationMeta(
     'mealType',
   );
@@ -1073,6 +1083,7 @@ class $MealsTable extends Meals with TableInfo<$MealsTable, Meal> {
     protein,
     carbs,
     fat,
+    fiber,
     mealType,
     dateTime_,
     createdAt,
@@ -1131,6 +1142,12 @@ class $MealsTable extends Meals with TableInfo<$MealsTable, Meal> {
       );
     } else if (isInserting) {
       context.missing(_fatMeta);
+    }
+    if (data.containsKey('fiber')) {
+      context.handle(
+        _fiberMeta,
+        fiber.isAcceptableOrUnknown(data['fiber']!, _fiberMeta),
+      );
     }
     if (data.containsKey('meal_type')) {
       context.handle(
@@ -1193,6 +1210,11 @@ class $MealsTable extends Meals with TableInfo<$MealsTable, Meal> {
             DriftSqlType.double,
             data['${effectivePrefix}fat'],
           )!,
+      fiber:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.double,
+            data['${effectivePrefix}fiber'],
+          )!,
       mealType:
           attachedDatabase.typeMapping.read(
             DriftSqlType.string,
@@ -1224,6 +1246,7 @@ class Meal extends DataClass implements Insertable<Meal> {
   final double protein;
   final double carbs;
   final double fat;
+  final double fiber;
   final String mealType;
   final DateTime dateTime_;
   final DateTime createdAt;
@@ -1234,6 +1257,7 @@ class Meal extends DataClass implements Insertable<Meal> {
     required this.protein,
     required this.carbs,
     required this.fat,
+    required this.fiber,
     required this.mealType,
     required this.dateTime_,
     required this.createdAt,
@@ -1247,6 +1271,7 @@ class Meal extends DataClass implements Insertable<Meal> {
     map['protein'] = Variable<double>(protein);
     map['carbs'] = Variable<double>(carbs);
     map['fat'] = Variable<double>(fat);
+    map['fiber'] = Variable<double>(fiber);
     map['meal_type'] = Variable<String>(mealType);
     map['date_time'] = Variable<DateTime>(dateTime_);
     map['created_at'] = Variable<DateTime>(createdAt);
@@ -1261,6 +1286,7 @@ class Meal extends DataClass implements Insertable<Meal> {
       protein: Value(protein),
       carbs: Value(carbs),
       fat: Value(fat),
+      fiber: Value(fiber),
       mealType: Value(mealType),
       dateTime_: Value(dateTime_),
       createdAt: Value(createdAt),
@@ -1279,6 +1305,7 @@ class Meal extends DataClass implements Insertable<Meal> {
       protein: serializer.fromJson<double>(json['protein']),
       carbs: serializer.fromJson<double>(json['carbs']),
       fat: serializer.fromJson<double>(json['fat']),
+      fiber: serializer.fromJson<double>(json['fiber']),
       mealType: serializer.fromJson<String>(json['mealType']),
       dateTime_: serializer.fromJson<DateTime>(json['dateTime_']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -1294,6 +1321,7 @@ class Meal extends DataClass implements Insertable<Meal> {
       'protein': serializer.toJson<double>(protein),
       'carbs': serializer.toJson<double>(carbs),
       'fat': serializer.toJson<double>(fat),
+      'fiber': serializer.toJson<double>(fiber),
       'mealType': serializer.toJson<String>(mealType),
       'dateTime_': serializer.toJson<DateTime>(dateTime_),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -1307,6 +1335,7 @@ class Meal extends DataClass implements Insertable<Meal> {
     double? protein,
     double? carbs,
     double? fat,
+    double? fiber,
     String? mealType,
     DateTime? dateTime_,
     DateTime? createdAt,
@@ -1317,6 +1346,7 @@ class Meal extends DataClass implements Insertable<Meal> {
     protein: protein ?? this.protein,
     carbs: carbs ?? this.carbs,
     fat: fat ?? this.fat,
+    fiber: fiber ?? this.fiber,
     mealType: mealType ?? this.mealType,
     dateTime_: dateTime_ ?? this.dateTime_,
     createdAt: createdAt ?? this.createdAt,
@@ -1329,6 +1359,7 @@ class Meal extends DataClass implements Insertable<Meal> {
       protein: data.protein.present ? data.protein.value : this.protein,
       carbs: data.carbs.present ? data.carbs.value : this.carbs,
       fat: data.fat.present ? data.fat.value : this.fat,
+      fiber: data.fiber.present ? data.fiber.value : this.fiber,
       mealType: data.mealType.present ? data.mealType.value : this.mealType,
       dateTime_: data.dateTime_.present ? data.dateTime_.value : this.dateTime_,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
@@ -1344,6 +1375,7 @@ class Meal extends DataClass implements Insertable<Meal> {
           ..write('protein: $protein, ')
           ..write('carbs: $carbs, ')
           ..write('fat: $fat, ')
+          ..write('fiber: $fiber, ')
           ..write('mealType: $mealType, ')
           ..write('dateTime_: $dateTime_, ')
           ..write('createdAt: $createdAt')
@@ -1359,6 +1391,7 @@ class Meal extends DataClass implements Insertable<Meal> {
     protein,
     carbs,
     fat,
+    fiber,
     mealType,
     dateTime_,
     createdAt,
@@ -1373,6 +1406,7 @@ class Meal extends DataClass implements Insertable<Meal> {
           other.protein == this.protein &&
           other.carbs == this.carbs &&
           other.fat == this.fat &&
+          other.fiber == this.fiber &&
           other.mealType == this.mealType &&
           other.dateTime_ == this.dateTime_ &&
           other.createdAt == this.createdAt);
@@ -1385,6 +1419,7 @@ class MealsCompanion extends UpdateCompanion<Meal> {
   final Value<double> protein;
   final Value<double> carbs;
   final Value<double> fat;
+  final Value<double> fiber;
   final Value<String> mealType;
   final Value<DateTime> dateTime_;
   final Value<DateTime> createdAt;
@@ -1395,6 +1430,7 @@ class MealsCompanion extends UpdateCompanion<Meal> {
     this.protein = const Value.absent(),
     this.carbs = const Value.absent(),
     this.fat = const Value.absent(),
+    this.fiber = const Value.absent(),
     this.mealType = const Value.absent(),
     this.dateTime_ = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -1406,6 +1442,7 @@ class MealsCompanion extends UpdateCompanion<Meal> {
     required double protein,
     required double carbs,
     required double fat,
+    this.fiber = const Value.absent(),
     required String mealType,
     required DateTime dateTime_,
     this.createdAt = const Value.absent(),
@@ -1423,6 +1460,7 @@ class MealsCompanion extends UpdateCompanion<Meal> {
     Expression<double>? protein,
     Expression<double>? carbs,
     Expression<double>? fat,
+    Expression<double>? fiber,
     Expression<String>? mealType,
     Expression<DateTime>? dateTime_,
     Expression<DateTime>? createdAt,
@@ -1434,6 +1472,7 @@ class MealsCompanion extends UpdateCompanion<Meal> {
       if (protein != null) 'protein': protein,
       if (carbs != null) 'carbs': carbs,
       if (fat != null) 'fat': fat,
+      if (fiber != null) 'fiber': fiber,
       if (mealType != null) 'meal_type': mealType,
       if (dateTime_ != null) 'date_time': dateTime_,
       if (createdAt != null) 'created_at': createdAt,
@@ -1447,6 +1486,7 @@ class MealsCompanion extends UpdateCompanion<Meal> {
     Value<double>? protein,
     Value<double>? carbs,
     Value<double>? fat,
+    Value<double>? fiber,
     Value<String>? mealType,
     Value<DateTime>? dateTime_,
     Value<DateTime>? createdAt,
@@ -1458,6 +1498,7 @@ class MealsCompanion extends UpdateCompanion<Meal> {
       protein: protein ?? this.protein,
       carbs: carbs ?? this.carbs,
       fat: fat ?? this.fat,
+      fiber: fiber ?? this.fiber,
       mealType: mealType ?? this.mealType,
       dateTime_: dateTime_ ?? this.dateTime_,
       createdAt: createdAt ?? this.createdAt,
@@ -1485,6 +1526,9 @@ class MealsCompanion extends UpdateCompanion<Meal> {
     if (fat.present) {
       map['fat'] = Variable<double>(fat.value);
     }
+    if (fiber.present) {
+      map['fiber'] = Variable<double>(fiber.value);
+    }
     if (mealType.present) {
       map['meal_type'] = Variable<String>(mealType.value);
     }
@@ -1506,6 +1550,7 @@ class MealsCompanion extends UpdateCompanion<Meal> {
           ..write('protein: $protein, ')
           ..write('carbs: $carbs, ')
           ..write('fat: $fat, ')
+          ..write('fiber: $fiber, ')
           ..write('mealType: $mealType, ')
           ..write('dateTime_: $dateTime_, ')
           ..write('createdAt: $createdAt')
@@ -2021,6 +2066,1201 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
   }
 }
 
+class $GlpInjectionsTable extends GlpInjections
+    with TableInfo<$GlpInjectionsTable, GlpInjection> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GlpInjectionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _medicationIdMeta = const VerificationMeta(
+    'medicationId',
+  );
+  @override
+  late final GeneratedColumn<String> medicationId = GeneratedColumn<String>(
+    'medication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _brandLabelMeta = const VerificationMeta(
+    'brandLabel',
+  );
+  @override
+  late final GeneratedColumn<String> brandLabel = GeneratedColumn<String>(
+    'brand_label',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _doseMgMeta = const VerificationMeta('doseMg');
+  @override
+  late final GeneratedColumn<double> doseMg = GeneratedColumn<double>(
+    'dose_mg',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _siteMeta = const VerificationMeta('site');
+  @override
+  late final GeneratedColumn<String> site = GeneratedColumn<String>(
+    'site',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _injectedAtMeta = const VerificationMeta(
+    'injectedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> injectedAt = GeneratedColumn<DateTime>(
+    'injected_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _painLevelMeta = const VerificationMeta(
+    'painLevel',
+  );
+  @override
+  late final GeneratedColumn<int> painLevel = GeneratedColumn<int>(
+    'pain_level',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    medicationId,
+    brandLabel,
+    doseMg,
+    site,
+    injectedAt,
+    painLevel,
+    notes,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'glp_injections';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GlpInjection> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('medication_id')) {
+      context.handle(
+        _medicationIdMeta,
+        medicationId.isAcceptableOrUnknown(
+          data['medication_id']!,
+          _medicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_medicationIdMeta);
+    }
+    if (data.containsKey('brand_label')) {
+      context.handle(
+        _brandLabelMeta,
+        brandLabel.isAcceptableOrUnknown(data['brand_label']!, _brandLabelMeta),
+      );
+    }
+    if (data.containsKey('dose_mg')) {
+      context.handle(
+        _doseMgMeta,
+        doseMg.isAcceptableOrUnknown(data['dose_mg']!, _doseMgMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_doseMgMeta);
+    }
+    if (data.containsKey('site')) {
+      context.handle(
+        _siteMeta,
+        site.isAcceptableOrUnknown(data['site']!, _siteMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_siteMeta);
+    }
+    if (data.containsKey('injected_at')) {
+      context.handle(
+        _injectedAtMeta,
+        injectedAt.isAcceptableOrUnknown(data['injected_at']!, _injectedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_injectedAtMeta);
+    }
+    if (data.containsKey('pain_level')) {
+      context.handle(
+        _painLevelMeta,
+        painLevel.isAcceptableOrUnknown(data['pain_level']!, _painLevelMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GlpInjection map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GlpInjection(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      medicationId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}medication_id'],
+          )!,
+      brandLabel:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}brand_label'],
+          )!,
+      doseMg:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.double,
+            data['${effectivePrefix}dose_mg'],
+          )!,
+      site:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}site'],
+          )!,
+      injectedAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.dateTime,
+            data['${effectivePrefix}injected_at'],
+          )!,
+      painLevel: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pain_level'],
+      ),
+      notes:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}notes'],
+          )!,
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.dateTime,
+            data['${effectivePrefix}created_at'],
+          )!,
+    );
+  }
+
+  @override
+  $GlpInjectionsTable createAlias(String alias) {
+    return $GlpInjectionsTable(attachedDatabase, alias);
+  }
+}
+
+class GlpInjection extends DataClass implements Insertable<GlpInjection> {
+  final int id;
+  final String medicationId;
+  final String brandLabel;
+  final double doseMg;
+  final String site;
+  final DateTime injectedAt;
+  final int? painLevel;
+  final String notes;
+  final DateTime createdAt;
+  const GlpInjection({
+    required this.id,
+    required this.medicationId,
+    required this.brandLabel,
+    required this.doseMg,
+    required this.site,
+    required this.injectedAt,
+    this.painLevel,
+    required this.notes,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['medication_id'] = Variable<String>(medicationId);
+    map['brand_label'] = Variable<String>(brandLabel);
+    map['dose_mg'] = Variable<double>(doseMg);
+    map['site'] = Variable<String>(site);
+    map['injected_at'] = Variable<DateTime>(injectedAt);
+    if (!nullToAbsent || painLevel != null) {
+      map['pain_level'] = Variable<int>(painLevel);
+    }
+    map['notes'] = Variable<String>(notes);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  GlpInjectionsCompanion toCompanion(bool nullToAbsent) {
+    return GlpInjectionsCompanion(
+      id: Value(id),
+      medicationId: Value(medicationId),
+      brandLabel: Value(brandLabel),
+      doseMg: Value(doseMg),
+      site: Value(site),
+      injectedAt: Value(injectedAt),
+      painLevel:
+          painLevel == null && nullToAbsent
+              ? const Value.absent()
+              : Value(painLevel),
+      notes: Value(notes),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory GlpInjection.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GlpInjection(
+      id: serializer.fromJson<int>(json['id']),
+      medicationId: serializer.fromJson<String>(json['medicationId']),
+      brandLabel: serializer.fromJson<String>(json['brandLabel']),
+      doseMg: serializer.fromJson<double>(json['doseMg']),
+      site: serializer.fromJson<String>(json['site']),
+      injectedAt: serializer.fromJson<DateTime>(json['injectedAt']),
+      painLevel: serializer.fromJson<int?>(json['painLevel']),
+      notes: serializer.fromJson<String>(json['notes']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'medicationId': serializer.toJson<String>(medicationId),
+      'brandLabel': serializer.toJson<String>(brandLabel),
+      'doseMg': serializer.toJson<double>(doseMg),
+      'site': serializer.toJson<String>(site),
+      'injectedAt': serializer.toJson<DateTime>(injectedAt),
+      'painLevel': serializer.toJson<int?>(painLevel),
+      'notes': serializer.toJson<String>(notes),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  GlpInjection copyWith({
+    int? id,
+    String? medicationId,
+    String? brandLabel,
+    double? doseMg,
+    String? site,
+    DateTime? injectedAt,
+    Value<int?> painLevel = const Value.absent(),
+    String? notes,
+    DateTime? createdAt,
+  }) => GlpInjection(
+    id: id ?? this.id,
+    medicationId: medicationId ?? this.medicationId,
+    brandLabel: brandLabel ?? this.brandLabel,
+    doseMg: doseMg ?? this.doseMg,
+    site: site ?? this.site,
+    injectedAt: injectedAt ?? this.injectedAt,
+    painLevel: painLevel.present ? painLevel.value : this.painLevel,
+    notes: notes ?? this.notes,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  GlpInjection copyWithCompanion(GlpInjectionsCompanion data) {
+    return GlpInjection(
+      id: data.id.present ? data.id.value : this.id,
+      medicationId:
+          data.medicationId.present
+              ? data.medicationId.value
+              : this.medicationId,
+      brandLabel:
+          data.brandLabel.present ? data.brandLabel.value : this.brandLabel,
+      doseMg: data.doseMg.present ? data.doseMg.value : this.doseMg,
+      site: data.site.present ? data.site.value : this.site,
+      injectedAt:
+          data.injectedAt.present ? data.injectedAt.value : this.injectedAt,
+      painLevel: data.painLevel.present ? data.painLevel.value : this.painLevel,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GlpInjection(')
+          ..write('id: $id, ')
+          ..write('medicationId: $medicationId, ')
+          ..write('brandLabel: $brandLabel, ')
+          ..write('doseMg: $doseMg, ')
+          ..write('site: $site, ')
+          ..write('injectedAt: $injectedAt, ')
+          ..write('painLevel: $painLevel, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    medicationId,
+    brandLabel,
+    doseMg,
+    site,
+    injectedAt,
+    painLevel,
+    notes,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GlpInjection &&
+          other.id == this.id &&
+          other.medicationId == this.medicationId &&
+          other.brandLabel == this.brandLabel &&
+          other.doseMg == this.doseMg &&
+          other.site == this.site &&
+          other.injectedAt == this.injectedAt &&
+          other.painLevel == this.painLevel &&
+          other.notes == this.notes &&
+          other.createdAt == this.createdAt);
+}
+
+class GlpInjectionsCompanion extends UpdateCompanion<GlpInjection> {
+  final Value<int> id;
+  final Value<String> medicationId;
+  final Value<String> brandLabel;
+  final Value<double> doseMg;
+  final Value<String> site;
+  final Value<DateTime> injectedAt;
+  final Value<int?> painLevel;
+  final Value<String> notes;
+  final Value<DateTime> createdAt;
+  const GlpInjectionsCompanion({
+    this.id = const Value.absent(),
+    this.medicationId = const Value.absent(),
+    this.brandLabel = const Value.absent(),
+    this.doseMg = const Value.absent(),
+    this.site = const Value.absent(),
+    this.injectedAt = const Value.absent(),
+    this.painLevel = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  GlpInjectionsCompanion.insert({
+    this.id = const Value.absent(),
+    required String medicationId,
+    this.brandLabel = const Value.absent(),
+    required double doseMg,
+    required String site,
+    required DateTime injectedAt,
+    this.painLevel = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  }) : medicationId = Value(medicationId),
+       doseMg = Value(doseMg),
+       site = Value(site),
+       injectedAt = Value(injectedAt);
+  static Insertable<GlpInjection> custom({
+    Expression<int>? id,
+    Expression<String>? medicationId,
+    Expression<String>? brandLabel,
+    Expression<double>? doseMg,
+    Expression<String>? site,
+    Expression<DateTime>? injectedAt,
+    Expression<int>? painLevel,
+    Expression<String>? notes,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (medicationId != null) 'medication_id': medicationId,
+      if (brandLabel != null) 'brand_label': brandLabel,
+      if (doseMg != null) 'dose_mg': doseMg,
+      if (site != null) 'site': site,
+      if (injectedAt != null) 'injected_at': injectedAt,
+      if (painLevel != null) 'pain_level': painLevel,
+      if (notes != null) 'notes': notes,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  GlpInjectionsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? medicationId,
+    Value<String>? brandLabel,
+    Value<double>? doseMg,
+    Value<String>? site,
+    Value<DateTime>? injectedAt,
+    Value<int?>? painLevel,
+    Value<String>? notes,
+    Value<DateTime>? createdAt,
+  }) {
+    return GlpInjectionsCompanion(
+      id: id ?? this.id,
+      medicationId: medicationId ?? this.medicationId,
+      brandLabel: brandLabel ?? this.brandLabel,
+      doseMg: doseMg ?? this.doseMg,
+      site: site ?? this.site,
+      injectedAt: injectedAt ?? this.injectedAt,
+      painLevel: painLevel ?? this.painLevel,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (medicationId.present) {
+      map['medication_id'] = Variable<String>(medicationId.value);
+    }
+    if (brandLabel.present) {
+      map['brand_label'] = Variable<String>(brandLabel.value);
+    }
+    if (doseMg.present) {
+      map['dose_mg'] = Variable<double>(doseMg.value);
+    }
+    if (site.present) {
+      map['site'] = Variable<String>(site.value);
+    }
+    if (injectedAt.present) {
+      map['injected_at'] = Variable<DateTime>(injectedAt.value);
+    }
+    if (painLevel.present) {
+      map['pain_level'] = Variable<int>(painLevel.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GlpInjectionsCompanion(')
+          ..write('id: $id, ')
+          ..write('medicationId: $medicationId, ')
+          ..write('brandLabel: $brandLabel, ')
+          ..write('doseMg: $doseMg, ')
+          ..write('site: $site, ')
+          ..write('injectedAt: $injectedAt, ')
+          ..write('painLevel: $painLevel, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SymptomLogsTable extends SymptomLogs
+    with TableInfo<$SymptomLogsTable, SymptomLog> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SymptomLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _loggedAtMeta = const VerificationMeta(
+    'loggedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> loggedAt = GeneratedColumn<DateTime>(
+    'logged_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nauseaMeta = const VerificationMeta('nausea');
+  @override
+  late final GeneratedColumn<int> nausea = GeneratedColumn<int>(
+    'nausea',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _fatigueMeta = const VerificationMeta(
+    'fatigue',
+  );
+  @override
+  late final GeneratedColumn<int> fatigue = GeneratedColumn<int>(
+    'fatigue',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _constipationMeta = const VerificationMeta(
+    'constipation',
+  );
+  @override
+  late final GeneratedColumn<int> constipation = GeneratedColumn<int>(
+    'constipation',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _refluxMeta = const VerificationMeta('reflux');
+  @override
+  late final GeneratedColumn<int> reflux = GeneratedColumn<int>(
+    'reflux',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _headacheMeta = const VerificationMeta(
+    'headache',
+  );
+  @override
+  late final GeneratedColumn<int> headache = GeneratedColumn<int>(
+    'headache',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _foodNoiseMeta = const VerificationMeta(
+    'foodNoise',
+  );
+  @override
+  late final GeneratedColumn<int> foodNoise = GeneratedColumn<int>(
+    'food_noise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _appetiteMeta = const VerificationMeta(
+    'appetite',
+  );
+  @override
+  late final GeneratedColumn<int> appetite = GeneratedColumn<int>(
+    'appetite',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(2),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    loggedAt,
+    nausea,
+    fatigue,
+    constipation,
+    reflux,
+    headache,
+    foodNoise,
+    appetite,
+    notes,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'symptom_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SymptomLog> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('logged_at')) {
+      context.handle(
+        _loggedAtMeta,
+        loggedAt.isAcceptableOrUnknown(data['logged_at']!, _loggedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_loggedAtMeta);
+    }
+    if (data.containsKey('nausea')) {
+      context.handle(
+        _nauseaMeta,
+        nausea.isAcceptableOrUnknown(data['nausea']!, _nauseaMeta),
+      );
+    }
+    if (data.containsKey('fatigue')) {
+      context.handle(
+        _fatigueMeta,
+        fatigue.isAcceptableOrUnknown(data['fatigue']!, _fatigueMeta),
+      );
+    }
+    if (data.containsKey('constipation')) {
+      context.handle(
+        _constipationMeta,
+        constipation.isAcceptableOrUnknown(
+          data['constipation']!,
+          _constipationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reflux')) {
+      context.handle(
+        _refluxMeta,
+        reflux.isAcceptableOrUnknown(data['reflux']!, _refluxMeta),
+      );
+    }
+    if (data.containsKey('headache')) {
+      context.handle(
+        _headacheMeta,
+        headache.isAcceptableOrUnknown(data['headache']!, _headacheMeta),
+      );
+    }
+    if (data.containsKey('food_noise')) {
+      context.handle(
+        _foodNoiseMeta,
+        foodNoise.isAcceptableOrUnknown(data['food_noise']!, _foodNoiseMeta),
+      );
+    }
+    if (data.containsKey('appetite')) {
+      context.handle(
+        _appetiteMeta,
+        appetite.isAcceptableOrUnknown(data['appetite']!, _appetiteMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SymptomLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SymptomLog(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      loggedAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.dateTime,
+            data['${effectivePrefix}logged_at'],
+          )!,
+      nausea:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}nausea'],
+          )!,
+      fatigue:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}fatigue'],
+          )!,
+      constipation:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}constipation'],
+          )!,
+      reflux:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}reflux'],
+          )!,
+      headache:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}headache'],
+          )!,
+      foodNoise:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}food_noise'],
+          )!,
+      appetite:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}appetite'],
+          )!,
+      notes:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}notes'],
+          )!,
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.dateTime,
+            data['${effectivePrefix}created_at'],
+          )!,
+    );
+  }
+
+  @override
+  $SymptomLogsTable createAlias(String alias) {
+    return $SymptomLogsTable(attachedDatabase, alias);
+  }
+}
+
+class SymptomLog extends DataClass implements Insertable<SymptomLog> {
+  final int id;
+  final DateTime loggedAt;
+  final int nausea;
+  final int fatigue;
+  final int constipation;
+  final int reflux;
+  final int headache;
+  final int foodNoise;
+  final int appetite;
+  final String notes;
+  final DateTime createdAt;
+  const SymptomLog({
+    required this.id,
+    required this.loggedAt,
+    required this.nausea,
+    required this.fatigue,
+    required this.constipation,
+    required this.reflux,
+    required this.headache,
+    required this.foodNoise,
+    required this.appetite,
+    required this.notes,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['logged_at'] = Variable<DateTime>(loggedAt);
+    map['nausea'] = Variable<int>(nausea);
+    map['fatigue'] = Variable<int>(fatigue);
+    map['constipation'] = Variable<int>(constipation);
+    map['reflux'] = Variable<int>(reflux);
+    map['headache'] = Variable<int>(headache);
+    map['food_noise'] = Variable<int>(foodNoise);
+    map['appetite'] = Variable<int>(appetite);
+    map['notes'] = Variable<String>(notes);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  SymptomLogsCompanion toCompanion(bool nullToAbsent) {
+    return SymptomLogsCompanion(
+      id: Value(id),
+      loggedAt: Value(loggedAt),
+      nausea: Value(nausea),
+      fatigue: Value(fatigue),
+      constipation: Value(constipation),
+      reflux: Value(reflux),
+      headache: Value(headache),
+      foodNoise: Value(foodNoise),
+      appetite: Value(appetite),
+      notes: Value(notes),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory SymptomLog.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SymptomLog(
+      id: serializer.fromJson<int>(json['id']),
+      loggedAt: serializer.fromJson<DateTime>(json['loggedAt']),
+      nausea: serializer.fromJson<int>(json['nausea']),
+      fatigue: serializer.fromJson<int>(json['fatigue']),
+      constipation: serializer.fromJson<int>(json['constipation']),
+      reflux: serializer.fromJson<int>(json['reflux']),
+      headache: serializer.fromJson<int>(json['headache']),
+      foodNoise: serializer.fromJson<int>(json['foodNoise']),
+      appetite: serializer.fromJson<int>(json['appetite']),
+      notes: serializer.fromJson<String>(json['notes']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'loggedAt': serializer.toJson<DateTime>(loggedAt),
+      'nausea': serializer.toJson<int>(nausea),
+      'fatigue': serializer.toJson<int>(fatigue),
+      'constipation': serializer.toJson<int>(constipation),
+      'reflux': serializer.toJson<int>(reflux),
+      'headache': serializer.toJson<int>(headache),
+      'foodNoise': serializer.toJson<int>(foodNoise),
+      'appetite': serializer.toJson<int>(appetite),
+      'notes': serializer.toJson<String>(notes),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  SymptomLog copyWith({
+    int? id,
+    DateTime? loggedAt,
+    int? nausea,
+    int? fatigue,
+    int? constipation,
+    int? reflux,
+    int? headache,
+    int? foodNoise,
+    int? appetite,
+    String? notes,
+    DateTime? createdAt,
+  }) => SymptomLog(
+    id: id ?? this.id,
+    loggedAt: loggedAt ?? this.loggedAt,
+    nausea: nausea ?? this.nausea,
+    fatigue: fatigue ?? this.fatigue,
+    constipation: constipation ?? this.constipation,
+    reflux: reflux ?? this.reflux,
+    headache: headache ?? this.headache,
+    foodNoise: foodNoise ?? this.foodNoise,
+    appetite: appetite ?? this.appetite,
+    notes: notes ?? this.notes,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  SymptomLog copyWithCompanion(SymptomLogsCompanion data) {
+    return SymptomLog(
+      id: data.id.present ? data.id.value : this.id,
+      loggedAt: data.loggedAt.present ? data.loggedAt.value : this.loggedAt,
+      nausea: data.nausea.present ? data.nausea.value : this.nausea,
+      fatigue: data.fatigue.present ? data.fatigue.value : this.fatigue,
+      constipation:
+          data.constipation.present
+              ? data.constipation.value
+              : this.constipation,
+      reflux: data.reflux.present ? data.reflux.value : this.reflux,
+      headache: data.headache.present ? data.headache.value : this.headache,
+      foodNoise: data.foodNoise.present ? data.foodNoise.value : this.foodNoise,
+      appetite: data.appetite.present ? data.appetite.value : this.appetite,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomLog(')
+          ..write('id: $id, ')
+          ..write('loggedAt: $loggedAt, ')
+          ..write('nausea: $nausea, ')
+          ..write('fatigue: $fatigue, ')
+          ..write('constipation: $constipation, ')
+          ..write('reflux: $reflux, ')
+          ..write('headache: $headache, ')
+          ..write('foodNoise: $foodNoise, ')
+          ..write('appetite: $appetite, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    loggedAt,
+    nausea,
+    fatigue,
+    constipation,
+    reflux,
+    headache,
+    foodNoise,
+    appetite,
+    notes,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SymptomLog &&
+          other.id == this.id &&
+          other.loggedAt == this.loggedAt &&
+          other.nausea == this.nausea &&
+          other.fatigue == this.fatigue &&
+          other.constipation == this.constipation &&
+          other.reflux == this.reflux &&
+          other.headache == this.headache &&
+          other.foodNoise == this.foodNoise &&
+          other.appetite == this.appetite &&
+          other.notes == this.notes &&
+          other.createdAt == this.createdAt);
+}
+
+class SymptomLogsCompanion extends UpdateCompanion<SymptomLog> {
+  final Value<int> id;
+  final Value<DateTime> loggedAt;
+  final Value<int> nausea;
+  final Value<int> fatigue;
+  final Value<int> constipation;
+  final Value<int> reflux;
+  final Value<int> headache;
+  final Value<int> foodNoise;
+  final Value<int> appetite;
+  final Value<String> notes;
+  final Value<DateTime> createdAt;
+  const SymptomLogsCompanion({
+    this.id = const Value.absent(),
+    this.loggedAt = const Value.absent(),
+    this.nausea = const Value.absent(),
+    this.fatigue = const Value.absent(),
+    this.constipation = const Value.absent(),
+    this.reflux = const Value.absent(),
+    this.headache = const Value.absent(),
+    this.foodNoise = const Value.absent(),
+    this.appetite = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  SymptomLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime loggedAt,
+    this.nausea = const Value.absent(),
+    this.fatigue = const Value.absent(),
+    this.constipation = const Value.absent(),
+    this.reflux = const Value.absent(),
+    this.headache = const Value.absent(),
+    this.foodNoise = const Value.absent(),
+    this.appetite = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  }) : loggedAt = Value(loggedAt);
+  static Insertable<SymptomLog> custom({
+    Expression<int>? id,
+    Expression<DateTime>? loggedAt,
+    Expression<int>? nausea,
+    Expression<int>? fatigue,
+    Expression<int>? constipation,
+    Expression<int>? reflux,
+    Expression<int>? headache,
+    Expression<int>? foodNoise,
+    Expression<int>? appetite,
+    Expression<String>? notes,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (loggedAt != null) 'logged_at': loggedAt,
+      if (nausea != null) 'nausea': nausea,
+      if (fatigue != null) 'fatigue': fatigue,
+      if (constipation != null) 'constipation': constipation,
+      if (reflux != null) 'reflux': reflux,
+      if (headache != null) 'headache': headache,
+      if (foodNoise != null) 'food_noise': foodNoise,
+      if (appetite != null) 'appetite': appetite,
+      if (notes != null) 'notes': notes,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  SymptomLogsCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? loggedAt,
+    Value<int>? nausea,
+    Value<int>? fatigue,
+    Value<int>? constipation,
+    Value<int>? reflux,
+    Value<int>? headache,
+    Value<int>? foodNoise,
+    Value<int>? appetite,
+    Value<String>? notes,
+    Value<DateTime>? createdAt,
+  }) {
+    return SymptomLogsCompanion(
+      id: id ?? this.id,
+      loggedAt: loggedAt ?? this.loggedAt,
+      nausea: nausea ?? this.nausea,
+      fatigue: fatigue ?? this.fatigue,
+      constipation: constipation ?? this.constipation,
+      reflux: reflux ?? this.reflux,
+      headache: headache ?? this.headache,
+      foodNoise: foodNoise ?? this.foodNoise,
+      appetite: appetite ?? this.appetite,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (loggedAt.present) {
+      map['logged_at'] = Variable<DateTime>(loggedAt.value);
+    }
+    if (nausea.present) {
+      map['nausea'] = Variable<int>(nausea.value);
+    }
+    if (fatigue.present) {
+      map['fatigue'] = Variable<int>(fatigue.value);
+    }
+    if (constipation.present) {
+      map['constipation'] = Variable<int>(constipation.value);
+    }
+    if (reflux.present) {
+      map['reflux'] = Variable<int>(reflux.value);
+    }
+    if (headache.present) {
+      map['headache'] = Variable<int>(headache.value);
+    }
+    if (foodNoise.present) {
+      map['food_noise'] = Variable<int>(foodNoise.value);
+    }
+    if (appetite.present) {
+      map['appetite'] = Variable<int>(appetite.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('loggedAt: $loggedAt, ')
+          ..write('nausea: $nausea, ')
+          ..write('fatigue: $fatigue, ')
+          ..write('constipation: $constipation, ')
+          ..write('reflux: $reflux, ')
+          ..write('headache: $headache, ')
+          ..write('foodNoise: $foodNoise, ')
+          ..write('appetite: $appetite, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2031,6 +3271,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MealsTable meals = $MealsTable(this);
   late final $WaterIntakeTable waterIntake = $WaterIntakeTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
+  late final $GlpInjectionsTable glpInjections = $GlpInjectionsTable(this);
+  late final $SymptomLogsTable symptomLogs = $SymptomLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2041,6 +3283,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     meals,
     waterIntake,
     settings,
+    glpInjections,
+    symptomLogs,
   ];
 }
 
@@ -2567,6 +3811,7 @@ typedef $$MealsTableCreateCompanionBuilder =
       required double protein,
       required double carbs,
       required double fat,
+      Value<double> fiber,
       required String mealType,
       required DateTime dateTime_,
       Value<DateTime> createdAt,
@@ -2579,6 +3824,7 @@ typedef $$MealsTableUpdateCompanionBuilder =
       Value<double> protein,
       Value<double> carbs,
       Value<double> fat,
+      Value<double> fiber,
       Value<String> mealType,
       Value<DateTime> dateTime_,
       Value<DateTime> createdAt,
@@ -2619,6 +3865,11 @@ class $$MealsTableFilterComposer extends Composer<_$AppDatabase, $MealsTable> {
 
   ColumnFilters<double> get fat => $composableBuilder(
     column: $table.fat,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get fiber => $composableBuilder(
+    column: $table.fiber,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2677,6 +3928,11 @@ class $$MealsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<double> get fiber => $composableBuilder(
+    column: $table.fiber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get mealType => $composableBuilder(
     column: $table.mealType,
     builder: (column) => ColumnOrderings(column),
@@ -2719,6 +3975,9 @@ class $$MealsTableAnnotationComposer
 
   GeneratedColumn<double> get fat =>
       $composableBuilder(column: $table.fat, builder: (column) => column);
+
+  GeneratedColumn<double> get fiber =>
+      $composableBuilder(column: $table.fiber, builder: (column) => column);
 
   GeneratedColumn<String> get mealType =>
       $composableBuilder(column: $table.mealType, builder: (column) => column);
@@ -2764,6 +4023,7 @@ class $$MealsTableTableManager
                 Value<double> protein = const Value.absent(),
                 Value<double> carbs = const Value.absent(),
                 Value<double> fat = const Value.absent(),
+                Value<double> fiber = const Value.absent(),
                 Value<String> mealType = const Value.absent(),
                 Value<DateTime> dateTime_ = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -2774,6 +4034,7 @@ class $$MealsTableTableManager
                 protein: protein,
                 carbs: carbs,
                 fat: fat,
+                fiber: fiber,
                 mealType: mealType,
                 dateTime_: dateTime_,
                 createdAt: createdAt,
@@ -2786,6 +4047,7 @@ class $$MealsTableTableManager
                 required double protein,
                 required double carbs,
                 required double fat,
+                Value<double> fiber = const Value.absent(),
                 required String mealType,
                 required DateTime dateTime_,
                 Value<DateTime> createdAt = const Value.absent(),
@@ -2796,6 +4058,7 @@ class $$MealsTableTableManager
                 protein: protein,
                 carbs: carbs,
                 fat: fat,
+                fiber: fiber,
                 mealType: mealType,
                 dateTime_: dateTime_,
                 createdAt: createdAt,
@@ -3152,6 +4415,611 @@ typedef $$SettingsTableProcessedTableManager =
       Setting,
       PrefetchHooks Function()
     >;
+typedef $$GlpInjectionsTableCreateCompanionBuilder =
+    GlpInjectionsCompanion Function({
+      Value<int> id,
+      required String medicationId,
+      Value<String> brandLabel,
+      required double doseMg,
+      required String site,
+      required DateTime injectedAt,
+      Value<int?> painLevel,
+      Value<String> notes,
+      Value<DateTime> createdAt,
+    });
+typedef $$GlpInjectionsTableUpdateCompanionBuilder =
+    GlpInjectionsCompanion Function({
+      Value<int> id,
+      Value<String> medicationId,
+      Value<String> brandLabel,
+      Value<double> doseMg,
+      Value<String> site,
+      Value<DateTime> injectedAt,
+      Value<int?> painLevel,
+      Value<String> notes,
+      Value<DateTime> createdAt,
+    });
+
+class $$GlpInjectionsTableFilterComposer
+    extends Composer<_$AppDatabase, $GlpInjectionsTable> {
+  $$GlpInjectionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get medicationId => $composableBuilder(
+    column: $table.medicationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get brandLabel => $composableBuilder(
+    column: $table.brandLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get doseMg => $composableBuilder(
+    column: $table.doseMg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get site => $composableBuilder(
+    column: $table.site,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get injectedAt => $composableBuilder(
+    column: $table.injectedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get painLevel => $composableBuilder(
+    column: $table.painLevel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$GlpInjectionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $GlpInjectionsTable> {
+  $$GlpInjectionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get medicationId => $composableBuilder(
+    column: $table.medicationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get brandLabel => $composableBuilder(
+    column: $table.brandLabel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get doseMg => $composableBuilder(
+    column: $table.doseMg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get site => $composableBuilder(
+    column: $table.site,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get injectedAt => $composableBuilder(
+    column: $table.injectedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get painLevel => $composableBuilder(
+    column: $table.painLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$GlpInjectionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GlpInjectionsTable> {
+  $$GlpInjectionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get medicationId => $composableBuilder(
+    column: $table.medicationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get brandLabel => $composableBuilder(
+    column: $table.brandLabel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get doseMg =>
+      $composableBuilder(column: $table.doseMg, builder: (column) => column);
+
+  GeneratedColumn<String> get site =>
+      $composableBuilder(column: $table.site, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get injectedAt => $composableBuilder(
+    column: $table.injectedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get painLevel =>
+      $composableBuilder(column: $table.painLevel, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$GlpInjectionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GlpInjectionsTable,
+          GlpInjection,
+          $$GlpInjectionsTableFilterComposer,
+          $$GlpInjectionsTableOrderingComposer,
+          $$GlpInjectionsTableAnnotationComposer,
+          $$GlpInjectionsTableCreateCompanionBuilder,
+          $$GlpInjectionsTableUpdateCompanionBuilder,
+          (
+            GlpInjection,
+            BaseReferences<_$AppDatabase, $GlpInjectionsTable, GlpInjection>,
+          ),
+          GlpInjection,
+          PrefetchHooks Function()
+        > {
+  $$GlpInjectionsTableTableManager(_$AppDatabase db, $GlpInjectionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$GlpInjectionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer:
+              () =>
+                  $$GlpInjectionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer:
+              () => $$GlpInjectionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> medicationId = const Value.absent(),
+                Value<String> brandLabel = const Value.absent(),
+                Value<double> doseMg = const Value.absent(),
+                Value<String> site = const Value.absent(),
+                Value<DateTime> injectedAt = const Value.absent(),
+                Value<int?> painLevel = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => GlpInjectionsCompanion(
+                id: id,
+                medicationId: medicationId,
+                brandLabel: brandLabel,
+                doseMg: doseMg,
+                site: site,
+                injectedAt: injectedAt,
+                painLevel: painLevel,
+                notes: notes,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String medicationId,
+                Value<String> brandLabel = const Value.absent(),
+                required double doseMg,
+                required String site,
+                required DateTime injectedAt,
+                Value<int?> painLevel = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => GlpInjectionsCompanion.insert(
+                id: id,
+                medicationId: medicationId,
+                brandLabel: brandLabel,
+                doseMg: doseMg,
+                site: site,
+                injectedAt: injectedAt,
+                painLevel: painLevel,
+                notes: notes,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GlpInjectionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GlpInjectionsTable,
+      GlpInjection,
+      $$GlpInjectionsTableFilterComposer,
+      $$GlpInjectionsTableOrderingComposer,
+      $$GlpInjectionsTableAnnotationComposer,
+      $$GlpInjectionsTableCreateCompanionBuilder,
+      $$GlpInjectionsTableUpdateCompanionBuilder,
+      (
+        GlpInjection,
+        BaseReferences<_$AppDatabase, $GlpInjectionsTable, GlpInjection>,
+      ),
+      GlpInjection,
+      PrefetchHooks Function()
+    >;
+typedef $$SymptomLogsTableCreateCompanionBuilder =
+    SymptomLogsCompanion Function({
+      Value<int> id,
+      required DateTime loggedAt,
+      Value<int> nausea,
+      Value<int> fatigue,
+      Value<int> constipation,
+      Value<int> reflux,
+      Value<int> headache,
+      Value<int> foodNoise,
+      Value<int> appetite,
+      Value<String> notes,
+      Value<DateTime> createdAt,
+    });
+typedef $$SymptomLogsTableUpdateCompanionBuilder =
+    SymptomLogsCompanion Function({
+      Value<int> id,
+      Value<DateTime> loggedAt,
+      Value<int> nausea,
+      Value<int> fatigue,
+      Value<int> constipation,
+      Value<int> reflux,
+      Value<int> headache,
+      Value<int> foodNoise,
+      Value<int> appetite,
+      Value<String> notes,
+      Value<DateTime> createdAt,
+    });
+
+class $$SymptomLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $SymptomLogsTable> {
+  $$SymptomLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get loggedAt => $composableBuilder(
+    column: $table.loggedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get nausea => $composableBuilder(
+    column: $table.nausea,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fatigue => $composableBuilder(
+    column: $table.fatigue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get constipation => $composableBuilder(
+    column: $table.constipation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get reflux => $composableBuilder(
+    column: $table.reflux,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get headache => $composableBuilder(
+    column: $table.headache,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get foodNoise => $composableBuilder(
+    column: $table.foodNoise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get appetite => $composableBuilder(
+    column: $table.appetite,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SymptomLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SymptomLogsTable> {
+  $$SymptomLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get loggedAt => $composableBuilder(
+    column: $table.loggedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get nausea => $composableBuilder(
+    column: $table.nausea,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fatigue => $composableBuilder(
+    column: $table.fatigue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get constipation => $composableBuilder(
+    column: $table.constipation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get reflux => $composableBuilder(
+    column: $table.reflux,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get headache => $composableBuilder(
+    column: $table.headache,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get foodNoise => $composableBuilder(
+    column: $table.foodNoise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get appetite => $composableBuilder(
+    column: $table.appetite,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SymptomLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SymptomLogsTable> {
+  $$SymptomLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get loggedAt =>
+      $composableBuilder(column: $table.loggedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get nausea =>
+      $composableBuilder(column: $table.nausea, builder: (column) => column);
+
+  GeneratedColumn<int> get fatigue =>
+      $composableBuilder(column: $table.fatigue, builder: (column) => column);
+
+  GeneratedColumn<int> get constipation => $composableBuilder(
+    column: $table.constipation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get reflux =>
+      $composableBuilder(column: $table.reflux, builder: (column) => column);
+
+  GeneratedColumn<int> get headache =>
+      $composableBuilder(column: $table.headache, builder: (column) => column);
+
+  GeneratedColumn<int> get foodNoise =>
+      $composableBuilder(column: $table.foodNoise, builder: (column) => column);
+
+  GeneratedColumn<int> get appetite =>
+      $composableBuilder(column: $table.appetite, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$SymptomLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SymptomLogsTable,
+          SymptomLog,
+          $$SymptomLogsTableFilterComposer,
+          $$SymptomLogsTableOrderingComposer,
+          $$SymptomLogsTableAnnotationComposer,
+          $$SymptomLogsTableCreateCompanionBuilder,
+          $$SymptomLogsTableUpdateCompanionBuilder,
+          (
+            SymptomLog,
+            BaseReferences<_$AppDatabase, $SymptomLogsTable, SymptomLog>,
+          ),
+          SymptomLog,
+          PrefetchHooks Function()
+        > {
+  $$SymptomLogsTableTableManager(_$AppDatabase db, $SymptomLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$SymptomLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer:
+              () => $$SymptomLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer:
+              () =>
+                  $$SymptomLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> loggedAt = const Value.absent(),
+                Value<int> nausea = const Value.absent(),
+                Value<int> fatigue = const Value.absent(),
+                Value<int> constipation = const Value.absent(),
+                Value<int> reflux = const Value.absent(),
+                Value<int> headache = const Value.absent(),
+                Value<int> foodNoise = const Value.absent(),
+                Value<int> appetite = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => SymptomLogsCompanion(
+                id: id,
+                loggedAt: loggedAt,
+                nausea: nausea,
+                fatigue: fatigue,
+                constipation: constipation,
+                reflux: reflux,
+                headache: headache,
+                foodNoise: foodNoise,
+                appetite: appetite,
+                notes: notes,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required DateTime loggedAt,
+                Value<int> nausea = const Value.absent(),
+                Value<int> fatigue = const Value.absent(),
+                Value<int> constipation = const Value.absent(),
+                Value<int> reflux = const Value.absent(),
+                Value<int> headache = const Value.absent(),
+                Value<int> foodNoise = const Value.absent(),
+                Value<int> appetite = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => SymptomLogsCompanion.insert(
+                id: id,
+                loggedAt: loggedAt,
+                nausea: nausea,
+                fatigue: fatigue,
+                constipation: constipation,
+                reflux: reflux,
+                headache: headache,
+                foodNoise: foodNoise,
+                appetite: appetite,
+                notes: notes,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SymptomLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SymptomLogsTable,
+      SymptomLog,
+      $$SymptomLogsTableFilterComposer,
+      $$SymptomLogsTableOrderingComposer,
+      $$SymptomLogsTableAnnotationComposer,
+      $$SymptomLogsTableCreateCompanionBuilder,
+      $$SymptomLogsTableUpdateCompanionBuilder,
+      (
+        SymptomLog,
+        BaseReferences<_$AppDatabase, $SymptomLogsTable, SymptomLog>,
+      ),
+      SymptomLog,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3166,4 +5034,8 @@ class $AppDatabaseManager {
       $$WaterIntakeTableTableManager(_db, _db.waterIntake);
   $$SettingsTableTableManager get settings =>
       $$SettingsTableTableManager(_db, _db.settings);
+  $$GlpInjectionsTableTableManager get glpInjections =>
+      $$GlpInjectionsTableTableManager(_db, _db.glpInjections);
+  $$SymptomLogsTableTableManager get symptomLogs =>
+      $$SymptomLogsTableTableManager(_db, _db.symptomLogs);
 }

@@ -9,7 +9,7 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Jó reggelt';
@@ -189,7 +189,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get meals_noMeals => 'Még nincs hozzáadott étkezés';
 
   @override
-  String get meals_breakfastSuggestions => 'Javaslatok a böjt megtöréséhez';
+  String get meals_breakfastSuggestions =>
+      'Magas fehérjetartalmú GLP-1 ötletek';
 
   @override
   String get meals_addMeal => 'Étkezés hozzáadása';
@@ -209,7 +210,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get profile_upgradePremium => 'Váltás Premiumra';
 
   @override
-  String get profile_premiumDesc => 'Minden böjtprogram, reklámok nélkül';
+  String get profile_premiumDesc =>
+      'GLP-1 elemzések, AI fehérjeszkenner és orvosi összefoglaló';
 
   @override
   String get profile_bodyMetrics => 'Testadatok';
@@ -383,7 +385,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywall_subtitle =>
-      'Oldd fel az összes böjtprogramot, és távolítsd el a reklámokat';
+      '30/90n görbék, AI szkenner és orvosi jelentés';
 
   @override
   String get paywall_allPlans => 'Minden böjtprogram';
@@ -423,7 +425,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Minden böjtprogram fel van oldva, a reklámok pedig ki vannak kapcsolva';
+      'Minden GLP-1 grafikon, AI szkenner és jelentés aktív';
 
   @override
   String get water_title => 'Vízbevitel';
@@ -969,7 +971,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'Ne felejts el elegendő vizet inni böjt közben!';
+      'Ne felejts el vizet inni az emésztés és közérzet támogatásához!';
 
   @override
   String get notification_windowTitle => 'Az étkezési időablak zárul ⏰';
@@ -1556,7 +1558,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Feloldja a 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat és Warrior programot';
+      '30/90n görbék, AI fehérjeszkenner és orvosi összefoglaló';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1694,4 +1696,488 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Fotózz le egy étkezést, és másodpercek alatt rögzítsd a kalóriákat és makrotápanyagokat';
+
+  @override
+  String get glp_continue => 'Tovább';
+
+  @override
+  String get glp_weekdayMon => 'H';
+
+  @override
+  String get glp_weekdayTue => 'K';
+
+  @override
+  String get glp_weekdayWed => 'Sze';
+
+  @override
+  String get glp_weekdayThu => 'Cs';
+
+  @override
+  String get glp_weekdayFri => 'P';
+
+  @override
+  String get glp_weekdaySat => 'Szo';
+
+  @override
+  String get glp_weekdaySun => 'V';
+
+  @override
+  String get glp_notifShotDueTitle => 'Adagnap emlékeztető';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Ideje naplózni a $medication ($dose mg) adagodat.';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Közeleg a következő adag';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'A következő $medication adagod 12 órán belül esedékes.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Indítás';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Privát GLP-1 társad';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Kövesd a heti adagokat, becsült szintet, tüneteket és napi fehérjét — 100%-ban az eszközödön.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Becsült szintgörbe';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Lásd a heti ciklus csúcsait és mélypontjait.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'AI Fehérje- és Rostszkenner';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Fotózd le az ételed az izomvédelem és emésztés érdekében.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% helyi és privát';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Fiók nélkül. Az egészségnaplód a telefonodon marad.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Melyik GLP-1-et követed?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Csak az ütemterv és a felezési idő becsléséhez használjuk.';
+
+  @override
+  String get glp_currentDoseLabel => 'Jelenlegi adag';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Adagolási ütemterv';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Válaszd ki a megszokott napot és emlékeztető időt.';
+
+  @override
+  String get glp_shotDayLabel => 'Preferált nap';
+
+  @override
+  String get glp_reminderTimeLabel => 'Emlékeztető ideje';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Adagok száma tollanként';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Test és napi célok';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Kiszámítjuk a kezdő fehérje-, rost- és vízcélokat, bármikor módosítható.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Napi GLP-1 célok';
+
+  @override
+  String get glp_fiberLabel => 'Rost';
+
+  @override
+  String get glp_fiberShort => 'Rst';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Személyes terved elkészült';
+
+  @override
+  String get glp_medicationLabel => 'Készítmény';
+
+  @override
+  String get glp_perDay => 'nap';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Wellness napló tájékoztató';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Ez az alkalmazás személyes wellness napló, kizárólag tájékoztató céllal. Nem nyújt orvosi tanácsot, diagnózist, kezelést vagy adagolási javaslatot. A görbék általános farmakokinetikai becslések. Mindig kövesd orvosod utasításait.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Megértettem, hogy ez személyes napló, nem orvosi tanács.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Független alkalmazás — nem áll kapcsolatban a Novo Nordiskkal, az Eli Lillyvel vagy gyógyszergyárakkal.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Csak személyes wellness napló — nem orvosi tanács.';
+
+  @override
+  String get glp_paywallFeatCurveTitle => 'Többhetes szint- és súlygrafikonok';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      '30 és 90 napos görbék, adag szerint színezett súlytrend.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle =>
+      'Cikluselemzés és orvosi összefoglaló';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Tünetek és food noise napok szerint + 1 oldalas orvosi összefoglaló.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Has bal';
+
+  @override
+  String get glp_siteAbdomenRight => 'Has jobb';
+
+  @override
+  String get glp_siteThighLeft => 'Comb bal';
+
+  @override
+  String get glp_siteThighRight => 'Comb jobb';
+
+  @override
+  String get glp_siteArmLeft => 'Kar bal';
+
+  @override
+  String get glp_siteArmRight => 'Kar jobb';
+
+  @override
+  String get glp_siteOral => 'Tabletta';
+
+  @override
+  String get glp_phaseNoShots => 'Kész';
+
+  @override
+  String get glp_phaseAbsorption => 'Felszívódás';
+
+  @override
+  String get glp_phasePeak => 'Csúcsfázis';
+
+  @override
+  String get glp_phaseSteady => 'Egyenletes';
+
+  @override
+  String get glp_phaseTrough => 'Csökkenő';
+
+  @override
+  String get glp_phaseShotDue => 'Adag esedékes';
+
+  @override
+  String get glp_editShotTitle => 'Adag szerkesztése';
+
+  @override
+  String get glp_logShotTitle => 'Adag naplózása';
+
+  @override
+  String get glp_doseMgLabel => 'Adag (mg)';
+
+  @override
+  String get glp_customDoseHint => 'Egyedi / osztott adag';
+
+  @override
+  String get glp_injectionSiteLabel => 'Beadási hely';
+
+  @override
+  String get glp_recommended => 'Ajánlott';
+
+  @override
+  String get glp_dateTimeLabel => 'Dátum és idő';
+
+  @override
+  String get glp_decrementPenLabel => '1 adag levonása a tollkészletből';
+
+  @override
+  String get glp_notesOptionalLabel => 'Megjegyzés (opcionális)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Napi bejelentkezés';
+
+  @override
+  String get glp_foodNoiseLabel => 'Food Noise';
+
+  @override
+  String get glp_foodNoiseHint => '0 = nyugodt elme · 5 = állandó sóvárgás';
+
+  @override
+  String get glp_appetiteLabel => 'Étvágy';
+
+  @override
+  String get glp_appetiteHint => '0 = nincs · 5 = nagyon éhes';
+
+  @override
+  String get glp_sideEffectsTitle => 'Mellékhatások';
+
+  @override
+  String get glp_symptomNausea => 'Hányinger';
+
+  @override
+  String get glp_symptomFatigue => 'Fáradtság';
+
+  @override
+  String get glp_symptomConstipation => 'Székrekedés';
+
+  @override
+  String get glp_symptomReflux => 'Reflux';
+
+  @override
+  String get glp_symptomHeadache => 'Fejfájás';
+
+  @override
+  String get glp_sevNone => 'Nincs';
+
+  @override
+  String get glp_sevMild => 'Enyhe';
+
+  @override
+  String get glp_sevModerate => 'Köz.';
+
+  @override
+  String get glp_sevSevere => 'Erős';
+
+  @override
+  String get glp_logFirstShot => '1. adag naplózása';
+
+  @override
+  String get glp_shotDueNow => 'Adagnap!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '${days}n $hoursó';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '$hoursó';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return '$count adag maradt';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Következő tervezett adag';
+
+  @override
+  String get glp_estLevelShort => 'Becs. szint';
+
+  @override
+  String get glp_nextSiteShort => 'Következő hely';
+
+  @override
+  String get glp_logShotBtn => 'Adag';
+
+  @override
+  String get glp_checkInBtn => 'Állapot';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Becsült aktív szint';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Oktató célú felezési idő becslés — nem klinikai mérés.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Napi GLP-1 alapok';
+
+  @override
+  String get glp_scanProteinBtn => 'AI Étel szkenner';
+
+  @override
+  String get glp_todayFeelTitle => 'Mai Food Noise és tünetek';
+
+  @override
+  String get glp_todayFeelEmpty => 'Koppints a mai közérzeted rögzítéséhez';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Food Noise: $foodNoise/5 · Étvágy: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Adagok';
+
+  @override
+  String get glp_shotsTabTitle => 'Adagok és napló';
+
+  @override
+  String get glp_siteRotationTitle => 'Beadási hely rotáció';
+
+  @override
+  String get glp_neverUsed => 'Még nem használt';
+
+  @override
+  String get glp_penSupplyTitle => 'Tollkészlet';
+
+  @override
+  String get glp_penLowWarning => 'Kevés adag maradt — tervezz utánpótlást.';
+
+  @override
+  String get glp_newPenBtn => 'Új toll';
+
+  @override
+  String get glp_shotHistoryTitle => 'Adag előzmények';
+
+  @override
+  String get glp_noShotsYet =>
+      'Még nincs rögzített adag. Koppints az Adag gombra.';
+
+  @override
+  String get glp_editAction => 'Szerkesztés';
+
+  @override
+  String get glp_symptomLogTitle => 'Állapot előzmények';
+
+  @override
+  String get glp_progressTabTitle => 'Haladás és elemzés';
+
+  @override
+  String get glp_logWeightTitle => 'Súly rögzítése';
+
+  @override
+  String get glp_logWeightBtn => 'Súly';
+
+  @override
+  String get glp_range7d => '7N';
+
+  @override
+  String get glp_range30d => '30N';
+
+  @override
+  String get glp_range90d => '90N';
+
+  @override
+  String get glp_weightStart => 'Kezdet';
+
+  @override
+  String get glp_weightCurrent => 'Aktuális';
+
+  @override
+  String get glp_weightChangeLabel => 'Változás';
+
+  @override
+  String get glp_weightChartEmpty => 'Rögzíts legalább 2 mérést a grafikonhoz.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Ciklusmintázat';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Átlagos food noise és tünetek az adag utáni napokon.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return '$day. nap';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1 oldalas orvosi összefoglaló';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Másold ki a 30 napos adag-, súly-, fehérje- és tünetösszefoglalót.';
+
+  @override
+  String get glp_copyReportBtn => 'Összefoglaló másolása';
+
+  @override
+  String get glp_copiedToClipboard => 'Vágólapra másolva';
+
+  @override
+  String get glp_planSettingsTitle => 'Készítmény és ütemterv';
+
+  @override
+  String get glp_proCardSubtitle =>
+      '30/90n görbék, AI szkenner és orvosi jelentés';
+
+  @override
+  String get glp_privacyLocalTitle => '100% helyi adatvédelem';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Fiók és felhő nélkül. Bármikor készíthetsz mentést.';
+
+  @override
+  String get glp_exportBackupBtn => 'Helyi JSON mentés másolása';
+
+  @override
+  String get glp_backupCopied => 'JSON mentés másolva';
+
+  @override
+  String get glp_restoreBackupTitle => 'JSON mentés visszaállítása';
+
+  @override
+  String get glp_restoreBackupHint =>
+      'Illeszd be ide az exportált JSON mentést';
+
+  @override
+  String get glp_restoreBackupBtn => 'Visszaállítás';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '$count bejegyzés visszaállítva';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Nem sikerült beolvasni a JSON mentést';
+
+  @override
+  String get glp_showCompanionLabel => 'Wellness társ megjelenítése';
+
+  @override
+  String get glp_companionHappy =>
+      'Szép tempó ma! Igyál vizet és tartsd a fehérjecélodat.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Remek munka! A víz- és fehérjecéljaid kiválóan haladnak.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Ideje egy pohár víznek — a hidratálás enyhíti a GLP-1 mellékhatásait.';
+
+  @override
+  String get glp_companionHungry =>
+      'Tápláld az izmaidat! Rögzíts fehérjében vagy rostban gazdag étkezést.';
+
+  @override
+  String get glp_companionResting =>
+      'Ma lazíts. Igyál meleg teát, pihenj, és kíméld a gyomrod.';
+
+  @override
+  String get glp_companionShotDay =>
+      'Adagnap! Megy ez neked — rögzítsd az adagot, amint készen állsz.';
 }

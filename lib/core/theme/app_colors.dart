@@ -3,35 +3,42 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  // Primary (Kırmızı-pembe - Fastify)
-  static const primary = Color(0xFFE84C5E);
-  static const primaryLight = Color(0xFFFF6B7A);
-  static const primaryDark = Color(0xFFC73848);
+  // Primary — Calm Clinical Emerald-Teal (trustworthy GLP-1 wellness)
+  static const primary = Color(0xFF0E9484);
+  static const primaryLight = Color(0xFF2BB5A4);
+  static const primaryDark = Color(0xFF0A7064);
 
-  // Secondary
-  static const secondary = Color(0xFFFF8A96);
-  static const secondaryLight = Color(0xFFFFB0B8);
-  static const secondaryDark = Color(0xFFD44A66);
+  // Secondary — Warm Coral/Amber (protein & energy highlight)
+  static const secondary = Color(0xFFE57A57);
+  static const secondaryLight = Color(0xFFF39C7E);
+  static const secondaryDark = Color(0xFFC45C3B);
 
-  // Tertiary (Mavi - su vurgu)
-  static const tertiary = Color(0xFF4A9DFF);
+  // Tertiary — Sky Blue (hydration)
+  static const tertiary = Color(0xFF3B82F6);
+
+  // Pharmacokinetic Level Curve — Soft Iris Violet
+  static const levelViolet = Color(0xFF6E5CE6);
+  static const levelVioletLight = Color(0xFF9B8DF2);
+
+  // Fiber — Fresh Sage Green
+  static const fiberGreen = Color(0xFF2E9E6B);
 
   // Success / Warning / Error
-  static const success = Color(0xFF4CAF50);
-  static const warning = Color(0xFFFFB74D);
-  static const error = Color(0xFFEF5350);
+  static const success = Color(0xFF2E9E6B);
+  static const warning = Color(0xFFF59E0B);
+  static const error = Color(0xFFE5484D);
 
-  // Metabolic Phase Gradients
-  static const anabolicStart = Color(0xFFE84C5E);
-  static const anabolicEnd = Color(0xFFFF8A96);
-  static const catabolicStart = Color(0xFFf093fb);
-  static const catabolicEnd = Color(0xFFf5576c);
-  static const fatBurningStart = Color(0xFF4facfe);
-  static const fatBurningEnd = Color(0xFF00f2fe);
-  static const ketosisStart = Color(0xFF43e97b);
-  static const ketosisEnd = Color(0xFF38f9d7);
-  static const autophagyStart = Color(0xFFfa709a);
-  static const autophagyEnd = Color(0xFFfee140);
+  // Retained legacy phase gradient aliases for shared components
+  static const anabolicStart = primary;
+  static const anabolicEnd = primaryLight;
+  static const catabolicStart = levelViolet;
+  static const catabolicEnd = levelVioletLight;
+  static const fatBurningStart = tertiary;
+  static const fatBurningEnd = Color(0xFF60A5FA);
+  static const ketosisStart = fiberGreen;
+  static const ketosisEnd = Color(0xFF4ADE80);
+  static const autophagyStart = secondary;
+  static const autophagyEnd = secondaryLight;
 
   static const phaseGradients = <String, List<Color>>{
     'anabolic': [anabolicStart, anabolicEnd],
@@ -41,21 +48,21 @@ class AppColors {
     'autophagy': [autophagyStart, autophagyEnd],
   };
 
-  // Dark Theme
-  static const darkBg = Color(0xFF0F0F1A);
-  static const darkSurface = Color(0xFF17171F);
-  static const darkCard = Color(0xFF1D1D26);
-  static const darkSurfaceVariant = Color(0xFF262631);
-  static const darkTextPrimary = Color(0xFFE8E8E8);
-  static const darkTextSecondary = Color(0xFFA0A0B0);
-  static const darkDivider = Color(0xFF2A2A3E);
+  // Dark Theme — Deep calm obsidian
+  static const darkBg = Color(0xFF0D1117);
+  static const darkSurface = Color(0xFF131921);
+  static const darkCard = Color(0xFF18202B);
+  static const darkSurfaceVariant = Color(0xFF212B38);
+  static const darkTextPrimary = Color(0xFFEDF2F7);
+  static const darkTextSecondary = Color(0xFF94A3B8);
+  static const darkDivider = Color(0xFF263242);
 
-  // Light Theme — warm paper surfaces avoid a clinical, overexposed canvas.
-  static const lightBg = Color(0xFFF7F1EB);
-  static const lightSurface = Color(0xFFFCF8F4);
-  static const lightCard = Color(0xFFFFFCF9);
-  static const lightSurfaceVariant = Color(0xFFF0E7E1);
-  static const lightTextPrimary = Color(0xFF1A1A2E);
-  static const lightTextSecondary = Color(0xFF6B6B80);
-  static const lightDivider = Color(0xFFE8DDD8);
+  // Light Theme — Warm editorial ivory
+  static const lightBg = Color(0xFFF7F4EF);
+  static const lightSurface = Color(0xFFFDFBF8);
+  static const lightCard = Color(0xFFFFFFFF);
+  static const lightSurfaceVariant = Color(0xFFEEE9E1);
+  static const lightTextPrimary = Color(0xFF141E26);
+  static const lightTextSecondary = Color(0xFF5F6D7A);
+  static const lightDivider = Color(0xFFE5DFD5);
 }

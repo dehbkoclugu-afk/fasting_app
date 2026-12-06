@@ -9,7 +9,7 @@ class AppLocalizationsKo extends AppLocalizations {
   AppLocalizationsKo([String locale = 'ko']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => '좋은 아침이에요';
@@ -189,7 +189,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get meals_noMeals => '아직 추가된 식사가 없습니다';
 
   @override
-  String get meals_breakfastSuggestions => '단식 종료 식사 추천';
+  String get meals_breakfastSuggestions => '고단백 GLP-1 식단 아이디어';
 
   @override
   String get meals_addMeal => '식사 추가';
@@ -209,7 +209,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profile_upgradePremium => 'Premium으로 업그레이드';
 
   @override
-  String get profile_premiumDesc => '모든 단식 계획을 광고 없이';
+  String get profile_premiumDesc => 'GLP-1 인사이트, AI 단백질 스캐너 및 진료 요약';
 
   @override
   String get profile_bodyMetrics => '신체 지표';
@@ -377,7 +377,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get paywall_title => 'Premium으로 업그레이드';
 
   @override
-  String get paywall_subtitle => '모든 단식 계획을 잠금 해제하고 광고를 제거하세요';
+  String get paywall_subtitle => '30/90일 곡선, AI 단백질 스캐너 및 진료 요약';
 
   @override
   String get paywall_allPlans => '모든 단식 계획';
@@ -416,7 +416,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get paywall_premiumActive => 'Premium 활성화됨!';
 
   @override
-  String get paywall_premiumActiveDesc => '모든 단식 계획이 잠금 해제되고 광고가 꺼졌습니다';
+  String get paywall_premiumActiveDesc => '모든 GLP-1 차트, AI 스캐너 및 리포트 활성화됨';
 
   @override
   String get water_title => '물 섭취량';
@@ -952,7 +952,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notification_waterTitle => '물을 마시세요 💧';
 
   @override
-  String get notification_waterBody => '단식 중 충분한 수분 섭취를 잊지 마세요!';
+  String get notification_waterBody => '소화와 컨디션 유지를 위해 수분 섭취를 잊지 마세요!';
 
   @override
   String get notification_windowTitle => '식사 시간이 곧 종료됩니다 ⏰';
@@ -1519,8 +1519,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '기간 종료 최소 24시간 전에 취소하지 않으면 구독이 자동 갱신됩니다. Google Play > 구독에서 언제든 관리하거나 취소할 수 있습니다.';
 
   @override
-  String get paywall_allPlansDesc =>
-      '18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat, Warrior 잠금 해제';
+  String get paywall_allPlansDesc => '30/90일 곡선, AI 단백질 스캐너 및 진료 요약';
 
   @override
   String get paywall_noAdsDesc => '배너 및 전면 광고가 완전히 꺼집니다';
@@ -1642,4 +1641,465 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywall_aiFoodScanDesc => '식사를 촬영하고 몇 초 만에 칼로리와 주요 영양소를 기록하세요';
+
+  @override
+  String get glp_continue => '계속';
+
+  @override
+  String get glp_weekdayMon => '월';
+
+  @override
+  String get glp_weekdayTue => '화';
+
+  @override
+  String get glp_weekdayWed => '수';
+
+  @override
+  String get glp_weekdayThu => '목';
+
+  @override
+  String get glp_weekdayFri => '금';
+
+  @override
+  String get glp_weekdaySat => '토';
+
+  @override
+  String get glp_weekdaySun => '일';
+
+  @override
+  String get glp_notifShotDueTitle => '투여일 알림';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return '$medication ($dose mg) 투여를 기록할 시간입니다.';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => '다음 투여가 곧 다가옵니다';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return '다음 $medication 투여까지 12시간 이내입니다.';
+  }
+
+  @override
+  String get glp_onboardingStart => '기록 시작하기';
+
+  @override
+  String get glp_onboardingWelcomeTitle => '나만의 프라이빗 GLP-1 동반자';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      '주간 투여, 추정 활성 농도, 증상, 일일 단백질을 기기 안에서 100% 안전하게 기록하세요.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => '추정 농도 곡선';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc => '주간 주기의 상승과 하강 흐름을 한눈에 확인하세요.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'AI 단백질·식이섬유 스캐너';
+
+  @override
+  String get glp_onboardingFeatProteinDesc => '식사 사진으로 근손실 방지와 소화 건강을 챙기세요.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% 로컬 프라이버시';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc => '회원가입 불필요. 건강 기록은 휴대폰에만 저장됩니다.';
+
+  @override
+  String get glp_onboardingMedTitle => '어떤 GLP-1을 기록하시나요?';
+
+  @override
+  String get glp_onboardingMedSubtitle => '개인 일정과 반감기 추정 모델 설정에만 사용됩니다.';
+
+  @override
+  String get glp_currentDoseLabel => '현재 용량';
+
+  @override
+  String get glp_onboardingScheduleTitle => '투여 일정';
+
+  @override
+  String get glp_onboardingScheduleSubtitle => '정기 투여 요일과 알림 시간을 선택하세요.';
+
+  @override
+  String get glp_shotDayLabel => '선호 투여 요일';
+
+  @override
+  String get glp_reminderTimeLabel => '알림 시간';
+
+  @override
+  String get glp_penDosesPerPenLabel => '펜 / 바이알당 횟수';
+
+  @override
+  String get glp_onboardingTargetsTitle => '신체 및 일일 목표';
+
+  @override
+  String get glp_onboardingTargetsSubtitle => '단백질, 식이섬유, 수분 기본 목표를 계산해 드립니다.';
+
+  @override
+  String get glp_dailyTargetsTitle => '일일 GLP-1 목표';
+
+  @override
+  String get glp_fiberLabel => '식이섬유';
+
+  @override
+  String get glp_fiberShort => '섬유';
+
+  @override
+  String get glp_onboardingReadyTitle => '맞춤 플랜이 준비되었습니다';
+
+  @override
+  String get glp_medicationLabel => '약물';
+
+  @override
+  String get glp_perDay => '일';
+
+  @override
+  String get glp_medicalDisclaimerTitle => '웰니스 기록 안내';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      '본 앱은 정보 기록 목적의 개인 웰니스 일지입니다. 의학적 조언, 진단, 치료 또는 용량 권장 사항을 제공하지 않습니다. 추정 곡선은 일반 약동학 모델이며 혈액 검사가 아닙니다. 항상 담당 의사의 지시를 따르세요.';
+
+  @override
+  String get glp_medicalDisclaimerAccept => '의학적 조언이 아닌 개인 웰니스 기록임을 이해합니다.';
+
+  @override
+  String get glp_trademarkNotice =>
+      '독립 앱이며 Novo Nordisk, Eli Lilly 또는 어떠한 제약사와도 제휴하지 않았습니다.';
+
+  @override
+  String get glp_shortDisclaimer => '개인 웰니스 기록 전용 — 의학적 조언이 아닙니다.';
+
+  @override
+  String get glp_paywallFeatCurveTitle => '장기 농도 & 체중 차트';
+
+  @override
+  String get glp_paywallFeatCurveDesc => '30일/90일 추정 곡선 및 용량별 색상 체중 추이.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => '주기 분석 & 진료 요약';
+
+  @override
+  String get glp_paywallFeatInsightsDesc => '주기별 부작용·푸드 노이즈 분석과 1페이지 의사 상담 요약.';
+
+  @override
+  String get glp_siteAbdomenLeft => '복부 좌측';
+
+  @override
+  String get glp_siteAbdomenRight => '복부 우측';
+
+  @override
+  String get glp_siteThighLeft => '허벅지 좌측';
+
+  @override
+  String get glp_siteThighRight => '허벅지 우측';
+
+  @override
+  String get glp_siteArmLeft => '팔 좌측';
+
+  @override
+  String get glp_siteArmRight => '팔 우측';
+
+  @override
+  String get glp_siteOral => '경구정';
+
+  @override
+  String get glp_phaseNoShots => '시작 준비';
+
+  @override
+  String get glp_phaseAbsorption => '흡수기';
+
+  @override
+  String get glp_phasePeak => '피크 구간';
+
+  @override
+  String get glp_phaseSteady => '안정 구간';
+
+  @override
+  String get glp_phaseTrough => '감소 구간';
+
+  @override
+  String get glp_phaseShotDue => '투여 예정';
+
+  @override
+  String get glp_editShotTitle => '투여 기록 수정';
+
+  @override
+  String get glp_logShotTitle => '투여 기록';
+
+  @override
+  String get glp_doseMgLabel => '용량 (mg)';
+
+  @override
+  String get glp_customDoseHint => '맞춤 / 분할 용량';
+
+  @override
+  String get glp_injectionSiteLabel => '주사 부위';
+
+  @override
+  String get glp_recommended => '추천';
+
+  @override
+  String get glp_dateTimeLabel => '날짜 및 시간';
+
+  @override
+  String get glp_decrementPenLabel => '펜 잔여 횟수에서 1회 차감';
+
+  @override
+  String get glp_notesOptionalLabel => '메모 (선택)';
+
+  @override
+  String get glp_symptomCheckInTitle => '오늘의 체크인';
+
+  @override
+  String get glp_foodNoiseLabel => '푸드 노이즈';
+
+  @override
+  String get glp_foodNoiseHint => '0 = 편안함 · 5 = 식욕 생각 지속';
+
+  @override
+  String get glp_appetiteLabel => '식욕';
+
+  @override
+  String get glp_appetiteHint => '0 = 없음 · 5 = 매우 배고픔';
+
+  @override
+  String get glp_sideEffectsTitle => '증상 기록';
+
+  @override
+  String get glp_symptomNausea => '메스꺼움';
+
+  @override
+  String get glp_symptomFatigue => '피로';
+
+  @override
+  String get glp_symptomConstipation => '변비';
+
+  @override
+  String get glp_symptomReflux => '역류';
+
+  @override
+  String get glp_symptomHeadache => '두통';
+
+  @override
+  String get glp_sevNone => '없음';
+
+  @override
+  String get glp_sevMild => '약함';
+
+  @override
+  String get glp_sevModerate => '보통';
+
+  @override
+  String get glp_sevSevere => '심함';
+
+  @override
+  String get glp_logFirstShot => '첫 투여 기록';
+
+  @override
+  String get glp_shotDueNow => '투여일입니다!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '$days일 $hours시간';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '$hours시간';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return '$count회 남음';
+  }
+
+  @override
+  String get glp_nextShotLabel => '다음 예정 투여';
+
+  @override
+  String get glp_estLevelShort => '추정 농도';
+
+  @override
+  String get glp_nextSiteShort => '다음 부위';
+
+  @override
+  String get glp_logShotBtn => '투여 기록';
+
+  @override
+  String get glp_checkInBtn => '체크인';
+
+  @override
+  String get glp_estLevelCurveTitle => '추정 활성 농도';
+
+  @override
+  String get glp_estLevelFootnote => '교육용 반감기 추정치이며 임상 검사가 아닙니다.';
+
+  @override
+  String get glp_dailyEssentialsTitle => '오늘의 GLP-1 필수 목표';
+
+  @override
+  String get glp_scanProteinBtn => 'AI 식단 스캔';
+
+  @override
+  String get glp_todayFeelTitle => '오늘의 푸드 노이즈 및 증상';
+
+  @override
+  String get glp_todayFeelEmpty => '탭하여 오늘 컨디션을 기록하세요';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return '푸드 노이즈: $foodNoise/5 · 식욕: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => '투여';
+
+  @override
+  String get glp_shotsTabTitle => '투여 및 일지';
+
+  @override
+  String get glp_siteRotationTitle => '주사 부위 순환';
+
+  @override
+  String get glp_neverUsed => '미사용';
+
+  @override
+  String get glp_penSupplyTitle => '펜 잔여량';
+
+  @override
+  String get glp_penLowWarning => '잔여량이 적습니다. 보충을 준비하세요.';
+
+  @override
+  String get glp_newPenBtn => '새 펜';
+
+  @override
+  String get glp_shotHistoryTitle => '투여 기록';
+
+  @override
+  String get glp_noShotsYet => '아직 기록이 없습니다. 투여 기록을 눌러 시작하세요.';
+
+  @override
+  String get glp_editAction => '수정';
+
+  @override
+  String get glp_symptomLogTitle => '체크인 기록';
+
+  @override
+  String get glp_progressTabTitle => '진행 및 분석';
+
+  @override
+  String get glp_logWeightTitle => '체중 기록';
+
+  @override
+  String get glp_logWeightBtn => '체중';
+
+  @override
+  String get glp_range7d => '7일';
+
+  @override
+  String get glp_range30d => '30일';
+
+  @override
+  String get glp_range90d => '90일';
+
+  @override
+  String get glp_weightStart => '시작';
+
+  @override
+  String get glp_weightCurrent => '현재';
+
+  @override
+  String get glp_weightChangeLabel => '변화';
+
+  @override
+  String get glp_weightChartEmpty => '체중을 2회 이상 기록하면 용량별 그래프가 표시됩니다.';
+
+  @override
+  String get glp_cycleInsightsTitle => '투여 주기 패턴';
+
+  @override
+  String get glp_cycleInsightsSubtitle => '투여 후 일자별 평균 푸드 노이즈와 증상.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return '$day일차';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1페이지 진료 요약';
+
+  @override
+  String get glp_doctorSummarySubtitle => '30일간 투여·체중·단백질·증상 요약을 복사하세요.';
+
+  @override
+  String get glp_copyReportBtn => '요약 복사';
+
+  @override
+  String get glp_copiedToClipboard => '클립보드에 복사됨';
+
+  @override
+  String get glp_planSettingsTitle => '약물 및 일정';
+
+  @override
+  String get glp_proCardSubtitle => '30/90일 곡선, AI 단백질 스캐너 및 진료 요약';
+
+  @override
+  String get glp_privacyLocalTitle => '100% 기기 내 프라이버시';
+
+  @override
+  String get glp_privacyLocalDesc => '계정·클라우드 없음. 언제든 백업 가능.';
+
+  @override
+  String get glp_exportBackupBtn => '로컬 JSON 백업 복사';
+
+  @override
+  String get glp_backupCopied => 'JSON 백업 복사됨';
+
+  @override
+  String get glp_restoreBackupTitle => 'JSON 백업 복원';
+
+  @override
+  String get glp_restoreBackupHint => '내보낸 JSON 백업을 여기에 붙여넣으세요';
+
+  @override
+  String get glp_restoreBackupBtn => '복원';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '$count개 기록이 안전하게 복원되었습니다';
+  }
+
+  @override
+  String get glp_restoreFailed => '백업 JSON을 읽을 수 없습니다';
+
+  @override
+  String get glp_showCompanionLabel => '웰니스 동반자 표시';
+
+  @override
+  String get glp_companionHappy => '오늘 아주 좋아요! 수분 섭취와 단백질 목표를 이어가세요.';
+
+  @override
+  String get glp_companionCelebrate => '멋져요! 오늘 수분과 단백질 목표가 순조롭게 채워지고 있어요.';
+
+  @override
+  String get glp_companionThirsty =>
+      '물 한 잔 할 시간이에요 — 충분한 수분은 GLP-1 부작용 완화에 도움이 돼요.';
+
+  @override
+  String get glp_companionHungry => '근육을 챙길 시간! 단백질이나 식이섬유가 풍부한 식사를 기록해 보세요.';
+
+  @override
+  String get glp_companionResting => '오늘은 천천히 쉬어가요. 따뜻한 차를 마시며 속을 편하게 해주세요.';
+
+  @override
+  String get glp_companionShotDay => '투여일이에요! 준비되면 가볍게 기록해 주세요.';
 }

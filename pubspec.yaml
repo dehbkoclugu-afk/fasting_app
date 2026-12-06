@@ -1,7 +1,7 @@
 name: fasting_app
-description: "Intermittent Fasting Tracker - Track your fasting journey"
+description: "GLP-1 Shot, Estimated Level & AI Protein/Fiber Companion"
 publish_to: 'none'
-version: 1.2.9+29
+version: 2.0.0+30
 
 environment:
   sdk: ^3.7.0-323.2.beta
@@ -79,20 +79,20 @@ flutter_launcher_icons:
   ios: true
   remove_alpha_ios: true
   image_path: "assets/icons/app_icon.png"
-  adaptive_icon_background: "#FFF7EC"
+  adaptive_icon_background: "#0E9484"
   adaptive_icon_foreground: "assets/icons/app_icon_foreground.png"
   adaptive_icon_monochrome: "assets/icons/app_icon_monochrome.png"
 
 flutter_native_splash:
-  color: "#FFF7EC"
-  color_dark: "#0F0F1A"
+  color: "#F8F7F4"
+  color_dark: "#0E1318"
   image: "assets/icons/splash_logo.png"
   image_dark: "assets/icons/splash_logo_dark.png"
   android_12:
-    color: "#FFF7EC"
-    color_dark: "#0F0F1A"
-    icon_background_color: "#FFF7EC"
-    icon_background_color_dark: "#0F0F1A"
+    color: "#F8F7F4"
+    color_dark: "#0E1318"
+    icon_background_color: "#0E9484"
+    icon_background_color_dark: "#0E9484"
     image: "assets/icons/splash_logo.png"
     image_dark: "assets/icons/splash_logo_dark.png"
 
@@ -111,3 +111,4 @@ flutter:
     - assets/images/editorial/v6/
     - assets/icons/
     - assets/animations/
+    - assets/mascot/

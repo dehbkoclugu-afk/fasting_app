@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => '早上好';
@@ -189,7 +189,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get meals_noMeals => '尚未添加膳食';
 
   @override
-  String get meals_breakfastSuggestions => '开斋餐建议';
+  String get meals_breakfastSuggestions => '高蛋白 GLP-1 餐食灵感';
 
   @override
   String get meals_addMeal => '添加膳食';
@@ -209,7 +209,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profile_upgradePremium => '升级到高级版';
 
   @override
-  String get profile_premiumDesc => '所有禁食计划，无广告';
+  String get profile_premiumDesc => 'GLP-1 洞察、AI蛋白扫描与医生摘要';
 
   @override
   String get profile_bodyMetrics => '身体指标';
@@ -377,7 +377,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywall_title => '升级到高级版';
 
   @override
-  String get paywall_subtitle => '解锁所有禁食计划并移除广告';
+  String get paywall_subtitle => '解锁30/90天曲线、AI扫描与医生摘要';
 
   @override
   String get paywall_allPlans => '所有禁食计划';
@@ -416,7 +416,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywall_premiumActive => '高级版已启用！';
 
   @override
-  String get paywall_premiumActiveDesc => '所有禁食计划均已解锁，广告已关闭';
+  String get paywall_premiumActiveDesc => '已解锁全部 GLP-1 图表、AI扫描与报告';
 
   @override
   String get water_title => '饮水量';
@@ -951,7 +951,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notification_waterTitle => '喝水 💧';
 
   @override
-  String get notification_waterBody => '禁食期间别忘了补充充足水分！';
+  String get notification_waterBody => '记得多喝水，助力消化与日常舒适！';
 
   @override
   String get notification_windowTitle => '进食窗口即将关闭 ⏰';
@@ -1509,8 +1509,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '除非在周期结束前至少24小时取消，否则订阅会自动续订。您可以随时在Google Play > 订阅中管理或取消。';
 
   @override
-  String get paywall_allPlansDesc =>
-      '解锁18:6、20:4、OMAD、5:2、Eat-Stop-Eat和Warrior';
+  String get paywall_allPlansDesc => '30/90天曲线、AI蛋白扫描与1页医生摘要';
 
   @override
   String get paywall_noAdsDesc => '横幅广告和插页广告将完全关闭';
@@ -1632,6 +1631,465 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywall_aiFoodScanDesc => '拍摄膳食，数秒内记录卡路里和宏量营养素';
+
+  @override
+  String get glp_continue => '继续';
+
+  @override
+  String get glp_weekdayMon => '周一';
+
+  @override
+  String get glp_weekdayTue => '周二';
+
+  @override
+  String get glp_weekdayWed => '周三';
+
+  @override
+  String get glp_weekdayThu => '周四';
+
+  @override
+  String get glp_weekdayFri => '周五';
+
+  @override
+  String get glp_weekdaySat => '周六';
+
+  @override
+  String get glp_weekdaySun => '周日';
+
+  @override
+  String get glp_notifShotDueTitle => '用药日提醒';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return '该记录您的 $medication（$dose mg）剂量了。';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => '即将到下次用药时间';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return '您的下一次 $medication 剂量将在12小时内到来。';
+  }
+
+  @override
+  String get glp_onboardingStart => '开始记录';
+
+  @override
+  String get glp_onboardingWelcomeTitle => '您的私密 GLP-1 伴侣';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      '记录每周剂量、估算活性水平、反应与每日蛋白质——100% 保存在本机。';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => '估算水平曲线';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc => '直观查看每周周期的峰值与回落趋势。';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'AI 蛋白质与膳食纤维扫描';
+
+  @override
+  String get glp_onboardingFeatProteinDesc => '拍照识别各地家常菜，守护肌肉与肠道健康。';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% 本地隐私';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc => '无需注册账号，健康日志仅留存在手机中。';
+
+  @override
+  String get glp_onboardingMedTitle => '您正在记录哪种 GLP-1？';
+
+  @override
+  String get glp_onboardingMedSubtitle => '仅用于自定义个人日程和半衰期估算模型。';
+
+  @override
+  String get glp_currentDoseLabel => '当前剂量';
+
+  @override
+  String get glp_onboardingScheduleTitle => '您的用药日程';
+
+  @override
+  String get glp_onboardingScheduleSubtitle => '选择固定的用药日和提醒时间。';
+
+  @override
+  String get glp_shotDayLabel => '首选注射日';
+
+  @override
+  String get glp_reminderTimeLabel => '提醒时间';
+
+  @override
+  String get glp_penDosesPerPenLabel => '每支笔/瓶剂次数';
+
+  @override
+  String get glp_onboardingTargetsTitle => '身体与每日目标';
+
+  @override
+  String get glp_onboardingTargetsSubtitle => '系统自动计算蛋白质、纤维与饮水初始目标，随时可调。';
+
+  @override
+  String get glp_dailyTargetsTitle => '每日 GLP-1 目标';
+
+  @override
+  String get glp_fiberLabel => '膳食纤维';
+
+  @override
+  String get glp_fiberShort => '纤';
+
+  @override
+  String get glp_onboardingReadyTitle => '您的个人方案已就绪';
+
+  @override
+  String get glp_medicationLabel => '药物';
+
+  @override
+  String get glp_perDay => '天';
+
+  @override
+  String get glp_medicalDisclaimerTitle => '健康日志声明';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      '本应用仅为个人健康记录与信息参考工具，不提供医疗建议、诊断、治疗或剂量指导。估算水平曲线为通用药代动力学模型，并非临床检测。请始终遵医嘱。';
+
+  @override
+  String get glp_medicalDisclaimerAccept => '我理解这是个人健康日志，而非医疗建议。';
+
+  @override
+  String get glp_trademarkNotice => '独立应用，与诺和诺德、礼来或任何药企无关联或赞助关系。';
+
+  @override
+  String get glp_shortDisclaimer => '仅供个人健康记录 — 不构成医疗建议。';
+
+  @override
+  String get glp_paywallFeatCurveTitle => '多周水平与体重图表';
+
+  @override
+  String get glp_paywallFeatCurveDesc => '30天/90天估算叠加曲线与剂量分色体重趋势。';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => '周期洞察与就诊摘要';
+
+  @override
+  String get glp_paywallFeatInsightsDesc => '按周期天数追踪反应与食欲杂念，导出1页医生摘要。';
+
+  @override
+  String get glp_siteAbdomenLeft => '左侧腹部';
+
+  @override
+  String get glp_siteAbdomenRight => '右侧腹部';
+
+  @override
+  String get glp_siteThighLeft => '左侧大腿';
+
+  @override
+  String get glp_siteThighRight => '右侧大腿';
+
+  @override
+  String get glp_siteArmLeft => '左侧手臂';
+
+  @override
+  String get glp_siteArmRight => '右侧手臂';
+
+  @override
+  String get glp_siteOral => '口服片剂';
+
+  @override
+  String get glp_phaseNoShots => '准备就绪';
+
+  @override
+  String get glp_phaseAbsorption => '吸收期';
+
+  @override
+  String get glp_phasePeak => '峰值期';
+
+  @override
+  String get glp_phaseSteady => '平稳期';
+
+  @override
+  String get glp_phaseTrough => '回落期';
+
+  @override
+  String get glp_phaseShotDue => '到期用药';
+
+  @override
+  String get glp_editShotTitle => '编辑剂量记录';
+
+  @override
+  String get glp_logShotTitle => '记录剂量';
+
+  @override
+  String get glp_doseMgLabel => '剂量 (mg)';
+
+  @override
+  String get glp_customDoseHint => '自定义 / 分次剂量';
+
+  @override
+  String get glp_injectionSiteLabel => '注射部位';
+
+  @override
+  String get glp_recommended => '推荐';
+
+  @override
+  String get glp_dateTimeLabel => '日期与时间';
+
+  @override
+  String get glp_decrementPenLabel => '从剩余剂次中减 1 次';
+
+  @override
+  String get glp_notesOptionalLabel => '备注（可选）';
+
+  @override
+  String get glp_symptomCheckInTitle => '每日打卡';
+
+  @override
+  String get glp_foodNoiseLabel => '食物杂念';
+
+  @override
+  String get glp_foodNoiseHint => '0 = 平静 · 5 = 持续想吃';
+
+  @override
+  String get glp_appetiteLabel => '食欲';
+
+  @override
+  String get glp_appetiteHint => '0 = 无 · 5 = 很饿';
+
+  @override
+  String get glp_sideEffectsTitle => '身体反应';
+
+  @override
+  String get glp_symptomNausea => '恶心';
+
+  @override
+  String get glp_symptomFatigue => '疲劳';
+
+  @override
+  String get glp_symptomConstipation => '便秘';
+
+  @override
+  String get glp_symptomReflux => '反酸';
+
+  @override
+  String get glp_symptomHeadache => '头痛';
+
+  @override
+  String get glp_sevNone => '无';
+
+  @override
+  String get glp_sevMild => '轻';
+
+  @override
+  String get glp_sevModerate => '中';
+
+  @override
+  String get glp_sevSevere => '重';
+
+  @override
+  String get glp_logFirstShot => '记录首次剂量';
+
+  @override
+  String get glp_shotDueNow => '今日用药！';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '$days天 $hours时';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '$hours小时';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return '剩余 $count 剂';
+  }
+
+  @override
+  String get glp_nextShotLabel => '下次计划剂量';
+
+  @override
+  String get glp_estLevelShort => '估算水平';
+
+  @override
+  String get glp_nextSiteShort => '下次部位';
+
+  @override
+  String get glp_logShotBtn => '记录剂量';
+
+  @override
+  String get glp_checkInBtn => '打卡';
+
+  @override
+  String get glp_estLevelCurveTitle => '估算活性水平';
+
+  @override
+  String get glp_estLevelFootnote => '半衰期科普估算模型 — 非临床检测数据。';
+
+  @override
+  String get glp_dailyEssentialsTitle => '今日 GLP-1 核心目标';
+
+  @override
+  String get glp_scanProteinBtn => 'AI 扫餐识蛋白';
+
+  @override
+  String get glp_todayFeelTitle => '今日食物杂念与反应';
+
+  @override
+  String get glp_todayFeelEmpty => '点击记录今天的身体感受';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return '食物杂念：$foodNoise/5 · 食欲：$appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => '剂量';
+
+  @override
+  String get glp_shotsTabTitle => '剂量与日志';
+
+  @override
+  String get glp_siteRotationTitle => '注射部位轮换';
+
+  @override
+  String get glp_neverUsed => '尚未使用';
+
+  @override
+  String get glp_penSupplyTitle => '注射笔余量';
+
+  @override
+  String get glp_penLowWarning => '余量偏低，请提前准备补充。';
+
+  @override
+  String get glp_newPenBtn => '换新笔';
+
+  @override
+  String get glp_shotHistoryTitle => '剂量历史';
+
+  @override
+  String get glp_noShotsYet => '暂无记录，点击“记录剂量”开始。';
+
+  @override
+  String get glp_editAction => '编辑';
+
+  @override
+  String get glp_symptomLogTitle => '打卡历史';
+
+  @override
+  String get glp_progressTabTitle => '进展与分析';
+
+  @override
+  String get glp_logWeightTitle => '记录体重';
+
+  @override
+  String get glp_logWeightBtn => '体重';
+
+  @override
+  String get glp_range7d => '7天';
+
+  @override
+  String get glp_range30d => '30天';
+
+  @override
+  String get glp_range90d => '90天';
+
+  @override
+  String get glp_weightStart => '初始';
+
+  @override
+  String get glp_weightCurrent => '当前';
+
+  @override
+  String get glp_weightChangeLabel => '变化';
+
+  @override
+  String get glp_weightChartEmpty => '记录至少 2 次体重即可查看分剂量趋势图。';
+
+  @override
+  String get glp_cycleInsightsTitle => '周期规律';
+
+  @override
+  String get glp_cycleInsightsSubtitle => '用药后各天数的食物杂念与反应均值。';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1页医生就诊摘要';
+
+  @override
+  String get glp_doctorSummarySubtitle => '一键复制30天剂量、体重、蛋白与反应汇总。';
+
+  @override
+  String get glp_copyReportBtn => '复制摘要';
+
+  @override
+  String get glp_copiedToClipboard => '已复制到剪贴板';
+
+  @override
+  String get glp_planSettingsTitle => '药物与日程';
+
+  @override
+  String get glp_proCardSubtitle => '解锁30/90天曲线、AI扫描与医生摘要';
+
+  @override
+  String get glp_privacyLocalTitle => '100% 本机隐私';
+
+  @override
+  String get glp_privacyLocalDesc => '无账号无云端追踪，随时本地备份。';
+
+  @override
+  String get glp_exportBackupBtn => '复制本地 JSON 备份';
+
+  @override
+  String get glp_backupCopied => 'JSON 备份已复制';
+
+  @override
+  String get glp_restoreBackupTitle => '恢复 JSON 备份';
+
+  @override
+  String get glp_restoreBackupHint => '在此粘贴之前导出的 JSON 备份';
+
+  @override
+  String get glp_restoreBackupBtn => '恢复';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '已安全恢复 $count 条记录';
+  }
+
+  @override
+  String get glp_restoreFailed => '无法读取备份 JSON';
+
+  @override
+  String get glp_showCompanionLabel => '顯示健康小夥伴';
+
+  @override
+  String get glp_companionHappy => '今天節奏很棒！記得多喝水並達標蛋白質。';
+
+  @override
+  String get glp_companionCelebrate => '太棒了！你的飲水和蛋白質目標進展順利。';
+
+  @override
+  String get glp_companionThirsty => '該喝杯水囉 — 充足水分能舒緩 GLP-1 不適感。';
+
+  @override
+  String get glp_companionHungry => '滋養肌肉的時間！記錄一餐富含蛋白質或膳食纖維的食物吧。';
+
+  @override
+  String get glp_companionResting => '今天放慢步調，喝杯溫茶休息一下，溫柔照顧腸胃。';
+
+  @override
+  String get glp_companionShotDay => '用藥日到了！加油 — 準備好隨時記錄這一次劑量。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -1639,7 +2097,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   AppLocalizationsZhCn() : super('zh_CN');
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => '早上好';
@@ -1819,7 +2277,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get meals_noMeals => '尚未添加膳食';
 
   @override
-  String get meals_breakfastSuggestions => '开斋餐建议';
+  String get meals_breakfastSuggestions => '高蛋白 GLP-1 餐食灵感';
 
   @override
   String get meals_addMeal => '添加膳食';
@@ -1839,7 +2297,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get profile_upgradePremium => '升级到高级版';
 
   @override
-  String get profile_premiumDesc => '所有禁食计划，无广告';
+  String get profile_premiumDesc => 'GLP-1 洞察、AI蛋白扫描与医生摘要';
 
   @override
   String get profile_bodyMetrics => '身体指标';
@@ -2007,7 +2465,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get paywall_title => '升级到高级版';
 
   @override
-  String get paywall_subtitle => '解锁所有禁食计划并移除广告';
+  String get paywall_subtitle => '解锁30/90天曲线、AI扫描与医生摘要';
 
   @override
   String get paywall_allPlans => '所有禁食计划';
@@ -2046,7 +2504,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get paywall_premiumActive => '高级版已启用！';
 
   @override
-  String get paywall_premiumActiveDesc => '所有禁食计划均已解锁，广告已关闭';
+  String get paywall_premiumActiveDesc => '已解锁全部 GLP-1 图表、AI扫描与报告';
 
   @override
   String get water_title => '饮水量';
@@ -2581,7 +3039,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get notification_waterTitle => '喝水 💧';
 
   @override
-  String get notification_waterBody => '禁食期间别忘了补充充足水分！';
+  String get notification_waterBody => '记得多喝水，助力消化与日常舒适！';
 
   @override
   String get notification_windowTitle => '进食窗口即将关闭 ⏰';
@@ -3139,8 +3597,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
       '除非在周期结束前至少24小时取消，否则订阅会自动续订。您可以随时在Google Play > 订阅中管理或取消。';
 
   @override
-  String get paywall_allPlansDesc =>
-      '解锁18:6、20:4、OMAD、5:2、Eat-Stop-Eat和Warrior';
+  String get paywall_allPlansDesc => '30/90天曲线、AI蛋白扫描与1页医生摘要';
 
   @override
   String get paywall_noAdsDesc => '横幅广告和插页广告将完全关闭';
@@ -3262,4 +3719,463 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get paywall_aiFoodScanDesc => '拍摄膳食，数秒内记录卡路里和宏量营养素';
+
+  @override
+  String get glp_continue => '继续';
+
+  @override
+  String get glp_weekdayMon => '周一';
+
+  @override
+  String get glp_weekdayTue => '周二';
+
+  @override
+  String get glp_weekdayWed => '周三';
+
+  @override
+  String get glp_weekdayThu => '周四';
+
+  @override
+  String get glp_weekdayFri => '周五';
+
+  @override
+  String get glp_weekdaySat => '周六';
+
+  @override
+  String get glp_weekdaySun => '周日';
+
+  @override
+  String get glp_notifShotDueTitle => '用药日提醒';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return '该记录您的 $medication（$dose mg）剂量了。';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => '即将到下次用药时间';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return '您的下一次 $medication 剂量将在12小时内到来。';
+  }
+
+  @override
+  String get glp_onboardingStart => '开始记录';
+
+  @override
+  String get glp_onboardingWelcomeTitle => '您的私密 GLP-1 伴侣';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      '记录每周剂量、估算活性水平、反应与每日蛋白质——100% 保存在本机。';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => '估算水平曲线';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc => '直观查看每周周期的峰值与回落趋势。';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'AI 蛋白质与膳食纤维扫描';
+
+  @override
+  String get glp_onboardingFeatProteinDesc => '拍照识别各地家常菜，守护肌肉与肠道健康。';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% 本地隐私';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc => '无需注册账号，健康日志仅留存在手机中。';
+
+  @override
+  String get glp_onboardingMedTitle => '您正在记录哪种 GLP-1？';
+
+  @override
+  String get glp_onboardingMedSubtitle => '仅用于自定义个人日程和半衰期估算模型。';
+
+  @override
+  String get glp_currentDoseLabel => '当前剂量';
+
+  @override
+  String get glp_onboardingScheduleTitle => '您的用药日程';
+
+  @override
+  String get glp_onboardingScheduleSubtitle => '选择固定的用药日和提醒时间。';
+
+  @override
+  String get glp_shotDayLabel => '首选注射日';
+
+  @override
+  String get glp_reminderTimeLabel => '提醒时间';
+
+  @override
+  String get glp_penDosesPerPenLabel => '每支笔/瓶剂次数';
+
+  @override
+  String get glp_onboardingTargetsTitle => '身体与每日目标';
+
+  @override
+  String get glp_onboardingTargetsSubtitle => '系统自动计算蛋白质、纤维与饮水初始目标，随时可调。';
+
+  @override
+  String get glp_dailyTargetsTitle => '每日 GLP-1 目标';
+
+  @override
+  String get glp_fiberLabel => '膳食纤维';
+
+  @override
+  String get glp_fiberShort => '纤';
+
+  @override
+  String get glp_onboardingReadyTitle => '您的个人方案已就绪';
+
+  @override
+  String get glp_medicationLabel => '药物';
+
+  @override
+  String get glp_perDay => '天';
+
+  @override
+  String get glp_medicalDisclaimerTitle => '健康日志声明';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      '本应用仅为个人健康记录与信息参考工具，不提供医疗建议、诊断、治疗或剂量指导。估算水平曲线为通用药代动力学模型，并非临床检测。请始终遵医嘱。';
+
+  @override
+  String get glp_medicalDisclaimerAccept => '我理解这是个人健康日志，而非医疗建议。';
+
+  @override
+  String get glp_trademarkNotice => '独立应用，与诺和诺德、礼来或任何药企无关联或赞助关系。';
+
+  @override
+  String get glp_shortDisclaimer => '仅供个人健康记录 — 不构成医疗建议。';
+
+  @override
+  String get glp_paywallFeatCurveTitle => '多周水平与体重图表';
+
+  @override
+  String get glp_paywallFeatCurveDesc => '30天/90天估算叠加曲线与剂量分色体重趋势。';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => '周期洞察与就诊摘要';
+
+  @override
+  String get glp_paywallFeatInsightsDesc => '按周期天数追踪反应与食欲杂念，导出1页医生摘要。';
+
+  @override
+  String get glp_siteAbdomenLeft => '左侧腹部';
+
+  @override
+  String get glp_siteAbdomenRight => '右侧腹部';
+
+  @override
+  String get glp_siteThighLeft => '左侧大腿';
+
+  @override
+  String get glp_siteThighRight => '右侧大腿';
+
+  @override
+  String get glp_siteArmLeft => '左侧手臂';
+
+  @override
+  String get glp_siteArmRight => '右侧手臂';
+
+  @override
+  String get glp_siteOral => '口服片剂';
+
+  @override
+  String get glp_phaseNoShots => '准备就绪';
+
+  @override
+  String get glp_phaseAbsorption => '吸收期';
+
+  @override
+  String get glp_phasePeak => '峰值期';
+
+  @override
+  String get glp_phaseSteady => '平稳期';
+
+  @override
+  String get glp_phaseTrough => '回落期';
+
+  @override
+  String get glp_phaseShotDue => '到期用药';
+
+  @override
+  String get glp_editShotTitle => '编辑剂量记录';
+
+  @override
+  String get glp_logShotTitle => '记录剂量';
+
+  @override
+  String get glp_doseMgLabel => '剂量 (mg)';
+
+  @override
+  String get glp_customDoseHint => '自定义 / 分次剂量';
+
+  @override
+  String get glp_injectionSiteLabel => '注射部位';
+
+  @override
+  String get glp_recommended => '推荐';
+
+  @override
+  String get glp_dateTimeLabel => '日期与时间';
+
+  @override
+  String get glp_decrementPenLabel => '从剩余剂次中减 1 次';
+
+  @override
+  String get glp_notesOptionalLabel => '备注（可选）';
+
+  @override
+  String get glp_symptomCheckInTitle => '每日打卡';
+
+  @override
+  String get glp_foodNoiseLabel => '食物杂念';
+
+  @override
+  String get glp_foodNoiseHint => '0 = 平静 · 5 = 持续想吃';
+
+  @override
+  String get glp_appetiteLabel => '食欲';
+
+  @override
+  String get glp_appetiteHint => '0 = 无 · 5 = 很饿';
+
+  @override
+  String get glp_sideEffectsTitle => '身体反应';
+
+  @override
+  String get glp_symptomNausea => '恶心';
+
+  @override
+  String get glp_symptomFatigue => '疲劳';
+
+  @override
+  String get glp_symptomConstipation => '便秘';
+
+  @override
+  String get glp_symptomReflux => '反酸';
+
+  @override
+  String get glp_symptomHeadache => '头痛';
+
+  @override
+  String get glp_sevNone => '无';
+
+  @override
+  String get glp_sevMild => '轻';
+
+  @override
+  String get glp_sevModerate => '中';
+
+  @override
+  String get glp_sevSevere => '重';
+
+  @override
+  String get glp_logFirstShot => '记录首次剂量';
+
+  @override
+  String get glp_shotDueNow => '今日用药！';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '$days天 $hours时';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '$hours小时';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return '剩余 $count 剂';
+  }
+
+  @override
+  String get glp_nextShotLabel => '下次计划剂量';
+
+  @override
+  String get glp_estLevelShort => '估算水平';
+
+  @override
+  String get glp_nextSiteShort => '下次部位';
+
+  @override
+  String get glp_logShotBtn => '记录剂量';
+
+  @override
+  String get glp_checkInBtn => '打卡';
+
+  @override
+  String get glp_estLevelCurveTitle => '估算活性水平';
+
+  @override
+  String get glp_estLevelFootnote => '半衰期科普估算模型 — 非临床检测数据。';
+
+  @override
+  String get glp_dailyEssentialsTitle => '今日 GLP-1 核心目标';
+
+  @override
+  String get glp_scanProteinBtn => 'AI 扫餐识蛋白';
+
+  @override
+  String get glp_todayFeelTitle => '今日食物杂念与反应';
+
+  @override
+  String get glp_todayFeelEmpty => '点击记录今天的身体感受';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return '食物杂念：$foodNoise/5 · 食欲：$appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => '剂量';
+
+  @override
+  String get glp_shotsTabTitle => '剂量与日志';
+
+  @override
+  String get glp_siteRotationTitle => '注射部位轮换';
+
+  @override
+  String get glp_neverUsed => '尚未使用';
+
+  @override
+  String get glp_penSupplyTitle => '注射笔余量';
+
+  @override
+  String get glp_penLowWarning => '余量偏低，请提前准备补充。';
+
+  @override
+  String get glp_newPenBtn => '换新笔';
+
+  @override
+  String get glp_shotHistoryTitle => '剂量历史';
+
+  @override
+  String get glp_noShotsYet => '暂无记录，点击“记录剂量”开始。';
+
+  @override
+  String get glp_editAction => '编辑';
+
+  @override
+  String get glp_symptomLogTitle => '打卡历史';
+
+  @override
+  String get glp_progressTabTitle => '进展与分析';
+
+  @override
+  String get glp_logWeightTitle => '记录体重';
+
+  @override
+  String get glp_logWeightBtn => '体重';
+
+  @override
+  String get glp_range7d => '7天';
+
+  @override
+  String get glp_range30d => '30天';
+
+  @override
+  String get glp_range90d => '90天';
+
+  @override
+  String get glp_weightStart => '初始';
+
+  @override
+  String get glp_weightCurrent => '当前';
+
+  @override
+  String get glp_weightChangeLabel => '变化';
+
+  @override
+  String get glp_weightChartEmpty => '记录至少 2 次体重即可查看分剂量趋势图。';
+
+  @override
+  String get glp_cycleInsightsTitle => '周期规律';
+
+  @override
+  String get glp_cycleInsightsSubtitle => '用药后各天数的食物杂念与反应均值。';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1页医生就诊摘要';
+
+  @override
+  String get glp_doctorSummarySubtitle => '一键复制30天剂量、体重、蛋白与反应汇总。';
+
+  @override
+  String get glp_copyReportBtn => '复制摘要';
+
+  @override
+  String get glp_copiedToClipboard => '已复制到剪贴板';
+
+  @override
+  String get glp_planSettingsTitle => '药物与日程';
+
+  @override
+  String get glp_proCardSubtitle => '解锁30/90天曲线、AI扫描与医生摘要';
+
+  @override
+  String get glp_privacyLocalTitle => '100% 本机隐私';
+
+  @override
+  String get glp_privacyLocalDesc => '无账号无云端追踪，随时本地备份。';
+
+  @override
+  String get glp_exportBackupBtn => '复制本地 JSON 备份';
+
+  @override
+  String get glp_backupCopied => 'JSON 备份已复制';
+
+  @override
+  String get glp_restoreBackupTitle => '恢复 JSON 备份';
+
+  @override
+  String get glp_restoreBackupHint => '在此粘贴之前导出的 JSON 备份';
+
+  @override
+  String get glp_restoreBackupBtn => '恢复';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '已安全恢复 $count 条记录';
+  }
+
+  @override
+  String get glp_restoreFailed => '无法读取备份 JSON';
+
+  @override
+  String get glp_showCompanionLabel => '显示健康小伙伴';
+
+  @override
+  String get glp_companionHappy => '今天节奏很棒！记得多喝水并达标蛋白质。';
+
+  @override
+  String get glp_companionCelebrate => '太棒了！你的饮水和蛋白质目标进展顺利。';
+
+  @override
+  String get glp_companionThirsty => '该喝杯水啦 — 充足水分有助于缓解 GLP-1 不适。';
+
+  @override
+  String get glp_companionHungry => '滋养肌肉的时间！记录一餐富含蛋白质或膳食纤维的食物吧。';
+
+  @override
+  String get glp_companionResting => '今天放慢节奏，喝杯温茶休息一下，温柔照顾肠胃。';
+
+  @override
+  String get glp_companionShotDay => '用药日到了！加油 — 准备好随时记录这次剂量。';
 }

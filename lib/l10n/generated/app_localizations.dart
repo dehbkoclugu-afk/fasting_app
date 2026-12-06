@@ -157,7 +157,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'FastTrack'**
+  /// **'Lumi'**
   String get appTitle;
 
   /// No description provided for @greeting_morning.
@@ -517,7 +517,7 @@ abstract class AppLocalizations {
   /// No description provided for @meals_breakfastSuggestions.
   ///
   /// In en, this message translates to:
-  /// **'Break-Fast Suggestions'**
+  /// **'High-Protein GLP-1 Ideas'**
   String get meals_breakfastSuggestions;
 
   /// No description provided for @meals_addMeal.
@@ -553,7 +553,7 @@ abstract class AppLocalizations {
   /// No description provided for @profile_premiumDesc.
   ///
   /// In en, this message translates to:
-  /// **'Every fasting plan, with no ads'**
+  /// **'All GLP-1 insights, AI protein scanner & doctor summary'**
   String get profile_premiumDesc;
 
   /// No description provided for @profile_bodyMetrics.
@@ -889,7 +889,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywall_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Unlock every fasting plan and remove ads'**
+  /// **'Unlock 30/90d curves, AI protein scanner & doctor report'**
   String get paywall_subtitle;
 
   /// No description provided for @paywall_allPlans.
@@ -967,7 +967,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywall_premiumActiveDesc.
   ///
   /// In en, this message translates to:
-  /// **'Every fasting plan is unlocked and ads are off'**
+  /// **'All GLP-1 charts, AI protein scanner & reports are unlocked'**
   String get paywall_premiumActiveDesc;
 
   /// No description provided for @water_title.
@@ -1981,7 +1981,7 @@ abstract class AppLocalizations {
   /// No description provided for @notification_waterBody.
   ///
   /// In en, this message translates to:
-  /// **'Don’t forget to drink plenty of water while fasting!'**
+  /// **'Stay hydrated to support digestion and daily comfort!'**
   String get notification_waterBody;
 
   /// No description provided for @notification_windowTitle.
@@ -3019,7 +3019,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywall_allPlansDesc.
   ///
   /// In en, this message translates to:
-  /// **'Unlocks 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat and Warrior'**
+  /// **'30-day & 90-day curves, AI protein scanner & doctor summary'**
   String get paywall_allPlansDesc;
 
   /// No description provided for @paywall_noAdsDesc.
@@ -3255,6 +3255,888 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Photograph a meal and log its calories and macros in seconds'**
   String get paywall_aiFoodScanDesc;
+
+  /// No description provided for @glp_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get glp_continue;
+
+  /// No description provided for @glp_weekdayMon.
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get glp_weekdayMon;
+
+  /// No description provided for @glp_weekdayTue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get glp_weekdayTue;
+
+  /// No description provided for @glp_weekdayWed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get glp_weekdayWed;
+
+  /// No description provided for @glp_weekdayThu.
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get glp_weekdayThu;
+
+  /// No description provided for @glp_weekdayFri.
+  ///
+  /// In en, this message translates to:
+  /// **'Fri'**
+  String get glp_weekdayFri;
+
+  /// No description provided for @glp_weekdaySat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sat'**
+  String get glp_weekdaySat;
+
+  /// No description provided for @glp_weekdaySun.
+  ///
+  /// In en, this message translates to:
+  /// **'Sun'**
+  String get glp_weekdaySun;
+
+  /// No description provided for @glp_notifShotDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose Day Reminder'**
+  String get glp_notifShotDueTitle;
+
+  /// No description provided for @glp_notifShotDueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to log your {medication} ({dose} mg) dose.'**
+  String glp_notifShotDueBody(String medication, String dose);
+
+  /// No description provided for @glp_notifShotSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose Coming Up Soon'**
+  String get glp_notifShotSoonTitle;
+
+  /// No description provided for @glp_notifShotSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next {medication} dose is scheduled within 12 hours.'**
+  String glp_notifShotSoonBody(String medication);
+
+  /// No description provided for @glp_onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start My Journey'**
+  String get glp_onboardingStart;
+
+  /// No description provided for @glp_onboardingWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Private GLP-1 Companion'**
+  String get glp_onboardingWelcomeTitle;
+
+  /// No description provided for @glp_onboardingWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track weekly shots, estimated active levels, side effects, and daily protein — 100% on your device.'**
+  String get glp_onboardingWelcomeSubtitle;
+
+  /// No description provided for @glp_onboardingFeatLevelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Level Curve'**
+  String get glp_onboardingFeatLevelsTitle;
+
+  /// No description provided for @glp_onboardingFeatLevelsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Visualize medication peaks and valleys across your weekly cycle.'**
+  String get glp_onboardingFeatLevelsDesc;
+
+  /// No description provided for @glp_onboardingFeatProteinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Protein & Fiber Scanner'**
+  String get glp_onboardingFeatProteinTitle;
+
+  /// No description provided for @glp_onboardingFeatProteinDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap any local meal to protect lean muscle and support digestion.'**
+  String get glp_onboardingFeatProteinDesc;
+
+  /// No description provided for @glp_onboardingFeatPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Local & Private'**
+  String get glp_onboardingFeatPrivacyTitle;
+
+  /// No description provided for @glp_onboardingFeatPrivacyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No account required. Your health journal stays on your phone.'**
+  String get glp_onboardingFeatPrivacyDesc;
+
+  /// No description provided for @glp_onboardingMedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which GLP-1 do you track?'**
+  String get glp_onboardingMedTitle;
+
+  /// No description provided for @glp_onboardingMedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only to customize your personal schedule and half-life estimate.'**
+  String get glp_onboardingMedSubtitle;
+
+  /// No description provided for @glp_currentDoseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Dose'**
+  String get glp_currentDoseLabel;
+
+  /// No description provided for @glp_onboardingScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Dose Schedule'**
+  String get glp_onboardingScheduleTitle;
+
+  /// No description provided for @glp_onboardingScheduleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your regular dose day and reminder time.'**
+  String get glp_onboardingScheduleSubtitle;
+
+  /// No description provided for @glp_shotDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Shot Day'**
+  String get glp_shotDayLabel;
+
+  /// No description provided for @glp_reminderTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Time'**
+  String get glp_reminderTimeLabel;
+
+  /// No description provided for @glp_penDosesPerPenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses per Pen / Vial'**
+  String get glp_penDosesPerPenLabel;
+
+  /// No description provided for @glp_onboardingTargetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Body & Daily Targets'**
+  String get glp_onboardingTargetsTitle;
+
+  /// No description provided for @glp_onboardingTargetsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We calculate starting protein, fiber, and water goals you can edit anytime.'**
+  String get glp_onboardingTargetsSubtitle;
+
+  /// No description provided for @glp_dailyTargetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily GLP-1 Targets'**
+  String get glp_dailyTargetsTitle;
+
+  /// No description provided for @glp_fiberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber'**
+  String get glp_fiberLabel;
+
+  /// No description provided for @glp_fiberShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fib'**
+  String get glp_fiberShort;
+
+  /// No description provided for @glp_onboardingReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Personal Plan Is Ready'**
+  String get glp_onboardingReadyTitle;
+
+  /// No description provided for @glp_medicationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication'**
+  String get glp_medicationLabel;
+
+  /// No description provided for @glp_perDay.
+  ///
+  /// In en, this message translates to:
+  /// **'day'**
+  String get glp_perDay;
+
+  /// No description provided for @glp_medicalDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellness Journal Notice'**
+  String get glp_medicalDisclaimerTitle;
+
+  /// No description provided for @glp_medicalDisclaimerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This app is a personal wellness and logging journal for informational purposes only. It does not provide medical advice, diagnosis, treatment, or dosage recommendations. Estimated medication curves are general pharmacokinetic models, not clinical blood tests. Always follow your healthcare provider\'s instructions.'**
+  String get glp_medicalDisclaimerBody;
+
+  /// No description provided for @glp_medicalDisclaimerAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand this is a personal wellness journal, not medical advice.'**
+  String get glp_medicalDisclaimerAccept;
+
+  /// No description provided for @glp_trademarkNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Independent application — not affiliated with, endorsed by, or sponsored by Novo Nordisk, Eli Lilly, or any pharmaceutical company.'**
+  String get glp_trademarkNotice;
+
+  /// No description provided for @glp_shortDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal wellness journal only — not medical advice.'**
+  String get glp_shortDisclaimer;
+
+  /// No description provided for @glp_paywallFeatCurveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-Week Level & Weight Charts'**
+  String get glp_paywallFeatCurveTitle;
+
+  /// No description provided for @glp_paywallFeatCurveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'30-day & 90-day estimated level stacking curves plus dose-colored weight trends.'**
+  String get glp_paywallFeatCurveDesc;
+
+  /// No description provided for @glp_paywallFeatInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle Insights & Doctor Summary'**
+  String get glp_paywallFeatInsightsTitle;
+
+  /// No description provided for @glp_paywallFeatInsightsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Track side effects, food noise by cycle day, and export a 1-page visit summary.'**
+  String get glp_paywallFeatInsightsDesc;
+
+  /// No description provided for @glp_siteAbdomenLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left Abdomen'**
+  String get glp_siteAbdomenLeft;
+
+  /// No description provided for @glp_siteAbdomenRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right Abdomen'**
+  String get glp_siteAbdomenRight;
+
+  /// No description provided for @glp_siteThighLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left Thigh'**
+  String get glp_siteThighLeft;
+
+  /// No description provided for @glp_siteThighRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right Thigh'**
+  String get glp_siteThighRight;
+
+  /// No description provided for @glp_siteArmLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left Arm'**
+  String get glp_siteArmLeft;
+
+  /// No description provided for @glp_siteArmRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right Arm'**
+  String get glp_siteArmRight;
+
+  /// No description provided for @glp_siteOral.
+  ///
+  /// In en, this message translates to:
+  /// **'Oral Tablet'**
+  String get glp_siteOral;
+
+  /// No description provided for @glp_phaseNoShots.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to Start'**
+  String get glp_phaseNoShots;
+
+  /// No description provided for @glp_phaseAbsorption.
+  ///
+  /// In en, this message translates to:
+  /// **'Absorbing'**
+  String get glp_phaseAbsorption;
+
+  /// No description provided for @glp_phasePeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak Window'**
+  String get glp_phasePeak;
+
+  /// No description provided for @glp_phaseSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Steady Release'**
+  String get glp_phaseSteady;
+
+  /// No description provided for @glp_phaseTrough.
+  ///
+  /// In en, this message translates to:
+  /// **'Winding Down'**
+  String get glp_phaseTrough;
+
+  /// No description provided for @glp_phaseShotDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose Due'**
+  String get glp_phaseShotDue;
+
+  /// No description provided for @glp_editShotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Dose Log'**
+  String get glp_editShotTitle;
+
+  /// No description provided for @glp_logShotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Dose'**
+  String get glp_logShotTitle;
+
+  /// No description provided for @glp_doseMgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose (mg)'**
+  String get glp_doseMgLabel;
+
+  /// No description provided for @glp_customDoseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom / split dose'**
+  String get glp_customDoseHint;
+
+  /// No description provided for @glp_injectionSiteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Injection Site'**
+  String get glp_injectionSiteLabel;
+
+  /// No description provided for @glp_recommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get glp_recommended;
+
+  /// No description provided for @glp_dateTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date & Time'**
+  String get glp_dateTimeLabel;
+
+  /// No description provided for @glp_decrementPenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract 1 dose from pen supply'**
+  String get glp_decrementPenLabel;
+
+  /// No description provided for @glp_notesOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get glp_notesOptionalLabel;
+
+  /// No description provided for @glp_symptomCheckInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Check-In'**
+  String get glp_symptomCheckInTitle;
+
+  /// No description provided for @glp_foodNoiseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Noise'**
+  String get glp_foodNoiseLabel;
+
+  /// No description provided for @glp_foodNoiseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0 = quiet mind · 5 = constant cravings'**
+  String get glp_foodNoiseHint;
+
+  /// No description provided for @glp_appetiteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Appetite'**
+  String get glp_appetiteLabel;
+
+  /// No description provided for @glp_appetiteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0 = none · 5 = very hungry'**
+  String get glp_appetiteHint;
+
+  /// No description provided for @glp_sideEffectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Side Effects'**
+  String get glp_sideEffectsTitle;
+
+  /// No description provided for @glp_symptomNausea.
+  ///
+  /// In en, this message translates to:
+  /// **'Nausea'**
+  String get glp_symptomNausea;
+
+  /// No description provided for @glp_symptomFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatigue'**
+  String get glp_symptomFatigue;
+
+  /// No description provided for @glp_symptomConstipation.
+  ///
+  /// In en, this message translates to:
+  /// **'Constipation'**
+  String get glp_symptomConstipation;
+
+  /// No description provided for @glp_symptomReflux.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflux'**
+  String get glp_symptomReflux;
+
+  /// No description provided for @glp_symptomHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'Headache'**
+  String get glp_symptomHeadache;
+
+  /// No description provided for @glp_sevNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get glp_sevNone;
+
+  /// No description provided for @glp_sevMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get glp_sevMild;
+
+  /// No description provided for @glp_sevModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Mod'**
+  String get glp_sevModerate;
+
+  /// No description provided for @glp_sevSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get glp_sevSevere;
+
+  /// No description provided for @glp_logFirstShot.
+  ///
+  /// In en, this message translates to:
+  /// **'Log First Dose'**
+  String get glp_logFirstShot;
+
+  /// No description provided for @glp_shotDueNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose Day!'**
+  String get glp_shotDueNow;
+
+  /// No description provided for @glp_daysHoursShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d {hours}h'**
+  String glp_daysHoursShort(int days, int hours);
+
+  /// No description provided for @glp_hoursShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours}h'**
+  String glp_hoursShort(int hours);
+
+  /// No description provided for @glp_proBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro'**
+  String get glp_proBadge;
+
+  /// No description provided for @glp_penDosesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} doses left'**
+  String glp_penDosesLeft(int count);
+
+  /// No description provided for @glp_nextShotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Scheduled Dose'**
+  String get glp_nextShotLabel;
+
+  /// No description provided for @glp_estLevelShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. Level'**
+  String get glp_estLevelShort;
+
+  /// No description provided for @glp_nextSiteShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Next site'**
+  String get glp_nextSiteShort;
+
+  /// No description provided for @glp_logShotBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Dose'**
+  String get glp_logShotBtn;
+
+  /// No description provided for @glp_checkInBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-In'**
+  String get glp_checkInBtn;
+
+  /// No description provided for @glp_estLevelCurveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Active Level'**
+  String get glp_estLevelCurveTitle;
+
+  /// No description provided for @glp_estLevelFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Educational half-life estimate — not a clinical measurement.'**
+  String get glp_estLevelFootnote;
+
+  /// No description provided for @glp_dailyEssentialsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily GLP-1 Essentials'**
+  String get glp_dailyEssentialsTitle;
+
+  /// No description provided for @glp_scanProteinBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Scan Plate'**
+  String get glp_scanProteinBtn;
+
+  /// No description provided for @glp_todayFeelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Food Noise & Symptoms'**
+  String get glp_todayFeelTitle;
+
+  /// No description provided for @glp_todayFeelEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to log how you feel today'**
+  String get glp_todayFeelEmpty;
+
+  /// No description provided for @glp_todayFeelSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Noise: {foodNoise}/5 · Appetite: {appetite}/5'**
+  String glp_todayFeelSummary(int foodNoise, int appetite);
+
+  /// No description provided for @glp_shotsTabLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shots'**
+  String get glp_shotsTabLabel;
+
+  /// No description provided for @glp_shotsTabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses & Journal'**
+  String get glp_shotsTabTitle;
+
+  /// No description provided for @glp_siteRotationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Injection Site Rotation'**
+  String get glp_siteRotationTitle;
+
+  /// No description provided for @glp_neverUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used yet'**
+  String get glp_neverUsed;
+
+  /// No description provided for @glp_penSupplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pen / Supply Tracker'**
+  String get glp_penSupplyTitle;
+
+  /// No description provided for @glp_penLowWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Low supply — consider refilling soon.'**
+  String get glp_penLowWarning;
+
+  /// No description provided for @glp_newPenBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'New Pen'**
+  String get glp_newPenBtn;
+
+  /// No description provided for @glp_shotHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose History'**
+  String get glp_shotHistoryTitle;
+
+  /// No description provided for @glp_noShotsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses logged yet. Tap Log Dose to start.'**
+  String get glp_noShotsYet;
+
+  /// No description provided for @glp_editAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get glp_editAction;
+
+  /// No description provided for @glp_symptomLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-In History'**
+  String get glp_symptomLogTitle;
+
+  /// No description provided for @glp_progressTabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress & Insights'**
+  String get glp_progressTabTitle;
+
+  /// No description provided for @glp_logWeightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Weight'**
+  String get glp_logWeightTitle;
+
+  /// No description provided for @glp_logWeightBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get glp_logWeightBtn;
+
+  /// No description provided for @glp_range7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7D'**
+  String get glp_range7d;
+
+  /// No description provided for @glp_range30d.
+  ///
+  /// In en, this message translates to:
+  /// **'30D'**
+  String get glp_range30d;
+
+  /// No description provided for @glp_range90d.
+  ///
+  /// In en, this message translates to:
+  /// **'90D'**
+  String get glp_range90d;
+
+  /// No description provided for @glp_weightStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get glp_weightStart;
+
+  /// No description provided for @glp_weightCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get glp_weightCurrent;
+
+  /// No description provided for @glp_weightChangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get glp_weightChangeLabel;
+
+  /// No description provided for @glp_weightChartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Log at least 2 weigh-ins to view your dose-colored weight curve.'**
+  String get glp_weightChartEmpty;
+
+  /// No description provided for @glp_cycleInsightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shot-Cycle Pattern'**
+  String get glp_cycleInsightsTitle;
+
+  /// No description provided for @glp_cycleInsightsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average food noise and side effects by day after your dose.'**
+  String get glp_cycleInsightsSubtitle;
+
+  /// No description provided for @glp_cycleDayN.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String glp_cycleDayN(int day);
+
+  /// No description provided for @glp_doctorSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1-Page Doctor Summary'**
+  String get glp_doctorSummaryTitle;
+
+  /// No description provided for @glp_doctorSummarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy a clean 30-day summary of doses, weight, protein & symptoms.'**
+  String get glp_doctorSummarySubtitle;
+
+  /// No description provided for @glp_copyReportBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Summary'**
+  String get glp_copyReportBtn;
+
+  /// No description provided for @glp_copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get glp_copiedToClipboard;
+
+  /// No description provided for @glp_planSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication & Schedule'**
+  String get glp_planSettingsTitle;
+
+  /// No description provided for @glp_proCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock 30/90d curves, AI protein scanner & doctor report'**
+  String get glp_proCardSubtitle;
+
+  /// No description provided for @glp_privacyLocalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'100% On-Device Privacy'**
+  String get glp_privacyLocalTitle;
+
+  /// No description provided for @glp_privacyLocalDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No account or cloud tracking. Export a backup anytime.'**
+  String get glp_privacyLocalDesc;
+
+  /// No description provided for @glp_exportBackupBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Local JSON Backup'**
+  String get glp_exportBackupBtn;
+
+  /// No description provided for @glp_backupCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup JSON copied to clipboard'**
+  String get glp_backupCopied;
+
+  /// No description provided for @glp_restoreBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore JSON Backup'**
+  String get glp_restoreBackupTitle;
+
+  /// No description provided for @glp_restoreBackupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste your previously exported JSON backup here'**
+  String get glp_restoreBackupHint;
+
+  /// No description provided for @glp_restoreBackupBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get glp_restoreBackupBtn;
+
+  /// No description provided for @glp_restoreSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored {count} records safely'**
+  String glp_restoreSuccess(int count);
+
+  /// No description provided for @glp_restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read backup JSON'**
+  String get glp_restoreFailed;
+
+  /// No description provided for @glp_showCompanionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Wellness Companion'**
+  String get glp_showCompanionLabel;
+
+  /// No description provided for @glp_companionHappy.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking steady today! Keep sipping water and hitting your protein.'**
+  String get glp_companionHappy;
+
+  /// No description provided for @glp_companionCelebrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazing work! Your hydration and protein goals are right on track.'**
+  String get glp_companionCelebrate;
+
+  /// No description provided for @glp_companionThirsty.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a glass of water — staying hydrated helps ease GLP-1 side effects.'**
+  String get glp_companionThirsty;
+
+  /// No description provided for @glp_companionHungry.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s nourish your muscles! Log a high-protein or fiber-rich meal.'**
+  String get glp_companionHungry;
+
+  /// No description provided for @glp_companionResting.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it gentle today. Sip warm tea, rest up, and go easy on your stomach.'**
+  String get glp_companionResting;
+
+  /// No description provided for @glp_companionShotDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose day! You\'ve got this — log your shot whenever you\'re ready.'**
+  String get glp_companionShotDay;
 }
 
 class _AppLocalizationsDelegate

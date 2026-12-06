@@ -1,0 +1,451 @@
+import 'package:drift/drift.dart' show Value;
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:fasting_app/l10n/generated/app_localizations.dart';
+
+import '../../../core/constants/glp_medications.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/glp_l10n_helpers.dart';
+import '../../../core/utils/glp_pharmacokinetics.dart';
+import '../../../data/database/app_database.dart';
+import '../../profile/providers/settings_provider.dart';
+import '../providers/glp_provider.dart';
+
+class LogShotSheet extends ConsumerStatefulWidget {
+  final GlpInjection? existing;
+  final InjectionSite? initialSite;
+
+  const LogShotSheet({super.key, this.existing, this.initialSite});
+
+  @override
+  ConsumerState<LogShotSheet> createState() => _LogShotSheetState();
+}
+
+class _LogShotSheetState extends ConsumerState<LogShotSheet> {
+  late String _medicationId;
+  late double _doseMg;
+  late InjectionSite _site;
+  late DateTime _injectedAt;
+  late TextEditingController _customDoseCtrl;
+  late TextEditingController _notesCtrl;
+  int _painLevel = 0;
+  bool _decrementPen = true;
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final existing = widget.existing;
+    final settings = ref.read(settingsProvider);
+    final glpState = ref.read(glpProvider);
+
+    if (existing != null) {
+      _medicationId = existing.medicationId;
+      _doseMg = existing.doseMg;
+      _site = InjectionSite.fromKey(existing.site);
+      _injectedAt = existing.injectedAt;
+      _painLevel = existing.painLevel ?? 0;
+      _notesCtrl = TextEditingController(text: existing.notes);
+      _decrementPen = false;
+    } else {
+      _medicationId = settings.medicationId;
+      _doseMg = settings.currentDoseMg;
+      final med = GlpMedication.byId(_medicationId);
+      _site =
+          widget.initialSite ??
+          GlpPharmacokinetics.recommendNextSite(
+            glpState.shotRecords,
+            isOral: med.isOral,
+          );
+      _injectedAt = DateTime.now();
+      _notesCtrl = TextEditingController();
+    }
+    _customDoseCtrl = TextEditingController(text: formatDoseMg(_doseMg));
+  }
+
+  @override
+  void dispose() {
+    _customDoseCtrl.dispose();
+    _notesCtrl.dispose();
+    super.dispose();
+  }
+
+  GlpMedication get _med => GlpMedication.byId(_medicationId);
+
+  Future<void> _pickDateTime() async {
+    final date = await showDatePicker(
+      context: context,
+      initialDate: _injectedAt,
+      firstDate: DateTime(2020),
+      lastDate: DateTime.now().add(const Duration(days: 1)),
+    );
+    if (date == null || !mounted) return;
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_injectedAt),
+    );
+    if (!mounted) return;
+    setState(() {
+      _injectedAt = DateTime(
+        date.year,
+        date.month,
+        date.day,
+        time?.hour ?? _injectedAt.hour,
+        time?.minute ?? _injectedAt.minute,
+      );
+    });
+  }
+
+  Future<void> _save() async {
+    if (_saving) return;
+    final parsed = double.tryParse(_customDoseCtrl.text.replaceAll(',', '.'));
+    final dose = (parsed != null && parsed > 0) ? parsed : _doseMg;
+    setState(() => _saving = true);
+    HapticFeedback.mediumImpact();
+
+    final notifier = ref.read(glpProvider.notifier);
+    if (widget.existing != null) {
+      await notifier.editShot(
+        widget.existing!.copyWith(
+          medicationId: _medicationId,
+          brandLabel: _med.genericName,
+          doseMg: dose,
+          site: _site.key,
+          injectedAt: _injectedAt,
+          painLevel: Value(_painLevel),
+          notes: _notesCtrl.text.trim(),
+        ),
+      );
+    } else {
+      await notifier.logShot(
+        medicationId: _medicationId,
+        brandLabel: _med.genericName,
+        doseMg: dose,
+        site: _site,
+        injectedAt: _injectedAt,
+        painLevel: _painLevel,
+        notes: _notesCtrl.text.trim(),
+        decrementPen: _decrementPen,
+      );
+    }
+    if (mounted) Navigator.pop(context, true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final glpState = ref.watch(glpProvider);
+    final recommendedSite = GlpPharmacokinetics.recommendNextSite(
+      glpState.shotRecords,
+      isOral: _med.isOral,
+    );
+    final dateStr = DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).add_Hm().format(_injectedAt);
+
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.86,
+        maxChildSize: 0.94,
+        minChildSize: 0.55,
+        builder: (context, scrollController) {
+          return Column(
+            children: [
+              const SizedBox(height: 10),
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: cs.outlineVariant,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 14, 12, 8),
+                child: Row(
+                  children: [
+                    const Icon(
+                      PhosphorIconsDuotone.syringe,
+                      color: AppColors.primary,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        widget.existing != null
+                            ? l10n.glp_editShotTitle
+                            : l10n.glp_logShotTitle,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView(
+                  controller: scrollController,
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+                  children: [
+                    Text(
+                      l10n.glp_medicationLabel,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final med in GlpMedication.all)
+                          ChoiceChip(
+                            label: Text(med.genericName),
+                            selected: med.id == _medicationId,
+                            onSelected: (_) {
+                              setState(() {
+                                _medicationId = med.id;
+                                _doseMg = med.presetDosesMg.first;
+                                _customDoseCtrl.text = formatDoseMg(_doseMg);
+                                if (med.isOral) {
+                                  _site = InjectionSite.oral;
+                                } else if (_site == InjectionSite.oral) {
+                                  _site = InjectionSite.abdomenLeft;
+                                }
+                              });
+                            },
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 18),
+                    Text(
+                      l10n.glp_doseMgLabel,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final dose in _med.presetDosesMg)
+                          ChoiceChip(
+                            label: Text('${formatDoseMg(dose)} mg'),
+                            selected: (_doseMg - dose).abs() < 0.001,
+                            onSelected: (_) {
+                              setState(() {
+                                _doseMg = dose;
+                                _customDoseCtrl.text = formatDoseMg(dose);
+                              });
+                            },
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _customDoseCtrl,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      decoration: InputDecoration(
+                        labelText: l10n.glp_customDoseHint,
+                        suffixText: 'mg',
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    if (!_med.isOral) ...[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              l10n.glp_injectionSiteLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelLarge?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.primary.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                '${l10n.glp_recommended}: ${localizedSiteName(l10n, recommendedSite)}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      GridView(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisExtent: 48,
+                              mainAxisSpacing: 8,
+                              crossAxisSpacing: 8,
+                            ),
+                        children: [
+                          for (final site in InjectionSite.subcutaneousSites)
+                            InkWell(
+                              onTap: () {
+                                HapticFeedback.selectionClick();
+                                setState(() => _site = site);
+                              },
+                              borderRadius: BorderRadius.circular(14),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: _site == site
+                                      ? AppColors.primary.withValues(
+                                        alpha: 0.14,
+                                      )
+                                      : cs.surfaceContainerHigh,
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: _site == site
+                                        ? AppColors.primary
+                                        : (site == recommendedSite
+                                            ? AppColors.primary.withValues(
+                                              alpha: 0.45,
+                                            )
+                                            : Colors.transparent),
+                                    width: _site == site ? 2 : 1,
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      _site == site
+                                          ? PhosphorIconsFill.checkCircle
+                                          : PhosphorIconsRegular.circle,
+                                      size: 16,
+                                      color: _site == site
+                                          ? AppColors.primary
+                                          : cs.onSurface.withValues(
+                                            alpha: 0.45,
+                                          ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        localizedSiteName(l10n, site),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: theme.textTheme.labelMedium
+                                            ?.copyWith(
+                                              fontWeight: _site == site
+                                                  ? FontWeight.w700
+                                                  : FontWeight.w500,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                    Card(
+                      margin: EdgeInsets.zero,
+                      child: ListTile(
+                        leading: const Icon(
+                          PhosphorIconsDuotone.calendarBlank,
+                          color: AppColors.primary,
+                        ),
+                        title: Text(l10n.glp_dateTimeLabel),
+                        trailing: Text(
+                          dateStr,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        onTap: _pickDateTime,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    if (widget.existing == null)
+                      SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(l10n.glp_decrementPenLabel),
+                        value: _decrementPen,
+                        onChanged: (v) => setState(() => _decrementPen = v),
+                      ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _notesCtrl,
+                      maxLines: 2,
+                      decoration: InputDecoration(
+                        labelText: l10n.glp_notesOptionalLabel,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    onPressed: _saving ? null : _save,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size.fromHeight(54),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    child: Text(
+                      l10n.common_save,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

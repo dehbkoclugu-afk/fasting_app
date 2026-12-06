@@ -267,9 +267,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 EditorialScreenHero(
                   assetPath: 'assets/images/editorial/v6/premium-orbit.webp',
                   title: l10n.paywall_premiumActive,
-                  subtitle: AdmobService.hasAdUnits
-                      ? l10n.paywall_premiumActiveDesc
-                      : l10n.paywall_allPlansDesc,
+                  subtitle: l10n.glp_proCardSubtitle,
                   icon: Icons.auto_awesome_outlined,
                   height: 164,
                 ),
@@ -293,9 +291,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     return EditorialScreenHero(
       assetPath: 'assets/images/editorial/v6/premium-orbit.webp',
       title: l10n.paywall_title,
-      subtitle: AdmobService.hasAdUnits
-          ? l10n.paywall_subtitle
-          : l10n.paywall_allPlansDesc,
+      subtitle: l10n.glp_proCardSubtitle,
       icon: Icons.auto_awesome_outlined,
       height: accessibleHeight,
     );
@@ -309,13 +305,22 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     // ad row when it has no ad units, so the paywall never sells a feature
     // that build cannot run.
     final features = <(IconData, String, String)>[
-      (PhosphorIcons.timer(), l10n.paywall_allPlans, l10n.paywall_allPlansDesc),
+      (
+        PhosphorIcons.chartLineUp(),
+        l10n.glp_paywallFeatCurveTitle,
+        l10n.glp_paywallFeatCurveDesc,
+      ),
       if (BuildConfig.isFoodScanEnabled)
         (
           PhosphorIcons.camera(),
           l10n.paywall_aiFoodScan,
           l10n.paywall_aiFoodScanDesc,
         ),
+      (
+        PhosphorIcons.fileText(),
+        l10n.glp_paywallFeatInsightsTitle,
+        l10n.glp_paywallFeatInsightsDesc,
+      ),
       if (AdmobService.hasAdUnits)
         (PhosphorIcons.prohibit(), l10n.paywall_noAds, l10n.paywall_noAdsDesc),
     ];

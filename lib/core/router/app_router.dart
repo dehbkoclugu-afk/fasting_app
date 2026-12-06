@@ -3,20 +3,15 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/onboarding/screens/welcome_screen.dart';
-import '../../features/onboarding/screens/goal_screen.dart';
-import '../../features/onboarding/screens/plan_select_screen.dart';
-import '../../features/onboarding/screens/body_info_screen.dart';
-import '../../features/onboarding/screens/permissions_screen.dart';
-import '../../features/timer/screens/timer_screen.dart';
-import '../../features/stats/screens/stats_screen.dart';
-import '../../features/meals/screens/meals_screen.dart';
+import '../../features/glp/screens/glp_onboarding_screen.dart';
+import '../../features/glp/screens/glp_profile_screen.dart';
+import '../../features/glp/screens/glp_progress_screen.dart';
+import '../../features/glp/screens/glp_shots_screen.dart';
+import '../../features/glp/screens/glp_today_screen.dart';
 import '../../features/meals/screens/food_scan_screen.dart';
-import '../../features/profile/screens/profile_screen.dart';
+import '../../features/meals/screens/meals_screen.dart';
 import '../../features/paywall/screens/paywall_screen.dart';
 import '../../features/profile/screens/body_metrics_screen.dart';
-import '../../features/explore/screens/explore_screen.dart';
-import '../../features/gamification/screens/gamification_dashboard_screen.dart';
 import '../../features/water/screens/water_tracker_screen.dart';
 import '../../features/weight/screens/weight_tracker_screen.dart';
 import '../shell/main_shell.dart';
@@ -32,67 +27,55 @@ class AppRouter {
     Uint8List? recoveredFoodImage,
     String? recoveredFoodImageMimeType,
   }) {
-    // Consume a recovered photo once; reopening the scanner must not upload
-    // the same photo and spend another scan again.
     var pendingImage = recoveredFoodImage;
     var pendingMimeType = recoveredFoodImageMimeType;
     return GoRouter(
       navigatorKey: _rootNavigatorKey,
       initialLocation: recoveredFoodImage != null
           ? '/food-scan'
-          : (showOnboarding ? '/onboarding' : '/timer'),
+          : (showOnboarding ? '/onboarding' : '/today'),
       routes: [
-        // Onboarding
+        // GLP-1 Onboarding
         GoRoute(
           path: '/onboarding',
-          builder: (context, state) => const WelcomeScreen(),
-        ),
-        GoRoute(
-          path: '/onboarding/goals',
-          builder: (context, state) => const GoalScreen(),
-        ),
-        GoRoute(
-          path: '/onboarding/plan',
-          builder: (context, state) => const PlanSelectScreen(),
-        ),
-        GoRoute(
-          path: '/onboarding/body-info',
-          builder: (context, state) => const BodyInfoScreen(),
-        ),
-        GoRoute(
-          path: '/onboarding/permissions',
-          builder: (context, state) => const PermissionsScreen(),
+          builder: (context, state) => const GlpOnboardingScreen(),
         ),
 
-        // Main Shell (Bottom Nav - 5 tab)
+        // Legacy /timer route redirects cleanly to /today
+        GoRoute(
+          path: '/timer',
+          redirect: (_, __) => '/today',
+        ),
+
+        // Main Shell (5 pure GLP-1 tabs)
         ShellRoute(
           navigatorKey: _shellNavigatorKey,
           builder: (context, state, child) => MainShell(child: child),
           routes: [
             GoRoute(
-              path: '/timer',
+              path: '/today',
               pageBuilder: (context, state) =>
-                  const NoTransitionPage(child: TimerScreen()),
+                  const NoTransitionPage(child: GlpTodayScreen()),
             ),
             GoRoute(
-              path: '/explore',
+              path: '/shots',
               pageBuilder: (context, state) =>
-                  const NoTransitionPage(child: ExploreScreen()),
+                  const NoTransitionPage(child: GlpShotsScreen()),
             ),
             GoRoute(
-              path: '/stats',
+              path: '/meals',
               pageBuilder: (context, state) =>
-                  const NoTransitionPage(child: StatsScreen()),
+                  const NoTransitionPage(child: MealsScreen()),
             ),
             GoRoute(
-              path: '/achievements',
+              path: '/progress',
               pageBuilder: (context, state) =>
-                  const NoTransitionPage(child: GamificationDashboardScreen()),
+                  const NoTransitionPage(child: GlpProgressScreen()),
             ),
             GoRoute(
               path: '/profile',
               pageBuilder: (context, state) =>
-                  const NoTransitionPage(child: ProfileScreen()),
+                  const NoTransitionPage(child: GlpProfileScreen()),
             ),
           ],
         ),
@@ -111,14 +94,7 @@ class AppRouter {
           builder: (context, state) => const BodyMetricsScreen(),
         ),
 
-        // Meals (accessible from other screens)
-        GoRoute(
-          path: '/meals',
-          parentNavigatorKey: _rootNavigatorKey,
-          builder: (context, state) => const MealsScreen(),
-        ),
-
-        // AI food photo analysis (premium)
+        // AI food photo analysis (protein & fiber)
         GoRoute(
           path: '/food-scan',
           parentNavigatorKey: _rootNavigatorKey,

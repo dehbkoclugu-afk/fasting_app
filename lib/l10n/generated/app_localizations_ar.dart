@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'صباح الخير';
@@ -190,7 +190,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get meals_noMeals => 'لم تُضف وجبات بعد';
 
   @override
-  String get meals_breakfastSuggestions => 'اقتراحات الإفطار';
+  String get meals_breakfastSuggestions => 'أفكار وجبات GLP-1 غنية بالبروتين';
 
   @override
   String get meals_addMeal => 'إضافة وجبة';
@@ -210,7 +210,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profile_upgradePremium => 'الترقية إلى Premium';
 
   @override
-  String get profile_premiumDesc => 'كل خطط الصيام بلا إعلانات';
+  String get profile_premiumDesc =>
+      'جميع تحليلات GLP-1 وماسح البروتين وملخص الطبيب';
 
   @override
   String get profile_bodyMetrics => 'قياسات الجسم';
@@ -379,7 +380,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paywall_title => 'الترقية إلى Premium';
 
   @override
-  String get paywall_subtitle => 'افتح جميع خطط الصيام وأزل الإعلانات';
+  String get paywall_subtitle =>
+      'افتح منحنيات 30/90 يومًا وماسح البروتين وملخص الطبيب';
 
   @override
   String get paywall_allPlans => 'جميع خطط الصيام';
@@ -419,7 +421,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'تم فتح جميع خطط الصيام وإيقاف الإعلانات';
+      'جميع مخططات GLP-1 وماسح البروتين والتقارير مفعّلة';
 
   @override
   String get water_title => 'كمية الماء';
@@ -961,7 +963,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'لا تنس شرب كمية كافية من الماء أثناء الصيام!';
+      'حافظ على شرب الماء لدعم الهضم وراحتك اليومية!';
 
   @override
   String get notification_windowTitle => 'نافذة الأكل توشك على الإغلاق ⏰';
@@ -1541,7 +1543,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'يفتح 18:6 و20:4 وOMAD و5:2 وEat-Stop-Eat وWarrior';
+      'منحنيات 30/90 يومًا وماسح البروتين وملخص الطبيب';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1674,4 +1676,488 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'صوّر وجبة وسجّل سعراتها ومغذياتها الكبرى خلال ثوانٍ';
+
+  @override
+  String get glp_continue => 'متابعة';
+
+  @override
+  String get glp_weekdayMon => 'إثن';
+
+  @override
+  String get glp_weekdayTue => 'ثلا';
+
+  @override
+  String get glp_weekdayWed => 'أرب';
+
+  @override
+  String get glp_weekdayThu => 'خمي';
+
+  @override
+  String get glp_weekdayFri => 'جمع';
+
+  @override
+  String get glp_weekdaySat => 'سبت';
+
+  @override
+  String get glp_weekdaySun => 'أحد';
+
+  @override
+  String get glp_notifShotDueTitle => 'تذكير يوم الجرعة';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'حان وقت تسجيل جرعة $medication ($dose ملغ).';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'موعد الجرعة قريب';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'جرعتك التالية من $medication مجدولة خلال 12 ساعة.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'ابدأ رحلتي';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'رفيقك الخاص لـ GLP-1';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'تابع الجرعات الأسبوعية والمستوى التقديري والأعراض والبروتين اليومي — 100% على جهازك.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'منحنى المستوى التقديري';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'شاهد الذروة والانخفاض التقريبي خلال دورتك الأسبوعية.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle =>
+      'ماسح البروتين والألياف بالذكاء الاصطناعي';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'صوّر أي وجبة محلية لحماية الكتلة العضلية ودعم الهضم.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => 'خصوصية محلية 100%';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'لا يتطلب حسابًا. سجلك الصحي يبقى على هاتفك.';
+
+  @override
+  String get glp_onboardingMedTitle => 'أي دواء GLP-1 تتابع؟';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'يُستخدم فقط لتخصيص جدولك الشخصي وتقدير عمر النصف.';
+
+  @override
+  String get glp_currentDoseLabel => 'الجرعة الحالية';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'جدول الجرعات';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'اختر يوم الجرعة المعتاد ووقت التذكير.';
+
+  @override
+  String get glp_shotDayLabel => 'يوم الجرعة المفضل';
+
+  @override
+  String get glp_reminderTimeLabel => 'وقت التذكير';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'الجرعات لكل قلم / عبوة';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'الجسم والأهداف اليومية';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'نحسب أهداف البروتين والألياف والماء ويمكنك تعديلها في أي وقت.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'أهداف GLP-1 اليومية';
+
+  @override
+  String get glp_fiberLabel => 'الألياف';
+
+  @override
+  String get glp_fiberShort => 'ألياف';
+
+  @override
+  String get glp_onboardingReadyTitle => 'خطتك الشخصية جاهزة';
+
+  @override
+  String get glp_medicationLabel => 'الدواء';
+
+  @override
+  String get glp_perDay => 'يوم';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'تنبيه السجل الصحي';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'هذا التطبيق هو مفكرة صحية شخصية لأغراض التتبع والمعلومات فقط. لا يقدم نصائح طبية أو تشخيصًا أو علاجًا أو توصيات بالجرعات. منحنيات المستوى التقديرية هي نماذج تعليمية وليست فحوصات دم سريرية. اتبع دائمًا تعليمات طبيبك.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'أفهم أن هذا سجل صحي شخصي وليس استشارة طبية.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'تطبيق مستقل غير تابع أو مدعوم من نوفو نورديسك أو إيلي ليلي أو أي شركة أدوية.';
+
+  @override
+  String get glp_shortDisclaimer => 'مفكرة صحية شخصية فقط — ليست استشارة طبية.';
+
+  @override
+  String get glp_paywallFeatCurveTitle =>
+      'مخططات المستوى والوزن متعددة الأسابيع';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      'منحنيات 30 و90 يومًا ومخطط وزن ملوّن حسب الجرعة.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => 'تحليلات الدورة وملخص الطبيب';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'تتبّع الأعراض وضجيج الطعام حسب يوم الدورة وصدّر ملخصًا من صفحة واحدة.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'البطن (يسار)';
+
+  @override
+  String get glp_siteAbdomenRight => 'البطن (يمين)';
+
+  @override
+  String get glp_siteThighLeft => 'الفخذ (يسار)';
+
+  @override
+  String get glp_siteThighRight => 'الفخذ (يمين)';
+
+  @override
+  String get glp_siteArmLeft => 'الذراع (يسار)';
+
+  @override
+  String get glp_siteArmRight => 'الذراع (يمين)';
+
+  @override
+  String get glp_siteOral => 'قرص فموي';
+
+  @override
+  String get glp_phaseNoShots => 'جاهز للبدء';
+
+  @override
+  String get glp_phaseAbsorption => 'مرحلة الامتصاص';
+
+  @override
+  String get glp_phasePeak => 'ذروة التغطية';
+
+  @override
+  String get glp_phaseSteady => 'إطلاق مستقر';
+
+  @override
+  String get glp_phaseTrough => 'انخفاض تدريجي';
+
+  @override
+  String get glp_phaseShotDue => 'موعد الجرعة';
+
+  @override
+  String get glp_editShotTitle => 'تعديل سجل الجرعة';
+
+  @override
+  String get glp_logShotTitle => 'تسجيل جرعة';
+
+  @override
+  String get glp_doseMgLabel => 'الجرعة (ملغ)';
+
+  @override
+  String get glp_customDoseHint => 'جرعة مخصصة / مقسّمة';
+
+  @override
+  String get glp_injectionSiteLabel => 'موضع الحقن';
+
+  @override
+  String get glp_recommended => 'موصى به';
+
+  @override
+  String get glp_dateTimeLabel => 'التاريخ والوقت';
+
+  @override
+  String get glp_decrementPenLabel => 'خصم جرعة واحدة من رصيد القلم';
+
+  @override
+  String get glp_notesOptionalLabel => 'ملاحظات (اختياري)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'التقييم اليومي';
+
+  @override
+  String get glp_foodNoiseLabel => 'ضجيج الطعام';
+
+  @override
+  String get glp_foodNoiseHint => '0 = ذهن هادئ · 5 = رغبة مستمرة';
+
+  @override
+  String get glp_appetiteLabel => 'الشهية';
+
+  @override
+  String get glp_appetiteHint => '0 = لا شهية · 5 = جوع شديد';
+
+  @override
+  String get glp_sideEffectsTitle => 'الأعراض الجانبية';
+
+  @override
+  String get glp_symptomNausea => 'غثيان';
+
+  @override
+  String get glp_symptomFatigue => 'إرهاق';
+
+  @override
+  String get glp_symptomConstipation => 'إمساك';
+
+  @override
+  String get glp_symptomReflux => 'ارتجاع';
+
+  @override
+  String get glp_symptomHeadache => 'صداع';
+
+  @override
+  String get glp_sevNone => 'لا يوجد';
+
+  @override
+  String get glp_sevMild => 'خفيف';
+
+  @override
+  String get glp_sevModerate => 'متوسط';
+
+  @override
+  String get glp_sevSevere => 'شديد';
+
+  @override
+  String get glp_logFirstShot => 'سجّل أول جرعة';
+
+  @override
+  String get glp_shotDueNow => 'يوم الجرعة!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '$daysي $hoursس';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '$hoursس';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return 'متبقي $count جرعات';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'الجرعة المجدولة التالية';
+
+  @override
+  String get glp_estLevelShort => 'المستوى التقديري';
+
+  @override
+  String get glp_nextSiteShort => 'الموضع التالي';
+
+  @override
+  String get glp_logShotBtn => 'سجّل جرعة';
+
+  @override
+  String get glp_checkInBtn => 'تقييم';
+
+  @override
+  String get glp_estLevelCurveTitle => 'المستوى النشط التقديري';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'تقدير تعليمي لعمر النصف — ليس قياسًا سريريًا.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'أساسيات GLP-1 اليومية';
+
+  @override
+  String get glp_scanProteinBtn => 'مسح الطبق بالذكاء الاصطناعي';
+
+  @override
+  String get glp_todayFeelTitle => 'ضجيج الطعام والأعراض اليوم';
+
+  @override
+  String get glp_todayFeelEmpty => 'اضغط لتسجيل شعورك اليوم';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'ضجيج الطعام: $foodNoise/5 · الشهية: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'الجرعات';
+
+  @override
+  String get glp_shotsTabTitle => 'الجرعات واليوميات';
+
+  @override
+  String get glp_siteRotationTitle => 'تبديل مواضع الحقن';
+
+  @override
+  String get glp_neverUsed => 'لم يُستخدم بعد';
+
+  @override
+  String get glp_penSupplyTitle => 'مخزون القلم';
+
+  @override
+  String get glp_penLowWarning => 'المخزون منخفض — خطّط لإعادة التعبئة.';
+
+  @override
+  String get glp_newPenBtn => 'قلم جديد';
+
+  @override
+  String get glp_shotHistoryTitle => 'سجل الجرعات';
+
+  @override
+  String get glp_noShotsYet =>
+      'لا توجد جرعات مسجلة بعد. اضغط تسجيل جرعة للبدء.';
+
+  @override
+  String get glp_editAction => 'تعديل';
+
+  @override
+  String get glp_symptomLogTitle => 'سجل التقييمات اليومية';
+
+  @override
+  String get glp_progressTabTitle => 'التقدم والتحليلات';
+
+  @override
+  String get glp_logWeightTitle => 'تسجيل الوزن';
+
+  @override
+  String get glp_logWeightBtn => 'الوزن';
+
+  @override
+  String get glp_range7d => '7 أيام';
+
+  @override
+  String get glp_range30d => '30 يومًا';
+
+  @override
+  String get glp_range90d => '90 يومًا';
+
+  @override
+  String get glp_weightStart => 'البداية';
+
+  @override
+  String get glp_weightCurrent => 'الحالي';
+
+  @override
+  String get glp_weightChangeLabel => 'التغير';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'سجّل وزنين على الأقل لعرض مخطط الوزن حسب الجرعة.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'نمط دورة الجرعة';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'متوسط ضجيج الطعام والأعراض حسب اليوم بعد الجرعة.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'اليوم $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => 'ملخص الطبيب من صفحة واحدة';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'انسخ ملخصًا لآخر 30 يومًا من الجرعات والوزن والبروتين والأعراض.';
+
+  @override
+  String get glp_copyReportBtn => 'نسخ الملخص';
+
+  @override
+  String get glp_copiedToClipboard => 'تم النسخ إلى الحافظة';
+
+  @override
+  String get glp_planSettingsTitle => 'الدواء والجدول';
+
+  @override
+  String get glp_proCardSubtitle =>
+      'افتح منحنيات 30/90 يومًا وماسح البروتين وملخص الطبيب';
+
+  @override
+  String get glp_privacyLocalTitle => 'خصوصية 100% على الجهاز';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'بدون حساب أو تتبع سحابي. انسخ بياناتك احتياطيًا في أي وقت.';
+
+  @override
+  String get glp_exportBackupBtn => 'نسخ النسخة الاحتياطية JSON';
+
+  @override
+  String get glp_backupCopied => 'تم نسخ JSON الاحتياطي';
+
+  @override
+  String get glp_restoreBackupTitle => 'استعادة نسخة JSON الاحتياطية';
+
+  @override
+  String get glp_restoreBackupHint => 'الصق نسخة JSON الاحتياطية هنا';
+
+  @override
+  String get glp_restoreBackupBtn => 'استعادة';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return 'تمت استعادة $count سجلًا بأمان';
+  }
+
+  @override
+  String get glp_restoreFailed => 'تعذر قراءة ملف JSON';
+
+  @override
+  String get glp_showCompanionLabel => 'إظهار الرفيق الصحي';
+
+  @override
+  String get glp_companionHappy =>
+      'أداؤك مستقر اليوم! واصل شرب الماء وتحقيق هدف البروتين.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'عمل رائع! أهدافك اليومية من الماء والبروتين على المسار الصحيح.';
+
+  @override
+  String get glp_companionThirsty =>
+      'حان وقت كوب من الماء — الترطيب الجيد يخفف آثار GLP-1 الجانبية.';
+
+  @override
+  String get glp_companionHungry =>
+      'وقت تغذية عضلاتك! سجّل وجبة غنية بالبروتين أو الألياف.';
+
+  @override
+  String get glp_companionResting =>
+      'خذ الأمور بهدوء اليوم. اشرب شاياً دافئاً واسترح وأرح معدتك.';
+
+  @override
+  String get glp_companionShotDay =>
+      'يوم الجرعة! أنت مستعد — سجّل جرعتك متى كنت جاهزاً.';
 }

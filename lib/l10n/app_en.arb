@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "FastTrack",
+  "appTitle": "Lumi",
   "greeting_morning": "Good morning",
   "greeting_afternoon": "Good afternoon",
   "greeting_evening": "Good evening",
@@ -60,7 +60,7 @@
   "meals_fat": "Fat",
   "meals_todayMeals": "Today's Meals",
   "meals_noMeals": "No meals added yet",
-  "meals_breakfastSuggestions": "Break-Fast Suggestions",
+  "meals_breakfastSuggestions": "High-Protein GLP-1 Ideas",
   "meals_addMeal": "Add Meal",
   "profile_title": "Profile",
   "profile_user": "User",
@@ -73,7 +73,7 @@
     }
   },
   "profile_upgradePremium": "Upgrade to Premium",
-  "profile_premiumDesc": "Every fasting plan, with no ads",
+  "profile_premiumDesc": "All GLP-1 insights, AI protein scanner & doctor summary",
   "profile_bodyMetrics": "Body Metrics",
   "profile_height": "Height",
   "profile_weight": "Weight",
@@ -129,7 +129,7 @@
   "languageTurkish": "Türkçe",
   "languageEnglish": "English",
   "paywall_title": "Upgrade to Premium",
-  "paywall_subtitle": "Unlock every fasting plan and remove ads",
+  "paywall_subtitle": "Unlock 30/90d curves, AI protein scanner & doctor report",
   "paywall_allPlans": "All fasting plans",
   "paywall_advancedStats": "Advanced statistics",
   "paywall_mealPlanner": "Meal planner",
@@ -142,7 +142,7 @@
   "paywall_freeTrial": "Free Trial (3 Days)",
   "paywall_restore": "Restore purchases",
   "paywall_premiumActive": "Premium Active!",
-  "paywall_premiumActiveDesc": "Every fasting plan is unlocked and ads are off",
+  "paywall_premiumActiveDesc": "All GLP-1 charts, AI protein scanner & reports are unlocked",
   "water_title": "Water Intake",
   "water_addWater": "Add Water",
   "water_goal": "Goal",
@@ -430,7 +430,7 @@
     }
   },
   "notification_waterTitle": "Drink Water 💧",
-  "notification_waterBody": "Don’t forget to drink plenty of water while fasting!",
+  "notification_waterBody": "Stay hydrated to support digestion and daily comfort!",
   "notification_windowTitle": "Eating Window Closing ⏰",
   "notification_windowBody": "Your eating window will close in 30 minutes.",
   "notification_streakTitle": "{days} Day Streak! 🔥",
@@ -728,7 +728,7 @@
   "paywall_storeUnavailable": "Can't reach the store right now. Check your connection and try again.",
   "paywall_secureNote": "Cancel anytime. Payment is charged to your store account.",
   "paywall_autoRenewInfoPlay": "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel anytime in Google Play > Subscriptions.",
-  "paywall_allPlansDesc": "Unlocks 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat and Warrior",
+  "paywall_allPlansDesc": "30-day & 90-day curves, AI protein scanner & doctor summary",
   "paywall_noAdsDesc": "Banner and interstitial ads are turned off completely",
   "foodScan_title": "AI Food Scan",
   "foodScan_scanCta": "Scan meal",
@@ -774,5 +774,217 @@
   "foodScan_errorNoFood": "No food found in this photo. Try a clearer shot of the plate.",
   "foodScan_errorUnreadable": "This photo couldn't be analysed. Try another one.",
   "paywall_aiFoodScan": "AI food scan",
-  "paywall_aiFoodScanDesc": "Photograph a meal and log its calories and macros in seconds"
+  "paywall_aiFoodScanDesc": "Photograph a meal and log its calories and macros in seconds",
+  "glp_continue": "Continue",
+  "glp_weekdayMon": "Mon",
+  "glp_weekdayTue": "Tue",
+  "glp_weekdayWed": "Wed",
+  "glp_weekdayThu": "Thu",
+  "glp_weekdayFri": "Fri",
+  "glp_weekdaySat": "Sat",
+  "glp_weekdaySun": "Sun",
+  "glp_notifShotDueTitle": "Dose Day Reminder",
+  "glp_notifShotDueBody": "Time to log your {medication} ({dose} mg) dose.",
+  "glp_notifShotSoonTitle": "Dose Coming Up Soon",
+  "glp_notifShotSoonBody": "Your next {medication} dose is scheduled within 12 hours.",
+  "glp_onboardingStart": "Start My Journey",
+  "glp_onboardingWelcomeTitle": "Your Private GLP-1 Companion",
+  "glp_onboardingWelcomeSubtitle": "Track weekly shots, estimated active levels, side effects, and daily protein — 100% on your device.",
+  "glp_onboardingFeatLevelsTitle": "Estimated Level Curve",
+  "glp_onboardingFeatLevelsDesc": "Visualize medication peaks and valleys across your weekly cycle.",
+  "glp_onboardingFeatProteinTitle": "AI Protein & Fiber Scanner",
+  "glp_onboardingFeatProteinDesc": "Snap any local meal to protect lean muscle and support digestion.",
+  "glp_onboardingFeatPrivacyTitle": "100% Local & Private",
+  "glp_onboardingFeatPrivacyDesc": "No account required. Your health journal stays on your phone.",
+  "glp_onboardingMedTitle": "Which GLP-1 do you track?",
+  "glp_onboardingMedSubtitle": "Used only to customize your personal schedule and half-life estimate.",
+  "glp_currentDoseLabel": "Current Dose",
+  "glp_onboardingScheduleTitle": "Your Dose Schedule",
+  "glp_onboardingScheduleSubtitle": "Choose your regular dose day and reminder time.",
+  "glp_shotDayLabel": "Preferred Shot Day",
+  "glp_reminderTimeLabel": "Reminder Time",
+  "glp_penDosesPerPenLabel": "Doses per Pen / Vial",
+  "glp_onboardingTargetsTitle": "Body & Daily Targets",
+  "glp_onboardingTargetsSubtitle": "We calculate starting protein, fiber, and water goals you can edit anytime.",
+  "glp_dailyTargetsTitle": "Daily GLP-1 Targets",
+  "glp_fiberLabel": "Fiber",
+  "glp_fiberShort": "Fib",
+  "glp_onboardingReadyTitle": "Your Personal Plan Is Ready",
+  "glp_medicationLabel": "Medication",
+  "glp_perDay": "day",
+  "glp_medicalDisclaimerTitle": "Wellness Journal Notice",
+  "glp_medicalDisclaimerBody": "This app is a personal wellness and logging journal for informational purposes only. It does not provide medical advice, diagnosis, treatment, or dosage recommendations. Estimated medication curves are general pharmacokinetic models, not clinical blood tests. Always follow your healthcare provider's instructions.",
+  "glp_medicalDisclaimerAccept": "I understand this is a personal wellness journal, not medical advice.",
+  "glp_trademarkNotice": "Independent application — not affiliated with, endorsed by, or sponsored by Novo Nordisk, Eli Lilly, or any pharmaceutical company.",
+  "glp_shortDisclaimer": "Personal wellness journal only — not medical advice.",
+  "glp_paywallFeatCurveTitle": "Multi-Week Level & Weight Charts",
+  "glp_paywallFeatCurveDesc": "30-day & 90-day estimated level stacking curves plus dose-colored weight trends.",
+  "glp_paywallFeatInsightsTitle": "Cycle Insights & Doctor Summary",
+  "glp_paywallFeatInsightsDesc": "Track side effects, food noise by cycle day, and export a 1-page visit summary.",
+  "glp_siteAbdomenLeft": "Left Abdomen",
+  "glp_siteAbdomenRight": "Right Abdomen",
+  "glp_siteThighLeft": "Left Thigh",
+  "glp_siteThighRight": "Right Thigh",
+  "glp_siteArmLeft": "Left Arm",
+  "glp_siteArmRight": "Right Arm",
+  "glp_siteOral": "Oral Tablet",
+  "glp_phaseNoShots": "Ready to Start",
+  "glp_phaseAbsorption": "Absorbing",
+  "glp_phasePeak": "Peak Window",
+  "glp_phaseSteady": "Steady Release",
+  "glp_phaseTrough": "Winding Down",
+  "glp_phaseShotDue": "Dose Due",
+  "glp_editShotTitle": "Edit Dose Log",
+  "glp_logShotTitle": "Log Dose",
+  "glp_doseMgLabel": "Dose (mg)",
+  "glp_customDoseHint": "Custom / split dose",
+  "glp_injectionSiteLabel": "Injection Site",
+  "glp_recommended": "Recommended",
+  "glp_dateTimeLabel": "Date & Time",
+  "glp_decrementPenLabel": "Subtract 1 dose from pen supply",
+  "glp_notesOptionalLabel": "Notes (optional)",
+  "glp_symptomCheckInTitle": "Daily Check-In",
+  "glp_foodNoiseLabel": "Food Noise",
+  "glp_foodNoiseHint": "0 = quiet mind · 5 = constant cravings",
+  "glp_appetiteLabel": "Appetite",
+  "glp_appetiteHint": "0 = none · 5 = very hungry",
+  "glp_sideEffectsTitle": "Side Effects",
+  "glp_symptomNausea": "Nausea",
+  "glp_symptomFatigue": "Fatigue",
+  "glp_symptomConstipation": "Constipation",
+  "glp_symptomReflux": "Reflux",
+  "glp_symptomHeadache": "Headache",
+  "glp_sevNone": "None",
+  "glp_sevMild": "Mild",
+  "glp_sevModerate": "Mod",
+  "glp_sevSevere": "High",
+  "glp_logFirstShot": "Log First Dose",
+  "glp_shotDueNow": "Dose Day!",
+  "glp_daysHoursShort": "{days}d {hours}h",
+  "glp_hoursShort": "{hours}h",
+  "glp_proBadge": "Pro",
+  "glp_penDosesLeft": "{count} doses left",
+  "glp_nextShotLabel": "Next Scheduled Dose",
+  "glp_estLevelShort": "Est. Level",
+  "glp_nextSiteShort": "Next site",
+  "glp_logShotBtn": "Log Dose",
+  "glp_checkInBtn": "Check-In",
+  "glp_estLevelCurveTitle": "Estimated Active Level",
+  "glp_estLevelFootnote": "Educational half-life estimate — not a clinical measurement.",
+  "glp_dailyEssentialsTitle": "Daily GLP-1 Essentials",
+  "glp_scanProteinBtn": "AI Scan Plate",
+  "glp_todayFeelTitle": "Today's Food Noise & Symptoms",
+  "glp_todayFeelEmpty": "Tap to log how you feel today",
+  "glp_todayFeelSummary": "Food Noise: {foodNoise}/5 · Appetite: {appetite}/5",
+  "glp_shotsTabLabel": "Shots",
+  "glp_shotsTabTitle": "Doses & Journal",
+  "glp_siteRotationTitle": "Injection Site Rotation",
+  "glp_neverUsed": "Not used yet",
+  "glp_penSupplyTitle": "Pen / Supply Tracker",
+  "glp_penLowWarning": "Low supply — consider refilling soon.",
+  "glp_newPenBtn": "New Pen",
+  "glp_shotHistoryTitle": "Dose History",
+  "glp_noShotsYet": "No doses logged yet. Tap Log Dose to start.",
+  "glp_editAction": "Edit",
+  "glp_symptomLogTitle": "Check-In History",
+  "glp_progressTabTitle": "Progress & Insights",
+  "glp_logWeightTitle": "Log Weight",
+  "glp_logWeightBtn": "Weight",
+  "glp_range7d": "7D",
+  "glp_range30d": "30D",
+  "glp_range90d": "90D",
+  "glp_weightStart": "Start",
+  "glp_weightCurrent": "Current",
+  "glp_weightChangeLabel": "Change",
+  "glp_weightChartEmpty": "Log at least 2 weigh-ins to view your dose-colored weight curve.",
+  "glp_cycleInsightsTitle": "Shot-Cycle Pattern",
+  "glp_cycleInsightsSubtitle": "Average food noise and side effects by day after your dose.",
+  "glp_cycleDayN": "Day {day}",
+  "glp_doctorSummaryTitle": "1-Page Doctor Summary",
+  "glp_doctorSummarySubtitle": "Copy a clean 30-day summary of doses, weight, protein & symptoms.",
+  "glp_copyReportBtn": "Copy Summary",
+  "glp_copiedToClipboard": "Copied to clipboard",
+  "glp_planSettingsTitle": "Medication & Schedule",
+  "glp_proCardSubtitle": "Unlock 30/90d curves, AI protein scanner & doctor report",
+  "glp_privacyLocalTitle": "100% On-Device Privacy",
+  "glp_privacyLocalDesc": "No account or cloud tracking. Export a backup anytime.",
+  "glp_exportBackupBtn": "Copy Local JSON Backup",
+  "glp_backupCopied": "Backup JSON copied to clipboard",
+  "glp_restoreBackupTitle": "Restore JSON Backup",
+  "glp_restoreBackupHint": "Paste your previously exported JSON backup here",
+  "glp_restoreBackupBtn": "Restore",
+  "glp_restoreSuccess": "Restored {count} records safely",
+  "glp_restoreFailed": "Could not read backup JSON",
+  "@glp_notifShotDueBody": {
+    "placeholders": {
+      "medication": {
+        "type": "String"
+      },
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "@glp_notifShotSoonBody": {
+    "placeholders": {
+      "medication": {
+        "type": "String"
+      }
+    }
+  },
+  "@glp_daysHoursShort": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@glp_hoursShort": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "@glp_penDosesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@glp_todayFeelSummary": {
+    "placeholders": {
+      "foodNoise": {
+        "type": "int"
+      },
+      "appetite": {
+        "type": "int"
+      }
+    }
+  },
+  "@glp_cycleDayN": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "@glp_restoreSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "glp_showCompanionLabel": "Show Wellness Companion",
+  "glp_companionHappy": "Looking steady today! Keep sipping water and hitting your protein.",
+  "glp_companionCelebrate": "Amazing work! Your hydration and protein goals are right on track.",
+  "glp_companionThirsty": "Time for a glass of water — staying hydrated helps ease GLP-1 side effects.",
+  "glp_companionHungry": "Let's nourish your muscles! Log a high-protein or fiber-rich meal.",
+  "glp_companionResting": "Take it gentle today. Sip warm tea, rest up, and go easy on your stomach.",
+  "glp_companionShotDay": "Dose day! You've got this — log your shot whenever you're ready."
 }

@@ -9,7 +9,7 @@ class AppLocalizationsRo extends AppLocalizations {
   AppLocalizationsRo([String locale = 'ro']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Bună dimineața';
@@ -189,8 +189,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get meals_noMeals => 'Nu ai adăugat încă nicio masă';
 
   @override
-  String get meals_breakfastSuggestions =>
-      'Sugestii pentru întreruperea postului';
+  String get meals_breakfastSuggestions => 'Idei GLP-1 bogate în proteine';
 
   @override
   String get meals_addMeal => 'Adaugă masă';
@@ -210,7 +209,8 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profile_upgradePremium => 'Treci la Premium';
 
   @override
-  String get profile_premiumDesc => 'Toate planurile de post, fără reclame';
+  String get profile_premiumDesc =>
+      'Analize GLP-1, scanner AI proteine și rezumat medic';
 
   @override
   String get profile_bodyMetrics => 'Măsurători corporale';
@@ -385,7 +385,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get paywall_subtitle =>
-      'Deblochează toate planurile de post și elimină reclamele';
+      'Deblochează curbe 30/90z, scanner AI și raport medic';
 
   @override
   String get paywall_allPlans => 'Toate planurile de post';
@@ -425,7 +425,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Toate planurile de post sunt deblocate, iar reclamele sunt dezactivate';
+      'Toate graficele GLP-1, scannerul AI și rapoartele sunt active';
 
   @override
   String get water_title => 'Aport de apă';
@@ -971,7 +971,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'Nu uita să bei suficientă apă în timpul postului!';
+      'Nu uita să bei apă pentru o digestie confortabilă!';
 
   @override
   String get notification_windowTitle =>
@@ -1562,7 +1562,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Deblochează 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat și Warrior';
+      'Curbe 30/90z, scanner AI proteine și rezumat medic';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1701,4 +1701,487 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Fotografiază o masă și înregistrează caloriile și macronutrienții în câteva secunde';
+
+  @override
+  String get glp_continue => 'Continuă';
+
+  @override
+  String get glp_weekdayMon => 'Lun';
+
+  @override
+  String get glp_weekdayTue => 'Mar';
+
+  @override
+  String get glp_weekdayWed => 'Mie';
+
+  @override
+  String get glp_weekdayThu => 'Joi';
+
+  @override
+  String get glp_weekdayFri => 'Vin';
+
+  @override
+  String get glp_weekdaySat => 'Sâm';
+
+  @override
+  String get glp_weekdaySun => 'Dum';
+
+  @override
+  String get glp_notifShotDueTitle => 'Memento ziua dozei';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Este timpul să înregistrezi doza de $medication ($dose mg).';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Următoarea doză se apropie';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Următoarea doză de $medication este programată în 12 ore.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Începe parcursul';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Jurnalul tău privat GLP-1';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Urmărește dozele săptămânale, nivelul estimat, simptomele și proteina zilnică — 100% pe dispozitiv.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Curba nivelului estimat';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Vizualizează vârfurile și scăderile ciclului săptămânal.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle => 'Scanner AI Proteine și Fibre';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Fotografiază mesele pentru protejarea masei musculare.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100% local și privat';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Fără cont. Jurnalul tău rămâne pe telefon.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Ce GLP-1 urmărești?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Folosit doar pentru programul personal și estimarea timpului de înjumătățire.';
+
+  @override
+  String get glp_currentDoseLabel => 'Doza curentă';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Programul tău de doze';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Alege ziua obișnuită și ora mementoului.';
+
+  @override
+  String get glp_shotDayLabel => 'Ziua preferată';
+
+  @override
+  String get glp_reminderTimeLabel => 'Ora mementoului';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Doze per stilou / flacon';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Corp și obiective zilnice';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Calculăm obiective inițiale de proteine, fibre și apă, editabile oricând.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Obiective zilnice GLP-1';
+
+  @override
+  String get glp_fiberLabel => 'Fibre';
+
+  @override
+  String get glp_fiberShort => 'Fib';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Planul tău personal este gata';
+
+  @override
+  String get glp_medicationLabel => 'Medicație';
+
+  @override
+  String get glp_perDay => 'zi';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Notificare jurnal wellness';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Această aplicație este un jurnal personal în scop informativ. Nu oferă sfaturi medicale, diagnostic, tratament sau recomandări de dozaj. Curbele sunt modele farmacocinetice generale. Urmează întotdeauna medicul.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Înțeleg că este un jurnal personal și nu un sfat medical.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Aplicație independentă — neafiliată cu Novo Nordisk, Eli Lilly sau companii farmaceutice.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Doar jurnal personal wellness — nu este sfat medical.';
+
+  @override
+  String get glp_paywallFeatCurveTitle =>
+      'Grafice nivel & greutate multi-săptămână';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      'Curbe de 30 și 90 de zile plus greutate colorată pe doze.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle => 'Analize ciclu & rezumat medic';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Simptome și food noise pe zile + rezumat de 1 pagină.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Abdomen stânga';
+
+  @override
+  String get glp_siteAbdomenRight => 'Abdomen dreapta';
+
+  @override
+  String get glp_siteThighLeft => 'Coapsă stânga';
+
+  @override
+  String get glp_siteThighRight => 'Coapsă dreapta';
+
+  @override
+  String get glp_siteArmLeft => 'Braț stânga';
+
+  @override
+  String get glp_siteArmRight => 'Braț dreapta';
+
+  @override
+  String get glp_siteOral => 'Comprimat';
+
+  @override
+  String get glp_phaseNoShots => 'Gata';
+
+  @override
+  String get glp_phaseAbsorption => 'Absorbție';
+
+  @override
+  String get glp_phasePeak => 'Fază de vârf';
+
+  @override
+  String get glp_phaseSteady => 'Eliberare stabilă';
+
+  @override
+  String get glp_phaseTrough => 'În scădere';
+
+  @override
+  String get glp_phaseShotDue => 'Ziua dozei';
+
+  @override
+  String get glp_editShotTitle => 'Editează doza';
+
+  @override
+  String get glp_logShotTitle => 'Înregistrează doza';
+
+  @override
+  String get glp_doseMgLabel => 'Doză (mg)';
+
+  @override
+  String get glp_customDoseHint => 'Doză personalizată / divizată';
+
+  @override
+  String get glp_injectionSiteLabel => 'Locul injecției';
+
+  @override
+  String get glp_recommended => 'Recomandat';
+
+  @override
+  String get glp_dateTimeLabel => 'Data și ora';
+
+  @override
+  String get glp_decrementPenLabel => 'Scade 1 doză din stocul stiloului';
+
+  @override
+  String get glp_notesOptionalLabel => 'Note (opțional)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Check-in zilnic';
+
+  @override
+  String get glp_foodNoiseLabel => 'Food Noise';
+
+  @override
+  String get glp_foodNoiseHint => '0 = minte liniștită · 5 = pofte constante';
+
+  @override
+  String get glp_appetiteLabel => 'Apetit';
+
+  @override
+  String get glp_appetiteHint => '0 = deloc · 5 = foarte flămând';
+
+  @override
+  String get glp_sideEffectsTitle => 'Efecte secundare';
+
+  @override
+  String get glp_symptomNausea => 'Greață';
+
+  @override
+  String get glp_symptomFatigue => 'Oboseală';
+
+  @override
+  String get glp_symptomConstipation => 'Constipație';
+
+  @override
+  String get glp_symptomReflux => 'Reflux';
+
+  @override
+  String get glp_symptomHeadache => 'Durere cap';
+
+  @override
+  String get glp_sevNone => 'Deloc';
+
+  @override
+  String get glp_sevMild => 'Ușor';
+
+  @override
+  String get glp_sevModerate => 'Mod';
+
+  @override
+  String get glp_sevSevere => 'Sever';
+
+  @override
+  String get glp_logFirstShot => 'Înregistrează 1-a doză';
+
+  @override
+  String get glp_shotDueNow => 'Ziua dozei!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '${days}z ${hours}h';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '${hours}h';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return '$count doze rămase';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Următoarea doză programată';
+
+  @override
+  String get glp_estLevelShort => 'Nivel est.';
+
+  @override
+  String get glp_nextSiteShort => 'Următorul loc';
+
+  @override
+  String get glp_logShotBtn => 'Adaugă';
+
+  @override
+  String get glp_checkInBtn => 'Check-in';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Nivel activ estimat';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Estimare educativă a timpului de înjumătățire — nu test clinic.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Esențiale GLP-1 zilnice';
+
+  @override
+  String get glp_scanProteinBtn => 'Scanează farfuria AI';
+
+  @override
+  String get glp_todayFeelTitle => 'Food Noise și simptome azi';
+
+  @override
+  String get glp_todayFeelEmpty => 'Atinge pentru a nota cum te simți azi';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Food Noise: $foodNoise/5 · Apetit: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Doze';
+
+  @override
+  String get glp_shotsTabTitle => 'Doze și Jurnal';
+
+  @override
+  String get glp_siteRotationTitle => 'Rotația locurilor de injecție';
+
+  @override
+  String get glp_neverUsed => 'Nefolosit încă';
+
+  @override
+  String get glp_penSupplyTitle => 'Stoc stilou';
+
+  @override
+  String get glp_penLowWarning => 'Stoc redus — planifică reînnoirea.';
+
+  @override
+  String get glp_newPenBtn => 'Stilou nou';
+
+  @override
+  String get glp_shotHistoryTitle => 'Istoric doze';
+
+  @override
+  String get glp_noShotsYet => 'Nicio doză înregistrată încă. Atinge Adaugă.';
+
+  @override
+  String get glp_editAction => 'Editează';
+
+  @override
+  String get glp_symptomLogTitle => 'Istoric check-in';
+
+  @override
+  String get glp_progressTabTitle => 'Progres și Analiză';
+
+  @override
+  String get glp_logWeightTitle => 'Înregistrează greutatea';
+
+  @override
+  String get glp_logWeightBtn => 'Greutate';
+
+  @override
+  String get glp_range7d => '7Z';
+
+  @override
+  String get glp_range30d => '30Z';
+
+  @override
+  String get glp_range90d => '90Z';
+
+  @override
+  String get glp_weightStart => 'Start';
+
+  @override
+  String get glp_weightCurrent => 'Actual';
+
+  @override
+  String get glp_weightChangeLabel => 'Diferență';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Înregistrează cel puțin 2 cântăriri pentru grafic.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Tiparul ciclului';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Media food noise și a simptomelor pe zile după doză.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'Ziua $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => 'Rezumat medic (1 pagină)';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Copiază rezumatul pe 30 de zile: doze, greutate, proteine și simptome.';
+
+  @override
+  String get glp_copyReportBtn => 'Copiază rezumatul';
+
+  @override
+  String get glp_copiedToClipboard => 'Copiat în clipboard';
+
+  @override
+  String get glp_planSettingsTitle => 'Medicație și program';
+
+  @override
+  String get glp_proCardSubtitle =>
+      'Deblochează curbe 30/90z, scanner AI și raport medic';
+
+  @override
+  String get glp_privacyLocalTitle => 'Confidențialitate 100% locală';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Fără cont sau cloud. Exportă backup oricând.';
+
+  @override
+  String get glp_exportBackupBtn => 'Copiază backup JSON local';
+
+  @override
+  String get glp_backupCopied => 'Backup JSON copiat';
+
+  @override
+  String get glp_restoreBackupTitle => 'Restaurează backup JSON';
+
+  @override
+  String get glp_restoreBackupHint => 'Lipește aici backup-ul JSON exportat';
+
+  @override
+  String get glp_restoreBackupBtn => 'Restaurează';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '$count înregistrări restaurate';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Nu s-a putut citi backup-ul JSON';
+
+  @override
+  String get glp_showCompanionLabel => 'Afișează companionul wellness';
+
+  @override
+  String get glp_companionHappy =>
+      'Ritm bun azi! Continuă cu apa și obiectivul de proteine.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Super treabă! Obiectivele de apă și proteine sunt în grafic.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Timpul pentru un pahar de apă — hidratarea reduce efectele GLP-1.';
+
+  @override
+  String get glp_companionHungry =>
+      'Hrănește-ți mușchii! Adaugă o masă bogată în proteine sau fibre.';
+
+  @override
+  String get glp_companionResting =>
+      'Ia-o ușor azi. Bea un ceai cald, odihnește-te și menajează stomacul.';
+
+  @override
+  String get glp_companionShotDay =>
+      'Ziua dozei! Poți reuși — înregistrează doza când ești gata.';
 }

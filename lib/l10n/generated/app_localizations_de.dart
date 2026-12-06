@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get appTitle => 'FastTrack';
+  String get appTitle => 'Lumi';
 
   @override
   String get greeting_morning => 'Guten Morgen';
@@ -191,7 +191,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meals_noMeals => 'Es wurden noch keine Mahlzeiten hinzugefügt';
 
   @override
-  String get meals_breakfastSuggestions => 'Frühstücksvorschläge';
+  String get meals_breakfastSuggestions => 'Proteinreiche GLP-1 Ideen';
 
   @override
   String get meals_addMeal => 'Mahlzeit hinzufügen';
@@ -211,7 +211,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profile_upgradePremium => 'Upgrade auf Premium';
 
   @override
-  String get profile_premiumDesc => 'Alle Fastenpläne, ohne Werbung';
+  String get profile_premiumDesc =>
+      'Alle GLP-1 Einblicke, KI-Protein-Scanner & Arztbericht';
 
   @override
   String get profile_bodyMetrics => 'Körpermetriken';
@@ -385,7 +386,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywall_subtitle =>
-      'Alle Fastenpläne freischalten, Werbung entfernen';
+      '30/90T-Kurven, KI-Protein-Scanner & Arztbericht freischalten';
 
   @override
   String get paywall_allPlans => 'Alle Fastenpläne';
@@ -425,7 +426,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywall_premiumActiveDesc =>
-      'Alle Fastenpläne sind freigeschaltet, Werbung ist aus';
+      'Alle GLP-1 Kurven, KI-Scanner & Berichte sind aktiv';
 
   @override
   String get water_title => 'Wasseraufnahme';
@@ -974,7 +975,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notification_waterBody =>
-      'Vergessen Sie nicht, während des Fastens viel Wasser zu trinken!';
+      'Trinke genug Wasser für Verdauung und Wohlbefinden!';
 
   @override
   String get notification_windowTitle => 'Essfenster schließen ⏰';
@@ -1570,7 +1571,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywall_allPlansDesc =>
-      'Schaltet 18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat und Warrior frei';
+      '30/90T-Kurven, KI-Protein-Scanner & Arztbericht';
 
   @override
   String get paywall_noAdsDesc =>
@@ -1708,4 +1709,491 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get paywall_aiFoodScanDesc =>
       'Mahlzeit fotografieren und Kalorien und Makros in Sekunden erfassen';
+
+  @override
+  String get glp_continue => 'Weiter';
+
+  @override
+  String get glp_weekdayMon => 'Mo';
+
+  @override
+  String get glp_weekdayTue => 'Di';
+
+  @override
+  String get glp_weekdayWed => 'Mi';
+
+  @override
+  String get glp_weekdayThu => 'Do';
+
+  @override
+  String get glp_weekdayFri => 'Fr';
+
+  @override
+  String get glp_weekdaySat => 'Sa';
+
+  @override
+  String get glp_weekdaySun => 'So';
+
+  @override
+  String get glp_notifShotDueTitle => 'Dosis-Erinnerung';
+
+  @override
+  String glp_notifShotDueBody(String medication, String dose) {
+    return 'Zeit, deine $medication-Dosis ($dose mg) einzutragen.';
+  }
+
+  @override
+  String get glp_notifShotSoonTitle => 'Nächste Dosis bald fällig';
+
+  @override
+  String glp_notifShotSoonBody(String medication) {
+    return 'Deine nächste $medication-Dosis steht in unter 12 Stunden an.';
+  }
+
+  @override
+  String get glp_onboardingStart => 'Meine Reise starten';
+
+  @override
+  String get glp_onboardingWelcomeTitle => 'Dein privater GLP-1 Begleiter';
+
+  @override
+  String get glp_onboardingWelcomeSubtitle =>
+      'Erfasse wöchentliche Dosen, geschätzte Wirkspiegel, Nebenwirkungen und tägliches Protein — 100 % lokal.';
+
+  @override
+  String get glp_onboardingFeatLevelsTitle => 'Geschätzte Wirkspiegel-Kurve';
+
+  @override
+  String get glp_onboardingFeatLevelsDesc =>
+      'Visualisiere Höhen und Tiefen in deinem Wochenzyklus.';
+
+  @override
+  String get glp_onboardingFeatProteinTitle =>
+      'KI-Protein- & Ballaststoff-Scanner';
+
+  @override
+  String get glp_onboardingFeatProteinDesc =>
+      'Fotografiere Mahlzeiten zum Muskelschutz und für gute Verdauung.';
+
+  @override
+  String get glp_onboardingFeatPrivacyTitle => '100 % lokal & privat';
+
+  @override
+  String get glp_onboardingFeatPrivacyDesc =>
+      'Kein Konto nötig. Dein Gesundheitstagebuch bleibt auf deinem Gerät.';
+
+  @override
+  String get glp_onboardingMedTitle => 'Welches GLP-1 protokollierst du?';
+
+  @override
+  String get glp_onboardingMedSubtitle =>
+      'Nur zur Anpassung deines persönlichen Plans und der Halbwertszeit-Schätzung.';
+
+  @override
+  String get glp_currentDoseLabel => 'Aktuelle Dosis';
+
+  @override
+  String get glp_onboardingScheduleTitle => 'Dein Dosisplan';
+
+  @override
+  String get glp_onboardingScheduleSubtitle =>
+      'Wähle deinen regulären Tag und die Erinnerungszeit.';
+
+  @override
+  String get glp_shotDayLabel => 'Bevorzugter Injektionstag';
+
+  @override
+  String get glp_reminderTimeLabel => 'Erinnerungszeit';
+
+  @override
+  String get glp_penDosesPerPenLabel => 'Dosen pro Pen / Ampulle';
+
+  @override
+  String get glp_onboardingTargetsTitle => 'Körper & Tagesziele';
+
+  @override
+  String get glp_onboardingTargetsSubtitle =>
+      'Wir berechnen Startziele für Protein, Ballaststoffe und Wasser, jederzeit anpassbar.';
+
+  @override
+  String get glp_dailyTargetsTitle => 'Tägliche GLP-1 Ziele';
+
+  @override
+  String get glp_fiberLabel => 'Ballaststoffe';
+
+  @override
+  String get glp_fiberShort => 'Bal';
+
+  @override
+  String get glp_onboardingReadyTitle => 'Dein persönlicher Plan ist bereit';
+
+  @override
+  String get glp_medicationLabel => 'Medikament';
+
+  @override
+  String get glp_perDay => 'Tag';
+
+  @override
+  String get glp_medicalDisclaimerTitle => 'Hinweis zum Gesundheitstagebuch';
+
+  @override
+  String get glp_medicalDisclaimerBody =>
+      'Diese App ist ein persönliches Wellness-Tagebuch zu Informationszwecken. Sie bietet keine medizinische Beratung, Diagnose, Behandlung oder Dosierungsempfehlung. Wirkspiegel-Kurven sind allgemeine pharmakokinetische Schätzungen, keine Bluttests. Folge stets ärztlichen Anweisungen.';
+
+  @override
+  String get glp_medicalDisclaimerAccept =>
+      'Ich verstehe, dass dies ein persönliches Tagebuch und keine ärztliche Beratung ist.';
+
+  @override
+  String get glp_trademarkNotice =>
+      'Unabhängige App — nicht verbunden mit oder unterstützt von Novo Nordisk, Eli Lilly oder Pharmaunternehmen.';
+
+  @override
+  String get glp_shortDisclaimer =>
+      'Nur persönliches Gesundheitstagebuch — keine medizinische Beratung.';
+
+  @override
+  String get glp_paywallFeatCurveTitle =>
+      'Mehrwöchige Spiegel- & Gewichtskurven';
+
+  @override
+  String get glp_paywallFeatCurveDesc =>
+      '30- & 90-Tage-Kurven sowie nach Dosis gefärbte Gewichtstrends.';
+
+  @override
+  String get glp_paywallFeatInsightsTitle =>
+      'Zyklus-Einblicke & Arzt-Zusammenfassung';
+
+  @override
+  String get glp_paywallFeatInsightsDesc =>
+      'Nebenwirkungen & Food Noise nach Zyklustag plus 1-Seiten-Arztbericht.';
+
+  @override
+  String get glp_siteAbdomenLeft => 'Bauch links';
+
+  @override
+  String get glp_siteAbdomenRight => 'Bauch rechts';
+
+  @override
+  String get glp_siteThighLeft => 'Oberschenkel links';
+
+  @override
+  String get glp_siteThighRight => 'Oberschenkel rechts';
+
+  @override
+  String get glp_siteArmLeft => 'Arm links';
+
+  @override
+  String get glp_siteArmRight => 'Arm rechts';
+
+  @override
+  String get glp_siteOral => 'Tablette';
+
+  @override
+  String get glp_phaseNoShots => 'Startbereit';
+
+  @override
+  String get glp_phaseAbsorption => 'Aufnahme';
+
+  @override
+  String get glp_phasePeak => 'Spitzenphase';
+
+  @override
+  String get glp_phaseSteady => 'Gleichmäßig';
+
+  @override
+  String get glp_phaseTrough => 'Abklingend';
+
+  @override
+  String get glp_phaseShotDue => 'Dosis fällig';
+
+  @override
+  String get glp_editShotTitle => 'Dosis bearbeiten';
+
+  @override
+  String get glp_logShotTitle => 'Dosis eintragen';
+
+  @override
+  String get glp_doseMgLabel => 'Dosis (mg)';
+
+  @override
+  String get glp_customDoseHint => 'Individuelle / geteilte Dosis';
+
+  @override
+  String get glp_injectionSiteLabel => 'Injektionsstelle';
+
+  @override
+  String get glp_recommended => 'Empfohlen';
+
+  @override
+  String get glp_dateTimeLabel => 'Datum & Uhrzeit';
+
+  @override
+  String get glp_decrementPenLabel => '1 Dosis vom Pen-Vorrat abziehen';
+
+  @override
+  String get glp_notesOptionalLabel => 'Notizen (optional)';
+
+  @override
+  String get glp_symptomCheckInTitle => 'Täglicher Check-in';
+
+  @override
+  String get glp_foodNoiseLabel => 'Food Noise';
+
+  @override
+  String get glp_foodNoiseHint => '0 = ruhiger Kopf · 5 = ständiger Heißhunger';
+
+  @override
+  String get glp_appetiteLabel => 'Appetit';
+
+  @override
+  String get glp_appetiteHint => '0 = keiner · 5 = sehr hungrig';
+
+  @override
+  String get glp_sideEffectsTitle => 'Nebenwirkungen';
+
+  @override
+  String get glp_symptomNausea => 'Übelkeit';
+
+  @override
+  String get glp_symptomFatigue => 'Müdigkeit';
+
+  @override
+  String get glp_symptomConstipation => 'Verstopfung';
+
+  @override
+  String get glp_symptomReflux => 'Reflux';
+
+  @override
+  String get glp_symptomHeadache => 'Kopfschmerz';
+
+  @override
+  String get glp_sevNone => 'Keine';
+
+  @override
+  String get glp_sevMild => 'Leicht';
+
+  @override
+  String get glp_sevModerate => 'Mittel';
+
+  @override
+  String get glp_sevSevere => 'Stark';
+
+  @override
+  String get glp_logFirstShot => 'Erste Dosis eintragen';
+
+  @override
+  String get glp_shotDueNow => 'Dosis-Tag!';
+
+  @override
+  String glp_daysHoursShort(int days, int hours) {
+    return '${days}T ${hours}Std';
+  }
+
+  @override
+  String glp_hoursShort(int hours) {
+    return '${hours}Std';
+  }
+
+  @override
+  String get glp_proBadge => 'Pro';
+
+  @override
+  String glp_penDosesLeft(int count) {
+    return 'Noch $count Dosen';
+  }
+
+  @override
+  String get glp_nextShotLabel => 'Nächste geplante Dosis';
+
+  @override
+  String get glp_estLevelShort => 'Gesch. Spiegel';
+
+  @override
+  String get glp_nextSiteShort => 'Nächste Stelle';
+
+  @override
+  String get glp_logShotBtn => 'Dosis';
+
+  @override
+  String get glp_checkInBtn => 'Check-in';
+
+  @override
+  String get glp_estLevelCurveTitle => 'Geschätzter Wirkspiegel';
+
+  @override
+  String get glp_estLevelFootnote =>
+      'Bildende Halbwertszeit-Schätzung — keine klinische Messung.';
+
+  @override
+  String get glp_dailyEssentialsTitle => 'Tägliche GLP-1 Basics';
+
+  @override
+  String get glp_scanProteinBtn => 'KI-Mahlzeit scannen';
+
+  @override
+  String get glp_todayFeelTitle => 'Heutiges Food Noise & Symptome';
+
+  @override
+  String get glp_todayFeelEmpty =>
+      'Tippen, um dein heutiges Befinden einzutragen';
+
+  @override
+  String glp_todayFeelSummary(int foodNoise, int appetite) {
+    return 'Food Noise: $foodNoise/5 · Appetit: $appetite/5';
+  }
+
+  @override
+  String get glp_shotsTabLabel => 'Dosen';
+
+  @override
+  String get glp_shotsTabTitle => 'Dosen & Tagebuch';
+
+  @override
+  String get glp_siteRotationTitle => 'Injektionsstellen-Rotation';
+
+  @override
+  String get glp_neverUsed => 'Noch nicht genutzt';
+
+  @override
+  String get glp_penSupplyTitle => 'Pen- / Vorratstracker';
+
+  @override
+  String get glp_penLowWarning => 'Geringer Vorrat — bald nachbestellen.';
+
+  @override
+  String get glp_newPenBtn => 'Neuer Pen';
+
+  @override
+  String get glp_shotHistoryTitle => 'Dosis-Verlauf';
+
+  @override
+  String get glp_noShotsYet =>
+      'Noch keine Dosen eingetragen. Tippe auf Dosis, um zu starten.';
+
+  @override
+  String get glp_editAction => 'Bearbeiten';
+
+  @override
+  String get glp_symptomLogTitle => 'Check-in-Verlauf';
+
+  @override
+  String get glp_progressTabTitle => 'Fortschritt & Analyse';
+
+  @override
+  String get glp_logWeightTitle => 'Gewicht eintragen';
+
+  @override
+  String get glp_logWeightBtn => 'Gewicht';
+
+  @override
+  String get glp_range7d => '7T';
+
+  @override
+  String get glp_range30d => '30T';
+
+  @override
+  String get glp_range90d => '90T';
+
+  @override
+  String get glp_weightStart => 'Start';
+
+  @override
+  String get glp_weightCurrent => 'Aktuell';
+
+  @override
+  String get glp_weightChangeLabel => 'Änderung';
+
+  @override
+  String get glp_weightChartEmpty =>
+      'Trage mindestens 2 Gewichte ein, um die Kurve zu sehen.';
+
+  @override
+  String get glp_cycleInsightsTitle => 'Zyklus-Muster';
+
+  @override
+  String get glp_cycleInsightsSubtitle =>
+      'Durchschnittliches Food Noise & Nebenwirkungen nach Zyklustag.';
+
+  @override
+  String glp_cycleDayN(int day) {
+    return 'Tag $day';
+  }
+
+  @override
+  String get glp_doctorSummaryTitle => '1-Seiten-Arztbericht';
+
+  @override
+  String get glp_doctorSummarySubtitle =>
+      'Kopiere eine 30-Tage-Übersicht über Dosen, Gewicht, Protein & Symptome.';
+
+  @override
+  String get glp_copyReportBtn => 'Bericht kopieren';
+
+  @override
+  String get glp_copiedToClipboard => 'In Zwischenablage kopiert';
+
+  @override
+  String get glp_planSettingsTitle => 'Medikament & Zeitplan';
+
+  @override
+  String get glp_proCardSubtitle =>
+      '30/90T-Kurven, KI-Protein-Scanner & Arztbericht freischalten';
+
+  @override
+  String get glp_privacyLocalTitle => '100 % lokale Privatsphäre';
+
+  @override
+  String get glp_privacyLocalDesc =>
+      'Kein Konto, keine Cloud. Backup jederzeit exportieren.';
+
+  @override
+  String get glp_exportBackupBtn => 'Lokales JSON-Backup kopieren';
+
+  @override
+  String get glp_backupCopied => 'JSON-Backup kopiert';
+
+  @override
+  String get glp_restoreBackupTitle => 'JSON-Backup wiederherstellen';
+
+  @override
+  String get glp_restoreBackupHint => 'Exportiertes JSON-Backup hier einfügen';
+
+  @override
+  String get glp_restoreBackupBtn => 'Wiederherstellen';
+
+  @override
+  String glp_restoreSuccess(int count) {
+    return '$count Einträge sicher wiederhergestellt';
+  }
+
+  @override
+  String get glp_restoreFailed => 'Backup-JSON konnte nicht gelesen werden';
+
+  @override
+  String get glp_showCompanionLabel => 'Wellness-Begleiter anzeigen';
+
+  @override
+  String get glp_companionHappy =>
+      'Sieht heute super aus! Bleib bei Wasser und deinem Proteinziel.';
+
+  @override
+  String get glp_companionCelebrate =>
+      'Stark gemacht! Deine Wasser- und Proteinziele sind voll im Plan.';
+
+  @override
+  String get glp_companionThirsty =>
+      'Zeit für ein Glas Wasser — gute Hydration mildert GLP-1-Nebenwirkungen.';
+
+  @override
+  String get glp_companionHungry =>
+      'Zeit für Muskel-Nahrung! Trag eine protein- oder ballaststoffreiche Mahlzeit ein.';
+
+  @override
+  String get glp_companionResting =>
+      'Mach es heute ruhig. Trink warmen Tee, ruh dich aus und schone deinen Magen.';
+
+  @override
+  String get glp_companionShotDay =>
+      'Dosistag! Du schaffst das — trag deine Dosis ein, sobald du bereit bist.';
 }

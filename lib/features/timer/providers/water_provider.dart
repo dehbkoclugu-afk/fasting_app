@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart';
 import '../../../data/database/app_database.dart';
+import '../../profile/providers/settings_provider.dart';
 
 class WaterState {
   final int totalMl;
@@ -31,7 +32,8 @@ class WaterState {
 class WaterNotifier extends StateNotifier<WaterState> {
   final AppDatabase _db;
 
-  WaterNotifier(this._db) : super(const WaterState()) {
+  WaterNotifier(this._db, {int goalMl = 2500})
+    : super(WaterState(goalMl: goalMl)) {
     loadToday();
   }
 
@@ -65,5 +67,6 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 
 final waterProvider = StateNotifierProvider<WaterNotifier, WaterState>((ref) {
   final db = ref.watch(databaseProvider);
-  return WaterNotifier(db);
+  final goalMl = ref.watch(settingsProvider.select((s) => s.waterGoalMl));
+  return WaterNotifier(db, goalMl: goalMl);
 });

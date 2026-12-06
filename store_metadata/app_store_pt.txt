@@ -1,29 +1,30 @@
-NOME
-FastTrack: Jejum
+APP NAME
+Lumi: Diário GLP-1
 
-SUBTÍTULO
-Crie um ritmo sustentável
+SUBTITLE
+Doses, nível e proteína IA
 
-DESCRIÇÃO CURTA
-Acompanhe jejum, água, peso e progresso em um app calmo e privado.
+PLAY STORE SHORT DESCRIPTION
+Acompanhe doses GLP-1, nível estimado, sintomas e proteína IA 100% no seu aparelho.
 
-DESCRIÇÃO
-Crie com o FastTrack uma rotina de jejum que combine com a sua vida.
+FULL DESCRIPTION
+Acompanhe sua rotina GLP-1 com tranquilidade e privacidade total no Lumi.
 
-Veja o tempo decorrido e restante, conheça estágios metabólicos gerais, registre água e peso e acompanhe seu progresso sem pressão.
+Registre doses semanais ou diárias, veja curvas educativas de nível estimado, faça rodízio de 6 locais de aplicação, acompanhe sintomas e ruído alimentar e escaneie pratos com IA para suas metas de proteína e fibras — sem conta, 100% local no seu celular.
 
-Inclui planos 12:12, 14:10, 16:8, 18:6, 20:4 e OMAD; relatórios visuais; lembretes opcionais; e temas claro e escuro.
+RECURSOS
+• Agenda de doses, rodízio de locais e estoque da caneta
+• Curva educativa de nível ativo estimado
+• Scanner IA de proteína e fibras para pratos locais
+• Diário de efeitos colaterais e ruído alimentar por dia do ciclo
+• Gráfico de peso colorido por dose e resumo médico de 1 página
+• Privacidade 100% local com backup JSON em 28 idiomas
 
-Os registros principais ficam armazenados no seu dispositivo. O FastTrack oferece suporte a português, inglês, turco, espanhol, alemão e francês.
+AVISO MÉDICO E MARCAS
+Lumi é um diário pessoal de bem-estar apenas informativo. Não fornece aconselhamento médico, diagnóstico ou recomendação de dose. App independente sem vínculo com Novo Nordisk, Eli Lilly ou qualquer farmacêutica.
 
-PREMIUM
-O Premium desbloqueia todos os planos de jejum (18:6, 20:4, OMAD, 5:2, Eat-Stop-Eat, Warrior) e remove os anúncios. Podem ser oferecidas opções mensal, anual e vitalícia. A loja mostra o preço antes da compra.
+KEYWORDS
+glp1,glp-1 tracker,doses,aplicacao,proteina,fibras,peso,sintomas,diario saude
 
-IMPORTANTE
-O FastTrack fornece informações gerais de educação e bem-estar. Ele não diagnostica, trata nem previne doenças. Os horários dos estágios metabólicos são estimativas e as respostas individuais variam. Consulte um profissional de saúde antes de jejuar se você tiver uma condição médica, usar medicamentos, estiver grávida ou amamentando, ou não se sentir bem.
-
-PALAVRAS-CHAVE
-jejum, jejum intermitente, cronômetro, água, hidratação, peso, bem-estar
-
-CATEGORIA
-Saúde e fitness
+CATEGORY
+Health & Fitness
