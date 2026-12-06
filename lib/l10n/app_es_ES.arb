@@ -893,5 +893,9 @@
   "glp_companionThirsty": "Hora de un vaso de agua: hidratarte ayuda a aliviar efectos de GLP-1.",
   "glp_companionHungry": "¡A cuidar tu músculo! Añade una comida rica en proteína o fibra.",
   "glp_companionResting": "Tómatelo con calma hoy. Bebe una infusión templada y descansa.",
-  "glp_companionShotDay": "¡Día de dosis! Puedes con ello: regístrala cuando estés listo."
+  "glp_companionShotDay": "¡Día de dosis! Puedes con ello: regístrala cuando estés listo.",
+  "glp_shotDayChecklistTitle": "Lista del día de dosis",
+  "glp_checklistHydrate": "Bebe 500 ml de agua con electrolitos",
+  "glp_checklistProtein": "Haz una comida ligera rica en proteína",
+  "glp_checklistSite": "Prepara y rota la zona de inyección"
 }

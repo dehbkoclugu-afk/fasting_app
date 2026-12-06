@@ -893,5 +893,9 @@
   "glp_companionThirsty": "Zeit für ein Glas Wasser — gute Hydration mildert GLP-1-Nebenwirkungen.",
   "glp_companionHungry": "Zeit für Muskel-Nahrung! Trag eine protein- oder ballaststoffreiche Mahlzeit ein.",
   "glp_companionResting": "Mach es heute ruhig. Trink warmen Tee, ruh dich aus und schone deinen Magen.",
-  "glp_companionShotDay": "Dosistag! Du schaffst das — trag deine Dosis ein, sobald du bereit bist."
+  "glp_companionShotDay": "Dosistag! Du schaffst das — trag deine Dosis ein, sobald du bereit bist.",
+  "glp_shotDayChecklistTitle": "Dosistag-Checkliste",
+  "glp_checklistHydrate": "500 ml Wasser + Elektrolyte trinken",
+  "glp_checklistProtein": "Leichte, proteinreiche Mahlzeit essen",
+  "glp_checklistSite": "Injektionsstelle vorbereiten & wechseln"
 }

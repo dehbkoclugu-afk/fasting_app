@@ -2151,4 +2151,16 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'יום המנה! אתם אלופים — תעדו אותה כשתהיו מוכנים.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'רשימת יום המנה';
+
+  @override
+  String get glp_checklistHydrate => 'שתו 500 מ\"ל מים עם אלקטרוליטים';
+
+  @override
+  String get glp_checklistProtein => 'אכלו ארוחה קלה עשירה בחלבון';
+
+  @override
+  String get glp_checklistSite => 'הכינו והחליפו אזור הזרקה';
 }

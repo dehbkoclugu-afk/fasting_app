@@ -893,5 +893,9 @@
   "glp_companionThirsty": "Hora de tomar agua: hidratarte bien ayuda con los síntomas de GLP-1.",
   "glp_companionHungry": "¡Nutre tus músculos! Registra una comida con buena proteína o fibra.",
   "glp_companionResting": "Tómalo suave hoy. Toma un té tibio, descansa y cuida tu estómago.",
-  "glp_companionShotDay": "¡Día de dosis! Tú puedes: regístrala en cuanto estés listo."
+  "glp_companionShotDay": "¡Día de dosis! Tú puedes: regístrala en cuanto estés listo.",
+  "glp_shotDayChecklistTitle": "Checklist del día de dosis",
+  "glp_checklistHydrate": "Toma 500 ml de agua con electrolitos",
+  "glp_checklistProtein": "Come algo ligero y alto en proteína",
+  "glp_checklistSite": "Prepara y rota tu zona de inyección"
 }

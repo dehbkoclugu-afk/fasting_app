@@ -2184,4 +2184,17 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Ziua dozei! Poți reuși — înregistrează doza când ești gata.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Lista zilei de doză';
+
+  @override
+  String get glp_checklistHydrate =>
+      'Hidratează-te cu 500 ml apă + electroliți';
+
+  @override
+  String get glp_checklistProtein => 'Ia o masă ușoară bogată în proteine';
+
+  @override
+  String get glp_checklistSite => 'Pregătește și rotește locul injecției';
 }

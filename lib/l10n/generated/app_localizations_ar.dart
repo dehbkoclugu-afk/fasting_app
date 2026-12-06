@@ -2160,4 +2160,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'يوم الجرعة! أنت مستعد — سجّل جرعتك متى كنت جاهزاً.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'قائمة يوم الجرعة';
+
+  @override
+  String get glp_checklistHydrate => 'اشرب 500 مل ماء مع أملاح معدنية';
+
+  @override
+  String get glp_checklistProtein => 'تناول وجبة خفيفة غنية بالبروتين';
+
+  @override
+  String get glp_checklistSite => 'جهّز موضع الحقن وبدّله';
 }

@@ -2178,4 +2178,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'День дозы! Вы справитесь — запишите укол, когда будете готовы.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Чек-лист дня дозы';
+
+  @override
+  String get glp_checklistHydrate => 'Выпейте 500 мл воды с электролитами';
+
+  @override
+  String get glp_checklistProtein => 'Лёгкий приём пищи с высоким белком';
+
+  @override
+  String get glp_checklistSite => 'Подготовьте и смените место инъекции';
 }

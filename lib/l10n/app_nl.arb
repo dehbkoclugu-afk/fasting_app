@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Tijd voor een glas water — goede hydratatie verzacht GLP-1-bijwerkingen.",
   "glp_companionHungry": "Voed je spieren! Log een eiwit- of vezelrijke maaltijd.",
   "glp_companionResting": "Doe het rustig aan vandaag. Drink warme thee, rust uit en spaar je maag.",
-  "glp_companionShotDay": "Dosisdag! Jij kunt dit — log je dosis zodra je er klaar voor bent."
+  "glp_companionShotDay": "Dosisdag! Jij kunt dit — log je dosis zodra je er klaar voor bent.",
+  "glp_shotDayChecklistTitle": "Dosisdag-checklist",
+  "glp_checklistHydrate": "Drink 500 ml water + elektrolyten",
+  "glp_checklistProtein": "Eet een lichte, eiwitrijke maaltijd",
+  "glp_checklistSite": "Bereid de injectieplaats voor & wissel af"
 }

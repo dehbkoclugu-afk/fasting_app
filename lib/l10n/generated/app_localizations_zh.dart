@@ -2090,6 +2090,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get glp_companionShotDay => '用藥日到了！加油 — 準備好隨時記錄這一次劑量。';
+
+  @override
+  String get glp_shotDayChecklistTitle => '用藥日清單';
+
+  @override
+  String get glp_checklistHydrate => '補充 500 ml 水分與電解質';
+
+  @override
+  String get glp_checklistProtein => '享用清淡高蛋白餐點';
+
+  @override
+  String get glp_checklistSite => '準備並輪換注射部位';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -4178,4 +4190,16 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get glp_companionShotDay => '用药日到了！加油 — 准备好随时记录这次剂量。';
+
+  @override
+  String get glp_shotDayChecklistTitle => '用药日清单';
+
+  @override
+  String get glp_checklistHydrate => '补充 500 ml 水分与电解质';
+
+  @override
+  String get glp_checklistProtein => '吃一顿清淡的高蛋白餐';
+
+  @override
+  String get glp_checklistSite => '准备并轮换注射部位';
 }

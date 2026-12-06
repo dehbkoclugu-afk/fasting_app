@@ -2180,4 +2180,16 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Adagnap! Megy ez neked — rögzítsd az adagot, amint készen állsz.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Adagnapi teendők';
+
+  @override
+  String get glp_checklistHydrate => 'Igyál 500 ml vizet elektrolitokkal';
+
+  @override
+  String get glp_checklistProtein => 'Egyél könnyű, fehérjedús ételt';
+
+  @override
+  String get glp_checklistSite => 'Készítsd elő és váltogasd a beadás helyét';
 }

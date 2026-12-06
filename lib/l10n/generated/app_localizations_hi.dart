@@ -2171,4 +2171,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'डोज़ का दिन! आप तैयार हैं — जब सुविधा हो इसे लॉग करें।';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'डोज़ डे चेकलिस्ट';
+
+  @override
+  String get glp_checklistHydrate => '500 ml पानी और इलेक्ट्रोलाइट्स पिएं';
+
+  @override
+  String get glp_checklistProtein => 'हल्का, उच्च-प्रोटीन भोजन करें';
+
+  @override
+  String get glp_checklistSite => 'इंजेक्शन स्थान तैयार करें और बदलें';
 }

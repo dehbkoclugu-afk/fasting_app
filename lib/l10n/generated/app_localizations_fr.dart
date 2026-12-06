@@ -2198,4 +2198,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Jour de dose ! Vous gérez — enregistrez-la dès que vous êtes prêt.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Checklist du jour de dose';
+
+  @override
+  String get glp_checklistHydrate => 'Buvez 500 ml d\'eau + électrolytes';
+
+  @override
+  String get glp_checklistProtein => 'Prenez un repas léger riche en protéines';
+
+  @override
+  String get glp_checklistSite => 'Préparez et alternez le site d\'injection';
 }

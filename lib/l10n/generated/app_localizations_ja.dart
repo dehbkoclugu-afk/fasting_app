@@ -2098,4 +2098,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get glp_companionShotDay => '投与日です！準備ができたらタップして記録しましょう。';
+
+  @override
+  String get glp_shotDayChecklistTitle => '投与日チェックリスト';
+
+  @override
+  String get glp_checklistHydrate => '水500mlと電解質で水分補給';
+
+  @override
+  String get glp_checklistProtein => '軽めの高タンパク食をとる';
+
+  @override
+  String get glp_checklistSite => '注射部位を準備してローテーション';
 }

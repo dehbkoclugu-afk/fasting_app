@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Tid til et glas vand — god væskebalance dæmper GLP-1-bivirkninger.",
   "glp_companionHungry": "Giv musklerne næring! Log et protein- eller fiberrigt måltid.",
   "glp_companionResting": "Tag den med ro i dag. Drik varm te, hvil og skån maven.",
-  "glp_companionShotDay": "Dosisdag! Du klarer det — log din dosis, når du er klar."
+  "glp_companionShotDay": "Dosisdag! Du klarer det — log din dosis, når du er klar.",
+  "glp_shotDayChecklistTitle": "Tjekliste til dosisdag",
+  "glp_checklistHydrate": "Drik 500 ml vand + elektrolytter",
+  "glp_checklistProtein": "Spis et let, proteinrigt måltid",
+  "glp_checklistSite": "Forbered & skift injektionssted"
 }

@@ -4137,6 +4137,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dose day! You\'ve got this — log your shot whenever you\'re ready.'**
   String get glp_companionShotDay;
+
+  /// No description provided for @glp_shotDayChecklistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose Day Checklist'**
+  String get glp_shotDayChecklistTitle;
+
+  /// No description provided for @glp_checklistHydrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Hydrate with 500 ml water + electrolytes'**
+  String get glp_checklistHydrate;
+
+  /// No description provided for @glp_checklistProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a light, high-protein meal'**
+  String get glp_checklistProtein;
+
+  /// No description provided for @glp_checklistSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep & rotate your injection site'**
+  String get glp_checklistSite;
 }
 
 class _AppLocalizationsDelegate

@@ -2185,6 +2185,18 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Dia de dose! Força — registe a sua dose quando estiver pronto.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Lista do dia de dose';
+
+  @override
+  String get glp_checklistHydrate => 'Beba 500 ml de água com eletrólitos';
+
+  @override
+  String get glp_checklistProtein => 'Faça uma refeição leve rica em proteína';
+
+  @override
+  String get glp_checklistSite => 'Prepare e alterne o local de injeção';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -4368,4 +4380,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get glp_companionShotDay =>
       'Dia da dose! Você consegue — registre quando estiver pronto.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Checklist do dia da dose';
+
+  @override
+  String get glp_checklistHydrate => 'Beba 500 ml de água com eletrólitos';
+
+  @override
+  String get glp_checklistProtein => 'Faça uma refeição leve rica em proteína';
+
+  @override
+  String get glp_checklistSite => 'Prepare e alterne o local da aplicação';
 }

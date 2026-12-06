@@ -2180,4 +2180,16 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Annospäivä! Hienosti menee — kirjaa annos kun olet valmis.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Annospäivän muistilista';
+
+  @override
+  String get glp_checklistHydrate => 'Juo 500 ml vettä + elektrolyyttejä';
+
+  @override
+  String get glp_checklistProtein => 'Syö kevyt, proteiinipitoinen ateria';
+
+  @override
+  String get glp_checklistSite => 'Valmistele & vaihda pistoskohta';
 }

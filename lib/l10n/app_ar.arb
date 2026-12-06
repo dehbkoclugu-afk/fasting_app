@@ -921,5 +921,9 @@
   "glp_companionThirsty": "حان وقت كوب من الماء — الترطيب الجيد يخفف آثار GLP-1 الجانبية.",
   "glp_companionHungry": "وقت تغذية عضلاتك! سجّل وجبة غنية بالبروتين أو الألياف.",
   "glp_companionResting": "خذ الأمور بهدوء اليوم. اشرب شاياً دافئاً واسترح وأرح معدتك.",
-  "glp_companionShotDay": "يوم الجرعة! أنت مستعد — سجّل جرعتك متى كنت جاهزاً."
+  "glp_companionShotDay": "يوم الجرعة! أنت مستعد — سجّل جرعتك متى كنت جاهزاً.",
+  "glp_shotDayChecklistTitle": "قائمة يوم الجرعة",
+  "glp_checklistHydrate": "اشرب 500 مل ماء مع أملاح معدنية",
+  "glp_checklistProtein": "تناول وجبة خفيفة غنية بالبروتين",
+  "glp_checklistSite": "جهّز موضع الحقن وبدّله"
 }

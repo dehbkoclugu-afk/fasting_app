@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Vesilasillisen aika — hyvä nesteytys helpottaa GLP-1-sivuvaikutuksia.",
   "glp_companionHungry": "Ravitaan lihaksia! Kirjaa proteiini- tai kuitupitoinen ateria.",
   "glp_companionResting": "Ota tänään rauhallisesti. Juo lämmintä teetä ja lepuuta vatsaa.",
-  "glp_companionShotDay": "Annospäivä! Hienosti menee — kirjaa annos kun olet valmis."
+  "glp_companionShotDay": "Annospäivä! Hienosti menee — kirjaa annos kun olet valmis.",
+  "glp_shotDayChecklistTitle": "Annospäivän muistilista",
+  "glp_checklistHydrate": "Juo 500 ml vettä + elektrolyyttejä",
+  "glp_checklistProtein": "Syö kevyt, proteiinipitoinen ateria",
+  "glp_checklistSite": "Valmistele & vaihda pistoskohta"
 }

@@ -2179,4 +2179,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Ngày dùng liều! Cố lên — hãy ghi lại ngay khi bạn sẵn sàng.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Danh sách ngày dùng liều';
+
+  @override
+  String get glp_checklistHydrate => 'Uống 500 ml nước + điện giải';
+
+  @override
+  String get glp_checklistProtein => 'Ăn bữa nhẹ giàu protein';
+
+  @override
+  String get glp_checklistSite => 'Chuẩn bị & luân phiên vị trí tiêm';
 }

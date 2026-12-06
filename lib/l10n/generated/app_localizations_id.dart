@@ -2179,4 +2179,16 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Hari dosis! Kamu pasti bisa — catat dosis saat sudah siap.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Daftar Hari Dosis';
+
+  @override
+  String get glp_checklistHydrate => 'Minum 500 ml air + elektrolit';
+
+  @override
+  String get glp_checklistProtein => 'Makan ringan tinggi protein';
+
+  @override
+  String get glp_checklistSite => 'Siapkan & rotasi lokasi suntikan';
 }

@@ -2186,6 +2186,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       '¡Día de dosis! Tú puedes: regístrala cuando estés listo.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Lista del día de dosis';
+
+  @override
+  String get glp_checklistHydrate =>
+      'Hidrata con 500 ml de agua + electrolitos';
+
+  @override
+  String get glp_checklistProtein => 'Toma una comida ligera rica en proteína';
+
+  @override
+  String get glp_checklistSite => 'Prepara y rota la zona de inyección';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -4370,6 +4383,18 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get glp_companionShotDay =>
       '¡Día de dosis! Tú puedes: regístrala en cuanto estés listo.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Checklist del día de dosis';
+
+  @override
+  String get glp_checklistHydrate => 'Toma 500 ml de agua con electrolitos';
+
+  @override
+  String get glp_checklistProtein => 'Come algo ligero y alto en proteína';
+
+  @override
+  String get glp_checklistSite => 'Prepara y rota tu zona de inyección';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -6554,4 +6579,16 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   @override
   String get glp_companionShotDay =>
       '¡Día de dosis! Puedes con ello: regístrala cuando estés listo.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Lista del día de dosis';
+
+  @override
+  String get glp_checklistHydrate => 'Bebe 500 ml de agua con electrolitos';
+
+  @override
+  String get glp_checklistProtein => 'Haz una comida ligera rica en proteína';
+
+  @override
+  String get glp_checklistSite => 'Prepara y rota la zona de inyección';
 }

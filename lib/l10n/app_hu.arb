@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Ideje egy pohár víznek — a hidratálás enyhíti a GLP-1 mellékhatásait.",
   "glp_companionHungry": "Tápláld az izmaidat! Rögzíts fehérjében vagy rostban gazdag étkezést.",
   "glp_companionResting": "Ma lazíts. Igyál meleg teát, pihenj, és kíméld a gyomrod.",
-  "glp_companionShotDay": "Adagnap! Megy ez neked — rögzítsd az adagot, amint készen állsz."
+  "glp_companionShotDay": "Adagnap! Megy ez neked — rögzítsd az adagot, amint készen állsz.",
+  "glp_shotDayChecklistTitle": "Adagnapi teendők",
+  "glp_checklistHydrate": "Igyál 500 ml vizet elektrolitokkal",
+  "glp_checklistProtein": "Egyél könnyű, fehérjedús ételt",
+  "glp_checklistSite": "Készítsd elő és váltogasd a beadás helyét"
 }

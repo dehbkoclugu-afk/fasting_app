@@ -921,5 +921,9 @@
   "glp_companionThirsty": "זמן לכוס מים — שתייה מספקת עוזרת להקל על תופעות לוואי של GLP-1.",
   "glp_companionHungry": "זמן להזין את השרירים! תעדו ארוחה עשירה בחלבון או סיבים.",
   "glp_companionResting": "קחו את היום ברוגע. תה חם, מנוחה ועדינות לבטן.",
-  "glp_companionShotDay": "יום המנה! אתם אלופים — תעדו אותה כשתהיו מוכנים."
+  "glp_companionShotDay": "יום המנה! אתם אלופים — תעדו אותה כשתהיו מוכנים.",
+  "glp_shotDayChecklistTitle": "רשימת יום המנה",
+  "glp_checklistHydrate": "שתו 500 מ\"ל מים עם אלקטרוליטים",
+  "glp_checklistProtein": "אכלו ארוחה קלה עשירה בחלבון",
+  "glp_checklistSite": "הכינו והחליפו אזור הזרקה"
 }

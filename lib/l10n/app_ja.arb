@@ -921,5 +921,9 @@
   "glp_companionThirsty": "お水の時間です。こまめな水分補給はGLP-1の負担を和らげます。",
   "glp_companionHungry": "筋肉を応援しよう！タンパク質や食物繊維の多い食事を記録しましょう。",
   "glp_companionResting": "今日は無理せずゆったりと。温かいお茶で胃を休めましょう。",
-  "glp_companionShotDay": "投与日です！準備ができたらタップして記録しましょう。"
+  "glp_companionShotDay": "投与日です！準備ができたらタップして記録しましょう。",
+  "glp_shotDayChecklistTitle": "投与日チェックリスト",
+  "glp_checklistHydrate": "水500mlと電解質で水分補給",
+  "glp_checklistProtein": "軽めの高タンパク食をとる",
+  "glp_checklistSite": "注射部位を準備してローテーション"
 }

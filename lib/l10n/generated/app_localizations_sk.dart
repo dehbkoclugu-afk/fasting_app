@@ -2175,4 +2175,17 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Deň dávky! Zvládnete to — zapíšte dávku, keď budete pripravení.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Zoznam dňa dávky';
+
+  @override
+  String get glp_checklistHydrate => 'Vypite 500 ml vody s elektrolytmi';
+
+  @override
+  String get glp_checklistProtein =>
+      'Dajte si ľahké jedlo bohaté na bielkoviny';
+
+  @override
+  String get glp_checklistSite => 'Pripravte a vystriedajte miesto vpichu';
 }

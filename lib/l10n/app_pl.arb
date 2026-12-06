@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Czas na szklankę wody — nawodnienie łagodzi skutki uboczne GLP-1.",
   "glp_companionHungry": "Zadbaj o mięśnie! Zapisz posiłek bogaty w białko lub błonnik.",
   "glp_companionResting": "Dziś spokojnie. Wypij ciepłą herbatę, odpocznij i oszczędzaj żołądek.",
-  "glp_companionShotDay": "Dzień dawki! Dasz radę — zapisz dawkę, gdy będziesz gotowy."
+  "glp_companionShotDay": "Dzień dawki! Dasz radę — zapisz dawkę, gdy będziesz gotowy.",
+  "glp_shotDayChecklistTitle": "Lista na dzień dawki",
+  "glp_checklistHydrate": "Wypij 500 ml wody z elektrolitami",
+  "glp_checklistProtein": "Zjedz lekki posiłek bogaty w białko",
+  "glp_checklistSite": "Przygotuj i zmień miejsce wkłucia"
 }

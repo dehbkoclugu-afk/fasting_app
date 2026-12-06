@@ -921,5 +921,9 @@
   "glp_companionThirsty": "该喝杯水啦 — 充足水分有助于缓解 GLP-1 不适。",
   "glp_companionHungry": "滋养肌肉的时间！记录一餐富含蛋白质或膳食纤维的食物吧。",
   "glp_companionResting": "今天放慢节奏，喝杯温茶休息一下，温柔照顾肠胃。",
-  "glp_companionShotDay": "用药日到了！加油 — 准备好随时记录这次剂量。"
+  "glp_companionShotDay": "用药日到了！加油 — 准备好随时记录这次剂量。",
+  "glp_shotDayChecklistTitle": "用药日清单",
+  "glp_checklistHydrate": "补充 500 ml 水分与电解质",
+  "glp_checklistProtein": "吃一顿清淡的高蛋白餐",
+  "glp_checklistSite": "准备并轮换注射部位"
 }

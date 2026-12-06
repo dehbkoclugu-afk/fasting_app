@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Đến giờ uống nước rồi — đủ nước giúp giảm tác dụng phụ GLP-1.",
   "glp_companionHungry": "Nuôi dưỡng cơ bắp nào! Ghi lại một bữa ăn giàu đạm hoặc chất xơ.",
   "glp_companionResting": "Hôm nay cứ nhẹ nhàng nhé. Uống trà ấm, nghỉ ngơi và chăm sóc dạ dày.",
-  "glp_companionShotDay": "Ngày dùng liều! Cố lên — hãy ghi lại ngay khi bạn sẵn sàng."
+  "glp_companionShotDay": "Ngày dùng liều! Cố lên — hãy ghi lại ngay khi bạn sẵn sàng.",
+  "glp_shotDayChecklistTitle": "Danh sách ngày dùng liều",
+  "glp_checklistHydrate": "Uống 500 ml nước + điện giải",
+  "glp_checklistProtein": "Ăn bữa nhẹ giàu protein",
+  "glp_checklistSite": "Chuẩn bị & luân phiên vị trí tiêm"
 }

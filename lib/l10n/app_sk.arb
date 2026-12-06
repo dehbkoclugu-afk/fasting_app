@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Čas na pohár vody — hydratácia zmierňuje vedľajšie účinky GLP-1.",
   "glp_companionHungry": "Podporte svaly! Zapíšte jedlo bohaté na bielkoviny alebo vlákninu.",
   "glp_companionResting": "Dnes pokojne. Teplý čaj, oddych a šetrne k žalúdku.",
-  "glp_companionShotDay": "Deň dávky! Zvládnete to — zapíšte dávku, keď budete pripravení."
+  "glp_companionShotDay": "Deň dávky! Zvládnete to — zapíšte dávku, keď budete pripravení.",
+  "glp_shotDayChecklistTitle": "Zoznam dňa dávky",
+  "glp_checklistHydrate": "Vypite 500 ml vody s elektrolytmi",
+  "glp_checklistProtein": "Dajte si ľahké jedlo bohaté na bielkoviny",
+  "glp_checklistSite": "Pripravte a vystriedajte miesto vpichu"
 }

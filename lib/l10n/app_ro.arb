@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Timpul pentru un pahar de apă — hidratarea reduce efectele GLP-1.",
   "glp_companionHungry": "Hrănește-ți mușchii! Adaugă o masă bogată în proteine sau fibre.",
   "glp_companionResting": "Ia-o ușor azi. Bea un ceai cald, odihnește-te și menajează stomacul.",
-  "glp_companionShotDay": "Ziua dozei! Poți reuși — înregistrează doza când ești gata."
+  "glp_companionShotDay": "Ziua dozei! Poți reuși — înregistrează doza când ești gata.",
+  "glp_shotDayChecklistTitle": "Lista zilei de doză",
+  "glp_checklistHydrate": "Hidratează-te cu 500 ml apă + electroliți",
+  "glp_checklistProtein": "Ia o masă ușoară bogată în proteine",
+  "glp_checklistSite": "Pregătește și rotește locul injecției"
 }

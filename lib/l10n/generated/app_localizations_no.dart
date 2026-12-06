@@ -2176,4 +2176,16 @@ class AppLocalizationsNo extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Dosedag! Dette klarer du — logg dosen når du er klar.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Sjekkliste for dosedag';
+
+  @override
+  String get glp_checklistHydrate => 'Drikk 500 ml vann + elektrolytter';
+
+  @override
+  String get glp_checklistProtein => 'Spis et lett, proteinrikt måltid';
+
+  @override
+  String get glp_checklistSite => 'Forbered & bytt injeksjonssted';
 }

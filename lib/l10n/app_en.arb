@@ -986,5 +986,9 @@
   "glp_companionThirsty": "Time for a glass of water — staying hydrated helps ease GLP-1 side effects.",
   "glp_companionHungry": "Let's nourish your muscles! Log a high-protein or fiber-rich meal.",
   "glp_companionResting": "Take it gentle today. Sip warm tea, rest up, and go easy on your stomach.",
-  "glp_companionShotDay": "Dose day! You've got this — log your shot whenever you're ready."
+  "glp_companionShotDay": "Dose day! You've got this — log your shot whenever you're ready.",
+  "glp_shotDayChecklistTitle": "Dose Day Checklist",
+  "glp_checklistHydrate": "Hydrate with 500 ml water + electrolytes",
+  "glp_checklistProtein": "Have a light, high-protein meal",
+  "glp_checklistSite": "Prep & rotate your injection site"
 }

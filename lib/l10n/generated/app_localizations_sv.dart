@@ -2174,4 +2174,16 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Dosdag! Du klarar det — logga din dos när du är redo.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Checklista för dosdag';
+
+  @override
+  String get glp_checklistHydrate => 'Drick 500 ml vatten + elektrolyter';
+
+  @override
+  String get glp_checklistProtein => 'Ät en lätt, proteinrik måltid';
+
+  @override
+  String get glp_checklistSite => 'Förbered & rotera injektionsställe';
 }

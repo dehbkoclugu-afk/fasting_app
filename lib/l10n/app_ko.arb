@@ -921,5 +921,9 @@
   "glp_companionThirsty": "물 한 잔 할 시간이에요 — 충분한 수분은 GLP-1 부작용 완화에 도움이 돼요.",
   "glp_companionHungry": "근육을 챙길 시간! 단백질이나 식이섬유가 풍부한 식사를 기록해 보세요.",
   "glp_companionResting": "오늘은 천천히 쉬어가요. 따뜻한 차를 마시며 속을 편하게 해주세요.",
-  "glp_companionShotDay": "투여일이에요! 준비되면 가볍게 기록해 주세요."
+  "glp_companionShotDay": "투여일이에요! 준비되면 가볍게 기록해 주세요.",
+  "glp_shotDayChecklistTitle": "투여일 체크리스트",
+  "glp_checklistHydrate": "물 500ml + 전해질로 수분 보충",
+  "glp_checklistProtein": "가벼운 고단백 식사하기",
+  "glp_checklistSite": "주사 부위 준비 및 순환하기"
 }

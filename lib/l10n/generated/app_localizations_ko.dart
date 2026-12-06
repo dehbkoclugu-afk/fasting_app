@@ -2102,4 +2102,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get glp_companionShotDay => '투여일이에요! 준비되면 가볍게 기록해 주세요.';
+
+  @override
+  String get glp_shotDayChecklistTitle => '투여일 체크리스트';
+
+  @override
+  String get glp_checklistHydrate => '물 500ml + 전해질로 수분 보충';
+
+  @override
+  String get glp_checklistProtein => '가벼운 고단백 식사하기';
+
+  @override
+  String get glp_checklistSite => '주사 부위 준비 및 순환하기';
 }

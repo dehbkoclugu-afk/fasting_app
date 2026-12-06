@@ -921,5 +921,9 @@
   "glp_companionThirsty": "È ora di bere acqua: l'idratazione aiuta a ridurre gli effetti GLP-1.",
   "glp_companionHungry": "Nutri i tuoi muscoli! Registra un pasto ricco di proteine o fibre.",
   "glp_companionResting": "Prendila con calma oggi. Una tisana calda, riposo e stomaco leggero.",
-  "glp_companionShotDay": "Giorno di dose! Ce la puoi fare — registrala quando sei pronto."
+  "glp_companionShotDay": "Giorno di dose! Ce la puoi fare — registrala quando sei pronto.",
+  "glp_shotDayChecklistTitle": "Checklist giorno di dose",
+  "glp_checklistHydrate": "Bevi 500 ml d'acqua con elettroliti",
+  "glp_checklistProtein": "Fai un pasto leggero ricco di proteine",
+  "glp_checklistSite": "Prepara e ruota il sito di iniezione"
 }

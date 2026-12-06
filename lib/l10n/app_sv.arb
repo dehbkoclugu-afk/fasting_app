@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Dags för ett glas vatten — bra vätskebalans lindrar GLP-1-biverkningar.",
   "glp_companionHungry": "Ge musklerna näring! Logga en protein- eller fiberrik måltid.",
   "glp_companionResting": "Ta det lugnt idag. Drick varmt te, vila och var snäll mot magen.",
-  "glp_companionShotDay": "Dosdag! Du klarar det — logga din dos när du är redo."
+  "glp_companionShotDay": "Dosdag! Du klarar det — logga din dos när du är redo.",
+  "glp_shotDayChecklistTitle": "Checklista för dosdag",
+  "glp_checklistHydrate": "Drick 500 ml vatten + elektrolyter",
+  "glp_checklistProtein": "Ät en lätt, proteinrik måltid",
+  "glp_checklistSite": "Förbered & rotera injektionsställe"
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -72,7 +73,7 @@ enum GlpCompanionMood {
   }
 }
 
-/// Interactive animated GLP-1 wellness companion sprite with gentle breathing
+/// Interactive animated Lumi wellness companion sprite with gentle breathing
 /// motion, tap-to-bounce haptic feedback, and automatic reduced-motion support.
 class GlpCompanionAvatar extends StatefulWidget {
   final GlpCompanionMood mood;
@@ -82,7 +83,7 @@ class GlpCompanionAvatar extends StatefulWidget {
   const GlpCompanionAvatar({
     super.key,
     required this.mood,
-    this.size = 96,
+    this.size = 108,
     this.onTap,
   });
 
@@ -108,7 +109,7 @@ class _GlpCompanionAvatarState extends State<GlpCompanionAvatar>
     _breathScale = Tween<double>(begin: 1.0, end: 1.032).animate(
       CurvedAnimation(parent: _breathCtrl, curve: Curves.easeInOut),
     );
-    _breathOffset = Tween<double>(begin: 0.0, end: -3.0).animate(
+    _breathOffset = Tween<double>(begin: 0.0, end: -3.5).animate(
       CurvedAnimation(parent: _breathCtrl, curve: Curves.easeInOut),
     );
 
@@ -184,9 +185,11 @@ class _GlpCompanionAvatarState extends State<GlpCompanionAvatar>
             shape: BoxShape.circle,
             gradient: RadialGradient(
               colors: [
-                accent.withValues(alpha: 0.16),
+                accent.withValues(alpha: 0.22),
+                AppColors.levelViolet.withValues(alpha: 0.08),
                 accent.withValues(alpha: 0.0),
               ],
+              stops: const [0.15, 0.6, 1.0],
             ),
           ),
           child: AnimatedSwitcher(
@@ -212,16 +215,23 @@ class _GlpCompanionAvatarState extends State<GlpCompanionAvatar>
   }
 }
 
-/// Companion check-in card displayed on GlpTodayScreen with mood-matched
-/// message and optional one-tap action chip.
+/// Expanded Lumi hero stage card featuring a 108px animated companion,
+/// speech bubble, 3 live RPG status bars (Protein / Fiber / Water), and
+/// a contextual one-tap CTA.
 class GlpCompanionCard extends StatelessWidget {
   final GlpCompanionMood mood;
+  final double proteinProgress;
+  final double fiberProgress;
+  final double waterProgress;
   final String? actionLabel;
   final VoidCallback? onAction;
 
   const GlpCompanionCard({
     super.key,
     required this.mood,
+    required this.proteinProgress,
+    required this.fiberProgress,
+    required this.waterProgress,
     this.actionLabel,
     this.onAction,
   });
@@ -239,62 +249,164 @@ class GlpCompanionCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(22),
           gradient: LinearGradient(
             colors: [
-              accent.withValues(alpha: 0.09),
+              accent.withValues(alpha: 0.12),
+              AppColors.levelViolet.withValues(alpha: 0.04),
               cs.surfaceContainerLow.withValues(alpha: 0.0),
             ],
-            begin: AlignmentDirectional.centerStart,
-            end: AlignmentDirectional.centerEnd,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
           ),
         ),
-        padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
-        child: Row(
+        padding: const EdgeInsets.fromLTRB(12, 14, 14, 14),
+        child: Column(
           children: [
-            GlpCompanionAvatar(mood: mood, size: 84, onTap: onAction),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    mood.message(l10n),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      height: 1.32,
-                    ),
-                  ),
-                  if (actionLabel != null && onAction != null) ...[
-                    const SizedBox(height: 8),
-                    FilledButton.tonal(
-                      onPressed: onAction,
-                      style: FilledButton.styleFrom(
-                        backgroundColor: accent.withValues(alpha: 0.14),
-                        foregroundColor: accent,
-                        minimumSize: const Size(0, 34),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                GlpCompanionAvatar(mood: mood, size: 108, onTap: onAction),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Soft speech bubble
+                      Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 12,
-                          vertical: 6,
+                          vertical: 9,
                         ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                        decoration: BoxDecoration(
+                          color: cs.surface.withValues(alpha: 0.85),
+                          borderRadius: const BorderRadiusDirectional.only(
+                            topStart: Radius.circular(6),
+                            topEnd: Radius.circular(16),
+                            bottomStart: Radius.circular(16),
+                            bottomEnd: Radius.circular(16),
+                          ),
+                          border: Border.all(
+                            color: accent.withValues(alpha: 0.22),
+                          ),
+                        ),
+                        child: Text(
+                          mood.message(l10n),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontWeight: FontWeight.w600,
+                            height: 1.32,
+                            color: cs.onSurface,
+                          ),
                         ),
                       ),
-                      child: Text(
-                        actionLabel!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: accent,
-                          fontWeight: FontWeight.w700,
-                        ),
+                      const SizedBox(height: 10),
+                      // 3 Live RPG Status Bars (MeAgain Capy-inspired)
+                      _RpgStatBar(
+                        icon: PhosphorIconsFill.barbell,
+                        color: AppColors.secondary,
+                        progress: proteinProgress,
+                        pctText: '${(proteinProgress * 100).round()}%',
                       ),
-                    ),
-                  ],
-                ],
-              ),
+                      const SizedBox(height: 5),
+                      _RpgStatBar(
+                        icon: PhosphorIconsFill.leaf,
+                        color: AppColors.fiberGreen,
+                        progress: fiberProgress,
+                        pctText: '${(fiberProgress * 100).round()}%',
+                      ),
+                      const SizedBox(height: 5),
+                      _RpgStatBar(
+                        icon: PhosphorIconsFill.drop,
+                        color: AppColors.tertiary,
+                        progress: waterProgress,
+                        pctText: '${(waterProgress * 100).round()}%',
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
+            if (actionLabel != null && onAction != null) ...[
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.tonal(
+                  onPressed: onAction,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: accent.withValues(alpha: 0.14),
+                    foregroundColor: accent,
+                    minimumSize: const Size(0, 38),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: Text(
+                    actionLabel!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: accent,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),
+    );
+  }
+}
+
+class _RpgStatBar extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final double progress;
+  final String pctText;
+
+  const _RpgStatBar({
+    required this.icon,
+    required this.color,
+    required this.progress,
+    required this.pctText,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final clamped = progress.clamp(0.0, 1.0);
+    return Row(
+      children: [
+        Icon(icon, size: 13, color: color),
+        const SizedBox(width: 6),
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: clamped,
+              minHeight: 7,
+              backgroundColor: color.withValues(alpha: 0.14),
+              valueColor: AlwaysStoppedAnimation(color),
+            ),
+          ),
+        ),
+        const SizedBox(width: 6),
+        SizedBox(
+          width: 34,
+          child: Text(
+            pctText,
+            textAlign: TextAlign.end,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: cs.onSurface.withValues(alpha: 0.68),
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

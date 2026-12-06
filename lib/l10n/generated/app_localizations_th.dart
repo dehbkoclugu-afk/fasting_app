@@ -2162,4 +2162,16 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'ถึงวันรับยาแล้ว! สู้ๆ นะ บันทึกได้ทันทีเมื่อพร้อม';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'เช็กลิสต์วันรับยา';
+
+  @override
+  String get glp_checklistHydrate => 'ดื่มน้ำ 500 มล. พร้อมเกลือแร่';
+
+  @override
+  String get glp_checklistProtein => 'ทานมื้อเบาๆ ที่โปรตีนสูง';
+
+  @override
+  String get glp_checklistSite => 'เตรียมและสลับตำแหน่งฉีดยา';
 }

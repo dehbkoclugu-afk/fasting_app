@@ -893,5 +893,9 @@
   "glp_companionThirsty": "Bir bardak su zamanı — iyi hidrasyon GLP-1 yan etkilerini hafifletir.",
   "glp_companionHungry": "Kaslarını besleme vakti! Protein veya lif açısından zengin bir öğün ekle.",
   "glp_companionResting": "Bugün kendine nazik davran. Ilık bitki çayı iç, dinlen ve mideni yorma.",
-  "glp_companionShotDay": "Doz günü! Hazırsın — yaptığında tek dokunuşla kaydet."
+  "glp_companionShotDay": "Doz günü! Hazırsın — yaptığında tek dokunuşla kaydet.",
+  "glp_shotDayChecklistTitle": "Doz Günü Hazırlık Listesi",
+  "glp_checklistHydrate": "500 ml su + elektrolit ile hidrasyon",
+  "glp_checklistProtein": "Hafif ve yüksek proteinli bir öğün ye",
+  "glp_checklistSite": "Enjeksiyon bölgesini hazırla ve değiştir"
 }

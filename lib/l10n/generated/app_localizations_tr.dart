@@ -2173,4 +2173,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get glp_companionShotDay =>
       'Doz günü! Hazırsın — yaptığında tek dokunuşla kaydet.';
+
+  @override
+  String get glp_shotDayChecklistTitle => 'Doz Günü Hazırlık Listesi';
+
+  @override
+  String get glp_checklistHydrate => '500 ml su + elektrolit ile hidrasyon';
+
+  @override
+  String get glp_checklistProtein => 'Hafif ve yüksek proteinli bir öğün ye';
+
+  @override
+  String get glp_checklistSite => 'Enjeksiyon bölgesini hazırla ve değiştir';
 }

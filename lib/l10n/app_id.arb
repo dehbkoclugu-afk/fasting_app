@@ -921,5 +921,9 @@
   "glp_companionThirsty": "Waktunya minum air — hidrasi baik membantu meredakan efek GLP-1.",
   "glp_companionHungry": "Saatnya jaga ototmu! Catat makanan kaya protein atau serat.",
   "glp_companionResting": "Santai saja hari ini. Minum teh hangat, istirahat, dan jaga perutmu.",
-  "glp_companionShotDay": "Hari dosis! Kamu pasti bisa — catat dosis saat sudah siap."
+  "glp_companionShotDay": "Hari dosis! Kamu pasti bisa — catat dosis saat sudah siap.",
+  "glp_shotDayChecklistTitle": "Daftar Hari Dosis",
+  "glp_checklistHydrate": "Minum 500 ml air + elektrolit",
+  "glp_checklistProtein": "Makan ringan tinggi protein",
+  "glp_checklistSite": "Siapkan & rotasi lokasi suntikan"
 }
