@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// Resolves Light (`<stem>-light.webp`) vs Dark (`<stem>.webp`) full-bleed Lumi
 /// card artwork paths cleanly.
@@ -13,16 +14,81 @@ String lumiThemedCardPath(String darkAssetPath, Brightness brightness) {
 Color lumiCardSurface(BuildContext context) =>
     Theme.of(context).brightness == Brightness.dark
         ? const Color(0xFF0E1822)
-        : const Color(0xFFF7F4EE);
+        : const Color(0xFFFBF9F5);
 
 Color lumiCardBorder(BuildContext context, [Color? accent]) {
   final isDark = Theme.of(context).brightness == Brightness.dark;
   if (accent != null) {
-    return accent.withValues(alpha: isDark ? 0.28 : 0.22);
+    return accent.withValues(alpha: isDark ? 0.28 : 0.20);
   }
   return isDark
-      ? Colors.white.withValues(alpha: 0.10)
+      ? Colors.white.withValues(alpha: 0.09)
       : const Color(0xFF1B1F3B).withValues(alpha: 0.08);
+}
+
+List<BoxShadow> lumiCardShadow(BuildContext context, [Color? accent]) {
+  final isDark = Theme.of(context).brightness == Brightness.dark;
+  if (isDark) {
+    return [
+      BoxShadow(
+        color: Colors.black.withValues(alpha: 0.28),
+        blurRadius: 16,
+        offset: const Offset(0, 6),
+      ),
+    ];
+  }
+  return [
+    BoxShadow(
+      color: (accent ?? const Color(0xFF1B1F3B)).withValues(alpha: 0.07),
+      blurRadius: 18,
+      offset: const Offset(0, 6),
+    ),
+  ];
+}
+
+/// Tactile press-scale wrapper (0.975 on press, 120ms ease-out + selection haptic)
+/// so interactive cards feel physically responsive rather than static flat boxes.
+class LumiPressable extends StatefulWidget {
+  final Widget child;
+  final VoidCallback onTap;
+  final BorderRadius borderRadius;
+
+  const LumiPressable({
+    super.key,
+    required this.child,
+    required this.onTap,
+    required this.borderRadius,
+  });
+
+  @override
+  State<LumiPressable> createState() => _LumiPressableState();
+}
+
+class _LumiPressableState extends State<LumiPressable> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedScale(
+      scale: _pressed ? 0.978 : 1.0,
+      duration: const Duration(milliseconds: 120),
+      curve: Curves.easeOutCubic,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onHighlightChanged: (v) {
+            if (_pressed != v) setState(() => _pressed = v);
+          },
+          onTap: () {
+            HapticFeedback.selectionClick();
+            widget.onTap();
+          },
+          borderRadius: widget.borderRadius,
+          child: widget.child,
+        ),
+      ),
+    );
+  }
 }
 
 /// Full-bleed Lumi illustrated card with reserved start-side content zone and
@@ -64,6 +130,7 @@ class LumiArtCard extends StatelessWidget {
         color: lumiCardSurface(context),
         borderRadius: radius,
         border: Border.all(color: lumiCardBorder(context, accentColor)),
+        boxShadow: lumiCardShadow(context, accentColor),
       ),
       child: Stack(
         children: [
@@ -93,14 +160,7 @@ class LumiArtCard extends StatelessWidget {
     );
 
     if (onTap == null) return content;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: radius,
-        child: content,
-      ),
-    );
+    return LumiPressable(onTap: onTap!, borderRadius: radius, child: content);
   }
 }
 
@@ -136,6 +196,7 @@ class LumiBentoArtCard extends StatelessWidget {
         color: lumiCardSurface(context),
         borderRadius: radius,
         border: Border.all(color: lumiCardBorder(context, accentColor)),
+        boxShadow: lumiCardShadow(context, accentColor),
         gradient: RadialGradient(
           center: AlignmentDirectional.bottomEnd.resolve(
             Directionality.of(context),
@@ -178,14 +239,7 @@ class LumiBentoArtCard extends StatelessWidget {
     );
 
     if (onTap == null) return box;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: radius,
-        child: box,
-      ),
-    );
+    return LumiPressable(onTap: onTap!, borderRadius: radius, child: box);
   }
 }
 
@@ -221,6 +275,7 @@ class LumiSectionCard extends StatelessWidget {
         color: lumiCardSurface(context),
         borderRadius: radius,
         border: Border.all(color: lumiCardBorder(context, accentColor)),
+        boxShadow: lumiCardShadow(context),
         gradient: LinearGradient(
           begin: AlignmentDirectional.topEnd,
           end: AlignmentDirectional.bottomStart,
@@ -240,7 +295,7 @@ class LumiSectionCard extends StatelessWidget {
               end: 8,
               child: IgnorePointer(
                 child: Opacity(
-                  opacity: isDark ? 0.26 : 0.22,
+                  opacity: isDark ? 0.24 : 0.20,
                   child: Image.asset(
                     cornerSpritePath!,
                     width: cornerSpriteSize,
@@ -258,13 +313,6 @@ class LumiSectionCard extends StatelessWidget {
     );
 
     if (onTap == null) return card;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: radius,
-        child: card,
-      ),
-    );
+    return LumiPressable(onTap: onTap!, borderRadius: radius, child: card);
   }
 }

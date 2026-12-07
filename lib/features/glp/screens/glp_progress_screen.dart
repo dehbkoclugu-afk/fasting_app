@@ -33,7 +33,6 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
       builder: (_) => const LogShotSheet(),
     );
   }
@@ -44,7 +43,6 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
       builder: (_) => LogSymptomSheet(existing: existing),
     );
   }

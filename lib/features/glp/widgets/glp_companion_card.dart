@@ -250,6 +250,7 @@ class GlpCompanionCard extends StatelessWidget {
         color: lumiCardSurface(context),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: lumiCardBorder(context, accent)),
+        boxShadow: lumiCardShadow(context, accent),
         gradient: LinearGradient(
           colors: [
             accent.withValues(alpha: 0.16),

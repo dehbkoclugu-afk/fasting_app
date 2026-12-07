@@ -1,101 +1,161 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+/// Lumi editorial typography system:
+/// - **Outfit** for expressive geometric display headlines, AppBars & hero metrics
+/// - **Plus Jakarta Sans** for warm, crisp UI copy, labels & buttons
+/// Replaces default Inter / system Roboto across the entire app.
 class AppTypography {
   AppTypography._();
 
+  static TextStyle displayStyle({
+    required double fontSize,
+    FontWeight fontWeight = FontWeight.w700,
+    double letterSpacing = -0.4,
+    double? height,
+    Color? color,
+    List<FontFeature>? fontFeatures,
+  }) => GoogleFonts.outfit(
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    letterSpacing: letterSpacing,
+    height: height,
+    color: color,
+    fontFeatures: fontFeatures,
+  );
+
+  static TextStyle uiStyle({
+    required double fontSize,
+    FontWeight fontWeight = FontWeight.w500,
+    double letterSpacing = 0.0,
+    double? height,
+    Color? color,
+    List<FontFeature>? fontFeatures,
+  }) => GoogleFonts.plusJakartaSans(
+    fontSize: fontSize,
+    fontWeight: fontWeight,
+    letterSpacing: letterSpacing,
+    height: height,
+    color: color,
+    fontFeatures: fontFeatures,
+  );
+
   static TextTheme get textTheme {
     return TextTheme(
-      displayLarge: GoogleFonts.inter(
-        fontSize: 57,
+      displayLarge: GoogleFonts.outfit(
+        fontSize: 54,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -1.4,
+        height: 1.06,
+      ),
+      displayMedium: GoogleFonts.outfit(
+        fontSize: 42,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -1.0,
+        height: 1.1,
+      ),
+      displaySmall: GoogleFonts.outfit(
+        fontSize: 34,
         fontWeight: FontWeight.w700,
-        letterSpacing: -0.25,
+        letterSpacing: -0.8,
+        height: 1.12,
       ),
-      displayMedium: GoogleFonts.inter(
-        fontSize: 45,
+      headlineLarge: GoogleFonts.outfit(
+        fontSize: 30,
         fontWeight: FontWeight.w700,
+        letterSpacing: -0.65,
+        height: 1.16,
       ),
-      displaySmall: GoogleFonts.inter(
-        fontSize: 36,
-        fontWeight: FontWeight.w600,
+      headlineMedium: GoogleFonts.outfit(
+        fontSize: 26,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.55,
+        height: 1.18,
       ),
-      headlineLarge: GoogleFonts.inter(
-        fontSize: 32,
-        fontWeight: FontWeight.w600,
+      headlineSmall: GoogleFonts.outfit(
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.45,
+        height: 1.2,
       ),
-      headlineMedium: GoogleFonts.inter(
-        fontSize: 28,
-        fontWeight: FontWeight.w600,
+      titleLarge: GoogleFonts.outfit(
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.35,
+        height: 1.24,
       ),
-      headlineSmall: GoogleFonts.inter(
-        fontSize: 24,
-        fontWeight: FontWeight.w600,
-      ),
-      titleLarge: GoogleFonts.inter(fontSize: 22, fontWeight: FontWeight.w600),
-      titleMedium: GoogleFonts.inter(
+      titleMedium: GoogleFonts.plusJakartaSans(
         fontSize: 16,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.15,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.2,
+        height: 1.3,
       ),
-      titleSmall: GoogleFonts.inter(
+      titleSmall: GoogleFonts.plusJakartaSans(
         fontSize: 14,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.1,
+        height: 1.32,
+      ),
+      bodyLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 15.5,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.0,
+        height: 1.48,
+      ),
+      bodyMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.0,
+        height: 1.45,
+      ),
+      bodySmall: GoogleFonts.plusJakartaSans(
+        fontSize: 12.5,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.0,
+        height: 1.4,
+      ),
+      labelLarge: GoogleFonts.plusJakartaSans(
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.1,
+      ),
+      labelMedium: GoogleFonts.plusJakartaSans(
+        fontSize: 12,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.1,
       ),
-      bodyLarge: GoogleFonts.inter(
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.5,
-      ),
-      bodyMedium: GoogleFonts.inter(
-        fontSize: 14,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.25,
-      ),
-      bodySmall: GoogleFonts.inter(
-        fontSize: 12,
-        fontWeight: FontWeight.w400,
-        letterSpacing: 0.4,
-      ),
-      labelLarge: GoogleFonts.inter(
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.1,
-      ),
-      labelMedium: GoogleFonts.inter(
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
-      ),
-      labelSmall: GoogleFonts.inter(
+      labelSmall: GoogleFonts.plusJakartaSans(
         fontSize: 11,
         fontWeight: FontWeight.w600,
-        letterSpacing: 0.5,
+        letterSpacing: 0.15,
       ),
     );
   }
 
-  // Timer-specific large numbers
-  static TextStyle timerLarge(Color color) => GoogleFonts.inter(
+  // Hero metric / tabular numeric styles
+  static TextStyle timerLarge(Color color) => GoogleFonts.outfit(
     fontSize: 64,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w800,
     color: color,
-    letterSpacing: -2,
-    height: 1.1,
+    letterSpacing: -2.0,
+    height: 1.05,
+    fontFeatures: const [FontFeature.tabularFigures()],
   );
 
-  static TextStyle timerMedium(Color color) => GoogleFonts.inter(
+  static TextStyle timerMedium(Color color) => GoogleFonts.outfit(
     fontSize: 48,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w800,
     color: color,
     letterSpacing: -1.5,
-    height: 1.1,
+    height: 1.08,
+    fontFeatures: const [FontFeature.tabularFigures()],
   );
 
-  static TextStyle timerSmall(Color color) => GoogleFonts.inter(
-    fontSize: 20,
-    fontWeight: FontWeight.w500,
+  static TextStyle timerSmall(Color color) => GoogleFonts.plusJakartaSans(
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
     color: color,
-    letterSpacing: 2,
+    letterSpacing: 0.4,
+    fontFeatures: const [FontFeature.tabularFigures()],
   );
 }

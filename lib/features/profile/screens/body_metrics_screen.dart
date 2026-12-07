@@ -2,13 +2,14 @@ import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/calculations.dart';
 import '../../../data/database/app_database.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../../../shared/widgets/gradient_button.dart';
-import '../../../shared/widgets/editorial_screen_hero.dart';
+import '../../glp/widgets/lumi_art_card.dart';
 import '../../stats/widgets/weight_chart.dart';
 import '../../timer/providers/water_provider.dart';
 import '../providers/settings_provider.dart';
@@ -69,21 +70,49 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
           children: [
             const SizedBox(height: 8),
 
-            EditorialScreenHero(
-              assetPath: 'assets/images/editorial/profile-progress.webp',
-              title: l10n.bodyMetrics_title,
-              subtitle: l10n.stats_weightChange,
-              textWidth: 230,
+            LumiArtCard(
+              assetPath: 'assets/lumi_cards/card_weight.webp',
+              accentColor: AppColors.primary,
+              minHeight: 146,
+              artReserveWidth: 118,
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    PhosphorIconsDuotone.scales,
+                    color: AppColors.primary,
+                    size: 24,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.bodyMetrics_title,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.stats_weightChange,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurface.withValues(
+                        alpha: 0.72,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 20),
 
             LayoutBuilder(builder: (context, constraints) {
               final width = (constraints.maxWidth - 12) / 2;
               return Wrap(spacing: 12, runSpacing: 12, children: [
-                SizedBox(width: width, child: _buildMetricCard(context, label: l10n.bodyMetrics_weight, value: settings.weight != null ? '${settings.weight!.toStringAsFixed(1)} kg' : '-- kg', icon: Icons.monitor_weight_outlined, color: AppColors.primary)),
-                SizedBox(width: width, child: InkWell(borderRadius: AppSpacing.borderRadiusMd, onTap: () => _showTargetWeightDialog(settings.targetWeight), child: _buildMetricCard(context, label: l10n.bodyMetrics_target, value: settings.targetWeight != null ? '${settings.targetWeight!.toStringAsFixed(1)} kg' : '-- kg', icon: Icons.flag_outlined, color: AppColors.success))),
-                SizedBox(width: width, child: InkWell(borderRadius: AppSpacing.borderRadiusMd, onTap: () => _showHeightDialog(settings.height), child: _buildMetricCard(context, label: l10n.profile_height, value: settings.height != null ? '${settings.height!.toStringAsFixed(0)} cm' : '-- cm', icon: Icons.straighten, color: AppColors.tertiary))),
-                SizedBox(width: width, child: _buildMetricCard(context, label: l10n.bmi, value: bmi != null ? bmi.toStringAsFixed(1) : '--', icon: Icons.favorite_outline, color: _getBmiColor(bmi), subtitle: bmi != null ? Calculations.getBMICategory(bmi, l10n) : null)),
+                SizedBox(width: width, child: _buildMetricCard(context, label: l10n.bodyMetrics_weight, value: settings.weight != null ? '${settings.weight!.toStringAsFixed(1)} kg' : '-- kg', icon: PhosphorIconsDuotone.scales, color: AppColors.primary)),
+                SizedBox(width: width, child: InkWell(borderRadius: AppSpacing.borderRadiusMd, onTap: () => _showTargetWeightDialog(settings.targetWeight), child: _buildMetricCard(context, label: l10n.bodyMetrics_target, value: settings.targetWeight != null ? '${settings.targetWeight!.toStringAsFixed(1)} kg' : '-- kg', icon: PhosphorIconsDuotone.target, color: AppColors.success))),
+                SizedBox(width: width, child: InkWell(borderRadius: AppSpacing.borderRadiusMd, onTap: () => _showHeightDialog(settings.height), child: _buildMetricCard(context, label: l10n.profile_height, value: settings.height != null ? '${settings.height!.toStringAsFixed(0)} cm' : '-- cm', icon: PhosphorIconsDuotone.ruler, color: AppColors.tertiary))),
+                SizedBox(width: width, child: _buildMetricCard(context, label: l10n.bmi, value: bmi != null ? bmi.toStringAsFixed(1) : '--', icon: PhosphorIconsDuotone.heartbeat, color: _getBmiColor(bmi), subtitle: bmi != null ? Calculations.getBMICategory(bmi, l10n) : null)),
               ]);
             }),
             if (settings.weight != null && settings.targetWeight != null) ...[

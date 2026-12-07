@@ -76,7 +76,6 @@ class _LogSymptomSheetState extends ConsumerState<LogSymptomSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
 
     return Padding(
       padding: EdgeInsets.only(
@@ -90,24 +89,24 @@ class _LogSymptomSheetState extends ConsumerState<LogSymptomSheet> {
         builder: (context, scrollController) {
           return Column(
             children: [
-              const SizedBox(height: 10),
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: cs.outlineVariant,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 12, 8),
+                padding: const EdgeInsets.fromLTRB(20, 4, 14, 10),
                 child: Row(
                   children: [
-                    const Icon(
-                      PhosphorIconsDuotone.heartbeat,
-                      color: AppColors.levelViolet,
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: AppColors.levelViolet.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        PhosphorIconsDuotone.heartbeat,
+                        color: AppColors.levelViolet,
+                        size: 20,
+                      ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         l10n.glp_symptomCheckInTitle,
@@ -116,9 +115,9 @@ class _LogSymptomSheetState extends ConsumerState<LogSymptomSheet> {
                         ),
                       ),
                     ),
-                    IconButton(
+                    IconButton.filledTonal(
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(PhosphorIconsBold.x, size: 18),
                     ),
                   ],
                 ),

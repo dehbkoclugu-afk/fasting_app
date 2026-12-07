@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../data/database/app_database.dart';
-import '../../../shared/widgets/fasting_art_slot.dart';
+import '../../glp/widgets/lumi_art_card.dart';
 import '../../timer/providers/water_provider.dart';
 
 class WaterTrackerScreen extends ConsumerWidget {
@@ -28,72 +29,57 @@ class WaterTrackerScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
-          FastingSplitArtCard(
-            assetPath: 'assets/images/editorial/tip-hydration.webp',
-            minHeight: 218,
-            borderRadius: 28,
-            semanticLabel: l10n.water_title,
-            child: Padding(
-              padding: const EdgeInsets.all(22),
-              child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            '${_volume(water.totalMl)} / ${_volume(water.goalMl)}',
-                            maxLines: 1,
-                            style: theme.textTheme.headlineMedium?.copyWith(
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: -.8,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          width: 52,
-                          height: 52,
-                          decoration: BoxDecoration(
-                            color: AppColors.tertiary.withValues(alpha: .11),
-                            borderRadius: BorderRadius.circular(17),
-                          ),
-                          child: const Icon(
-                            Icons.local_drink_outlined,
-                            color: AppColors.tertiary,
-                            size: 28,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Text(
-                      '${(progress * 100).round()}% ${l10n.stats_completion}',
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: AppColors.tertiary,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(99),
-                      child: LinearProgressIndicator(
-                        value: progress,
-                        minHeight: 9,
-                        backgroundColor: theme.colorScheme.outlineVariant.withValues(alpha: .42),
-                        color: AppColors.tertiary,
-                      ),
-                    ),
-                    const SizedBox(height: 9),
-                    Text(
-                      remaining == 0
-                          ? l10n.timer_completed
-                          : '${l10n.timer_remaining}: ${_volume(remaining)}',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-              ),
+          LumiArtCard(
+            assetPath: 'assets/lumi_cards/card_water.webp',
+            accentColor: AppColors.tertiary,
+            minHeight: 196,
+            artReserveWidth: 112,
+            borderRadius: 26,
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  '${_volume(water.totalMl)} / ${_volume(water.goalMl)}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -.8,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${(progress * 100).round()}% ${l10n.stats_completion}',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: AppColors.tertiary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(99),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 9,
+                    backgroundColor:
+                        theme.colorScheme.outlineVariant.withValues(alpha: .42),
+                    color: AppColors.tertiary,
+                  ),
+                ),
+                const SizedBox(height: 9),
+                Text(
+                  remaining == 0
+                      ? l10n.timer_completed
+                      : '${l10n.timer_remaining}: ${_volume(remaining)}',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 24),
@@ -109,7 +95,7 @@ class WaterTrackerScreen extends ConsumerWidget {
               ),
               TextButton.icon(
                 onPressed: () => _showCustomAmount(context, ref),
-                icon: const Icon(Icons.edit_outlined, size: 18),
+                icon: const Icon(PhosphorIconsRegular.pencilSimple, size: 17),
                 label: Text(l10n.water_ml),
               ),
             ],
@@ -211,9 +197,9 @@ class WaterTrackerScreen extends ConsumerWidget {
   }
 
   static IconData _amountIcon(int amount) => switch (amount) {
-    <= 150 => Icons.local_cafe_outlined,
-    <= 350 => Icons.local_drink_outlined,
-    _ => Icons.local_drink_outlined,
+    <= 150 => PhosphorIconsDuotone.coffee,
+    <= 350 => PhosphorIconsDuotone.drop,
+    _ => PhosphorIconsDuotone.dropHalfBottom,
   };
 
   Future<void> _add(WidgetRef ref, int amount) async {
@@ -333,7 +319,7 @@ class _WaterEntryTile extends StatelessWidget {
         tooltip: AppLocalizations.of(context)!.common_delete,
         onPressed: onDelete,
         icon: Icon(
-          Icons.delete_outline_rounded,
+          PhosphorIconsRegular.trash,
           color: theme.colorScheme.onSurfaceVariant,
         ),
       ),
@@ -341,8 +327,8 @@ class _WaterEntryTile extends StatelessWidget {
   }
 
   IconData _entryIcon(int amount) => switch (amount) {
-    <= 150 => Icons.local_cafe_outlined,
-    <= 350 => Icons.local_drink_outlined,
-    _ => Icons.local_drink_outlined,
+    <= 150 => PhosphorIconsDuotone.coffee,
+    <= 350 => PhosphorIconsDuotone.drop,
+    _ => PhosphorIconsDuotone.dropHalfBottom,
   };
 }

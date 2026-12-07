@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
@@ -221,25 +222,52 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
             children: [
-              // TOP HEADER
+              // TOP EDITORIAL LUMI IDENTITY HEADER
               Row(
                 children: [
+                  Container(
+                    width: 42,
+                    height: 42,
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(
+                      color: lumiCardSurface(context),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: lumiCardBorder(context, AppColors.primary),
+                      ),
+                      boxShadow: lumiCardShadow(context, AppColors.primary),
+                    ),
+                    child: Image.asset(
+                      companionMood.assetPath,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, __, ___) => const Icon(
+                        PhosphorIconsFill.pawPrint,
+                        color: AppColors.primary,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          _greeting(l10n),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: cs.onSurface.withValues(alpha: 0.65),
+                          '${_greeting(l10n)} · ${DateFormat.MMMEd(Localizations.localeOf(context).toLanguageTag()).format(now)}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: cs.onSurface.withValues(alpha: 0.62),
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: 1),
                         Text(
                           l10n.appTitle,
                           style: theme.textTheme.headlineSmall?.copyWith(
                             fontWeight: FontWeight.w800,
-                            letterSpacing: -0.5,
+                            letterSpacing: -0.6,
                           ),
                         ),
                       ],
@@ -247,19 +275,38 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                   ),
                   if (!isPremium) ...[
                     const SizedBox(width: 8),
-                    FilledButton.tonalIcon(
-                      onPressed: () => context.push('/paywall'),
-                      icon: const Icon(PhosphorIconsFill.crownSimple, size: 16),
-                      label: Text(l10n.glp_proBadge),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.primary.withValues(
-                          alpha: 0.14,
-                        ),
-                        foregroundColor: AppColors.primary,
-                        minimumSize: const Size(0, 38),
+                    LumiPressable(
+                      onTap: () => context.push('/paywall'),
+                      borderRadius: BorderRadius.circular(999),
+                      child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 12,
                           vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(
+                            color: AppColors.primary.withValues(alpha: 0.28),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              PhosphorIconsFill.crownSimple,
+                              size: 15,
+                              color: AppColors.primary,
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              l10n.glp_proBadge,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -317,22 +364,54 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                 const SizedBox(height: 14),
               ],
 
-              // 3. SHOTSY × GLAPP CYCLE ARC GAUGE HERO CARD
+              // 3. SHOTSY × GLAPP CYCLE ARC GAUGE HERO CARD (LAYERED RADIAL MESH)
               Container(
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      AppColors.primary,
-                      AppColors.primaryDark.withValues(alpha: 0.96),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+                  color: const Color(0xFF094740),
+                  borderRadius: BorderRadius.circular(26),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.14),
                   ),
-                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primaryDark.withValues(alpha: 0.30),
+                      blurRadius: 22,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
                 ),
                 child: Stack(
                   children: [
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: RadialGradient(
+                            center: const Alignment(-0.85, -0.9),
+                            radius: 1.35,
+                            colors: [
+                              AppColors.primaryLight.withValues(alpha: 0.45),
+                              AppColors.primary.withValues(alpha: 0.18),
+                              Colors.transparent,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: RadialGradient(
+                            center: const Alignment(0.95, 0.95),
+                            radius: 1.15,
+                            colors: [
+                              AppColors.levelViolet.withValues(alpha: 0.32),
+                              Colors.transparent,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
                     PositionedDirectional(
                       top: -12,
                       end: -14,

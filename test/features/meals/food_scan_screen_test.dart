@@ -11,6 +11,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Subscription extends SubscriptionNotifier {
@@ -49,7 +50,7 @@ void main() {
       initialLocation: '/food-scan',
       routes: [
         GoRoute(
-          path: '/timer',
+          path: '/today',
           builder: (_, __) => const Scaffold(body: Text('Home')),
         ),
         GoRoute(
@@ -115,7 +116,7 @@ void main() {
   testWidgets('cold recovery root can close to the home route', (tester) async {
     final router = await openScanner(tester, _Subscription(), _Vision());
     expect(router.canPop(), isFalse);
-    await tester.tap(find.byIcon(Icons.close));
+    await tester.tap(find.byIcon(PhosphorIconsBold.x));
     await tester.pumpAndSettle();
     expect(find.text('Home'), findsOneWidget);
   });

@@ -161,24 +161,24 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
         builder: (context, scrollController) {
           return Column(
             children: [
-              const SizedBox(height: 10),
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: cs.outlineVariant,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 12, 8),
+                padding: const EdgeInsets.fromLTRB(20, 4, 14, 10),
                 child: Row(
                   children: [
-                    const Icon(
-                      PhosphorIconsDuotone.syringe,
-                      color: AppColors.primary,
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        PhosphorIconsDuotone.syringe,
+                        color: AppColors.primary,
+                        size: 20,
+                      ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         widget.existing != null
@@ -189,9 +189,9 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
                         ),
                       ),
                     ),
-                    IconButton(
+                    IconButton.filledTonal(
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.close),
+                      icon: const Icon(PhosphorIconsBold.x, size: 18),
                     ),
                   ],
                 ),

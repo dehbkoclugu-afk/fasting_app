@@ -48,21 +48,21 @@ class AppColors {
     'autophagy': [autophagyStart, autophagyEnd],
   };
 
-  // Dark Theme — Deep calm obsidian
-  static const darkBg = Color(0xFF0D1117);
-  static const darkSurface = Color(0xFF131921);
-  static const darkCard = Color(0xFF18202B);
-  static const darkSurfaceVariant = Color(0xFF212B38);
-  static const darkTextPrimary = Color(0xFFEDF2F7);
-  static const darkTextSecondary = Color(0xFF94A3B8);
-  static const darkDivider = Color(0xFF263242);
+  // Dark Theme — Deep Lumi midnight-obsidian (matches dark card artworks)
+  static const darkBg = Color(0xFF090F17);
+  static const darkSurface = Color(0xFF0F1824);
+  static const darkCard = Color(0xFF142030);
+  static const darkSurfaceVariant = Color(0xFF1B2A3D);
+  static const darkTextPrimary = Color(0xFFF0F4F8);
+  static const darkTextSecondary = Color(0xFF8FA3B8);
+  static const darkDivider = Color(0xFF213146);
 
-  // Light Theme — Warm editorial ivory
-  static const lightBg = Color(0xFFF7F4EF);
-  static const lightSurface = Color(0xFFFDFBF8);
+  // Light Theme — Warm editorial linen & cream (matches light card artworks)
+  static const lightBg = Color(0xFFF2EDE4);
+  static const lightSurface = Color(0xFFFBF9F5);
   static const lightCard = Color(0xFFFFFFFF);
-  static const lightSurfaceVariant = Color(0xFFEEE9E1);
+  static const lightSurfaceVariant = Color(0xFFE9E2D7);
   static const lightTextPrimary = Color(0xFF141E26);
-  static const lightTextSecondary = Color(0xFF5F6D7A);
-  static const lightDivider = Color(0xFFE5DFD5);
+  static const lightTextSecondary = Color(0xFF5D6A77);
+  static const lightDivider = Color(0xFFE0D9CD);
 }

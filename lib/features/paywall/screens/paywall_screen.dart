@@ -179,12 +179,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Align(
-                      alignment: Alignment.centerRight,
-                      child: IconButton(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: IconButton.filledTonal(
                         tooltip:
                             MaterialLocalizations.of(context).closeButtonTooltip,
                         onPressed: () => Navigator.pop(context),
-                        icon: const Icon(Icons.close),
+                        icon: const Icon(PhosphorIconsBold.x, size: 18),
                       ),
                     ),
                     _header(context, l10n),
@@ -379,13 +379,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       if (AdmobService.hasAdUnits)
         (PhosphorIcons.prohibit(), l10n.paywall_noAds, l10n.paywall_noAdsDesc),
     ];
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        borderRadius: AppSpacing.borderRadiusLg,
-        color: AppColors.primary.withValues(alpha: .05),
-        border: Border.all(color: AppColors.primary.withValues(alpha: .12)),
-      ),
+    return LumiSectionCard(
+      accentColor: AppColors.primary,
+      cornerSpritePath: 'assets/mascot/companion_celebrate.webp',
       child: Column(
         children: [
           for (final (index, feature) in features.indexed)
@@ -396,7 +392,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(feature.$1, color: AppColors.primary, size: 22),
+                  Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: Icon(feature.$1, color: AppColors.primary, size: 18),
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -405,7 +409,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                         Text(
                           feature.$2,
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -413,9 +417,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                           feature.$3,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurface.withValues(
-                              alpha: .6,
+                              alpha: .65,
                             ),
-                            height: 1.3,
+                            height: 1.35,
                           ),
                         ),
                       ],

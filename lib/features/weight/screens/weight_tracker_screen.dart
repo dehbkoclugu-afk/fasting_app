@@ -10,7 +10,7 @@ import '../widgets/bmi_gauge_painter.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../../timer/providers/water_provider.dart';
 import '../../stats/providers/stats_provider.dart';
-import '../../../shared/widgets/editorial_screen_hero.dart';
+import '../../glp/widgets/lumi_art_card.dart';
 
 class WeightTrackerScreen extends ConsumerStatefulWidget {
   const WeightTrackerScreen({super.key});
@@ -92,11 +92,39 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
           padding: AppSpacing.screenPadding.copyWith(bottom: AppSpacing.lg),
           child: Column(
             children: [
-              EditorialScreenHero(
-                assetPath: 'assets/images/editorial/profile-progress.webp',
-                title: l10n.stats_weightChange,
-                subtitle: l10n.bodyMetrics_target,
-                icon: Icons.monitor_weight_outlined,
+              LumiArtCard(
+                assetPath: 'assets/lumi_cards/card_weight.webp',
+                accentColor: AppColors.primary,
+                minHeight: 146,
+                artReserveWidth: 118,
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      PhosphorIconsDuotone.scales,
+                      color: AppColors.primary,
+                      size: 24,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.stats_weightChange,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.bodyMetrics_target,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurface.withValues(
+                          alpha: 0.72,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 20),
               // Period toggle
@@ -308,7 +336,7 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   onPressed: () => _showAddWeightDialog(context),
-                  icon: const Icon(Icons.add),
+                  icon: const Icon(PhosphorIconsBold.plus, size: 18),
                   label: Text(l10n.bodyMetrics_addWeight),
                 ),
               ),

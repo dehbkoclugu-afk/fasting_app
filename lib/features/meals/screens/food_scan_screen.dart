@@ -11,7 +11,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../services/food_vision_service.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../../../shared/widgets/gradient_button.dart';
-import '../../../shared/widgets/editorial_screen_hero.dart';
+import '../../glp/widgets/lumi_art_card.dart';
 import '../../paywall/providers/subscription_provider.dart';
 import '../providers/food_scan_provider.dart';
 import '../providers/meal_provider.dart';
@@ -73,7 +73,7 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
     if (context.canPop()) {
       context.pop();
     } else {
-      context.go('/timer');
+      context.go('/today');
     }
   }
 
@@ -109,7 +109,7 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
         appBar: AppBar(
           title: Text(l10n.foodScan_title),
           leading: IconButton(
-            icon: const Icon(Icons.close),
+            icon: const Icon(PhosphorIconsBold.x, size: 20),
             onPressed: _saving ? null : _close,
           ),
         ),
@@ -146,12 +146,39 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              EditorialScreenHero(
-                assetPath: 'assets/images/editorial/v6/premium-orbit.webp',
-                title: l10n.foodScan_premiumTitle,
-                subtitle: l10n.foodScan_premiumDesc,
-                icon: Icons.lock_outline,
-                height: 164,
+              LumiArtCard(
+                assetPath: 'assets/lumi_cards/card_lumi_celebrate.webp',
+                accentColor: AppColors.levelViolet,
+                minHeight: 164,
+                artReserveWidth: 124,
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      PhosphorIconsDuotone.lockKey,
+                      color: AppColors.levelViolet,
+                      size: 24,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.foodScan_premiumTitle,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.foodScan_premiumDesc,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.72),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 20),
               GradientButton(
@@ -181,14 +208,42 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          EditorialScreenHero(
-            assetPath: 'assets/images/editorial/v6/meal-analysis.webp',
-            title: l10n.foodScan_introTitle,
-            subtitle: l10n.foodScan_introDesc,
-            icon: Icons.document_scanner_outlined,
+          LumiArtCard(
+            assetPath: 'assets/lumi_cards/card_protein.webp',
+            accentColor: AppColors.primary,
+            minHeight: 158,
+            artReserveWidth: 124,
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Icon(
+                  PhosphorIconsDuotone.camera,
+                  color: AppColors.primary,
+                  size: 24,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.foodScan_introTitle,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.foodScan_introDesc,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
+                  ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 24),
-          GlassCard(
+          const SizedBox(height: 18),
+          LumiSectionCard(
+            accentColor: AppColors.primary,
+            cornerSpritePath: 'assets/lumi_cards/sprite_protein.webp',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -289,7 +344,9 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
                   cacheWidth: 1024,
                   errorBuilder: (_, __, ___) => const SizedBox(
                     height: 180,
-                    child: Center(child: Icon(Icons.broken_image_outlined)),
+                    child: Center(
+                      child: Icon(PhosphorIconsRegular.imageBroken),
+                    ),
                   ),
                   height: 220,
                   fit: BoxFit.cover,
@@ -401,7 +458,9 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
                       cacheWidth: 1024,
                       errorBuilder: (_, __, ___) => const SizedBox(
                         height: 180,
-                        child: Center(child: Icon(Icons.broken_image_outlined)),
+                        child: Center(
+                      child: Icon(PhosphorIconsRegular.imageBroken),
+                    ),
                       ),
                       height: 180,
                       width: double.infinity,
@@ -599,7 +658,7 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
           color: Colors.red.withValues(alpha: .1),
           borderRadius: AppSpacing.borderRadiusMd,
         ),
-        child: const Icon(Icons.delete, color: Colors.red),
+        child: const Icon(PhosphorIconsRegular.trash, color: AppColors.error),
       ),
       onDismissed: (_) => ref.read(foodScanProvider.notifier).removeItem(index),
       child: GlassCard(

@@ -6,8 +6,8 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../shared/widgets/fasting_art_slot.dart';
 import '../../../shared/widgets/gradient_button.dart';
+import '../../glp/widgets/lumi_art_card.dart';
 import '../providers/meal_provider.dart';
 
 class AddMealSheet extends ConsumerStatefulWidget {
@@ -188,69 +188,61 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                     onPressed: _saving
                         ? null
                         : () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close, size: 20),
+                    icon: const Icon(PhosphorIconsBold.x, size: 18),
                   ),
                 ],
               ),
               const SizedBox(height: 14),
-              InkWell(
-                borderRadius: BorderRadius.circular(24),
+              LumiArtCard(
+                assetPath: 'assets/lumi_cards/card_protein.webp',
+                accentColor: AppColors.primary,
+                minHeight: 158,
+                artReserveWidth: 118,
                 onTap: _openPhotoScan,
-                child: FastingSplitArtCard(
-                  assetPath: 'assets/images/editorial/v6/meal-analysis.webp',
-                  minHeight: 174,
-                  artWidth: 122,
-                  borderRadius: 24,
-                  semanticLabel: l10n.foodScan_scanCta,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.foodScan_scanCta,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.foodScan_scanCtaDesc,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurface.withValues(
+                          alpha: 0.72,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
                       children: [
-                        Text(
-                          l10n.foodScan_scanCta,
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            color: fastingArtForeground(context),
-                            fontWeight: FontWeight.w800,
-                          ),
+                        _scanAction(
+                          icon: PhosphorIcons.camera(PhosphorIconsStyle.fill),
+                          label: l10n.foodScan_takePhoto,
                         ),
-                        const SizedBox(height: 3),
-                        Text(
-                          l10n.foodScan_scanCtaDesc,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: fastingArtMutedForeground(context),
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 6,
-                          children: [
-                            _scanAction(
-                              icon: PhosphorIcons.camera(
-                                PhosphorIconsStyle.fill,
-                              ),
-                              label: l10n.foodScan_takePhoto,
-                            ),
-                            _scanAction(
-                              icon: PhosphorIcons.images(
-                                PhosphorIconsStyle.fill,
-                              ),
-                              label: l10n.foodScan_chooseFromGallery,
-                            ),
-                          ],
+                        _scanAction(
+                          icon: PhosphorIcons.images(PhosphorIconsStyle.fill),
+                          label: l10n.foodScan_chooseFromGallery,
                         ),
                       ],
                     ),
-                  ),
+                  ],
                 ),
               ),
               const SizedBox(height: 24),
               _sectionTitle(
                 context,
                 l10n.meals_mealType,
-                Icons.schedule_outlined,
+                PhosphorIconsDuotone.clock,
               ),
               const SizedBox(height: 10),
               GridView.count(
@@ -264,31 +256,35 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                   _mealTypeCard(
                     'breakfast',
                     l10n.meals_breakfast,
-                    Icons.wb_sunny_outlined,
+                    PhosphorIconsDuotone.sunHorizon,
                     'assets/images/editorial/v4/quick/oats.webp',
                   ),
                   _mealTypeCard(
                     'lunch',
                     l10n.meals_lunch,
-                    Icons.light_mode_outlined,
+                    PhosphorIconsDuotone.sun,
                     'assets/images/editorial/v4/quick/chicken-quinoa.webp',
                   ),
                   _mealTypeCard(
                     'dinner',
                     l10n.meals_dinner,
-                    Icons.nightlight_outlined,
+                    PhosphorIconsDuotone.moonStars,
                     'assets/images/editorial/v4/quick/salmon.webp',
                   ),
                   _mealTypeCard(
                     'snack',
                     l10n.meals_snack,
-                    Icons.cookie_outlined,
+                    PhosphorIconsDuotone.cookie,
                     'assets/images/editorial/v4/quick/yogurt.webp',
                   ),
                 ],
               ),
               const SizedBox(height: 24),
-              _sectionTitle(context, l10n.meals_quickAdd, Icons.bolt_outlined),
+              _sectionTitle(
+                context,
+                l10n.meals_quickAdd,
+                PhosphorIconsDuotone.lightning,
+              ),
               const SizedBox(height: 10),
               GridView.builder(
                 shrinkWrap: true,
@@ -462,47 +458,69 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
       },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: EdgeInsets.all(selected ? 2 : 1),
+        curve: Curves.easeOutCubic,
+        height: 76,
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
+          color:
+              selected
+                  ? AppColors.primary.withValues(alpha: 0.12)
+                  : lumiCardSurface(context),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: selected
-                ? AppColors.primary
-                : Theme.of(context).dividerColor,
-            width: selected ? 2 : 1,
+            color:
+                selected ? AppColors.primary : lumiCardBorder(context),
+            width: selected ? 1.8 : 1,
           ),
         ),
-        child: FastingSplitArtCard(
-          assetPath: artPath,
-          minHeight: 76,
-          artWidth: 56,
-          borderRadius: 15,
-          semanticLabel: label,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Row(
-              children: [
-                Icon(
-                  icon,
-                  size: 21,
-                  color: selected
-                      ? AppColors.primary
-                      : fastingArtForeground(context),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      color: fastingArtForeground(context),
-                      fontSize: 12,
-                      fontWeight: selected ? FontWeight.w800 : FontWeight.w700,
+        child: Row(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 12, end: 6),
+                child: Row(
+                  children: [
+                    Icon(
+                      icon,
+                      size: 20,
+                      color:
+                          selected
+                              ? AppColors.primary
+                              : Theme.of(
+                                context,
+                              ).colorScheme.onSurface.withValues(alpha: 0.72),
                     ),
-                  ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        label,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color:
+                              selected
+                                  ? AppColors.primary
+                                  : Theme.of(context).colorScheme.onSurface,
+                          fontWeight:
+                              selected ? FontWeight.w800 : FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
+            SizedBox(
+              width: 52,
+              height: 76,
+              child: Image.asset(
+                artPath,
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -526,11 +544,13 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
           children: [
             Expanded(
               child: Image.asset(
-                themedEditorialAssetPath(
+                lumiThemedCardPath(
                   meal['art']! as String,
                   Theme.of(context).brightness,
                 ),
                 fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) =>
+                    ColoredBox(color: lumiCardSurface(context)),
               ),
             ),
             Padding(
@@ -558,7 +578,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                       ),
                       const Spacer(),
                       const Icon(
-                        Icons.add_circle,
+                        PhosphorIconsFill.plusCircle,
                         color: AppColors.primary,
                         size: 22,
                       ),
