@@ -10,10 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/glp/providers/glp_provider.dart';
 import '../../features/meals/providers/meal_provider.dart';
-import '../../features/paywall/providers/subscription_provider.dart';
 import '../../features/timer/providers/water_provider.dart';
-import '../../services/admob_service.dart';
-import '../../shared/widgets/banner_ad_widget.dart';
 import '../theme/app_colors.dart';
 
 class MainShell extends ConsumerStatefulWidget {
@@ -104,7 +101,6 @@ class _MainShellState extends ConsumerState<MainShell>
   Widget build(BuildContext context) {
     final currentIndex = _currentIndex(context);
     final l10n = AppLocalizations.of(context)!;
-    final isPremium = ref.watch(isPremiumProvider);
 
     final items = <_LumiNavItem>[
       _LumiNavItem(
@@ -135,12 +131,7 @@ class _MainShellState extends ConsumerState<MainShell>
     ];
 
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(child: widget.child),
-          if (!isPremium && AdmobService.hasAdUnits) const BannerAdWidget(),
-        ],
-      ),
+      body: widget.child,
       bottomNavigationBar: _LumiFloatingDock(
         items: items,
         currentIndex: currentIndex,

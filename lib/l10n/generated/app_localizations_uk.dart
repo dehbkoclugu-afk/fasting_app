@@ -827,7 +827,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get crisis_delayDesc =>
-      'Якщо вам зле, завершити голодування — не поразка.';
+      'Якщо вам зле, завершити голодування, не поразка.';
 
   @override
   String get crisis_hunger => 'Голод';
@@ -916,7 +916,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get phase_estimateShort =>
-      'Час фаз — загальна оцінка, а не медичне вимірювання.';
+      'Час фаз, загальна оцінка, а не медичне вимірювання.';
 
   @override
   String phase_hours(int start, int end) {
@@ -989,7 +989,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String notification_ongoingTitle(String phase) {
-    return 'Голодування триває — $phase';
+    return 'Голодування триває, $phase';
   }
 
   @override
@@ -999,7 +999,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String notification_started(String plan) {
-    return 'Голодування розпочато — $plan';
+    return 'Голодування розпочато, $plan';
   }
 
   @override
@@ -1743,7 +1743,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Відстежуйте дози, орієнтовний рівень, симптоми та білок — 100% на пристрої.';
+      'Відстежуйте дози, орієнтовний рівень, симптоми та білок, 100% на пристрої.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Крива орієнтовного рівня';
@@ -1822,7 +1822,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get glp_medicalDisclaimerBody =>
-      'Цей застосунок — особистий щоденник лише для інформації. Він не надає медичних порад, діагнозів чи рекомендацій щодо дозування. Криві є загальними моделями. Завжди дотримуйтесь порад лікаря.';
+      'Цей застосунок, особистий щоденник лише для інформації. Він не надає медичних порад, діагнозів чи рекомендацій щодо дозування. Криві є загальними моделями. Завжди дотримуйтесь порад лікаря.';
 
   @override
   String get glp_medicalDisclaimerAccept =>
@@ -1830,11 +1830,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Незалежний застосунок — не пов\'язаний із Novo Nordisk, Eli Lilly чи фармкомпаніями.';
+      'Незалежний застосунок, не пов\'язаний із Novo Nordisk, Eli Lilly чи фармкомпаніями.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Особистий щоденник — не є медичною консультацією.';
+      'Особистий щоденник, не є медичною консультацією.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Графіки рівня та ваги (30/90 днів)';
@@ -2005,7 +2005,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Орієнтовна модель напіввиведення — не клінічний аналіз.';
+      'Орієнтовна модель напіввиведення, не клінічний аналіз.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Основи дня GLP-1';
@@ -2040,7 +2040,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get glp_penSupplyTitle => 'Запас ручки';
 
   @override
-  String get glp_penLowWarning => 'Малий запас — заплануйте поповнення.';
+  String get glp_penLowWarning => 'Малий запас, заплануйте поповнення.';
 
   @override
   String get glp_newPenBtn => 'Нова ручка';
@@ -2163,7 +2163,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Час склянки води — гідратація пом\'якшує побічні ефекти GLP-1.';
+      'Час склянки води, гідратація пом\'якшує побічні ефекти GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -2175,7 +2175,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'День дози! У вас все вийде — запишіть дозу, коли будете готові.';
+      'День дози! У вас все вийде, запишіть дозу, коли будете готові.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Чек-лист дня дози';

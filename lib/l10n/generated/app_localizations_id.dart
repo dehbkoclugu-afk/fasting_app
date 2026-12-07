@@ -1745,7 +1745,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Catat dosis mingguan, estimasi kadar, gejala, dan protein harian — 100% di perangkat Anda.';
+      'Catat dosis mingguan, estimasi kadar, gejala, dan protein harian, 100% di perangkat Anda.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Kurva Estimasi Kadar';
@@ -1832,11 +1832,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Aplikasi independen — tidak berafiliasi dengan Novo Nordisk, Eli Lilly, atau perusahaan farmasi mana pun.';
+      'Aplikasi independen, tidak berafiliasi dengan Novo Nordisk, Eli Lilly, atau perusahaan farmasi mana pun.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Hanya jurnal kesehatan pribadi — bukan nasihat medis.';
+      'Hanya jurnal kesehatan pribadi, bukan nasihat medis.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Grafik Kadar & Berat Multi-Minggu';
@@ -2008,7 +2008,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Estimasi edukatif waktu paruh — bukan pengukuran klinis.';
+      'Estimasi edukatif waktu paruh, bukan pengukuran klinis.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Kebutuhan Harian GLP-1';
@@ -2043,7 +2043,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get glp_penSupplyTitle => 'Stok Pena';
 
   @override
-  String get glp_penLowWarning => 'Stok menipis — rencanakan isi ulang.';
+  String get glp_penLowWarning => 'Stok menipis, rencanakan isi ulang.';
 
   @override
   String get glp_newPenBtn => 'Pena Baru';
@@ -2166,7 +2166,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Waktunya minum air — hidrasi baik membantu meredakan efek GLP-1.';
+      'Waktunya minum air, hidrasi baik membantu meredakan efek GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -2178,7 +2178,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Hari dosis! Kamu pasti bisa — catat dosis saat sudah siap.';
+      'Hari dosis! Kamu pasti bisa, catat dosis saat sudah siap.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Daftar Hari Dosis';

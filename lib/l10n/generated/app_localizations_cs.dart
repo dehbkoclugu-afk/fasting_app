@@ -1741,7 +1741,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Sledujte týdenní dávky, odhad hladiny, příznaky a bílkoviny — 100 % v zařízení.';
+      'Sledujte týdenní dávky, odhad hladiny, příznaky a bílkoviny, 100 % v zařízení.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Křivka odhadované hladiny';
@@ -1828,11 +1828,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Nezávislá aplikace — není spojena s Novo Nordisk, Eli Lilly ani farmaceutickými firmami.';
+      'Nezávislá aplikace, není spojena s Novo Nordisk, Eli Lilly ani farmaceutickými firmami.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Pouze osobní wellness deník — nejedná se o lékařskou radu.';
+      'Pouze osobní wellness deník, nejedná se o lékařskou radu.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Vícetýdenní grafy hladiny a váhy';
@@ -2004,7 +2004,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Orientační model poločasu — nejedná se o klinický test.';
+      'Orientační model poločasu, nejedná se o klinický test.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Denní GLP-1 základy';
@@ -2039,7 +2039,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get glp_penSupplyTitle => 'Zásoba pera';
 
   @override
-  String get glp_penLowWarning => 'Nízká zásoba — naplánujte doplnění.';
+  String get glp_penLowWarning => 'Nízká zásoba, naplánujte doplnění.';
 
   @override
   String get glp_newPenBtn => 'Nové pero';
@@ -2161,7 +2161,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Čas na sklenici vody — hydratace zmírňuje vedlejší účinky GLP-1.';
+      'Čas na sklenici vody, hydratace zmírňuje vedlejší účinky GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -2173,7 +2173,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Den dávky! Zvládnete to — zapište dávku, až budete připraveni.';
+      'Den dávky! Zvládnete to, zapište dávku, až budete připraveni.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Kontrolní seznam dne dávky';

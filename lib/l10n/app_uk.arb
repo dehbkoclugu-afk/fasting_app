@@ -317,7 +317,7 @@
   "crisis_waterTitle": "Випийте склянку води",
   "crisis_waterDesc": "Потім зробіть три повільні вдихи.",
   "crisis_delayTitle": "Відкладіть рішення на 10 хвилин",
-  "crisis_delayDesc": "Якщо вам зле, завершити голодування — не поразка.",
+  "crisis_delayDesc": "Якщо вам зле, завершити голодування, не поразка.",
   "crisis_hunger": "Голод",
   "crisis_habit": "Звичка",
   "crisis_stress": "Стрес",
@@ -389,7 +389,7 @@
       }
     }
   },
-  "phase_estimateShort": "Час фаз — загальна оцінка, а не медичне вимірювання.",
+  "phase_estimateShort": "Час фаз, загальна оцінка, а не медичне вимірювання.",
   "phase_hours": "Години {start}–{end}",
   "@phase_hours": {
     "placeholders": {
@@ -440,7 +440,7 @@
     }
   },
   "notification_streakBody": "Ви чудово справляєтеся! Продовжуйте сьогодні.",
-  "notification_ongoingTitle": "Голодування триває — {phase}",
+  "notification_ongoingTitle": "Голодування триває, {phase}",
   "@notification_ongoingTitle": {
     "placeholders": {
       "phase": {
@@ -456,7 +456,7 @@
       }
     }
   },
-  "notification_started": "Голодування розпочато — {plan}",
+  "notification_started": "Голодування розпочато, {plan}",
   "@notification_started": {
     "placeholders": {
       "plan": {
@@ -789,7 +789,7 @@
   "glp_notifShotSoonBody": "Наступна доза {medication} запланована протягом 12 годин.",
   "glp_onboardingStart": "Розпочати",
   "glp_onboardingWelcomeTitle": "Ваш приватний щоденник GLP-1",
-  "glp_onboardingWelcomeSubtitle": "Відстежуйте дози, орієнтовний рівень, симптоми та білок — 100% на пристрої.",
+  "glp_onboardingWelcomeSubtitle": "Відстежуйте дози, орієнтовний рівень, симптоми та білок, 100% на пристрої.",
   "glp_onboardingFeatLevelsTitle": "Крива орієнтовного рівня",
   "glp_onboardingFeatLevelsDesc": "Переглядайте піки та спади протягом тижневого циклу.",
   "glp_onboardingFeatProteinTitle": "ШІ-сканер білка та клітковини",
@@ -813,10 +813,10 @@
   "glp_medicationLabel": "Препарат",
   "glp_perDay": "день",
   "glp_medicalDisclaimerTitle": "Повідомлення про щоденник",
-  "glp_medicalDisclaimerBody": "Цей застосунок — особистий щоденник лише для інформації. Він не надає медичних порад, діагнозів чи рекомендацій щодо дозування. Криві є загальними моделями. Завжди дотримуйтесь порад лікаря.",
+  "glp_medicalDisclaimerBody": "Цей застосунок, особистий щоденник лише для інформації. Він не надає медичних порад, діагнозів чи рекомендацій щодо дозування. Криві є загальними моделями. Завжди дотримуйтесь порад лікаря.",
   "glp_medicalDisclaimerAccept": "Я розумію, що це особистий щоденник, а не медична порада.",
-  "glp_trademarkNotice": "Незалежний застосунок — не пов'язаний із Novo Nordisk, Eli Lilly чи фармкомпаніями.",
-  "glp_shortDisclaimer": "Особистий щоденник — не є медичною консультацією.",
+  "glp_trademarkNotice": "Незалежний застосунок, не пов'язаний із Novo Nordisk, Eli Lilly чи фармкомпаніями.",
+  "glp_shortDisclaimer": "Особистий щоденник, не є медичною консультацією.",
   "glp_paywallFeatCurveTitle": "Графіки рівня та ваги (30/90 днів)",
   "glp_paywallFeatCurveDesc": "Довгострокові криві рівня та вага за кольором дози.",
   "glp_paywallFeatInsightsTitle": "Аналіз циклу та звіт лікарю",
@@ -870,7 +870,7 @@
   "glp_logShotBtn": "Доза",
   "glp_checkInBtn": "Стан",
   "glp_estLevelCurveTitle": "Орієнтовний активний рівень",
-  "glp_estLevelFootnote": "Орієнтовна модель напіввиведення — не клінічний аналіз.",
+  "glp_estLevelFootnote": "Орієнтовна модель напіввиведення, не клінічний аналіз.",
   "glp_dailyEssentialsTitle": "Основи дня GLP-1",
   "glp_scanProteinBtn": "ШІ-скан страви",
   "glp_todayFeelTitle": "Харчовий шум і симптоми сьогодні",
@@ -881,7 +881,7 @@
   "glp_siteRotationTitle": "Ротація місць ін'єкцій",
   "glp_neverUsed": "Ще не використовувалось",
   "glp_penSupplyTitle": "Запас ручки",
-  "glp_penLowWarning": "Малий запас — заплануйте поповнення.",
+  "glp_penLowWarning": "Малий запас, заплануйте поповнення.",
   "glp_newPenBtn": "Нова ручка",
   "glp_shotHistoryTitle": "Історія доз",
   "glp_noShotsYet": "Ще немає записів. Натисніть Доза, щоб почати.",
@@ -918,10 +918,10 @@
   "glp_showCompanionLabel": "Показувати помічника-улюбленця",
   "glp_companionHappy": "Чудовий темп сьогодні! Пийте воду та тримайте ціль білка.",
   "glp_companionCelebrate": "Молодець! Цілі щодо води та білка йдуть ідеально.",
-  "glp_companionThirsty": "Час склянки води — гідратація пом'якшує побічні ефекти GLP-1.",
+  "glp_companionThirsty": "Час склянки води, гідратація пом'якшує побічні ефекти GLP-1.",
   "glp_companionHungry": "Підтримайте м'язи! Додайте страву з білком або клітковиною.",
   "glp_companionResting": "Сьогодні не поспішайте. Теплий чай, відпочинок і турбота про шлунок.",
-  "glp_companionShotDay": "День дози! У вас все вийде — запишіть дозу, коли будете готові.",
+  "glp_companionShotDay": "День дози! У вас все вийде, запишіть дозу, коли будете готові.",
   "glp_shotDayChecklistTitle": "Чек-лист дня дози",
   "glp_checklistHydrate": "Випийте 500 мл води з електролітами",
   "glp_checklistProtein": "Легкий прийом їжі з високим білком",

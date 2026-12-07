@@ -1721,7 +1721,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'עקוב אחר מנות שבועיות, רמה משוערת, תסמינים וחלבון יומי — 100% במכשיר שלך.';
+      'עקוב אחר מנות שבועיות, רמה משוערת, תסמינים וחלבון יומי, 100% במכשיר שלך.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'עקומת רמה משוערת';
@@ -1808,10 +1808,10 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'אפליקציה עצמאית — אינה קשורה ל-Novo Nordisk, Eli Lilly או כל חברת תרופות.';
+      'אפליקציה עצמאית, אינה קשורה ל-Novo Nordisk, Eli Lilly או כל חברת תרופות.';
 
   @override
-  String get glp_shortDisclaimer => 'יומן מעקב אישי בלבד — אינו ייעוץ רפואי.';
+  String get glp_shortDisclaimer => 'יומן מעקב אישי בלבד, אינו ייעוץ רפואי.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'גרפי רמה ומשקל רב-שבועיים';
@@ -1982,7 +1982,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'הערכה לימודית של זמן מחצית חיים — לא בדיקה קלינית.';
+      'הערכה לימודית של זמן מחצית חיים, לא בדיקה קלינית.';
 
   @override
   String get glp_dailyEssentialsTitle => 'יעדי GLP-1 להיום';
@@ -2017,7 +2017,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get glp_penSupplyTitle => 'מעקב מלאי עט';
 
   @override
-  String get glp_penLowWarning => 'מלאי נמוך — היערך לחידוש.';
+  String get glp_penLowWarning => 'מלאי נמוך, היערך לחידוש.';
 
   @override
   String get glp_newPenBtn => 'עט חדש';
@@ -2138,7 +2138,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'זמן לכוס מים — שתייה מספקת עוזרת להקל על תופעות לוואי של GLP-1.';
+      'זמן לכוס מים, שתייה מספקת עוזרת להקל על תופעות לוואי של GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -2150,7 +2150,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'יום המנה! אתם אלופים — תעדו אותה כשתהיו מוכנים.';
+      'יום המנה! אתם אלופים, תעדו אותה כשתהיו מוכנים.';
 
   @override
   String get glp_shotDayChecklistTitle => 'רשימת יום המנה';

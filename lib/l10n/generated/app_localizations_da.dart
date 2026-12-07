@@ -1740,7 +1740,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Spor ugentlige doser, estimeret niveau, symptomer og dagligt protein — 100 % på din enhed.';
+      'Spor ugentlige doser, estimeret niveau, symptomer og dagligt protein, 100 % på din enhed.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Estimeret niveaukurve';
@@ -1827,11 +1827,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Uafhængig app — ikke tilknyttet Novo Nordisk, Eli Lilly eller medicinalfirmaer.';
+      'Uafhængig app, ikke tilknyttet Novo Nordisk, Eli Lilly eller medicinalfirmaer.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Kun personlig sundhedsdagbog — ikke lægelig rådgivning.';
+      'Kun personlig sundhedsdagbog, ikke lægelig rådgivning.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Flerugers niveau- & vægtkurver';
@@ -2002,7 +2002,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Pædagogisk halveringstidsestimat — ikke klinisk måling.';
+      'Pædagogisk halveringstidsestimat, ikke klinisk måling.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Daglige GLP-1 mål';
@@ -2038,7 +2038,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get glp_penSupplyTitle => 'Penlager';
 
   @override
-  String get glp_penLowWarning => 'Lav beholdning — planlæg genopfyldning.';
+  String get glp_penLowWarning => 'Lav beholdning, planlæg genopfyldning.';
 
   @override
   String get glp_newPenBtn => 'Ny pen';
@@ -2161,7 +2161,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Tid til et glas vand — god væskebalance dæmper GLP-1-bivirkninger.';
+      'Tid til et glas vand, god væskebalance dæmper GLP-1-bivirkninger.';
 
   @override
   String get glp_companionHungry =>
@@ -2173,7 +2173,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Dosisdag! Du klarer det — log din dosis, når du er klar.';
+      'Dosisdag! Du klarer det, log din dosis, når du er klar.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Tjekliste til dosisdag';

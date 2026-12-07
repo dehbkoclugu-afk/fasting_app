@@ -1745,7 +1745,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Kövesd a heti adagokat, becsült szintet, tüneteket és napi fehérjét — 100%-ban az eszközödön.';
+      'Kövesd a heti adagokat, becsült szintet, tüneteket és napi fehérjét, 100%-ban az eszközödön.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Becsült szintgörbe';
@@ -1832,11 +1832,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Független alkalmazás — nem áll kapcsolatban a Novo Nordiskkal, az Eli Lillyvel vagy gyógyszergyárakkal.';
+      'Független alkalmazás, nem áll kapcsolatban a Novo Nordiskkal, az Eli Lillyvel vagy gyógyszergyárakkal.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Csak személyes wellness napló — nem orvosi tanács.';
+      'Csak személyes wellness napló, nem orvosi tanács.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Többhetes szint- és súlygrafikonok';
@@ -2008,7 +2008,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Oktató célú felezési idő becslés — nem klinikai mérés.';
+      'Oktató célú felezési idő becslés, nem klinikai mérés.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Napi GLP-1 alapok';
@@ -2043,7 +2043,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get glp_penSupplyTitle => 'Tollkészlet';
 
   @override
-  String get glp_penLowWarning => 'Kevés adag maradt — tervezz utánpótlást.';
+  String get glp_penLowWarning => 'Kevés adag maradt, tervezz utánpótlást.';
 
   @override
   String get glp_newPenBtn => 'Új toll';
@@ -2167,7 +2167,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Ideje egy pohár víznek — a hidratálás enyhíti a GLP-1 mellékhatásait.';
+      'Ideje egy pohár víznek, a hidratálás enyhíti a GLP-1 mellékhatásait.';
 
   @override
   String get glp_companionHungry =>
@@ -2179,7 +2179,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Adagnap! Megy ez neked — rögzítsd az adagot, amint készen állsz.';
+      'Adagnap! Megy ez neked, rögzítsd az adagot, amint készen állsz.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Adagnapi teendők';

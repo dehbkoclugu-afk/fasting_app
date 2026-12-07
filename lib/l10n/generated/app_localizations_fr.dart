@@ -1760,7 +1760,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Suivez doses hebdomadaires, niveau estimé, symptômes et protéines — 100 % sur votre appareil.';
+      'Suivez doses hebdomadaires, niveau estimé, symptômes et protéines, 100 % sur votre appareil.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Courbe de niveau estimé';
@@ -1847,11 +1847,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Application indépendante — non affiliée à Novo Nordisk, Eli Lilly ou tout laboratoire pharmaceutique.';
+      'Application indépendante, non affiliée à Novo Nordisk, Eli Lilly ou tout laboratoire pharmaceutique.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Journal personnel de bien-être — pas un avis médical.';
+      'Journal personnel de bien-être, pas un avis médical.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -2024,7 +2024,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Estimation éducative de demi-vie — non clinique.';
+      'Estimation éducative de demi-vie, non clinique.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Essentiels GLP-1 du jour';
@@ -2060,7 +2060,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get glp_penSupplyTitle => 'Suivi du stylo / stock';
 
   @override
-  String get glp_penLowWarning => 'Stock bas — pensez au renouvellement.';
+  String get glp_penLowWarning => 'Stock bas, pensez au renouvellement.';
 
   @override
   String get glp_newPenBtn => 'Nouveau stylo';
@@ -2197,7 +2197,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Jour de dose ! Vous gérez — enregistrez-la dès que vous êtes prêt.';
+      'Jour de dose ! Vous gérez, enregistrez-la dès que vous êtes prêt.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Checklist du jour de dose';

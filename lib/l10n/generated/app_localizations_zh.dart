@@ -1680,7 +1680,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      '记录每周剂量、估算活性水平、反应与每日蛋白质——100% 保存在本机。';
+      '记录每周剂量、估算活性水平、反应与每日蛋白质, , 100% 保存在本机。';
 
   @override
   String get glp_onboardingFeatLevelsTitle => '估算水平曲线';
@@ -1762,7 +1762,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_trademarkNotice => '独立应用，与诺和诺德、礼来或任何药企无关联或赞助关系。';
 
   @override
-  String get glp_shortDisclaimer => '仅供个人健康记录 — 不构成医疗建议。';
+  String get glp_shortDisclaimer => '仅供个人健康记录, 不构成医疗建议。';
 
   @override
   String get glp_paywallFeatCurveTitle => '多周水平与体重图表';
@@ -1930,7 +1930,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_estLevelCurveTitle => '估算活性水平';
 
   @override
-  String get glp_estLevelFootnote => '半衰期科普估算模型 — 非临床检测数据。';
+  String get glp_estLevelFootnote => '半衰期科普估算模型, 非临床检测数据。';
 
   @override
   String get glp_dailyEssentialsTitle => '今日 GLP-1 核心目标';
@@ -2080,7 +2080,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_companionCelebrate => '太棒了！你的飲水和蛋白質目標進展順利。';
 
   @override
-  String get glp_companionThirsty => '該喝杯水囉 — 充足水分能舒緩 GLP-1 不適感。';
+  String get glp_companionThirsty => '該喝杯水囉, 充足水分能舒緩 GLP-1 不適感。';
 
   @override
   String get glp_companionHungry => '滋養肌肉的時間！記錄一餐富含蛋白質或膳食纖維的食物吧。';
@@ -2089,7 +2089,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_companionResting => '今天放慢步調，喝杯溫茶休息一下，溫柔照顧腸胃。';
 
   @override
-  String get glp_companionShotDay => '用藥日到了！加油 — 準備好隨時記錄這一次劑量。';
+  String get glp_companionShotDay => '用藥日到了！加油, 準備好隨時記錄這一次劑量。';
 
   @override
   String get glp_shotDayChecklistTitle => '用藥日清單';
@@ -3780,7 +3780,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      '记录每周剂量、估算活性水平、反应与每日蛋白质——100% 保存在本机。';
+      '记录每周剂量、估算活性水平、反应与每日蛋白质, , 100% 保存在本机。';
 
   @override
   String get glp_onboardingFeatLevelsTitle => '估算水平曲线';
@@ -3862,7 +3862,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get glp_trademarkNotice => '独立应用，与诺和诺德、礼来或任何药企无关联或赞助关系。';
 
   @override
-  String get glp_shortDisclaimer => '仅供个人健康记录 — 不构成医疗建议。';
+  String get glp_shortDisclaimer => '仅供个人健康记录, 不构成医疗建议。';
 
   @override
   String get glp_paywallFeatCurveTitle => '多周水平与体重图表';
@@ -4030,7 +4030,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get glp_estLevelCurveTitle => '估算活性水平';
 
   @override
-  String get glp_estLevelFootnote => '半衰期科普估算模型 — 非临床检测数据。';
+  String get glp_estLevelFootnote => '半衰期科普估算模型, 非临床检测数据。';
 
   @override
   String get glp_dailyEssentialsTitle => '今日 GLP-1 核心目标';
@@ -4180,7 +4180,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get glp_companionCelebrate => '太棒了！你的饮水和蛋白质目标进展顺利。';
 
   @override
-  String get glp_companionThirsty => '该喝杯水啦 — 充足水分有助于缓解 GLP-1 不适。';
+  String get glp_companionThirsty => '该喝杯水啦, 充足水分有助于缓解 GLP-1 不适。';
 
   @override
   String get glp_companionHungry => '滋养肌肉的时间！记录一餐富含蛋白质或膳食纤维的食物吧。';
@@ -4189,7 +4189,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get glp_companionResting => '今天放慢节奏，喝杯温茶休息一下，温柔照顾肠胃。';
 
   @override
-  String get glp_companionShotDay => '用药日到了！加油 — 准备好随时记录这次剂量。';
+  String get glp_companionShotDay => '用药日到了！加油, 准备好随时记录这次剂量。';
 
   @override
   String get glp_shotDayChecklistTitle => '用药日清单';

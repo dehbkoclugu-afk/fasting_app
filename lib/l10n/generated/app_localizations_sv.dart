@@ -1739,7 +1739,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Följ veckodoser, uppskattad nivå, symtom och dagligt protein — 100 % på din enhet.';
+      'Följ veckodoser, uppskattad nivå, symtom och dagligt protein, 100 % på din enhet.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Uppskattad nivåkurva';
@@ -1826,11 +1826,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Oberoende app — inte ansluten till Novo Nordisk, Eli Lilly eller något läkemedelsbolag.';
+      'Oberoende app, inte ansluten till Novo Nordisk, Eli Lilly eller något läkemedelsbolag.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Endast personlig hälsodagbok — inte medicinsk rådgivning.';
+      'Endast personlig hälsodagbok, inte medicinsk rådgivning.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Flerveckors nivå- & viktkurvor';
@@ -2002,7 +2002,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Pedagogisk halveringstidsuppskattning — inte klinisk mätning.';
+      'Pedagogisk halveringstidsuppskattning, inte klinisk mätning.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Dagliga GLP-1 grunder';
@@ -2037,7 +2037,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get glp_penSupplyTitle => 'Pennlager';
 
   @override
-  String get glp_penLowWarning => 'Lågt lager — planera påfyllning.';
+  String get glp_penLowWarning => 'Lågt lager, planera påfyllning.';
 
   @override
   String get glp_newPenBtn => 'Ny penna';
@@ -2161,7 +2161,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Dags för ett glas vatten — bra vätskebalans lindrar GLP-1-biverkningar.';
+      'Dags för ett glas vatten, bra vätskebalans lindrar GLP-1-biverkningar.';
 
   @override
   String get glp_companionHungry =>
@@ -2173,7 +2173,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Dosdag! Du klarar det — logga din dos när du är redo.';
+      'Dosdag! Du klarar det, logga din dos när du är redo.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Checklista för dosdag';

@@ -1750,7 +1750,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Urmărește dozele săptămânale, nivelul estimat, simptomele și proteina zilnică — 100% pe dispozitiv.';
+      'Urmărește dozele săptămânale, nivelul estimat, simptomele și proteina zilnică, 100% pe dispozitiv.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curba nivelului estimat';
@@ -1837,11 +1837,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Aplicație independentă — neafiliată cu Novo Nordisk, Eli Lilly sau companii farmaceutice.';
+      'Aplicație independentă, neafiliată cu Novo Nordisk, Eli Lilly sau companii farmaceutice.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Doar jurnal personal wellness — nu este sfat medical.';
+      'Doar jurnal personal wellness, nu este sfat medical.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -2013,7 +2013,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Estimare educativă a timpului de înjumătățire — nu test clinic.';
+      'Estimare educativă a timpului de înjumătățire, nu test clinic.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Esențiale GLP-1 zilnice';
@@ -2048,7 +2048,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get glp_penSupplyTitle => 'Stoc stilou';
 
   @override
-  String get glp_penLowWarning => 'Stoc redus — planifică reînnoirea.';
+  String get glp_penLowWarning => 'Stoc redus, planifică reînnoirea.';
 
   @override
   String get glp_newPenBtn => 'Stilou nou';
@@ -2171,7 +2171,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Timpul pentru un pahar de apă — hidratarea reduce efectele GLP-1.';
+      'Timpul pentru un pahar de apă, hidratarea reduce efectele GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -2183,7 +2183,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Ziua dozei! Poți reuși — înregistrează doza când ești gata.';
+      'Ziua dozei! Poți reuși, înregistrează doza când ești gata.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Lista zilei de doză';

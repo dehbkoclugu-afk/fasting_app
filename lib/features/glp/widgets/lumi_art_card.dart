@@ -229,7 +229,7 @@ class LumiBentoArtCard extends StatelessWidget {
           ),
           radius: 1.15,
           colors: [
-            accentColor.withValues(alpha: isDark ? 0.13 : 0.09),
+            accentColor.withValues(alpha: isDark ? 0.12 : 0.07),
             lumiCardSurface(context),
           ],
         ),
@@ -304,16 +304,6 @@ class LumiSectionCard extends StatelessWidget {
         borderRadius: radius,
         border: Border.all(color: lumiCardBorder(context, accentColor)),
         boxShadow: lumiCardShadow(context),
-        gradient: RadialGradient(
-          center: AlignmentDirectional.topEnd.resolve(
-            Directionality.of(context),
-          ),
-          radius: 1.15,
-          colors: [
-            accentColor.withValues(alpha: isDark ? 0.11 : 0.06),
-            surface,
-          ],
-        ),
       ),
       child: Stack(
         children: [

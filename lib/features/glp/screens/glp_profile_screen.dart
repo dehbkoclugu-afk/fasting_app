@@ -346,6 +346,7 @@ class GlpProfileScreen extends ConsumerWidget {
     final current = ref.read(settingsProvider).locale;
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (ctx) => DraggableScrollableSheet(
@@ -527,14 +528,27 @@ class GlpProfileScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 2),
                       Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 42),
-                        child: Text(
-                          '${settings.medicationLabel} · ${settings.shotIntervalDays} ${l10n.common_days}',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: cs.onSurface.withValues(alpha: 0.62),
-                          ),
+                        padding: const EdgeInsetsDirectional.only(end: 44),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              settings.medicationLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: cs.onSurface.withValues(alpha: 0.65),
+                              ),
+                            ),
+                            Text(
+                              '${settings.shotIntervalDays} ${l10n.common_days}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: cs.onSurface.withValues(alpha: 0.55),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -573,14 +587,30 @@ class GlpProfileScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 2),
                       Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 42),
-                        child: Text(
-                          '${l10n.meals_protein} · ${l10n.glp_fiberLabel} · ${settings.waterGoalMl} ml',
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: cs.onSurface.withValues(alpha: 0.62),
-                          ),
+                        padding: const EdgeInsetsDirectional.only(end: 44),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${l10n.meals_protein} · ${l10n.glp_fiberLabel}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: cs.onSurface.withValues(alpha: 0.65),
+                              ),
+                            ),
+                            Text(
+                              '${settings.waterGoalMl} ml',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: cs.onSurface.withValues(alpha: 0.55),
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],

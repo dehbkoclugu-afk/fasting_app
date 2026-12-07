@@ -3343,7 +3343,7 @@ abstract class AppLocalizations {
   /// No description provided for @glp_onboardingWelcomeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Track weekly shots, estimated active levels, side effects, and daily protein — 100% on your device.'**
+  /// **'Track weekly shots, estimated active levels, side effects, and daily protein, 100% on your device.'**
   String get glp_onboardingWelcomeSubtitle;
 
   /// No description provided for @glp_onboardingFeatLevelsTitle.
@@ -3499,13 +3499,13 @@ abstract class AppLocalizations {
   /// No description provided for @glp_trademarkNotice.
   ///
   /// In en, this message translates to:
-  /// **'Independent application — not affiliated with, endorsed by, or sponsored by Novo Nordisk, Eli Lilly, or any pharmaceutical company.'**
+  /// **'Independent application, not affiliated with, endorsed by, or sponsored by Novo Nordisk, Eli Lilly, or any pharmaceutical company.'**
   String get glp_trademarkNotice;
 
   /// No description provided for @glp_shortDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'Personal wellness journal only — not medical advice.'**
+  /// **'Personal wellness journal only, not medical advice.'**
   String get glp_shortDisclaimer;
 
   /// No description provided for @glp_paywallFeatCurveTitle.
@@ -3829,7 +3829,7 @@ abstract class AppLocalizations {
   /// No description provided for @glp_estLevelFootnote.
   ///
   /// In en, this message translates to:
-  /// **'Educational half-life estimate — not a clinical measurement.'**
+  /// **'Educational half-life estimate, not a clinical measurement.'**
   String get glp_estLevelFootnote;
 
   /// No description provided for @glp_dailyEssentialsTitle.
@@ -3895,7 +3895,7 @@ abstract class AppLocalizations {
   /// No description provided for @glp_penLowWarning.
   ///
   /// In en, this message translates to:
-  /// **'Low supply — consider refilling soon.'**
+  /// **'Low supply, consider refilling soon.'**
   String get glp_penLowWarning;
 
   /// No description provided for @glp_newPenBtn.
@@ -4117,7 +4117,7 @@ abstract class AppLocalizations {
   /// No description provided for @glp_companionThirsty.
   ///
   /// In en, this message translates to:
-  /// **'Time for a glass of water — staying hydrated helps ease GLP-1 side effects.'**
+  /// **'Time for a glass of water, staying hydrated helps ease GLP-1 side effects.'**
   String get glp_companionThirsty;
 
   /// No description provided for @glp_companionHungry.
@@ -4135,7 +4135,7 @@ abstract class AppLocalizations {
   /// No description provided for @glp_companionShotDay.
   ///
   /// In en, this message translates to:
-  /// **'Dose day! You\'ve got this — log your shot whenever you\'re ready.'**
+  /// **'Dose day! You\'ve got this, log your shot whenever you\'re ready.'**
   String get glp_companionShotDay;
 
   /// No description provided for @glp_shotDayChecklistTitle.

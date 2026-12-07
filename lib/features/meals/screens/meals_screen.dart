@@ -25,7 +25,7 @@ class MealsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.meals_title),
+        title: Text(l10n.tab_meals),
         actions: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 14),
@@ -277,21 +277,21 @@ class MealsScreen extends ConsumerWidget {
                       context,
                       l10n.recipe_oatSmoothie,
                       '16g P · 7g ${l10n.glp_fiberShort}',
-                      'assets/lumi_cards/card_fiber.webp',
+                      'assets/lumi_cards/sprite_fiber.webp',
                     ),
                     const SizedBox(width: 12),
                     _buildRecipeCard(
                       context,
                       l10n.recipe_avocadoToast,
                       '22g P · 7g ${l10n.glp_fiberShort}',
-                      'assets/lumi_cards/card_protein.webp',
+                      'assets/lumi_cards/sprite_protein.webp',
                     ),
                     const SizedBox(width: 12),
                     _buildRecipeCard(
                       context,
                       l10n.recipe_yogurtBowl,
                       '20g P · 4g ${l10n.glp_fiberShort}',
-                      'assets/lumi_cards/card_lumi_hungry.webp',
+                      'assets/mascot/companion_hungry.webp',
                     ),
                   ],
                 ),
@@ -307,6 +307,7 @@ class MealsScreen extends ConsumerWidget {
   void _showAddMealSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       showDragHandle: true,
       useSafeArea: true,
@@ -427,12 +428,16 @@ class MealsScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: Image.asset(
-                lumiThemedCardPath(artPath, theme.brightness),
-                fit: BoxFit.cover,
-                alignment: Alignment.centerRight,
-                errorBuilder: (_, __, ___) =>
-                    ColoredBox(color: lumiCardSurface(context)),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+                child: Image.asset(
+                  artPath,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.center,
+                  filterQuality: FilterQuality.high,
+                  errorBuilder: (_, __, ___) =>
+                      ColoredBox(color: lumiCardSurface(context)),
+                ),
               ),
             ),
             Padding(

@@ -1770,7 +1770,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '独立アプリであり、Novo Nordisk、Eli Lillyその他の製薬会社とは関係ありません。';
 
   @override
-  String get glp_shortDisclaimer => '個人用ウェルネス記録のみ — 医療助言ではありません。';
+  String get glp_shortDisclaimer => '個人用ウェルネス記録のみ, 医療助言ではありません。';
 
   @override
   String get glp_paywallFeatCurveTitle => '長期レベル・体重グラフ';

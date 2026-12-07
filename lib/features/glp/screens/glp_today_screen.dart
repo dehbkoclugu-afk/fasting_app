@@ -91,6 +91,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
   Future<void> _openLogShot(BuildContext context) async {
     await showModalBottomSheet<bool>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => const LogShotSheet(),
@@ -101,6 +102,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
     final existing = ref.read(glpProvider).todaySymptom;
     await showModalBottomSheet<bool>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => LogSymptomSheet(existing: existing),
@@ -364,20 +366,20 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                 const SizedBox(height: 14),
               ],
 
-              // 3. SHOTSY × GLAPP CYCLE ARC GAUGE HERO CARD (LAYERED RADIAL MESH)
+              // 3. CLEAN GLAPP-STYLE CYCLE HERO CARD (SPACIOUS, ZERO OVERLAP)
               Container(
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF094740),
+                  color: const Color(0xFF0A403A),
                   borderRadius: BorderRadius.circular(26),
                   border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.14),
+                    color: Colors.white.withValues(alpha: 0.12),
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primaryDark.withValues(alpha: 0.30),
-                      blurRadius: 22,
-                      offset: const Offset(0, 10),
+                      color: AppColors.primaryDark.withValues(alpha: 0.26),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
                     ),
                   ],
                 ),
@@ -387,121 +389,67 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                       child: DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: RadialGradient(
-                            center: const Alignment(-0.85, -0.9),
-                            radius: 1.35,
+                            center: const Alignment(-0.8, -1.0),
+                            radius: 1.4,
                             colors: [
-                              AppColors.primaryLight.withValues(alpha: 0.45),
-                              AppColors.primary.withValues(alpha: 0.18),
+                              AppColors.primaryLight.withValues(alpha: 0.34),
+                              AppColors.primary.withValues(alpha: 0.12),
                               Colors.transparent,
                             ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    Positioned.fill(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: RadialGradient(
-                            center: const Alignment(0.95, 0.95),
-                            radius: 1.15,
-                            colors: [
-                              AppColors.levelViolet.withValues(alpha: 0.32),
-                              Colors.transparent,
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    PositionedDirectional(
-                      top: -12,
-                      end: -14,
-                      child: IgnorePointer(
-                        child: Opacity(
-                          opacity: 0.16,
-                          child: Image.asset(
-                            'assets/lumi_cards/sprite_dose.webp',
-                            width: 132,
-                            height: 132,
-                            fit: BoxFit.contain,
-                            excludeFromSemantics: true,
-                            errorBuilder: (_, __, ___) =>
-                                const SizedBox.shrink(),
                           ),
                         ),
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.all(18),
+                      padding: const EdgeInsets.all(20),
                       child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        // Semi-circular cycle arc gauge
-                        Expanded(
-                          flex: 6,
-                          child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              SizedBox(
-                                height: 92,
-                                width: double.infinity,
-                                child: CustomPaint(
-                                  painter: _CycleArcGaugePainter(
-                                    progress: isDue ? 1.0 : cycleProgress,
-                                  ),
-                                  child: Align(
-                                    alignment: const Alignment(0, 0.55),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                      ),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Text(
-                                            l10n.glp_nextShotLabel,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: theme.textTheme.labelSmall
-                                                ?.copyWith(
-                                                  color: Colors.white
-                                                      .withValues(alpha: 0.8),
-                                                  fontSize: 10,
-                                                ),
-                                          ),
-                                          const SizedBox(height: 1),
-                                          FittedBox(
-                                            fit: BoxFit.scaleDown,
-                                            child: Text(
-                                              countdownText,
-                                              style: theme
-                                                  .textTheme
-                                                  .titleLarge
-                                                  ?.copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.w800,
-                                                    fontFeatures: const [
-                                                      FontFeature.tabularFigures(),
-                                                    ],
-                                                  ),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.glp_nextShotLabel,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: Colors.white.withValues(
+                                              alpha: 0.76,
                                             ),
+                                            fontWeight: FontWeight.w600,
                                           ),
-                                        ],
-                                      ),
                                     ),
-                                  ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      countdownText,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.headlineSmall
+                                          ?.copyWith(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w800,
+                                            fontFeatures: const [
+                                              FontFeature.tabularFigures(),
+                                            ],
+                                          ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(height: 4),
+                              const SizedBox(width: 10),
                               Container(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 3,
+                                  horizontal: 11,
+                                  vertical: 5,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.18),
-                                  borderRadius: BorderRadius.circular(20),
+                                  color: Colors.white.withValues(alpha: 0.16),
+                                  borderRadius: BorderRadius.circular(999),
                                 ),
                                 child: Text(
                                   localizedCyclePhase(l10n, phase),
@@ -515,61 +463,32 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                               ),
                             ],
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        // Right stacked glass stat chips
-                        Expanded(
-                          flex: 5,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 9,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.15),
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      l10n.glp_estLevelShort,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: theme.textTheme.labelSmall
-                                          ?.copyWith(
-                                            color: Colors.white.withValues(
-                                              alpha: 0.82,
-                                            ),
-                                            fontSize: 10,
-                                          ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      '${levelMg.toStringAsFixed(2)} mg',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: theme.textTheme.titleMedium
-                                          ?.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.w800,
-                                            fontFeatures: const [
-                                              FontFeature.tabularFigures(),
-                                            ],
-                                          ),
-                                    ),
-                                  ],
-                                ),
+                          const SizedBox(height: 14),
+                          // Clean full-width cycle progress bar (never collides with text)
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(999),
+                            child: LinearProgressIndicator(
+                              value: (isDue ? 1.0 : cycleProgress).clamp(
+                                0.0,
+                                1.0,
                               ),
-                              if (!med.isOral) ...[
-                                const SizedBox(height: 8),
-                                Container(
+                              minHeight: 7,
+                              backgroundColor: Colors.white.withValues(
+                                alpha: 0.18,
+                              ),
+                              valueColor: const AlwaysStoppedAnimation(
+                                Color(0xFFA7F3D0),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 8,
+                                    horizontal: 13,
+                                    vertical: 10,
                                   ),
                                   decoration: BoxDecoration(
                                     color: Colors.white.withValues(alpha: 0.12),
@@ -580,99 +499,147 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        l10n.glp_nextSiteShort,
+                                        l10n.glp_estLevelShort,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: theme.textTheme.labelSmall
                                             ?.copyWith(
                                               color: Colors.white.withValues(
-                                                alpha: 0.78,
+                                                alpha: 0.76,
                                               ),
-                                              fontSize: 10,
+                                              fontSize: 10.5,
                                             ),
                                       ),
-                                      const SizedBox(height: 1),
+                                      const SizedBox(height: 3),
                                       Text(
-                                        localizedSiteName(l10n, nextSite),
+                                        '${levelMg.toStringAsFixed(2)} mg',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.labelMedium
+                                        style: theme.textTheme.titleMedium
                                             ?.copyWith(
                                               color: Colors.white,
-                                              fontWeight: FontWeight.w700,
+                                              fontWeight: FontWeight.w800,
+                                              fontFeatures: const [
+                                                FontFeature.tabularFigures(),
+                                              ],
                                             ),
                                       ),
                                     ],
                                   ),
                                 ),
+                              ),
+                              if (!med.isOral) ...[
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 13,
+                                      vertical: 10,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withValues(
+                                        alpha: 0.12,
+                                      ),
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          l10n.glp_nextSiteShort,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                color: Colors.white.withValues(
+                                                  alpha: 0.76,
+                                                ),
+                                                fontSize: 10.5,
+                                              ),
+                                        ),
+                                        const SizedBox(height: 3),
+                                        Text(
+                                          localizedSiteName(l10n, nextSite),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.titleSmall
+                                              ?.copyWith(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w800,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
                               ],
                             ],
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          flex: 5,
-                          child: FilledButton.icon(
-                            onPressed: () => _openLogShot(context),
-                            icon: const Icon(
-                              PhosphorIconsBold.plusCircle,
-                              size: 18,
-                            ),
-                            label: Text(
-                              l10n.glp_logShotBtn,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            style: FilledButton.styleFrom(
-                              backgroundColor: Colors.white,
-                              foregroundColor: AppColors.primaryDark,
-                              minimumSize: const Size(0, 46),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
+                          const SizedBox(height: 16),
+                          Row(
+                            children: [
+                              Expanded(
+                                flex: 5,
+                                child: FilledButton.icon(
+                                  onPressed: () => _openLogShot(context),
+                                  icon: const Icon(
+                                    PhosphorIconsBold.plusCircle,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    l10n.glp_logShotBtn,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: Colors.white,
+                                    foregroundColor: AppColors.primaryDark,
+                                    minimumSize: const Size(0, 46),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                  ),
+                                ),
                               ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                flex: 4,
+                                child: OutlinedButton.icon(
+                                  onPressed: () => _openCheckIn(context),
+                                  icon: const Icon(
+                                    PhosphorIconsRegular.heartbeat,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    l10n.glp_checkInBtn,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  style: OutlinedButton.styleFrom(
+                                    foregroundColor: Colors.white,
+                                    side: BorderSide(
+                                      color: Colors.white.withValues(
+                                        alpha: 0.45,
+                                      ),
+                                    ),
+                                    minimumSize: const Size(0, 46),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          flex: 4,
-                          child: OutlinedButton.icon(
-                            onPressed: () => _openCheckIn(context),
-                            icon: const Icon(
-                              PhosphorIconsRegular.heartbeat,
-                              size: 18,
-                            ),
-                            label: Text(
-                              l10n.glp_checkInBtn,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.white,
-                              side: BorderSide(
-                                color: Colors.white.withValues(alpha: 0.5),
-                              ),
-                              minimumSize: const Size(0, 46),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -1035,8 +1002,7 @@ class _ShotDayChecklistCard extends StatelessWidget {
     ];
 
     return LumiSectionCard(
-      accentColor: AppColors.levelViolet,
-      cornerSpritePath: 'assets/mascot/companion_shot_day.webp',
+      accentColor: AppColors.primary,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
       child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1046,7 +1012,7 @@ class _ShotDayChecklistCard extends StatelessWidget {
                 const Icon(
                   PhosphorIconsFill.checks,
                   size: 18,
-                  color: AppColors.levelViolet,
+                  color: AppColors.primary,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -1156,67 +1122,6 @@ class _ShotDayChecklistCard extends StatelessWidget {
         ),
     );
   }
-}
-
-/// Shotsy × Glapp luminous semi-circular cycle progress arc painter.
-class _CycleArcGaugePainter extends CustomPainter {
-  final double progress;
-
-  const _CycleArcGaugePainter({required this.progress});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final stroke = 9.0;
-    final radius = math.min(size.width / 2 - stroke, size.height - stroke);
-    if (radius <= 0) return;
-    final center = Offset(size.width / 2, size.height - 6);
-    final rect = Rect.fromCircle(center: center, radius: radius);
-
-    final trackPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.22)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = stroke
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawArc(rect, math.pi, math.pi, false, trackPaint);
-
-    final clamped = progress.clamp(0.0, 1.0);
-    if (clamped > 0.01) {
-      final sweep = math.pi * clamped;
-      final gradientPaint = Paint()
-        ..shader = const SweepGradient(
-          startAngle: math.pi,
-          endAngle: math.pi * 2,
-          colors: [
-            Color(0xFFA7F3D0),
-            Color(0xFFFFFFFF),
-            Color(0xFFC4B5FD),
-          ],
-        ).createShader(rect)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = stroke
-        ..strokeCap = StrokeCap.round;
-
-      canvas.drawArc(rect, math.pi, sweep, false, gradientPaint);
-
-      // Glowing end thumb dot
-      final angle = math.pi + sweep;
-      final dotCenter = Offset(
-        center.dx + radius * math.cos(angle),
-        center.dy + radius * math.sin(angle),
-      );
-      canvas.drawCircle(
-        dotCenter,
-        6.5,
-        Paint()..color = Colors.white.withValues(alpha: 0.35),
-      );
-      canvas.drawCircle(dotCenter, 4.2, Paint()..color = Colors.white);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _CycleArcGaugePainter oldDelegate) =>
-      (oldDelegate.progress - progress).abs() > 0.005;
 }
 
 /// Bento Card 1: Protein (Lumi illustrated salmon/egg bowl + coral progress).

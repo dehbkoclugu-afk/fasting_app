@@ -1749,7 +1749,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Śledź dawki, szacowany poziom leku, objawy i dzienne białko — w 100% lokalnie.';
+      'Śledź dawki, szacowany poziom leku, objawy i dzienne białko, w 100% lokalnie.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Krzywa szacowanego poziomu';
@@ -1803,7 +1803,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get glp_onboardingTargetsSubtitle =>
-      'Obliczamy startowe cele białka, błonnika i wody — możesz je edytować.';
+      'Obliczamy startowe cele białka, błonnika i wody, możesz je edytować.';
 
   @override
   String get glp_dailyTargetsTitle => 'Dzienne cele GLP-1';
@@ -1836,11 +1836,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Niezależna aplikacja — niepowiązana z Novo Nordisk, Eli Lilly ani innymi firmami farmaceutycznymi.';
+      'Niezależna aplikacja, niepowiązana z Novo Nordisk, Eli Lilly ani innymi firmami farmaceutycznymi.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Wyłącznie osobisty dziennik — nie jest poradą medyczną.';
+      'Wyłącznie osobisty dziennik, nie jest poradą medyczną.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Wykresy poziomu i wagi (30/90 dni)';
@@ -2012,7 +2012,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Edukacyjne oszacowanie okresu półtrwania — nie badanie kliniczne.';
+      'Edukacyjne oszacowanie okresu półtrwania, nie badanie kliniczne.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Dzienne podstawy GLP-1';
@@ -2048,7 +2048,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get glp_penSupplyTitle => 'Zapas pena';
 
   @override
-  String get glp_penLowWarning => 'Niski zapas — zaplanuj uzupełnienie.';
+  String get glp_penLowWarning => 'Niski zapas, zaplanuj uzupełnienie.';
 
   @override
   String get glp_newPenBtn => 'Nowy pen';
@@ -2172,7 +2172,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Czas na szklankę wody — nawodnienie łagodzi skutki uboczne GLP-1.';
+      'Czas na szklankę wody, nawodnienie łagodzi skutki uboczne GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -2184,7 +2184,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Dzień dawki! Dasz radę — zapisz dawkę, gdy będziesz gotowy.';
+      'Dzień dawki! Dasz radę, zapisz dawkę, gdy będziesz gotowy.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Lista na dzień dawki';

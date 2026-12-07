@@ -1731,7 +1731,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'ติดตามโดสรายสัปดาห์ ระดับประมาณการ อาการ และโปรตีนรายวัน — 100% บนเครื่องของคุณ';
+      'ติดตามโดสรายสัปดาห์ ระดับประมาณการ อาการ และโปรตีนรายวัน, 100% บนเครื่องของคุณ';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'กราฟระดับประมาณการ';
@@ -1821,7 +1821,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get glp_shortDisclaimer =>
-      'บันทึกสุขภาพส่วนตัวเท่านั้น — ไม่ใช่คำแนะนำทางการแพทย์';
+      'บันทึกสุขภาพส่วนตัวเท่านั้น, ไม่ใช่คำแนะนำทางการแพทย์';
 
   @override
   String get glp_paywallFeatCurveTitle => 'กราฟระดับและน้ำหนักหลายสัปดาห์';
@@ -1992,7 +1992,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'แบบจำลองครึ่งชีวิตเพื่อการศึกษา — ไม่ใช่ผลตรวจทางคลินิก';
+      'แบบจำลองครึ่งชีวิตเพื่อการศึกษา, ไม่ใช่ผลตรวจทางคลินิก';
 
   @override
   String get glp_dailyEssentialsTitle => 'เป้าหมาย GLP-1 วันนี้';
@@ -2027,7 +2027,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get glp_penSupplyTitle => 'จำนวนปากกาคงเหลือ';
 
   @override
-  String get glp_penLowWarning => 'ใกล้หมดแล้ว — เตรียมเติมสต็อก';
+  String get glp_penLowWarning => 'ใกล้หมดแล้ว, เตรียมเติมสต็อก';
 
   @override
   String get glp_newPenBtn => 'ปากกาใหม่';
@@ -2149,7 +2149,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'ได้เวลาดื่มน้ำแล้ว — การดื่มน้ำเพียงพอช่วยลดอาการข้างเคียง GLP-1';
+      'ได้เวลาดื่มน้ำแล้ว, การดื่มน้ำเพียงพอช่วยลดอาการข้างเคียง GLP-1';
 
   @override
   String get glp_companionHungry =>

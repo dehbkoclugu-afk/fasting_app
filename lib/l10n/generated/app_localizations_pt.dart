@@ -1748,7 +1748,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Acompanhe doses semanais, nível estimado, sintomas e proteína diária — 100% no seu aparelho.';
+      'Acompanhe doses semanais, nível estimado, sintomas e proteína diária, 100% no seu aparelho.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nível estimado';
@@ -1835,11 +1835,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'App independente — sem afiliação ou patrocínio da Novo Nordisk, Eli Lilly ou qualquer farmacêutica.';
+      'App independente, sem afiliação ou patrocínio da Novo Nordisk, Eli Lilly ou qualquer farmacêutica.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Apenas diário pessoal de bem-estar — não é conselho médico.';
+      'Apenas diário pessoal de bem-estar, não é conselho médico.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -2012,7 +2012,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Estimativa educativa de meia-vida — não é exame clínico.';
+      'Estimativa educativa de meia-vida, não é exame clínico.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Essenciais diários GLP-1';
@@ -2048,7 +2048,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get glp_penSupplyTitle => 'Estoque da caneta';
 
   @override
-  String get glp_penLowWarning => 'Estoque baixo — planeje reposição.';
+  String get glp_penLowWarning => 'Estoque baixo, planeje reposição.';
 
   @override
   String get glp_newPenBtn => 'Nova caneta';
@@ -2172,7 +2172,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Hora de um copo de água — hidratar ajuda com os efeitos do GLP-1.';
+      'Hora de um copo de água, hidratar ajuda com os efeitos do GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -2184,7 +2184,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Dia de dose! Força — registe a sua dose quando estiver pronto.';
+      'Dia de dose! Força, registe a sua dose quando estiver pronto.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Lista do dia de dose';
@@ -3943,7 +3943,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Acompanhe doses semanais, nível estimado, sintomas e proteína diária — 100% no seu aparelho.';
+      'Acompanhe doses semanais, nível estimado, sintomas e proteína diária, 100% no seu aparelho.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nível estimado';
@@ -4030,11 +4030,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_trademarkNotice =>
-      'App independente — sem afiliação ou patrocínio da Novo Nordisk, Eli Lilly ou qualquer farmacêutica.';
+      'App independente, sem afiliação ou patrocínio da Novo Nordisk, Eli Lilly ou qualquer farmacêutica.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Apenas diário pessoal de bem-estar — não é conselho médico.';
+      'Apenas diário pessoal de bem-estar, não é conselho médico.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -4207,7 +4207,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_estLevelFootnote =>
-      'Estimativa educativa de meia-vida — não é exame clínico.';
+      'Estimativa educativa de meia-vida, não é exame clínico.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Essenciais diários GLP-1';
@@ -4243,7 +4243,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get glp_penSupplyTitle => 'Estoque da caneta';
 
   @override
-  String get glp_penLowWarning => 'Estoque baixo — planeje reposição.';
+  String get glp_penLowWarning => 'Estoque baixo, planeje reposição.';
 
   @override
   String get glp_newPenBtn => 'Nova caneta';
@@ -4367,7 +4367,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_companionThirsty =>
-      'Hora de beber água — hidratar bem ajuda a aliviar efeitos do GLP-1.';
+      'Hora de beber água, hidratar bem ajuda a aliviar efeitos do GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -4379,7 +4379,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_companionShotDay =>
-      'Dia da dose! Você consegue — registre quando estiver pronto.';
+      'Dia da dose! Você consegue, registre quando estiver pronto.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Checklist do dia da dose';

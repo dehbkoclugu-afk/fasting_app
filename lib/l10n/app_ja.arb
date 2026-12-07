@@ -816,7 +816,7 @@
   "glp_medicalDisclaimerBody": "本アプリは情報記録を目的とした個人用ウェルネス日誌です。医療助言、診断、治療、用量指示は行いません。推定曲線は一般的な薬物動態モデルであり血液検査ではありません。必ず医師の指示に従ってください。",
   "glp_medicalDisclaimerAccept": "医療助言ではなく個人用ウェルネス記録であることを理解しました。",
   "glp_trademarkNotice": "独立アプリであり、Novo Nordisk、Eli Lillyその他の製薬会社とは関係ありません。",
-  "glp_shortDisclaimer": "個人用ウェルネス記録のみ — 医療助言ではありません。",
+  "glp_shortDisclaimer": "個人用ウェルネス記録のみ, 医療助言ではありません。",
   "glp_paywallFeatCurveTitle": "長期レベル・体重グラフ",
   "glp_paywallFeatCurveDesc": "30日/90日推定曲線と用量別カラーの体重推移。",
   "glp_paywallFeatInsightsTitle": "サイクル分析＆受診用サマリー",

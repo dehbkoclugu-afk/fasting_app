@@ -32,6 +32,7 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
   Future<void> _openLogShot(BuildContext context) async {
     await showModalBottomSheet<bool>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => const LogShotSheet(),
@@ -42,6 +43,7 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
     final existing = ref.read(glpProvider).todaySymptom;
     await showModalBottomSheet<bool>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => LogSymptomSheet(existing: existing),
@@ -258,51 +260,34 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
                   ),
                   const SizedBox(height: 12),
                   SizedBox(
-                    height: 132,
+                    height: 82,
                     width: double.infinity,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Positioned.fill(
-                          child: CustomPaint(
-                            painter: _GhostLevelCurvePainter(
-                              color: AppColors.levelViolet,
-                              accent: AppColors.primary,
-                            ),
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: cs.surface.withValues(alpha: 0.88),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: lumiCardBorder(context)),
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                l10n.glp_noShotsYet,
-                                textAlign: TextAlign.center,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              _EmptyActionChip(
-                                label: l10n.glp_logShotBtn,
-                                color: AppColors.levelViolet,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                    child: CustomPaint(
+                      painter: _GhostLevelCurvePainter(
+                        color: AppColors.levelViolet,
+                        accent: AppColors.primary,
+                      ),
                     ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.glp_noShotsYet,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: cs.onSurface.withValues(alpha: 0.65),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      _EmptyActionChip(
+                        label: l10n.glp_logShotBtn,
+                        color: AppColors.levelViolet,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -714,7 +699,7 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
                 const SizedBox(height: 5),
                 Text(
                   l10n.glp_doctorSummarySubtitle,
-                  maxLines: 2,
+                  maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: cs.onSurface.withValues(alpha: 0.72),

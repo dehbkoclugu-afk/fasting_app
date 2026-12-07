@@ -1748,7 +1748,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Volg wekelijkse doses, geschatte niveaus, bijwerkingen en dagelijkse eiwitten — 100% op je apparaat.';
+      'Volg wekelijkse doses, geschatte niveaus, bijwerkingen en dagelijkse eiwitten, 100% op je apparaat.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Geschatte niveaucurve';
@@ -1835,11 +1835,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Onafhankelijke app — niet gelieerd aan Novo Nordisk, Eli Lilly of farmaceutische bedrijven.';
+      'Onafhankelijke app, niet gelieerd aan Novo Nordisk, Eli Lilly of farmaceutische bedrijven.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Alleen persoonlijk wellnessdagboek — geen medisch advies.';
+      'Alleen persoonlijk wellnessdagboek, geen medisch advies.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -2012,7 +2012,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Educatieve halfwaardetijd-schatting — geen klinische meting.';
+      'Educatieve halfwaardetijd-schatting, geen klinische meting.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Dagelijkse GLP-1 basis';
@@ -2047,7 +2047,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get glp_penSupplyTitle => 'Pen-voorraad';
 
   @override
-  String get glp_penLowWarning => 'Lage voorraad — plan aanvulling.';
+  String get glp_penLowWarning => 'Lage voorraad, plan aanvulling.';
 
   @override
   String get glp_newPenBtn => 'Nieuwe pen';
@@ -2170,7 +2170,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Tijd voor een glas water — goede hydratatie verzacht GLP-1-bijwerkingen.';
+      'Tijd voor een glas water, goede hydratatie verzacht GLP-1-bijwerkingen.';
 
   @override
   String get glp_companionHungry =>
@@ -2182,7 +2182,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Dosisdag! Jij kunt dit — log je dosis zodra je er klaar voor bent.';
+      'Dosisdag! Jij kunt dit, log je dosis zodra je er klaar voor bent.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Dosisdag-checklist';

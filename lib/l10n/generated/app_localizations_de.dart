@@ -1758,7 +1758,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Erfasse wöchentliche Dosen, geschätzte Wirkspiegel, Nebenwirkungen und tägliches Protein — 100 % lokal.';
+      'Erfasse wöchentliche Dosen, geschätzte Wirkspiegel, Nebenwirkungen und tägliches Protein, 100 % lokal.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Geschätzte Wirkspiegel-Kurve';
@@ -1846,11 +1846,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Unabhängige App — nicht verbunden mit oder unterstützt von Novo Nordisk, Eli Lilly oder Pharmaunternehmen.';
+      'Unabhängige App, nicht verbunden mit oder unterstützt von Novo Nordisk, Eli Lilly oder Pharmaunternehmen.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Nur persönliches Gesundheitstagebuch — keine medizinische Beratung.';
+      'Nur persönliches Gesundheitstagebuch, keine medizinische Beratung.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -2023,7 +2023,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Bildende Halbwertszeit-Schätzung — keine klinische Messung.';
+      'Bildende Halbwertszeit-Schätzung, keine klinische Messung.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Tägliche GLP-1 Basics';
@@ -2059,7 +2059,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get glp_penSupplyTitle => 'Pen- / Vorratstracker';
 
   @override
-  String get glp_penLowWarning => 'Geringer Vorrat — bald nachbestellen.';
+  String get glp_penLowWarning => 'Geringer Vorrat, bald nachbestellen.';
 
   @override
   String get glp_newPenBtn => 'Neuer Pen';
@@ -2183,7 +2183,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Zeit für ein Glas Wasser — gute Hydration mildert GLP-1-Nebenwirkungen.';
+      'Zeit für ein Glas Wasser, gute Hydration mildert GLP-1-Nebenwirkungen.';
 
   @override
   String get glp_companionHungry =>
@@ -2195,7 +2195,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Dosistag! Du schaffst das — trag deine Dosis ein, sobald du bereit bist.';
+      'Dosistag! Du schaffst das, trag deine Dosis ein, sobald du bereit bist.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Dosistag-Checkliste';

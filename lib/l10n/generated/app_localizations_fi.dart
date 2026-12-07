@@ -1745,7 +1745,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Seuraa viikkoannoksia, arvioitua tasoa, oireita ja proteiinia — 100 % laitteellasi.';
+      'Seuraa viikkoannoksia, arvioitua tasoa, oireita ja proteiinia, 100 % laitteellasi.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Arvioitu tasokäyrä';
@@ -1833,11 +1833,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Itsenäinen sovellus — ei liity Novo Nordiskiin, Eli Lillyyn tai lääkeyhtiöihin.';
+      'Itsenäinen sovellus, ei liity Novo Nordiskiin, Eli Lillyyn tai lääkeyhtiöihin.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Vain henkilökohtainen hyvinvointipäiväkirja — ei lääketieteellistä neuvontaa.';
+      'Vain henkilökohtainen hyvinvointipäiväkirja, ei lääketieteellistä neuvontaa.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Moniviikkoiset taso- & painokäyrät';
@@ -2008,7 +2008,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Opetuksellinen puoliintumisaika-arvio — ei kliininen testi.';
+      'Opetuksellinen puoliintumisaika-arvio, ei kliininen testi.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Päivän GLP-1 perusteet';
@@ -2043,7 +2043,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get glp_penSupplyTitle => 'Kynän saldo';
 
   @override
-  String get glp_penLowWarning => 'Saldo vähissä — suunnittele täydennys.';
+  String get glp_penLowWarning => 'Saldo vähissä, suunnittele täydennys.';
 
   @override
   String get glp_newPenBtn => 'Uusi kynä';
@@ -2167,7 +2167,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Vesilasillisen aika — hyvä nesteytys helpottaa GLP-1-sivuvaikutuksia.';
+      'Vesilasillisen aika, hyvä nesteytys helpottaa GLP-1-sivuvaikutuksia.';
 
   @override
   String get glp_companionHungry =>
@@ -2179,7 +2179,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Annospäivä! Hienosti menee — kirjaa annos kun olet valmis.';
+      'Annospäivä! Hienosti menee, kirjaa annos kun olet valmis.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Annospäivän muistilista';

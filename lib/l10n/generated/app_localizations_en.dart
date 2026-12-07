@@ -1741,7 +1741,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Track weekly shots, estimated active levels, side effects, and daily protein — 100% on your device.';
+      'Track weekly shots, estimated active levels, side effects, and daily protein, 100% on your device.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Estimated Level Curve';
@@ -1828,11 +1828,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Independent application — not affiliated with, endorsed by, or sponsored by Novo Nordisk, Eli Lilly, or any pharmaceutical company.';
+      'Independent application, not affiliated with, endorsed by, or sponsored by Novo Nordisk, Eli Lilly, or any pharmaceutical company.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Personal wellness journal only — not medical advice.';
+      'Personal wellness journal only, not medical advice.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Multi-Week Level & Weight Charts';
@@ -2003,7 +2003,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Educational half-life estimate — not a clinical measurement.';
+      'Educational half-life estimate, not a clinical measurement.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Daily GLP-1 Essentials';
@@ -2038,7 +2038,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get glp_penSupplyTitle => 'Pen / Supply Tracker';
 
   @override
-  String get glp_penLowWarning => 'Low supply — consider refilling soon.';
+  String get glp_penLowWarning => 'Low supply, consider refilling soon.';
 
   @override
   String get glp_newPenBtn => 'New Pen';
@@ -2162,7 +2162,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Time for a glass of water — staying hydrated helps ease GLP-1 side effects.';
+      'Time for a glass of water, staying hydrated helps ease GLP-1 side effects.';
 
   @override
   String get glp_companionHungry =>
@@ -2174,7 +2174,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Dose day! You\'ve got this — log your shot whenever you\'re ready.';
+      'Dose day! You\'ve got this, log your shot whenever you\'re ready.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Dose Day Checklist';

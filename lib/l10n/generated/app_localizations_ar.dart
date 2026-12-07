@@ -1725,7 +1725,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'تابع الجرعات الأسبوعية والمستوى التقديري والأعراض والبروتين اليومي — 100% على جهازك.';
+      'تابع الجرعات الأسبوعية والمستوى التقديري والأعراض والبروتين اليومي, 100% على جهازك.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'منحنى المستوى التقديري';
@@ -1816,7 +1816,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تطبيق مستقل غير تابع أو مدعوم من نوفو نورديسك أو إيلي ليلي أو أي شركة أدوية.';
 
   @override
-  String get glp_shortDisclaimer => 'مفكرة صحية شخصية فقط — ليست استشارة طبية.';
+  String get glp_shortDisclaimer => 'مفكرة صحية شخصية فقط, ليست استشارة طبية.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -1988,7 +1988,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'تقدير تعليمي لعمر النصف — ليس قياسًا سريريًا.';
+      'تقدير تعليمي لعمر النصف, ليس قياسًا سريريًا.';
 
   @override
   String get glp_dailyEssentialsTitle => 'أساسيات GLP-1 اليومية';
@@ -2023,7 +2023,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get glp_penSupplyTitle => 'مخزون القلم';
 
   @override
-  String get glp_penLowWarning => 'المخزون منخفض — خطّط لإعادة التعبئة.';
+  String get glp_penLowWarning => 'المخزون منخفض, خطّط لإعادة التعبئة.';
 
   @override
   String get glp_newPenBtn => 'قلم جديد';
@@ -2147,7 +2147,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'حان وقت كوب من الماء — الترطيب الجيد يخفف آثار GLP-1 الجانبية.';
+      'حان وقت كوب من الماء, الترطيب الجيد يخفف آثار GLP-1 الجانبية.';
 
   @override
   String get glp_companionHungry =>
@@ -2159,7 +2159,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'يوم الجرعة! أنت مستعد — سجّل جرعتك متى كنت جاهزاً.';
+      'يوم الجرعة! أنت مستعد, سجّل جرعتك متى كنت جاهزاً.';
 
   @override
   String get glp_shotDayChecklistTitle => 'قائمة يوم الجرعة';

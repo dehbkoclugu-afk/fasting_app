@@ -354,72 +354,93 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
 
   Widget _features(BuildContext context, AppLocalizations l10n) {
     final theme = Theme.of(context);
-    // Only what premium actually delivers today: the six locked plans, the
-    // AI food scan and the ad-free experience. Nothing else in the app is
-    // gated. The scan row is dropped when the build has no Gemini key and the
-    // ad row when it has no ad units, so the paywall never sells a feature
-    // that build cannot run.
-    final features = <(IconData, String, String)>[
+    final isDark = theme.brightness == Brightness.dark;
+    final features = <(String, Color, String, String)>[
       (
-        PhosphorIcons.chartLineUp(),
+        'assets/lumi_cards/sprite_levels.webp',
+        AppColors.levelViolet,
         l10n.glp_paywallFeatCurveTitle,
         l10n.glp_paywallFeatCurveDesc,
       ),
       if (BuildConfig.isFoodScanEnabled)
         (
-          PhosphorIcons.camera(),
+          'assets/lumi_cards/sprite_protein.webp',
+          AppColors.secondary,
           l10n.paywall_aiFoodScan,
           l10n.paywall_aiFoodScanDesc,
         ),
       (
-        PhosphorIcons.fileText(),
+        'assets/lumi_cards/sprite_doctor.webp',
+        AppColors.primary,
         l10n.glp_paywallFeatInsightsTitle,
         l10n.glp_paywallFeatInsightsDesc,
       ),
       if (AdmobService.hasAdUnits)
-        (PhosphorIcons.prohibit(), l10n.paywall_noAds, l10n.paywall_noAdsDesc),
+        (
+          'assets/lumi_cards/sprite_privacy.webp',
+          AppColors.fiberGreen,
+          l10n.paywall_noAds,
+          l10n.paywall_noAdsDesc,
+        ),
     ];
     return LumiSectionCard(
       accentColor: AppColors.primary,
-      cornerSpritePath: 'assets/mascot/companion_celebrate.webp',
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Column(
         children: [
-          for (final (index, feature) in features.indexed)
+          for (final (index, feature) in features.indexed) ...[
+            if (index > 0)
+              Divider(height: 1, indent: 60, color: lumiCardBorder(context)),
             Padding(
-              padding: EdgeInsets.only(
-                bottom: index == features.length - 1 ? 0 : 16,
-              ),
+              padding: const EdgeInsets.symmetric(vertical: 12),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Container(
-                    width: 34,
-                    height: 34,
+                    width: 46,
+                    height: 46,
+                    padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(11),
+                      borderRadius: BorderRadius.circular(14),
+                      gradient: RadialGradient(
+                        colors: [
+                          feature.$2.withValues(alpha: isDark ? 0.24 : 0.16),
+                          feature.$2.withValues(alpha: isDark ? 0.06 : 0.04),
+                        ],
+                      ),
+                      border: Border.all(
+                        color: feature.$2.withValues(
+                          alpha: isDark ? 0.24 : 0.16,
+                        ),
+                      ),
                     ),
-                    child: Icon(feature.$1, color: AppColors.primary, size: 18),
+                    child: Image.asset(
+                      feature.$1,
+                      fit: BoxFit.contain,
+                      filterQuality: FilterQuality.high,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                    ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          feature.$2,
+                          feature.$3,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          feature.$3,
+                          feature.$4,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurface.withValues(
                               alpha: .65,
                             ),
-                            height: 1.35,
+                            height: 1.38,
                           ),
                         ),
                       ],
@@ -428,6 +449,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 ],
               ),
             ),
+          ],
         ],
       ),
     );

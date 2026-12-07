@@ -286,21 +286,21 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
           child: Column(
             children: [
               _WelcomeFeatureRow(
-                icon: PhosphorIconsDuotone.chartLineUp,
+                spritePath: 'assets/lumi_cards/sprite_levels.webp',
                 color: AppColors.levelViolet,
                 title: l10n.glp_onboardingFeatLevelsTitle,
                 subtitle: l10n.glp_onboardingFeatLevelsDesc,
               ),
-              Divider(height: 1, indent: 52, color: lumiCardBorder(context)),
+              Divider(height: 1, indent: 64, color: lumiCardBorder(context)),
               _WelcomeFeatureRow(
-                icon: PhosphorIconsDuotone.bowlFood,
+                spritePath: 'assets/lumi_cards/sprite_protein.webp',
                 color: AppColors.secondary,
                 title: l10n.glp_onboardingFeatProteinTitle,
                 subtitle: l10n.glp_onboardingFeatProteinDesc,
               ),
-              Divider(height: 1, indent: 52, color: lumiCardBorder(context)),
+              Divider(height: 1, indent: 64, color: lumiCardBorder(context)),
               _WelcomeFeatureRow(
-                icon: PhosphorIconsDuotone.lockKey,
+                spritePath: 'assets/lumi_cards/sprite_privacy.webp',
                 color: AppColors.primary,
                 title: l10n.glp_onboardingFeatPrivacyTitle,
                 subtitle: l10n.glp_onboardingFeatPrivacyDesc,
@@ -316,7 +316,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
     final cs = theme.colorScheme;
     final langCode = Localizations.localeOf(context).languageCode;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+      padding: const EdgeInsets.fromLTRB(22, 24, 22, 28),
       children: [
         Text(
           l10n.glp_onboardingMedTitle,
@@ -324,18 +324,19 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
             fontWeight: FontWeight.w800,
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 10),
         Text(
           l10n.glp_onboardingMedSubtitle,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: cs.onSurface.withValues(alpha: 0.7),
+            height: 1.45,
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 28),
         LumiOptionGrid<String>(
           columns: 2,
-          itemHeight: 62,
-          spacing: 10,
+          itemHeight: 72,
+          spacing: 14,
           options: [
             for (final med in GlpMedication.all)
               LumiSelectOption<String>(
@@ -355,18 +356,18 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
             });
           },
         ),
-        const SizedBox(height: 22),
+        const SizedBox(height: 32),
         Text(
           l10n.glp_currentDoseLabel,
           style: theme.textTheme.titleSmall?.copyWith(
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w800,
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 14),
         LumiOptionGrid<double>(
           columns: 3,
-          itemHeight: 46,
-          spacing: 8,
+          itemHeight: 52,
+          spacing: 12,
           options: [
             for (final dose in _med.presetDosesMg)
               LumiSelectOption<double>(
@@ -393,353 +394,426 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
       (DateTime.sunday, l10n.glp_weekdaySun),
     ];
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-      children: [
-        Text(
-          l10n.glp_onboardingScheduleTitle,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: (constraints.maxHeight - 44).clamp(0.0, double.infinity),
           ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          l10n.glp_onboardingScheduleSubtitle,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: cs.onSurface.withValues(alpha: 0.7),
-          ),
-        ),
-        const SizedBox(height: 20),
-        if (_intervalDays > 1) ...[
-          Text(
-            l10n.glp_shotDayLabel,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 10),
-          LumiSegmentedSelector<int>(
-            height: 46,
-            options: [
-              for (final day in weekdays)
-                LumiSelectOption<int>(value: day.$1, label: day.$2),
-            ],
-            selected: _shotWeekday,
-            onSelected: (day) => setState(() => _shotWeekday = day),
-          ),
-          const SizedBox(height: 20),
-        ],
-        LumiSectionCard(
-          accentColor: AppColors.primary,
-          padding: EdgeInsets.zero,
-          child: ListTile(
-            leading: const Icon(
-              PhosphorIconsDuotone.bellRinging,
-              color: AppColors.primary,
-            ),
-            title: Text(l10n.glp_reminderTimeLabel),
-            trailing: Text(
-              _reminderTime.format(context),
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: AppColors.primary,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-            ),
-            onTap: () async {
-              final picked = await showTimePicker(
-                context: context,
-                initialTime: _reminderTime,
-              );
-              if (picked != null) {
-                setState(() => _reminderTime = picked);
-              }
-            },
-          ),
-        ),
-        const SizedBox(height: 14),
-        LumiSectionCard(
-          accentColor: AppColors.levelViolet,
-          padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                l10n.glp_penDosesPerPenLabel,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 12),
-              LumiSegmentedSelector<int>(
-                accentColor: AppColors.levelViolet,
-                options: const [
-                  LumiSelectOption<int>(value: 4, label: '4'),
-                  LumiSelectOption<int>(value: 5, label: '5'),
-                  LumiSelectOption<int>(value: 6, label: '6'),
-                  LumiSelectOption<int>(value: 8, label: '8'),
-                  LumiSelectOption<int>(value: 10, label: '10'),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.glp_onboardingScheduleTitle,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.glp_onboardingScheduleSubtitle,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: cs.onSurface.withValues(alpha: 0.7),
+                      height: 1.45,
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  if (_intervalDays > 1) ...[
+                    Text(
+                      l10n.glp_shotDayLabel,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    LumiSegmentedSelector<int>(
+                      height: 50,
+                      options: [
+                        for (final day in weekdays)
+                          LumiSelectOption<int>(value: day.$1, label: day.$2),
+                      ],
+                      selected: _shotWeekday,
+                      onSelected: (day) => setState(() => _shotWeekday = day),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+                  LumiSectionCard(
+                    accentColor: AppColors.primary,
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: ListTile(
+                      leading: const Icon(
+                        PhosphorIconsDuotone.bellRinging,
+                        color: AppColors.primary,
+                      ),
+                      title: Text(l10n.glp_reminderTimeLabel),
+                      trailing: Text(
+                        _reminderTime.format(context),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.primary,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      onTap: () async {
+                        final picked = await showTimePicker(
+                          context: context,
+                          initialTime: _reminderTime,
+                        );
+                        if (picked != null) {
+                          setState(() => _reminderTime = picked);
+                        }
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  LumiSectionCard(
+                    accentColor: AppColors.levelViolet,
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.glp_penDosesPerPenLabel,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        LumiSegmentedSelector<int>(
+                          height: 48,
+                          accentColor: AppColors.levelViolet,
+                          options: const [
+                            LumiSelectOption<int>(value: 4, label: '4'),
+                            LumiSelectOption<int>(value: 5, label: '5'),
+                            LumiSelectOption<int>(value: 6, label: '6'),
+                            LumiSelectOption<int>(value: 8, label: '8'),
+                            LumiSelectOption<int>(value: 10, label: '10'),
+                          ],
+                          selected: _penDoses,
+                          onSelected:
+                              (count) => setState(() => _penDoses = count),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
-                selected: _penDoses,
-                onSelected: (count) => setState(() => _penDoses = count),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 24),
+                child: LumiArtCard(
+                  assetPath: 'assets/lumi_cards/card_lumi_shot_day.webp',
+                  accentColor: AppColors.primary,
+                  minHeight: 120,
+                  artReserveWidth: 132,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        l10n.glp_reminderTimeLabel,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _intervalDays > 1
+                            ? '${weekdays.firstWhere((d) => d.$1 == _shotWeekday).$2} · ${_reminderTime.format(context)}'
+                            : _reminderTime.format(context),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        '${localizedMedicationName(_med, Localizations.localeOf(context).languageCode)} · ${_formatDose(_doseMg)} mg · ${l10n.glp_penDosesLeft(_penDoses)}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: cs.onSurface.withValues(alpha: 0.68),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 16),
-        // Live Schedule Preview Strip — fills bottom void with warm Lumi reassurance
-        LumiArtCard(
-          assetPath: 'assets/lumi_cards/card_lumi_shot_day.webp',
-          accentColor: AppColors.primary,
-          minHeight: 112,
-          artReserveWidth: 132,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                l10n.glp_reminderTimeLabel,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                _intervalDays > 1
-                    ? '${weekdays.firstWhere((d) => d.$1 == _shotWeekday).$2} · ${_reminderTime.format(context)}'
-                    : _reminderTime.format(context),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                '${localizedMedicationName(_med, Localizations.localeOf(context).languageCode)} · ${_formatDose(_doseMg)} mg · ${l10n.glp_penDosesLeft(_penDoses)}',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: cs.onSurface.withValues(alpha: 0.68),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+      ),
     );
   }
 
   Widget _buildTargetsStep(AppLocalizations l10n, ThemeData theme) {
     final cs = theme.colorScheme;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-      children: [
-        Text(
-          l10n.glp_onboardingTargetsTitle,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: (constraints.maxHeight - 44).clamp(0.0, double.infinity),
           ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          l10n.glp_onboardingTargetsSubtitle,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: cs.onSurface.withValues(alpha: 0.7),
-          ),
-        ),
-        const SizedBox(height: 18),
-        Row(
-          children: [
-            Expanded(
-              child: TextField(
-                controller: _weightCtrl,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: '${l10n.profile_weight} (kg)',
-                ),
-                onChanged: (_) => _recalculateTargets(),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: TextField(
-                controller: _targetWeightCtrl,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(
-                  labelText: '${l10n.profile_targetWeight} (kg)',
-                ),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        TextField(
-          controller: _heightCtrl,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            labelText: '${l10n.profile_height} (cm)',
-          ),
-        ),
-        const SizedBox(height: 20),
-        LumiSectionCard(
-          accentColor: AppColors.secondary,
-          cornerSpritePath: 'assets/lumi_cards/sprite_protein.webp',
-          padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                l10n.glp_dailyTargetsTitle,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.glp_onboardingTargetsTitle,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.glp_onboardingTargetsSubtitle,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: cs.onSurface.withValues(alpha: 0.7),
+                      height: 1.45,
+                    ),
+                  ),
+                  const SizedBox(height: 26),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextField(
+                          controller: _weightCtrl,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          decoration: InputDecoration(
+                            labelText: '${l10n.profile_weight} (kg)',
+                          ),
+                          onChanged: (_) => _recalculateTargets(),
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: TextField(
+                          controller: _targetWeightCtrl,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          decoration: InputDecoration(
+                            labelText: '${l10n.profile_targetWeight} (kg)',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: _heightCtrl,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(
+                      labelText: '${l10n.profile_height} (cm)',
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 12),
-              _TargetSliderRow(
-                label: l10n.meals_protein,
-                valueLabel: '$_proteinGoal g',
-                color: AppColors.secondary,
-                value: _proteinGoal.toDouble(),
-                min: 50,
-                max: 180,
-                divisions: 26,
-                onChanged: (v) => setState(() => _proteinGoal = v.round()),
-              ),
-              _TargetSliderRow(
-                label: l10n.glp_fiberLabel,
-                valueLabel: '$_fiberGoal g',
-                color: AppColors.fiberGreen,
-                value: _fiberGoal.toDouble(),
-                min: 15,
-                max: 50,
-                divisions: 35,
-                onChanged: (v) => setState(() => _fiberGoal = v.round()),
-              ),
-              _TargetSliderRow(
-                label: l10n.water_title,
-                valueLabel: '$_waterGoal ml',
-                color: AppColors.tertiary,
-                value: _waterGoal.toDouble(),
-                min: 1500,
-                max: 4000,
-                divisions: 25,
-                onChanged: (v) => setState(
-                  () => _waterGoal = ((v / 100).round() * 100),
+              Padding(
+                padding: const EdgeInsets.only(top: 24),
+                child: LumiSectionCard(
+                  accentColor: AppColors.secondary,
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.glp_dailyTargetsTitle,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _TargetSliderRow(
+                        label: l10n.meals_protein,
+                        valueLabel: '$_proteinGoal g',
+                        color: AppColors.secondary,
+                        value: _proteinGoal.toDouble(),
+                        min: 50,
+                        max: 180,
+                        divisions: 26,
+                        onChanged:
+                            (v) => setState(() => _proteinGoal = v.round()),
+                      ),
+                      const SizedBox(height: 6),
+                      _TargetSliderRow(
+                        label: l10n.glp_fiberLabel,
+                        valueLabel: '$_fiberGoal g',
+                        color: AppColors.fiberGreen,
+                        value: _fiberGoal.toDouble(),
+                        min: 15,
+                        max: 50,
+                        divisions: 35,
+                        onChanged:
+                            (v) => setState(() => _fiberGoal = v.round()),
+                      ),
+                      const SizedBox(height: 6),
+                      _TargetSliderRow(
+                        label: l10n.water_title,
+                        valueLabel: '$_waterGoal ml',
+                        color: AppColors.tertiary,
+                        value: _waterGoal.toDouble(),
+                        min: 1500,
+                        max: 4000,
+                        divisions: 25,
+                        onChanged:
+                            (v) => setState(
+                              () => _waterGoal = ((v / 100).round() * 100),
+                            ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 
   Widget _buildSummaryDisclaimerStep(AppLocalizations l10n, ThemeData theme) {
     final cs = theme.colorScheme;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-      children: [
-        Text(
-          l10n.glp_onboardingReadyTitle,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: 16),
-        LumiSectionCard(
-          accentColor: AppColors.primary,
-          cornerSpritePath: 'assets/mascot/companion_celebrate.webp',
-          padding: const EdgeInsets.all(18),
-          child: Column(
-            children: [
-              _SummaryRow(
-                label: l10n.glp_medicationLabel,
-                value: '${_med.genericName} · ${_formatDose(_doseMg)} mg',
-              ),
-              const Divider(height: 20),
-              _SummaryRow(
-                label: l10n.meals_protein,
-                value: '$_proteinGoal g / ${l10n.glp_perDay}',
-              ),
-              const Divider(height: 20),
-              _SummaryRow(
-                label: l10n.glp_fiberLabel,
-                value: '$_fiberGoal g / ${l10n.glp_perDay}',
-              ),
-              const Divider(height: 20),
-              _SummaryRow(
-                label: l10n.water_title,
-                value: '$_waterGoal ml / ${l10n.glp_perDay}',
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.warning.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: AppColors.warning.withValues(alpha: 0.35),
-            ),
+    final langCode = Localizations.localeOf(context).languageCode;
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: (constraints.maxHeight - 40).clamp(0.0, double.infinity),
           ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(
-                    PhosphorIconsFill.info,
-                    color: AppColors.warning,
-                    size: 20,
+                  const Center(
+                    child: GlpCompanionAvatar(
+                      mood: GlpCompanionMood.celebrate,
+                      size: 96,
+                    ),
                   ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.glp_medicalDisclaimerTitle,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                  const SizedBox(height: 12),
+                  Text(
+                    l10n.glp_onboardingReadyTitle,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  LumiSectionCard(
+                    accentColor: AppColors.primary,
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      children: [
+                        _SummaryRow(
+                          label: l10n.glp_medicationLabel,
+                          value:
+                              '${localizedMedicationName(_med, langCode)} · ${_formatDose(_doseMg)} mg',
+                        ),
+                        const Divider(height: 22),
+                        _SummaryRow(
+                          label: l10n.meals_protein,
+                          value: '$_proteinGoal g / ${l10n.glp_perDay}',
+                        ),
+                        const Divider(height: 22),
+                        _SummaryRow(
+                          label: l10n.glp_fiberLabel,
+                          value: '$_fiberGoal g / ${l10n.glp_perDay}',
+                        ),
+                        const Divider(height: 22),
+                        _SummaryRow(
+                          label: l10n.water_title,
+                          value: '$_waterGoal ml / ${l10n.glp_perDay}',
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              Text(
-                l10n.glp_medicalDisclaimerBody,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: cs.onSurface.withValues(alpha: 0.8),
-                  height: 1.45,
-                ),
-              ),
-              const SizedBox(height: 10),
-              CheckboxListTile(
-                value: _disclaimerAccepted,
-                onChanged: (v) =>
-                    setState(() => _disclaimerAccepted = v ?? false),
-                controlAffinity: ListTileControlAffinity.leading,
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  l10n.glp_medicalDisclaimerAccept,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
+              Padding(
+                padding: const EdgeInsets.only(top: 20),
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: AppColors.warning.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: AppColors.warning.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(
+                            PhosphorIconsFill.info,
+                            color: AppColors.warning,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              l10n.glp_medicalDisclaimerTitle,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.glp_medicalDisclaimerBody,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: cs.onSurface.withValues(alpha: 0.8),
+                          height: 1.45,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      CheckboxListTile(
+                        value: _disclaimerAccepted,
+                        onChanged:
+                            (v) =>
+                                setState(() => _disclaimerAccepted = v ?? false),
+                        controlAffinity: ListTileControlAffinity.leading,
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          l10n.glp_medicalDisclaimerAccept,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 
@@ -748,13 +822,13 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
 }
 
 class _WelcomeFeatureRow extends StatelessWidget {
-  final IconData icon;
+  final String spritePath;
   final Color color;
   final String title;
   final String subtitle;
 
   const _WelcomeFeatureRow({
-    required this.icon,
+    required this.spritePath,
     required this.color,
     required this.title,
     required this.subtitle,
@@ -763,19 +837,35 @@ class _WelcomeFeatureRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 13),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 38,
-            height: 38,
+            width: 50,
+            height: 50,
+            padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.13),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(15),
+              gradient: RadialGradient(
+                colors: [
+                  color.withValues(alpha: isDark ? 0.24 : 0.16),
+                  color.withValues(alpha: isDark ? 0.06 : 0.04),
+                ],
+              ),
+              border: Border.all(
+                color: color.withValues(alpha: isDark ? 0.24 : 0.16),
+              ),
             ),
-            child: Icon(icon, color: color, size: 20),
+            child: Image.asset(
+              spritePath,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.high,
+              excludeFromSemantics: true,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(

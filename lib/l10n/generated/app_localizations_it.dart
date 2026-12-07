@@ -1754,7 +1754,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Registra dosi settimanali, livelli stimati, sintomi e proteine giornaliere — 100% sul tuo dispositivo.';
+      'Registra dosi settimanali, livelli stimati, sintomi e proteine giornaliere, 100% sul tuo dispositivo.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva livello stimato';
@@ -1841,11 +1841,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'App indipendente — non affiliata né sponsorizzata da Novo Nordisk, Eli Lilly o aziende farmaceutiche.';
+      'App indipendente, non affiliata né sponsorizzata da Novo Nordisk, Eli Lilly o aziende farmaceutiche.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Solo diario personale di benessere — non è consiglio medico.';
+      'Solo diario personale di benessere, non è consiglio medico.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -2017,7 +2017,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Stima educativa dell\'emivita — non è un esame clinico.';
+      'Stima educativa dell\'emivita, non è un esame clinico.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Essenziali GLP-1 di oggi';
@@ -2052,7 +2052,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get glp_penSupplyTitle => 'Scorta penna';
 
   @override
-  String get glp_penLowWarning => 'Scorta bassa — pianifica il rifornimento.';
+  String get glp_penLowWarning => 'Scorta bassa, pianifica il rifornimento.';
 
   @override
   String get glp_newPenBtn => 'Nuova penna';
@@ -2188,7 +2188,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Giorno di dose! Ce la puoi fare — registrala quando sei pronto.';
+      'Giorno di dose! Ce la puoi fare, registrala quando sei pronto.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Checklist giorno di dose';

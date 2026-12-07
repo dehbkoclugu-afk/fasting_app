@@ -1745,7 +1745,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Theo dõi liều hàng tuần, mức ước tính, triệu chứng và đạm hàng ngày — 100% trên thiết bị.';
+      'Theo dõi liều hàng tuần, mức ước tính, triệu chứng và đạm hàng ngày, 100% trên thiết bị.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Biểu đồ mức ước tính';
@@ -1832,11 +1832,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Ứng dụng độc lập — không liên kết với Novo Nordisk, Eli Lilly hay bất kỳ hãng dược nào.';
+      'Ứng dụng độc lập, không liên kết với Novo Nordisk, Eli Lilly hay bất kỳ hãng dược nào.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Chỉ là nhật ký sức khỏe cá nhân — không phải tư vấn y tế.';
+      'Chỉ là nhật ký sức khỏe cá nhân, không phải tư vấn y tế.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Biểu đồ mức & cân nặng nhiều tuần';
@@ -2008,7 +2008,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Ước tính bán thải tham khảo — không phải xét nghiệm lâm sàng.';
+      'Ước tính bán thải tham khảo, không phải xét nghiệm lâm sàng.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Chỉ số GLP-1 hôm nay';
@@ -2043,7 +2043,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get glp_penSupplyTitle => 'Theo dõi bút thuốc';
 
   @override
-  String get glp_penLowWarning => 'Sắp hết liều — hãy chuẩn bị bổ sung.';
+  String get glp_penLowWarning => 'Sắp hết liều, hãy chuẩn bị bổ sung.';
 
   @override
   String get glp_newPenBtn => 'Bút mới';
@@ -2166,7 +2166,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Đến giờ uống nước rồi — đủ nước giúp giảm tác dụng phụ GLP-1.';
+      'Đến giờ uống nước rồi, đủ nước giúp giảm tác dụng phụ GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -2178,7 +2178,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Ngày dùng liều! Cố lên — hãy ghi lại ngay khi bạn sẵn sàng.';
+      'Ngày dùng liều! Cố lên, hãy ghi lại ngay khi bạn sẵn sàng.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Danh sách ngày dùng liều';

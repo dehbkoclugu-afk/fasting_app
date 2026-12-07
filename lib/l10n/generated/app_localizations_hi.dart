@@ -1736,7 +1736,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'साप्ताहिक डोज़, अनुमानित स्तर, लक्षण और दैनिक प्रोटीन ट्रैक करें — 100% आपके फ़ोन पर।';
+      'साप्ताहिक डोज़, अनुमानित स्तर, लक्षण और दैनिक प्रोटीन ट्रैक करें, 100% आपके फ़ोन पर।';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'अनुमानित स्तर ग्राफ़';
@@ -1823,11 +1823,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'स्वतंत्र ऐप — Novo Nordisk, Eli Lilly या किसी भी फार्मा कंपनी से संबद्ध नहीं।';
+      'स्वतंत्र ऐप, Novo Nordisk, Eli Lilly या किसी भी फार्मा कंपनी से संबद्ध नहीं।';
 
   @override
   String get glp_shortDisclaimer =>
-      'केवल निजी वेलनेस जर्नल — चिकित्सकीय सलाह नहीं।';
+      'केवल निजी वेलनेस जर्नल, चिकित्सकीय सलाह नहीं।';
 
   @override
   String get glp_paywallFeatCurveTitle => '30 और 90 दिन के स्तर व वज़न चार्ट';
@@ -1998,7 +1998,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'शैक्षिक हाफ-लाइफ अनुमान — नैदानिक जाँच नहीं।';
+      'शैक्षिक हाफ-लाइफ अनुमान, नैदानिक जाँच नहीं।';
 
   @override
   String get glp_dailyEssentialsTitle => 'दैनिक GLP-1 आवश्यक';
@@ -2033,7 +2033,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get glp_penSupplyTitle => 'पेन स्टॉक ट्रैकर';
 
   @override
-  String get glp_penLowWarning => 'स्टॉक कम है — जल्द रिफिल करें।';
+  String get glp_penLowWarning => 'स्टॉक कम है, जल्द रिफिल करें।';
 
   @override
   String get glp_newPenBtn => 'नया पेन';
@@ -2158,7 +2158,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'एक गिलास पानी का समय — हाइड्रेशन GLP-1 के साइड इफेक्ट कम करने में मदद करता है।';
+      'एक गिलास पानी का समय, हाइड्रेशन GLP-1 के साइड इफेक्ट कम करने में मदद करता है।';
 
   @override
   String get glp_companionHungry =>
@@ -2170,7 +2170,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'डोज़ का दिन! आप तैयार हैं — जब सुविधा हो इसे लॉग करें।';
+      'डोज़ का दिन! आप तैयार हैं, जब सुविधा हो इसे लॉग करें।';
 
   @override
   String get glp_shotDayChecklistTitle => 'डोज़ डे चेकलिस्ट';

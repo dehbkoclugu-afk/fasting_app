@@ -829,7 +829,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get crisis_delayDesc =>
-      'Если вы плохо себя чувствуете, завершить голодание — не поражение.';
+      'Если вы плохо себя чувствуете, завершить голодание, не поражение.';
 
   @override
   String get crisis_hunger => 'Голод';
@@ -918,7 +918,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get phase_estimateShort =>
-      'Время фаз — общая оценка, а не медицинское измерение.';
+      'Время фаз, общая оценка, а не медицинское измерение.';
 
   @override
   String phase_hours(int start, int end) {
@@ -991,7 +991,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notification_ongoingTitle(String phase) {
-    return 'Голодание идёт — $phase';
+    return 'Голодание идёт, $phase';
   }
 
   @override
@@ -1001,7 +1001,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notification_started(String plan) {
-    return 'Голодание начато — $plan';
+    return 'Голодание начато, $plan';
   }
 
   @override
@@ -1745,7 +1745,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Учет инъекций, расчетного уровня, симптомов и белка — 100% на вашем устройстве.';
+      'Учет инъекций, расчетного уровня, симптомов и белка, 100% на вашем устройстве.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Кривая расчетного уровня';
@@ -1824,7 +1824,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get glp_medicalDisclaimerBody =>
-      'Приложение является личным дневником исключительно в информационных целях. Оно не дает медицинских советов, диагнозов или рекомендаций по дозировке. Кривые уровня — общие фармакокинетические модели. Всегда следуйте указаниям врача.';
+      'Приложение является личным дневником исключительно в информационных целях. Оно не дает медицинских советов, диагнозов или рекомендаций по дозировке. Кривые уровня, общие фармакокинетические модели. Всегда следуйте указаниям врача.';
 
   @override
   String get glp_medicalDisclaimerAccept =>
@@ -1832,11 +1832,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'Независимое приложение — не связано с Novo Nordisk, Eli Lilly или фармкомпаниями.';
+      'Независимое приложение, не связано с Novo Nordisk, Eli Lilly или фармкомпаниями.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Личный дневник — не является медицинской консультацией.';
+      'Личный дневник, не является медицинской консультацией.';
 
   @override
   String get glp_paywallFeatCurveTitle => 'Графики уровня и веса за 30/90 дней';
@@ -2007,7 +2007,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Справочная оценка полувыведения — не клинический анализ.';
+      'Справочная оценка полувыведения, не клинический анализ.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Основы дня GLP-1';
@@ -2042,7 +2042,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get glp_penSupplyTitle => 'Запас ручки';
 
   @override
-  String get glp_penLowWarning => 'Мало доз — запланируйте пополнение.';
+  String get glp_penLowWarning => 'Мало доз, запланируйте пополнение.';
 
   @override
   String get glp_newPenBtn => 'Новая ручка';
@@ -2165,7 +2165,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Время выпить воды — гидратация помогает смягчить побочные эффекты GLP-1.';
+      'Время выпить воды, гидратация помогает смягчить побочные эффекты GLP-1.';
 
   @override
   String get glp_companionHungry =>
@@ -2177,7 +2177,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'День дозы! Вы справитесь — запишите укол, когда будете готовы.';
+      'День дозы! Вы справитесь, запишите укол, когда будете готовы.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Чек-лист дня дозы';

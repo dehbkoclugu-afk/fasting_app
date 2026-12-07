@@ -1773,7 +1773,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '독립 앱이며 Novo Nordisk, Eli Lilly 또는 어떠한 제약사와도 제휴하지 않았습니다.';
 
   @override
-  String get glp_shortDisclaimer => '개인 웰니스 기록 전용 — 의학적 조언이 아닙니다.';
+  String get glp_shortDisclaimer => '개인 웰니스 기록 전용, 의학적 조언이 아닙니다.';
 
   @override
   String get glp_paywallFeatCurveTitle => '장기 농도 & 체중 차트';
@@ -2092,7 +2092,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      '물 한 잔 할 시간이에요 — 충분한 수분은 GLP-1 부작용 완화에 도움이 돼요.';
+      '물 한 잔 할 시간이에요, 충분한 수분은 GLP-1 부작용 완화에 도움이 돼요.';
 
   @override
   String get glp_companionHungry => '근육을 챙길 시간! 단백질이나 식이섬유가 풍부한 식사를 기록해 보세요.';

@@ -1736,7 +1736,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Haftalık dozları, tahmini aktif seviyeyi, yan etkileri ve günlük proteini takip et — %100 cihazında.';
+      'Haftalık dozları, tahmini aktif seviyeyi, yan etkileri ve günlük proteini takip et, %100 cihazında.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Tahmini İlaç Seviyesi Eğrisi';
@@ -1827,7 +1827,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_shortDisclaimer =>
-      'Yalnızca kişisel sağlık günlüğüdür — tıbbi tavsiye değildir.';
+      'Yalnızca kişisel sağlık günlüğüdür, tıbbi tavsiye değildir.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -1999,7 +1999,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Eğitim amaçlı yarılanma ömrü tahminidir — klinik ölçüm değildir.';
+      'Eğitim amaçlı yarılanma ömrü tahminidir, klinik ölçüm değildir.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Günlük GLP-1 Temelleri';
@@ -2035,7 +2035,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get glp_penSupplyTitle => 'Kalem / Stok Takibi';
 
   @override
-  String get glp_penLowWarning => 'Stok azaldı — yenilemeyi planla.';
+  String get glp_penLowWarning => 'Stok azaldı, yenilemeyi planla.';
 
   @override
   String get glp_newPenBtn => 'Yeni Kalem';
@@ -2160,7 +2160,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_companionThirsty =>
-      'Bir bardak su zamanı — iyi hidrasyon GLP-1 yan etkilerini hafifletir.';
+      'Bir bardak su zamanı, iyi hidrasyon GLP-1 yan etkilerini hafifletir.';
 
   @override
   String get glp_companionHungry =>
@@ -2172,7 +2172,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_companionShotDay =>
-      'Doz günü! Hazırsın — yaptığında tek dokunuşla kaydet.';
+      'Doz günü! Hazırsın, yaptığında tek dokunuşla kaydet.';
 
   @override
   String get glp_shotDayChecklistTitle => 'Doz Günü Hazırlık Listesi';

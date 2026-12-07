@@ -247,8 +247,6 @@ class _ScaleCard extends StatelessWidget {
     final theme = Theme.of(context);
     return LumiSectionCard(
       accentColor: color,
-      cornerSpritePath: 'assets/mascot/companion_resting.webp',
-      cornerSpriteSize: 48,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

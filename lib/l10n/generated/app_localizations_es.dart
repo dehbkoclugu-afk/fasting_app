@@ -1749,7 +1749,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Registra dosis semanales, niveles estimados, síntomas y proteína diaria — 100 % en tu dispositivo.';
+      'Registra dosis semanales, niveles estimados, síntomas y proteína diaria, 100 % en tu dispositivo.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nivel estimado';
@@ -1836,11 +1836,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glp_trademarkNotice =>
-      'App independiente — no afiliada ni patrocinada por Novo Nordisk, Eli Lilly ni ninguna farmacéutica.';
+      'App independiente, no afiliada ni patrocinada por Novo Nordisk, Eli Lilly ni ninguna farmacéutica.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Solo diario personal de bienestar — no es consejo médico.';
+      'Solo diario personal de bienestar, no es consejo médico.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -2014,7 +2014,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glp_estLevelFootnote =>
-      'Estimación educativa de vida media — no es medición clínica.';
+      'Estimación educativa de vida media, no es medición clínica.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Esenciales diarios GLP-1';
@@ -2049,7 +2049,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get glp_penSupplyTitle => 'Control de pluma / suministro';
 
   @override
-  String get glp_penLowWarning => 'Pocas dosis — planifica reposición.';
+  String get glp_penLowWarning => 'Pocas dosis, planifica reposición.';
 
   @override
   String get glp_newPenBtn => 'Nueva pluma';
@@ -3946,7 +3946,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Registra dosis semanales, niveles estimados, síntomas y proteína diaria — 100 % en tu dispositivo.';
+      'Registra dosis semanales, niveles estimados, síntomas y proteína diaria, 100 % en tu dispositivo.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nivel estimado';
@@ -4033,11 +4033,11 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get glp_trademarkNotice =>
-      'App independiente — no afiliada ni patrocinada por Novo Nordisk, Eli Lilly ni ninguna farmacéutica.';
+      'App independiente, no afiliada ni patrocinada por Novo Nordisk, Eli Lilly ni ninguna farmacéutica.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Solo diario personal de bienestar — no es consejo médico.';
+      'Solo diario personal de bienestar, no es consejo médico.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -4211,7 +4211,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get glp_estLevelFootnote =>
-      'Estimación educativa de vida media — no es medición clínica.';
+      'Estimación educativa de vida media, no es medición clínica.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Esenciales diarios GLP-1';
@@ -4246,7 +4246,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get glp_penSupplyTitle => 'Control de pluma / suministro';
 
   @override
-  String get glp_penLowWarning => 'Pocas dosis — planifica reposición.';
+  String get glp_penLowWarning => 'Pocas dosis, planifica reposición.';
 
   @override
   String get glp_newPenBtn => 'Nueva pluma';
@@ -6142,7 +6142,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Registra dosis semanales, niveles estimados, síntomas y proteína diaria — 100 % en tu dispositivo.';
+      'Registra dosis semanales, niveles estimados, síntomas y proteína diaria, 100 % en tu dispositivo.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nivel estimado';
@@ -6229,11 +6229,11 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get glp_trademarkNotice =>
-      'App independiente — no afiliada ni patrocinada por Novo Nordisk, Eli Lilly ni ninguna farmacéutica.';
+      'App independiente, no afiliada ni patrocinada por Novo Nordisk, Eli Lilly ni ninguna farmacéutica.';
 
   @override
   String get glp_shortDisclaimer =>
-      'Solo diario personal de bienestar — no es consejo médico.';
+      'Solo diario personal de bienestar, no es consejo médico.';
 
   @override
   String get glp_paywallFeatCurveTitle =>
@@ -6407,7 +6407,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get glp_estLevelFootnote =>
-      'Estimación educativa de vida media — no es medición clínica.';
+      'Estimación educativa de vida media, no es medición clínica.';
 
   @override
   String get glp_dailyEssentialsTitle => 'Esenciales diarios GLP-1';
@@ -6442,7 +6442,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get glp_penSupplyTitle => 'Control de pluma / suministro';
 
   @override
-  String get glp_penLowWarning => 'Pocas dosis — planifica reposición.';
+  String get glp_penLowWarning => 'Pocas dosis, planifica reposición.';
 
   @override
   String get glp_newPenBtn => 'Nueva pluma';
