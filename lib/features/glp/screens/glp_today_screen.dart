@@ -734,7 +734,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
               // 5. 7-DAY ACTIVE LEVEL CURVE (SOLID HISTORY + DASHED FORECAST)
               LumiSectionCard(
                 accentColor: AppColors.levelViolet,
-                cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
+                cornerSpritePath: 'assets/lumi_cards/sprite_levels.webp',
                 onTap: () => context.go('/progress'),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1356,10 +1356,10 @@ class _WeightBentoCard extends StatelessWidget {
     final deltaColor = isLoss ? AppColors.fiberGreen : AppColors.secondary;
 
     return LumiBentoArtCard(
-      spritePath: 'assets/mascot/companion_celebrate.webp',
+      spritePath: 'assets/lumi_cards/sprite_weight.webp',
       accentColor: AppColors.levelViolet,
       height: 140,
-      spriteSize: 68,
+      spriteSize: 72,
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

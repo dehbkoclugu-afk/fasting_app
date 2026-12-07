@@ -206,7 +206,7 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
           // 1. ESTIMATED ACTIVE MEDICATION LEVEL CURVE
           LumiSectionCard(
             accentColor: AppColors.levelViolet,
-            cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
+            cornerSpritePath: 'assets/lumi_cards/sprite_levels.webp',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -263,7 +263,7 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
           // 2. DOSE-COLOR-CODED WEIGHT CHART
           LumiSectionCard(
             accentColor: AppColors.primary,
-            cornerSpritePath: 'assets/mascot/companion_celebrate.webp',
+            cornerSpritePath: 'assets/lumi_cards/sprite_weight.webp',
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -463,9 +463,9 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
           ),
           const SizedBox(height: 14),
 
-          // 4. 1-PAGE DOCTOR VISIT SUMMARY EXPORT (FULL-BLEED LUMI ART CARD)
+          // 4. 1-PAGE DOCTOR VISIT SUMMARY EXPORT (FULL-BLEED DOCTOR LUMI CARD)
           LumiArtCard(
-            assetPath: 'assets/lumi_cards/card_lumi_happy.webp',
+            assetPath: 'assets/lumi_cards/card_doctor.webp',
             accentColor: AppColors.primary,
             minHeight: 118,
             artReserveWidth: 112,

@@ -265,7 +265,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
         ),
         const SizedBox(height: 28),
         _FeatureTile(
-          assetPath: 'assets/lumi_cards/card_dose.webp',
+          assetPath: 'assets/lumi_cards/card_levels.webp',
           color: AppColors.levelViolet,
           title: l10n.glp_onboardingFeatLevelsTitle,
           subtitle: l10n.glp_onboardingFeatLevelsDesc,
@@ -279,7 +279,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
         ),
         const SizedBox(height: 12),
         _FeatureTile(
-          assetPath: 'assets/lumi_cards/card_lumi_happy.webp',
+          assetPath: 'assets/lumi_cards/card_privacy.webp',
           color: AppColors.primary,
           title: l10n.glp_onboardingFeatPrivacyTitle,
           subtitle: l10n.glp_onboardingFeatPrivacyDesc,

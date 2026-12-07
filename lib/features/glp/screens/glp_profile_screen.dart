@@ -632,9 +632,9 @@ class GlpProfileScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
 
-          // Local Privacy Banner (Full-Bleed Lumi Art Card) + Backup Actions
+          // Local Privacy Banner (Full-Bleed Lumi Privacy Shield Card) + Backup Actions
           LumiArtCard(
-            assetPath: 'assets/lumi_cards/card_lumi_happy.webp',
+            assetPath: 'assets/lumi_cards/card_privacy.webp',
             accentColor: AppColors.fiberGreen,
             minHeight: 100,
             artReserveWidth: 108,
