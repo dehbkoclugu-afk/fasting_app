@@ -12,6 +12,7 @@ import '../../../services/notification_service.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
 import '../widgets/glp_companion_card.dart';
+import '../widgets/lumi_art_card.dart';
 
 class GlpOnboardingScreen extends ConsumerStatefulWidget {
   const GlpOnboardingScreen({super.key});
@@ -264,21 +265,21 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
         ),
         const SizedBox(height: 28),
         _FeatureTile(
-          icon: PhosphorIconsDuotone.chartLineUp,
+          assetPath: 'assets/lumi_cards/card_dose.webp',
           color: AppColors.levelViolet,
           title: l10n.glp_onboardingFeatLevelsTitle,
           subtitle: l10n.glp_onboardingFeatLevelsDesc,
         ),
         const SizedBox(height: 12),
         _FeatureTile(
-          icon: PhosphorIconsDuotone.camera,
+          assetPath: 'assets/lumi_cards/card_protein.webp',
           color: AppColors.secondary,
           title: l10n.glp_onboardingFeatProteinTitle,
           subtitle: l10n.glp_onboardingFeatProteinDesc,
         ),
         const SizedBox(height: 12),
         _FeatureTile(
-          icon: PhosphorIconsDuotone.lockKey,
+          assetPath: 'assets/lumi_cards/card_lumi_happy.webp',
           color: AppColors.primary,
           title: l10n.glp_onboardingFeatPrivacyTitle,
           subtitle: l10n.glp_onboardingFeatPrivacyDesc,
@@ -672,13 +673,13 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
 }
 
 class _FeatureTile extends StatelessWidget {
-  final IconData icon;
+  final String assetPath;
   final Color color;
   final String title;
   final String subtitle;
 
   const _FeatureTile({
-    required this.icon,
+    required this.assetPath,
     required this.color,
     required this.title,
     required this.subtitle,
@@ -687,43 +688,30 @@ class _FeatureTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          children: [
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(icon, color: color, size: 22),
+    return LumiArtCard(
+      assetPath: assetPath,
+      accentColor: color,
+      minHeight: 88,
+      artReserveWidth: 96,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
             ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                    ),
-                  ),
-                ],
-              ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            subtitle,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

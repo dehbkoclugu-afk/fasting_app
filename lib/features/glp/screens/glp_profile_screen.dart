@@ -13,6 +13,7 @@ import '../../../core/utils/glp_l10n_helpers.dart';
 import '../../paywall/providers/subscription_provider.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
+import '../widgets/lumi_art_card.dart';
 
 class GlpProfileScreen extends ConsumerWidget {
   const GlpProfileScreen({super.key});
@@ -422,58 +423,113 @@ class GlpProfileScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
-          // Premium Banner
-          if (!isPremium)
-            Card(
-              color: AppColors.primary.withValues(alpha: 0.1),
-              child: ListTile(
-                contentPadding: const EdgeInsets.all(14),
-                leading: const Icon(
-                  PhosphorIconsFill.crownSimple,
-                  color: AppColors.primary,
-                  size: 28,
-                ),
-                title: Text(
-                  l10n.profile_upgradePremium,
+          // Premium Banner (Full-Bleed Celebrating Lumi Art Card)
+          if (!isPremium) ...[
+            LumiArtCard(
+              assetPath: 'assets/lumi_cards/card_lumi_celebrate.webp',
+              accentColor: AppColors.levelViolet,
+              minHeight: 112,
+              artReserveWidth: 112,
+              onTap: () => context.push('/paywall'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(
+                        PhosphorIconsFill.crownSimple,
+                        color: AppColors.levelViolet,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          l10n.profile_upgradePremium,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.glp_proCardSubtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: cs.onSurface.withValues(alpha: 0.72),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+
+          // GLP-1 Plan & Daily Targets (2 Full-Bleed Lumi Art Cards)
+          LumiArtCard(
+            assetPath: 'assets/lumi_cards/card_dose.webp',
+            accentColor: AppColors.primary,
+            minHeight: 96,
+            artReserveWidth: 108,
+            onTap: () => _editPlanDialog(context, ref),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  l10n.glp_planSettingsTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                subtitle: Text(l10n.glp_proCardSubtitle),
-                trailing: const Icon(PhosphorIconsRegular.caretRight),
-                onTap: () => context.push('/paywall'),
-              ),
-            ),
-          const SizedBox(height: 12),
-
-          // GLP-1 Plan & Targets
-          Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(
-                    PhosphorIconsDuotone.syringe,
-                    color: AppColors.primary,
+                const SizedBox(height: 4),
+                Text(
+                  '${settings.medicationLabel} · ${formatDoseMg(settings.currentDoseMg)} mg · ${settings.shotIntervalDays}d',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.72),
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
-                  title: Text(l10n.glp_planSettingsTitle),
-                  subtitle: Text(
-                    '${settings.medicationLabel} · ${formatDoseMg(settings.currentDoseMg)} mg · ${settings.shotIntervalDays}d',
-                  ),
-                  trailing: const Icon(PhosphorIconsRegular.caretRight),
-                  onTap: () => _editPlanDialog(context, ref),
                 ),
-                const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(
-                    PhosphorIconsDuotone.target,
-                    color: AppColors.secondary,
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          LumiArtCard(
+            assetPath: 'assets/lumi_cards/card_protein.webp',
+            accentColor: AppColors.secondary,
+            minHeight: 96,
+            artReserveWidth: 108,
+            onTap: () => _editTargetsDialog(context, ref),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  l10n.glp_dailyTargetsTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
                   ),
-                  title: Text(l10n.glp_dailyTargetsTitle),
-                  subtitle: Text(
-                    '${settings.proteinGoalGrams}g ${l10n.meals_protein} · ${settings.fiberGoalGrams}g ${l10n.glp_fiberLabel} · ${settings.waterGoalMl} ml',
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '${settings.proteinGoalGrams}g ${l10n.meals_protein} · ${settings.fiberGoalGrams}g ${l10n.glp_fiberLabel} · ${settings.waterGoalMl} ml',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.72),
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
-                  trailing: const Icon(PhosphorIconsRegular.caretRight),
-                  onTap: () => _editTargetsDialog(context, ref),
                 ),
               ],
             ),
@@ -481,7 +537,9 @@ class GlpProfileScreen extends ConsumerWidget {
           const SizedBox(height: 14),
 
           // Preferences
-          Card(
+          LumiSectionCard(
+            accentColor: AppColors.primary,
+            padding: EdgeInsets.zero,
             child: Column(
               children: [
                 SwitchListTile(
@@ -574,24 +632,54 @@ class GlpProfileScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
 
-          // Local Privacy & Backup
-          Card(
+          // Local Privacy Banner (Full-Bleed Lumi Art Card) + Backup Actions
+          LumiArtCard(
+            assetPath: 'assets/lumi_cards/card_lumi_happy.webp',
+            accentColor: AppColors.fiberGreen,
+            minHeight: 100,
+            artReserveWidth: 108,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                ListTile(
-                  leading: const Icon(
-                    PhosphorIconsDuotone.lockKey,
-                    color: AppColors.fiberGreen,
-                  ),
-                  title: Text(l10n.glp_privacyLocalTitle),
-                  subtitle: Text(
-                    l10n.glp_privacyLocalDesc,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: cs.onSurface.withValues(alpha: 0.68),
+                Row(
+                  children: [
+                    const Icon(
+                      PhosphorIconsDuotone.lockKey,
+                      color: AppColors.fiberGreen,
+                      size: 18,
                     ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        l10n.glp_privacyLocalTitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.glp_privacyLocalDesc,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.72),
                   ),
                 ),
-                const Divider(height: 1),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+          LumiSectionCard(
+            accentColor: AppColors.fiberGreen,
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
                 ListTile(
                   leading: const Icon(PhosphorIconsRegular.export),
                   title: Text(l10n.glp_exportBackupBtn),
@@ -609,7 +697,10 @@ class GlpProfileScreen extends ConsumerWidget {
           const SizedBox(height: 14),
 
           // Medical Disclaimer & Legal
-          Card(
+          LumiSectionCard(
+            accentColor: AppColors.warning,
+            cornerSpritePath: 'assets/mascot/companion_resting.webp',
+            padding: EdgeInsets.zero,
             child: Column(
               children: [
                 ListTile(

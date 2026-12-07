@@ -5,6 +5,7 @@ import 'package:fasting_app/l10n/generated/app_localizations.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../data/database/app_database.dart';
+import 'lumi_art_card.dart';
 
 enum GlpCompanionMood {
   happy,
@@ -243,22 +244,24 @@ class GlpCompanionCard extends StatelessWidget {
     final cs = theme.colorScheme;
     final accent = mood.accentColor;
 
-    return Card(
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
-          gradient: LinearGradient(
-            colors: [
-              accent.withValues(alpha: 0.12),
-              AppColors.levelViolet.withValues(alpha: 0.04),
-              cs.surfaceContainerLow.withValues(alpha: 0.0),
-            ],
-            begin: AlignmentDirectional.topStart,
-            end: AlignmentDirectional.bottomEnd,
-          ),
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: lumiCardSurface(context),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: lumiCardBorder(context, accent)),
+        gradient: LinearGradient(
+          colors: [
+            accent.withValues(alpha: 0.16),
+            AppColors.levelViolet.withValues(alpha: 0.06),
+            lumiCardSurface(context),
+          ],
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
         ),
-        padding: const EdgeInsets.fromLTRB(12, 14, 14, 14),
-        child: Column(
+      ),
+      padding: const EdgeInsets.fromLTRB(12, 14, 14, 14),
+      child: Column(
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -355,7 +358,6 @@ class GlpCompanionCard extends StatelessWidget {
             ],
           ],
         ),
-      ),
     );
   }
 }

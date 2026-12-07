@@ -22,6 +22,7 @@ import '../providers/glp_provider.dart';
 import '../widgets/glp_companion_card.dart';
 import '../widgets/log_shot_sheet.dart';
 import '../widgets/log_symptom_sheet.dart';
+import '../widgets/lumi_art_card.dart';
 
 class GlpTodayScreen extends ConsumerStatefulWidget {
   const GlpTodayScreen({super.key});
@@ -318,7 +319,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
 
               // 3. SHOTSY × GLAPP CYCLE ARC GAUGE HERO CARD
               Container(
-                padding: const EdgeInsets.all(18),
+                clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
@@ -330,7 +331,29 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                   ),
                   borderRadius: BorderRadius.circular(24),
                 ),
-                child: Column(
+                child: Stack(
+                  children: [
+                    PositionedDirectional(
+                      top: -12,
+                      end: -14,
+                      child: IgnorePointer(
+                        child: Opacity(
+                          opacity: 0.16,
+                          child: Image.asset(
+                            'assets/lumi_cards/sprite_dose.webp',
+                            width: 132,
+                            height: 132,
+                            fit: BoxFit.contain,
+                            excludeFromSemantics: true,
+                            errorBuilder: (_, __, ___) =>
+                                const SizedBox.shrink(),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
@@ -571,6 +594,9 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                     ),
                   ],
                 ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 16),
 
@@ -648,142 +674,171 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
               ),
               if (BuildConfig.isFoodScanEnabled) ...[
                 const SizedBox(height: 12),
-                FilledButton.icon(
-                  onPressed: () => context.push('/food-scan'),
-                  icon: const Icon(PhosphorIconsFill.camera, size: 18),
-                  label: Text(
-                    l10n.glp_scanProteinBtn,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.secondary,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size.fromHeight(48),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
+                LumiArtCard(
+                  assetPath: 'assets/lumi_cards/card_protein.webp',
+                  accentColor: AppColors.secondary,
+                  minHeight: 96,
+                  artReserveWidth: 112,
+                  onTap: () => context.push('/food-scan'),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        l10n.glp_scanProteinBtn,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.secondary,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              PhosphorIconsFill.camera,
+                              size: 14,
+                              color: Colors.white,
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                l10n.foodScan_scanCta,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
               const SizedBox(height: 14),
 
               // 5. 7-DAY ACTIVE LEVEL CURVE (SOLID HISTORY + DASHED FORECAST)
-              Card(
-                child: InkWell(
-                  onTap: () => context.go('/progress'),
-                  borderRadius: BorderRadius.circular(22),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              LumiSectionCard(
+                accentColor: AppColors.levelViolet,
+                cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
+                onTap: () => context.go('/progress'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
-                        Row(
-                          children: [
-                            const Icon(
-                              PhosphorIconsDuotone.chartLineUp,
-                              color: AppColors.levelViolet,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                l10n.glp_estLevelCurveTitle,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                            Icon(
-                              PhosphorIconsRegular.caretRight,
-                              size: 16,
-                              color: cs.onSurface.withValues(alpha: 0.5),
-                            ),
-                          ],
+                        const Icon(
+                          PhosphorIconsDuotone.chartLineUp,
+                          color: AppColors.levelViolet,
+                          size: 20,
                         ),
-                        const SizedBox(height: 12),
-                        if (glp.shotRecords.isEmpty)
-                          Container(
-                            height: 86,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: cs.surfaceContainerHigh.withValues(
-                                alpha: 0.55,
-                              ),
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Text(
-                              l10n.glp_noShotsYet,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: cs.onSurface.withValues(alpha: 0.65),
-                              ),
-                            ),
-                          )
-                        else
-                          SizedBox(
-                            height: 118,
-                            child: _MiniLevelChart(
-                              points: curvePoints,
-                              now: now,
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l10n.glp_estLevelCurveTitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
-                        const SizedBox(height: 6),
-                        Text(
-                          l10n.glp_estLevelFootnote,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: cs.onSurface.withValues(alpha: 0.55),
-                            fontSize: 11,
-                          ),
+                        ),
+                        Icon(
+                          PhosphorIconsRegular.caretRight,
+                          size: 16,
+                          color: cs.onSurface.withValues(alpha: 0.5),
                         ),
                       ],
                     ),
-                  ),
+                    const SizedBox(height: 12),
+                    if (glp.shotRecords.isEmpty)
+                      Container(
+                        height: 86,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: cs.surfaceContainerHigh.withValues(
+                            alpha: 0.45,
+                          ),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          l10n.glp_noShotsYet,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: cs.onSurface.withValues(alpha: 0.65),
+                          ),
+                        ),
+                      )
+                    else
+                      SizedBox(
+                        height: 118,
+                        child: _MiniLevelChart(
+                          points: curvePoints,
+                          now: now,
+                        ),
+                      ),
+                    const SizedBox(height: 6),
+                    Text(
+                      l10n.glp_estLevelFootnote,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: cs.onSurface.withValues(alpha: 0.55),
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 14),
 
-              // 6. TODAY'S SYMPTOMS & FOOD NOISE CHECK-IN
-              Card(
-                child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  leading: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: AppColors.levelViolet.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(14),
+              // 6. TODAY'S SYMPTOMS & FOOD NOISE CHECK-IN (FULL-BLEED LUMI ART CARD)
+              LumiArtCard(
+                assetPath: 'assets/lumi_cards/card_lumi_resting.webp',
+                accentColor: AppColors.levelViolet,
+                minHeight: 108,
+                artReserveWidth: 112,
+                onTap: () => _openCheckIn(context),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      l10n.glp_todayFeelTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
-                    child: const Icon(
-                      PhosphorIconsDuotone.sparkle,
-                      color: AppColors.levelViolet,
+                    const SizedBox(height: 4),
+                    Text(
+                      glp.todaySymptom == null
+                          ? l10n.glp_todayFeelEmpty
+                          : l10n.glp_todayFeelSummary(
+                            glp.todaySymptom!.foodNoise,
+                            glp.todaySymptom!.appetite,
+                          ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: cs.onSurface.withValues(alpha: 0.72),
+                      ),
                     ),
-                  ),
-                  title: Text(
-                    l10n.glp_todayFeelTitle,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  subtitle: Text(
-                    glp.todaySymptom == null
-                        ? l10n.glp_todayFeelEmpty
-                        : l10n.glp_todayFeelSummary(
-                          glp.todaySymptom!.foodNoise,
-                          glp.todaySymptom!.appetite,
-                        ),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: cs.onSurface.withValues(alpha: 0.68),
-                    ),
-                  ),
-                  trailing: const Icon(PhosphorIconsRegular.caretRight),
-                  onTap: () => _openCheckIn(context),
+                  ],
                 ),
               ),
               const SizedBox(height: 16),
@@ -843,10 +898,11 @@ class _ShotDayChecklistCard extends StatelessWidget {
       ),
     ];
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-        child: Column(
+    return LumiSectionCard(
+      accentColor: AppColors.levelViolet,
+      cornerSpritePath: 'assets/mascot/companion_shot_day.webp',
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -962,7 +1018,6 @@ class _ShotDayChecklistCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }
@@ -1028,7 +1083,7 @@ class _CycleArcGaugePainter extends CustomPainter {
       (oldDelegate.progress - progress).abs() > 0.005;
 }
 
-/// Bento Card 1: Protein (thick coral progress ring).
+/// Bento Card 1: Protein (Lumi illustrated salmon/egg bowl + coral progress).
 class _ProteinBentoCard extends StatelessWidget {
   final String label;
   final int current;
@@ -1048,96 +1103,59 @@ class _ProteinBentoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    return Card(
-      margin: EdgeInsets.zero,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
-        child: SizedBox(
-          height: 158,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(
-                      PhosphorIconsFill.barbell,
-                      size: 16,
-                      color: AppColors.secondary,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Center(
-                  child: SizedBox(
-                    width: 78,
-                    height: 78,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        CircularProgressIndicator(
-                          value: progress.clamp(0.0, 1.0),
-                          strokeWidth: 7.5,
-                          backgroundColor: AppColors.secondary.withValues(
-                            alpha: 0.14,
-                          ),
-                          valueColor: const AlwaysStoppedAnimation(
-                            AppColors.secondary,
-                          ),
-                          strokeCap: StrokeCap.round,
-                        ),
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              '${current}g',
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w800,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
-                            ),
-                            Text(
-                              '/ ${goal}g',
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                fontSize: 10,
-                                color: cs.onSurface.withValues(alpha: 0.55),
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const Spacer(),
-              ],
+    return LumiBentoArtCard(
+      spritePath: 'assets/lumi_cards/sprite_protein.webp',
+      accentColor: AppColors.secondary,
+      height: 152,
+      spriteSize: 76,
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: AppColors.secondary,
             ),
           ),
-        ),
+          const SizedBox(height: 6),
+          Text(
+            '${current}g',
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          Text(
+            '/ ${goal}g',
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: cs.onSurface.withValues(alpha: 0.58),
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          const Spacer(),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 64),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: progress.clamp(0.0, 1.0),
+                minHeight: 8,
+                backgroundColor: AppColors.secondary.withValues(alpha: 0.16),
+                valueColor: const AlwaysStoppedAnimation(AppColors.secondary),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// Bento Card 2: Water (custom live filling water tumbler + inline +250 ml).
+/// Bento Card 2: Water (Lumi illustrated teal straw tumbler + inline +250 ml).
 class _WaterBentoCard extends StatelessWidget {
   final String label;
   final int totalMl;
@@ -1157,193 +1175,74 @@ class _WaterBentoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    return Card(
-      margin: EdgeInsets.zero,
-      child: SizedBox(
-        height: 158,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Icon(
-                    PhosphorIconsFill.drop,
-                    size: 16,
-                    color: AppColors.tertiary,
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const Spacer(),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  SizedBox(
-                    width: 34,
-                    height: 52,
-                    child: CustomPaint(
-                      painter: _WaterGlassPainter(
-                        progress: progress.clamp(0.0, 1.0),
-                        borderColor: cs.onSurface.withValues(alpha: 0.25),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '${(totalMl / 1000).toStringAsFixed(1)}L',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                        Text(
-                          '/ ${(goalMl / 1000).toStringAsFixed(1)}L',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: cs.onSurface.withValues(alpha: 0.55),
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton(
-                  onPressed: onQuickAdd,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.tertiary,
-                    side: BorderSide(
-                      color: AppColors.tertiary.withValues(alpha: 0.45),
-                    ),
-                    minimumSize: const Size(0, 32),
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Text(
-                    '+250 ml',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
-                  ),
+    return LumiBentoArtCard(
+      spritePath: 'assets/lumi_cards/sprite_water.webp',
+      accentColor: AppColors.tertiary,
+      height: 152,
+      spriteSize: 78,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: AppColors.tertiary,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '${(totalMl / 1000).toStringAsFixed(1)}L',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          Text(
+            '/ ${(goalMl / 1000).toStringAsFixed(1)}L',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: cs.onSurface.withValues(alpha: 0.58),
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+          const Spacer(),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 58),
+            child: OutlinedButton(
+              onPressed: onQuickAdd,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.tertiary,
+                backgroundColor: AppColors.tertiary.withValues(alpha: 0.08),
+                side: BorderSide(
+                  color: AppColors.tertiary.withValues(alpha: 0.45),
+                ),
+                minimumSize: const Size(0, 30),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
               ),
-            ],
+              child: const Text(
+                '+250 ml',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
 }
 
-class _WaterGlassPainter extends CustomPainter {
-  final double progress;
-  final Color borderColor;
-
-  const _WaterGlassPainter({
-    required this.progress,
-    required this.borderColor,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final topInset = 2.5;
-    final bottomInset = 6.0;
-    final glassPath = Path()
-      ..moveTo(topInset, 2)
-      ..lineTo(size.width - topInset, 2)
-      ..lineTo(size.width - bottomInset, size.height - 3)
-      ..quadraticBezierTo(
-        size.width / 2,
-        size.height,
-        bottomInset,
-        size.height - 3,
-      )
-      ..close();
-
-    canvas.save();
-    canvas.clipPath(glassPath);
-
-    // Light translucent fill backdrop
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = AppColors.tertiary.withValues(alpha: 0.10),
-    );
-
-    if (progress > 0.01) {
-      final fillTop = size.height * (1.0 - (0.14 + progress * 0.80));
-      final wavePath = Path()
-        ..moveTo(0, fillTop)
-        ..quadraticBezierTo(
-          size.width * 0.25,
-          fillTop - 3,
-          size.width * 0.5,
-          fillTop,
-        )
-        ..quadraticBezierTo(
-          size.width * 0.75,
-          fillTop + 3,
-          size.width,
-          fillTop,
-        )
-        ..lineTo(size.width, size.height)
-        ..lineTo(0, size.height)
-        ..close();
-
-      canvas.drawPath(
-        wavePath,
-        Paint()
-          ..shader = const LinearGradient(
-            colors: [Color(0xFF38BDF8), AppColors.tertiary],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ).createShader(Rect.fromLTWH(0, fillTop, size.width, size.height)),
-      );
-    }
-    canvas.restore();
-
-    // Crisp outline
-    canvas.drawPath(
-      glassPath,
-      Paint()
-        ..color = borderColor
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _WaterGlassPainter oldDelegate) =>
-      (oldDelegate.progress - progress).abs() > 0.01 ||
-      oldDelegate.borderColor != borderColor;
-}
-
-/// Bento Card 3: Fiber (bold horizontal emerald progress bar).
+/// Bento Card 3: Fiber (Lumi illustrated greens/berries bowl + emerald bar).
 class _FiberBentoCard extends StatelessWidget {
   final String label;
   final int current;
@@ -1364,88 +1263,70 @@ class _FiberBentoCard extends StatelessWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final clamped = progress.clamp(0.0, 1.0);
-    return Card(
-      margin: EdgeInsets.zero,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
-        child: SizedBox(
-          height: 132,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(
-                      PhosphorIconsFill.leaf,
-                      size: 16,
-                      color: AppColors.fiberGreen,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    Text(
-                      '${current}g',
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Text(
-                        '/ ${goal}g',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: cs.onSurface.withValues(alpha: 0.55),
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: clamped,
-                    minHeight: 10,
-                    backgroundColor: AppColors.fiberGreen.withValues(
-                      alpha: 0.14,
-                    ),
-                    valueColor: const AlwaysStoppedAnimation(
-                      AppColors.fiberGreen,
-                    ),
-                  ),
-                ),
-              ],
+    return LumiBentoArtCard(
+      spritePath: 'assets/lumi_cards/sprite_fiber.webp',
+      accentColor: AppColors.fiberGreen,
+      height: 140,
+      spriteSize: 74,
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: AppColors.fiberGreen,
             ),
           ),
-        ),
+          const SizedBox(height: 6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(
+                '${current}g',
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  '/ ${goal}g',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.58),
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const Spacer(),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 64),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: clamped,
+                minHeight: 8,
+                backgroundColor: AppColors.fiberGreen.withValues(alpha: 0.16),
+                valueColor: const AlwaysStoppedAnimation(AppColors.fiberGreen),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// Bento Card 4: Weight & Goal (delta badge + custom mini trend sparkline).
+/// Bento Card 4: Weight & Goal (celebrating Lumi sprite + delta + sparkline).
 class _WeightBentoCard extends StatelessWidget {
   final String label;
   final double? currentWeight;
@@ -1474,107 +1355,92 @@ class _WeightBentoCard extends StatelessWidget {
     final isLoss = deltaWeight != null && deltaWeight! <= 0;
     final deltaColor = isLoss ? AppColors.fiberGreen : AppColors.secondary;
 
-    return Card(
-      margin: EdgeInsets.zero,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
-        child: SizedBox(
-          height: 132,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Icon(
-                      PhosphorIconsFill.scales,
-                      size: 16,
-                      color: AppColors.levelViolet,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        currentWeight != null
-                            ? '${currentWeight!.toStringAsFixed(1)} kg'
-                            : '--',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          fontFeatures: const [FontFeature.tabularFigures()],
-                        ),
-                      ),
-                    ),
-                    if (deltaWeight != null) ...[
-                      const SizedBox(width: 5),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: deltaColor.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          '${deltaWeight! >= 0 ? '+' : ''}${deltaWeight!.toStringAsFixed(1)}',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            fontSize: 10,
-                            color: deltaColor,
-                            fontWeight: FontWeight.w800,
-                            fontFeatures: const [FontFeature.tabularFigures()],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-                const Spacer(),
-                if (values.length >= 2)
-                  SizedBox(
-                    height: 34,
-                    width: double.infinity,
-                    child: CustomPaint(
-                      painter: _WeightSparklinePainter(
-                        values: values.length > 10
-                            ? values.sublist(values.length - 10)
-                            : values,
-                        color: AppColors.levelViolet,
-                      ),
-                    ),
-                  )
-                else
-                  Text(
-                    emptyHint,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: cs.onSurface.withValues(alpha: 0.55),
-                    ),
-                  ),
-              ],
+    return LumiBentoArtCard(
+      spritePath: 'assets/mascot/companion_celebrate.webp',
+      accentColor: AppColors.levelViolet,
+      height: 140,
+      spriteSize: 68,
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: AppColors.levelViolet,
             ),
           ),
-        ),
+          const SizedBox(height: 6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Flexible(
+                child: Text(
+                  currentWeight != null
+                      ? '${currentWeight!.toStringAsFixed(1)} kg'
+                      : '--',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+              if (deltaWeight != null) ...[
+                const SizedBox(width: 4),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 5,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: deltaColor.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    '${deltaWeight! >= 0 ? '+' : ''}${deltaWeight!.toStringAsFixed(1)}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontSize: 10,
+                      color: deltaColor,
+                      fontWeight: FontWeight.w800,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const Spacer(),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 58),
+            child: values.length >= 2
+                ? SizedBox(
+                  height: 30,
+                  width: double.infinity,
+                  child: CustomPaint(
+                    painter: _WeightSparklinePainter(
+                      values: values.length > 10
+                          ? values.sublist(values.length - 10)
+                          : values,
+                      color: AppColors.levelViolet,
+                    ),
+                  ),
+                )
+                : Text(
+                  emptyHint,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.58),
+                  ),
+                ),
+          ),
+        ],
       ),
     );
   }

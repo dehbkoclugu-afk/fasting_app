@@ -11,8 +11,8 @@ import '../../../core/config/build_config.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/gradient_button.dart';
-import '../../../shared/widgets/editorial_screen_hero.dart';
 import '../../../shared/widgets/skeleton_loader.dart';
+import '../../glp/widgets/lumi_art_card.dart';
 import '../../../services/admob_service.dart';
 import '../../../services/revenue_cat_service.dart';
 import '../providers/subscription_provider.dart';
@@ -264,12 +264,39 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                EditorialScreenHero(
-                  assetPath: 'assets/images/editorial/v6/premium-orbit.webp',
-                  title: l10n.paywall_premiumActive,
-                  subtitle: l10n.glp_proCardSubtitle,
-                  icon: Icons.auto_awesome_outlined,
-                  height: 164,
+                LumiArtCard(
+                  assetPath: 'assets/lumi_cards/card_lumi_celebrate.webp',
+                  accentColor: AppColors.primary,
+                  minHeight: 152,
+                  artReserveWidth: 128,
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        PhosphorIconsFill.crownSimple,
+                        color: AppColors.primary,
+                        size: 26,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.paywall_premiumActive,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.glp_proCardSubtitle,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.72),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 20),
                 GradientButton(
@@ -287,13 +314,41 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   Widget _header(BuildContext context, AppLocalizations l10n) {
     final textScale = MediaQuery.textScalerOf(context).scale(1);
     final accessibleHeight =
-        184.0 + ((textScale - 1).clamp(0.0, 1.0) * 80);
-    return EditorialScreenHero(
-      assetPath: 'assets/images/editorial/v6/premium-orbit.webp',
-      title: l10n.paywall_title,
-      subtitle: l10n.glp_proCardSubtitle,
-      icon: Icons.auto_awesome_outlined,
-      height: accessibleHeight,
+        164.0 + ((textScale - 1).clamp(0.0, 1.0) * 60);
+    final theme = Theme.of(context);
+    return LumiArtCard(
+      assetPath: 'assets/lumi_cards/card_lumi_celebrate.webp',
+      accentColor: AppColors.levelViolet,
+      minHeight: accessibleHeight,
+      artReserveWidth: 132,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(
+            PhosphorIconsFill.crownSimple,
+            color: AppColors.levelViolet,
+            size: 26,
+          ),
+          const SizedBox(height: 8),
+          Text(
+            l10n.paywall_title,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.4,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.glp_proCardSubtitle,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.74),
+              height: 1.35,
+            ),
+          ),
+        ],
+      ),
     );
   }
 

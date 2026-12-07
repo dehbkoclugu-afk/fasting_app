@@ -14,6 +14,7 @@ import '../../../data/database/app_database.dart';
 import '../../paywall/providers/subscription_provider.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
+import '../widgets/lumi_art_card.dart';
 
 class GlpProgressScreen extends ConsumerStatefulWidget {
   const GlpProgressScreen({super.key});
@@ -203,309 +204,314 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
           const SizedBox(height: 16),
 
           // 1. ESTIMATED ACTIVE MEDICATION LEVEL CURVE
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        PhosphorIconsDuotone.chartLineUp,
-                        color: AppColors.levelViolet,
-                        size: 20,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          l10n.glp_estLevelCurveTitle,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '${glp.estimatedLevelNow(now).toStringAsFixed(2)} mg',
+          LumiSectionCard(
+            accentColor: AppColors.levelViolet,
+            cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(
+                      PhosphorIconsDuotone.chartLineUp,
+                      color: AppColors.levelViolet,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.glp_estLevelCurveTitle,
                         style: theme.textTheme.titleSmall?.copyWith(
-                          color: AppColors.levelViolet,
                           fontWeight: FontWeight.w800,
-                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    height: 175,
-                    child: _LevelAreaChart(
-                      points: curvePoints,
-                      now: now,
-                      localeTag: Localizations.localeOf(
-                        context,
-                      ).toLanguageTag(),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '${l10n.glp_estLevelFootnote} (${settings.medication.sourceReference})',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: cs.onSurface.withValues(alpha: 0.55),
-                      fontSize: 11,
+                    Text(
+                      '${glp.estimatedLevelNow(now).toStringAsFixed(2)} mg',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: AppColors.levelViolet,
+                        fontWeight: FontWeight.w800,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  height: 175,
+                  child: _LevelAreaChart(
+                    points: curvePoints,
+                    now: now,
+                    localeTag: Localizations.localeOf(
+                      context,
+                    ).toLanguageTag(),
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${l10n.glp_estLevelFootnote} (${settings.medication.sourceReference})',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.55),
+                    fontSize: 11,
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 14),
 
           // 2. DOSE-COLOR-CODED WEIGHT CHART
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        PhosphorIconsDuotone.scales,
-                        color: AppColors.primary,
-                        size: 20,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          l10n.stats_weightChange,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+          LumiSectionCard(
+            accentColor: AppColors.primary,
+            cornerSpritePath: 'assets/mascot/companion_celebrate.webp',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(
+                      PhosphorIconsDuotone.scales,
+                      color: AppColors.primary,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.stats_weightChange,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
                         ),
-                      ),
-                      IconButton(
-                        visualDensity: VisualDensity.compact,
-                        onPressed: () => _logWeightDialog(context),
-                        icon: const Icon(PhosphorIconsBold.plusCircle),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _StatPill(
-                          label: l10n.glp_weightStart,
-                          value: startWeight != null
-                              ? '${startWeight.toStringAsFixed(1)} kg'
-                              : '--',
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _StatPill(
-                          label: l10n.glp_weightCurrent,
-                          value: currentWeight != null
-                              ? '${currentWeight.toStringAsFixed(1)} kg'
-                              : '--',
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _StatPill(
-                          label: l10n.glp_weightChangeLabel,
-                          value: weightDelta != null
-                              ? '${weightDelta >= 0 ? '+' : ''}${weightDelta.toStringAsFixed(1)} kg'
-                              : '--',
-                          accent: weightDelta != null && weightDelta <= 0
-                              ? AppColors.fiberGreen
-                              : AppColors.secondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  if (weights.length < 2)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      child: Center(
-                        child: Text(
-                          l10n.glp_weightChartEmpty,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: cs.onSurface.withValues(alpha: 0.6),
-                          ),
-                        ),
-                      ),
-                    )
-                  else
-                    SizedBox(
-                      height: 170,
-                      child: _DoseColoredWeightChart(
-                        weights: weights,
-                        injections: glp.injections,
-                        localeTag: Localizations.localeOf(
-                          context,
-                        ).toLanguageTag(),
                       ),
                     ),
-                ],
-              ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => _logWeightDialog(context),
+                      icon: const Icon(PhosphorIconsBold.plusCircle),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _StatPill(
+                        label: l10n.glp_weightStart,
+                        value: startWeight != null
+                            ? '${startWeight.toStringAsFixed(1)} kg'
+                            : '--',
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _StatPill(
+                        label: l10n.glp_weightCurrent,
+                        value: currentWeight != null
+                            ? '${currentWeight.toStringAsFixed(1)} kg'
+                            : '--',
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: _StatPill(
+                        label: l10n.glp_weightChangeLabel,
+                        value: weightDelta != null
+                            ? '${weightDelta >= 0 ? '+' : ''}${weightDelta.toStringAsFixed(1)} kg'
+                            : '--',
+                        accent: weightDelta != null && weightDelta <= 0
+                            ? AppColors.fiberGreen
+                            : AppColors.secondary,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                if (weights.length < 2)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Center(
+                      child: Text(
+                        l10n.glp_weightChartEmpty,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: cs.onSurface.withValues(alpha: 0.6),
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  SizedBox(
+                    height: 170,
+                    child: _DoseColoredWeightChart(
+                      weights: weights,
+                      injections: glp.injections,
+                      localeTag: Localizations.localeOf(
+                        context,
+                      ).toLanguageTag(),
+                    ),
+                  ),
+              ],
             ),
           ),
           const SizedBox(height: 14),
 
           // 3. SHOT-CYCLE CORRELATION (SIDE EFFECTS & FOOD NOISE)
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        PhosphorIconsDuotone.sparkle,
-                        color: AppColors.secondary,
-                        size: 20,
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          l10n.glp_cycleInsightsTitle,
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+          LumiSectionCard(
+            accentColor: AppColors.secondary,
+            cornerSpritePath: 'assets/mascot/companion_resting.webp',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(
+                      PhosphorIconsDuotone.sparkle,
+                      color: AppColors.secondary,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.glp_cycleInsightsTitle,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    l10n.glp_cycleInsightsSubtitle,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: cs.onSurface.withValues(alpha: 0.65),
                     ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.glp_cycleInsightsSubtitle,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.65),
                   ),
-                  const SizedBox(height: 14),
-                  for (final day in correlation)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 60,
-                            child: Text(
-                              l10n.glp_cycleDayN(day.cycleDay),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+                ),
+                const SizedBox(height: 14),
+                for (final day in correlation)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 60,
+                          child: Text(
+                            l10n.glp_cycleDayN(day.cycleDay),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                          Expanded(
-                            child: Column(
-                              children: [
-                                _MiniBar(
-                                  value: (day.avgFoodNoise / 5.0).clamp(
-                                    0.0,
-                                    1.0,
-                                  ),
-                                  color: AppColors.levelViolet,
+                        ),
+                        Expanded(
+                          child: Column(
+                            children: [
+                              _MiniBar(
+                                value: (day.avgFoodNoise / 5.0).clamp(
+                                  0.0,
+                                  1.0,
                                 ),
-                                const SizedBox(height: 4),
-                                _MiniBar(
-                                  value: (day.avgSideEffectScore / 3.0).clamp(
-                                    0.0,
-                                    1.0,
-                                  ),
-                                  color: AppColors.secondary,
+                                color: AppColors.levelViolet,
+                              ),
+                              const SizedBox(height: 4),
+                              _MiniBar(
+                                value: (day.avgSideEffectScore / 3.0).clamp(
+                                  0.0,
+                                  1.0,
                                 ),
+                                color: AppColors.secondary,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        SizedBox(
+                          width: 56,
+                          child: Text(
+                            day.sampleCount > 0
+                                ? '${day.avgFoodNoise.toStringAsFixed(1)} / 5'
+                                : '--',
+                            textAlign: TextAlign.end,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: cs.onSurface.withValues(alpha: 0.65),
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
                               ],
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          SizedBox(
-                            width: 56,
-                            child: Text(
-                              day.sampleCount > 0
-                                  ? '${day.avgFoodNoise.toStringAsFixed(1)} / 5'
-                                  : '--',
-                              textAlign: TextAlign.end,
-                              style: theme.textTheme.labelSmall?.copyWith(
-                                color: cs.onSurface.withValues(alpha: 0.65),
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  const SizedBox(height: 4),
-                  Wrap(
-                    spacing: 14,
-                    runSpacing: 6,
-                    children: [
-                      _LegendDot(
-                        color: AppColors.levelViolet,
-                        label: l10n.glp_foodNoiseLabel,
-                      ),
-                      _LegendDot(
-                        color: AppColors.secondary,
-                        label: l10n.glp_sideEffectsTitle,
-                      ),
-                    ],
                   ),
-                ],
-              ),
+                const SizedBox(height: 4),
+                Wrap(
+                  spacing: 14,
+                  runSpacing: 6,
+                  children: [
+                    _LegendDot(
+                      color: AppColors.levelViolet,
+                      label: l10n.glp_foodNoiseLabel,
+                    ),
+                    _LegendDot(
+                      color: AppColors.secondary,
+                      label: l10n.glp_sideEffectsTitle,
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 14),
 
-          // 4. 1-PAGE DOCTOR VISIT SUMMARY EXPORT
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(16),
-              leading: Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(14),
+          // 4. 1-PAGE DOCTOR VISIT SUMMARY EXPORT (FULL-BLEED LUMI ART CARD)
+          LumiArtCard(
+            assetPath: 'assets/lumi_cards/card_lumi_happy.webp',
+            accentColor: AppColors.primary,
+            minHeight: 118,
+            artReserveWidth: 112,
+            onTap: () {
+              if (!isPremium) {
+                context.push('/paywall');
+                return;
+              }
+              _showDoctorReport(context);
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  children: [
+                    Icon(
+                      isPremium
+                          ? PhosphorIconsDuotone.fileText
+                          : PhosphorIconsFill.crownSimple,
+                      size: 18,
+                      color: AppColors.primary,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        l10n.glp_doctorSummaryTitle,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                child: const Icon(
-                  PhosphorIconsDuotone.fileText,
-                  color: AppColors.primary,
+                const SizedBox(height: 5),
+                Text(
+                  l10n.glp_doctorSummarySubtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.72),
+                  ),
                 ),
-              ),
-              title: Text(
-                l10n.glp_doctorSummaryTitle,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              subtitle: Text(
-                l10n.glp_doctorSummarySubtitle,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: cs.onSurface.withValues(alpha: 0.68),
-                ),
-              ),
-              trailing: Icon(
-                isPremium
-                    ? PhosphorIconsRegular.export
-                    : PhosphorIconsFill.crownSimple,
-                color: isPremium ? null : AppColors.primary,
-              ),
-              onTap: () {
-                if (!isPremium) {
-                  context.push('/paywall');
-                  return;
-                }
-                _showDoctorReport(context);
-              },
+              ],
             ),
           ),
         ],

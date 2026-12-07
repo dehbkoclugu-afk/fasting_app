@@ -13,6 +13,7 @@ import 'package:fasting_app/features/glp/screens/glp_today_screen.dart';
 import 'package:fasting_app/features/glp/widgets/glp_companion_card.dart';
 import 'package:fasting_app/features/glp/widgets/log_shot_sheet.dart';
 import 'package:fasting_app/features/glp/widgets/log_symptom_sheet.dart';
+import 'package:fasting_app/features/meals/screens/meals_screen.dart';
 import 'package:fasting_app/features/paywall/providers/subscription_provider.dart';
 import 'package:fasting_app/features/timer/providers/water_provider.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
@@ -142,6 +143,7 @@ void main() {
           for (final screen in const [
             GlpTodayScreen(),
             GlpShotsScreen(),
+            MealsScreen(),
             GlpProgressScreen(),
             GlpProfileScreen(),
           ]) {
@@ -238,13 +240,39 @@ void main() {
     expect(startButtonAfter.onPressed, isNotNull);
   });
 
-  test('GlpCompanionMood resolves all 6 states and every mascot WebP exists', () {
+  test('GlpCompanionMood resolves all 6 states and every Lumi card WebP exists', () {
     for (final mood in GlpCompanionMood.values) {
       expect(
         File(mood.assetPath).existsSync(),
         isTrue,
         reason: 'Missing mascot asset: ${mood.assetPath}',
       );
+    }
+    for (final card in const [
+      'assets/lumi_cards/card_dose.webp',
+      'assets/lumi_cards/card_dose-light.webp',
+      'assets/lumi_cards/card_protein.webp',
+      'assets/lumi_cards/card_protein-light.webp',
+      'assets/lumi_cards/card_fiber.webp',
+      'assets/lumi_cards/card_fiber-light.webp',
+      'assets/lumi_cards/card_water.webp',
+      'assets/lumi_cards/card_water-light.webp',
+      'assets/lumi_cards/card_lumi_happy.webp',
+      'assets/lumi_cards/card_lumi_happy-light.webp',
+      'assets/lumi_cards/card_lumi_celebrate.webp',
+      'assets/lumi_cards/card_lumi_celebrate-light.webp',
+      'assets/lumi_cards/card_lumi_hungry.webp',
+      'assets/lumi_cards/card_lumi_hungry-light.webp',
+      'assets/lumi_cards/card_lumi_resting.webp',
+      'assets/lumi_cards/card_lumi_resting-light.webp',
+      'assets/lumi_cards/card_lumi_shot_day.webp',
+      'assets/lumi_cards/card_lumi_shot_day-light.webp',
+      'assets/lumi_cards/sprite_dose.webp',
+      'assets/lumi_cards/sprite_protein.webp',
+      'assets/lumi_cards/sprite_fiber.webp',
+      'assets/lumi_cards/sprite_water.webp',
+    ]) {
+      expect(File(card).existsSync(), isTrue, reason: 'Missing Lumi card: $card');
     }
 
     expect(

@@ -14,6 +14,7 @@ import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
 import '../widgets/log_shot_sheet.dart';
 import '../widgets/log_symptom_sheet.dart';
+import '../widgets/lumi_art_card.dart';
 
 class GlpShotsScreen extends ConsumerWidget {
   const GlpShotsScreen({super.key});
@@ -111,144 +112,145 @@ class GlpShotsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
-          // 1. 6-SITE ROTATION MAP
+          // 1. 6-SITE ROTATION MAP (LUMI ILLUSTRATED SECTION CARD)
           if (!settings.medication.isOral) ...[
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(
-                          PhosphorIconsDuotone.arrowsClockwise,
-                          color: AppColors.primary,
-                          size: 20,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            l10n.glp_siteRotationTitle,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    GridView(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            mainAxisExtent: 68,
-                            mainAxisSpacing: 8,
-                            crossAxisSpacing: 8,
-                          ),
-                      children: [
-                        for (final site in InjectionSite.subcutaneousSites)
-                          _SiteRotationTile(
-                            name: localizedSiteName(l10n, site),
-                            lastUsed: lastUsedBySite[site],
-                            isRecommended: site == recommendedSite,
-                            recommendedLabel: l10n.glp_recommended,
-                            neverLabel: l10n.glp_neverUsed,
-                            localeTag: localeTag,
-                            onTap: () => _openShotSheet(context, site: site),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
-          ],
-
-          // 2. PEN / SUPPLY TRACKER CARD
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
+            LumiSectionCard(
+              accentColor: AppColors.primary,
+              cornerSpritePath: 'assets/mascot/companion_shot_day.webp',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Icon(
-                        PhosphorIconsDuotone.eyedropperSample,
-                        color: settings.penDosesRemaining <= 1
-                            ? AppColors.warning
-                            : AppColors.primary,
+                      const Icon(
+                        PhosphorIconsDuotone.arrowsClockwise,
+                        color: AppColors.primary,
                         size: 20,
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          l10n.glp_penSupplyTitle,
+                          l10n.glp_siteRotationTitle,
                           style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w800,
                           ),
-                        ),
-                      ),
-                      Text(
-                        '${settings.penDosesRemaining} / ${settings.penDosesPerPen}',
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: settings.penDosesRemaining <= 1
-                              ? AppColors.warning
-                              : AppColors.primary,
-                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: LinearProgressIndicator(
-                      value: penRatio,
-                      minHeight: 8,
-                      backgroundColor: cs.surfaceContainerHigh,
-                      valueColor: AlwaysStoppedAnimation(
-                        settings.penDosesRemaining <= 1
-                            ? AppColors.warning
-                            : AppColors.primary,
-                      ),
-                    ),
-                  ),
                   const SizedBox(height: 12),
-                  Row(
+                  GridView(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisExtent: 68,
+                          mainAxisSpacing: 8,
+                          crossAxisSpacing: 8,
+                        ),
                     children: [
-                      Expanded(
-                        child: Text(
-                          settings.penDosesRemaining <= 1
-                              ? l10n.glp_penLowWarning
-                              : l10n.glp_penDosesLeft(
-                                settings.penDosesRemaining,
-                              ),
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: cs.onSurface.withValues(alpha: 0.7),
-                          ),
+                      for (final site in InjectionSite.subcutaneousSites)
+                        _SiteRotationTile(
+                          name: localizedSiteName(l10n, site),
+                          lastUsed: lastUsedBySite[site],
+                          isRecommended: site == recommendedSite,
+                          recommendedLabel: l10n.glp_recommended,
+                          neverLabel: l10n.glp_neverUsed,
+                          localeTag: localeTag,
+                          onTap: () => _openShotSheet(context, site: site),
                         ),
-                      ),
-                      TextButton.icon(
-                        onPressed: () {
-                          HapticFeedback.lightImpact();
-                          ref.read(settingsProvider.notifier).startNewPen();
-                        },
-                        icon: const Icon(
-                          PhosphorIconsRegular.arrowsCounterClockwise,
-                          size: 16,
-                        ),
-                        label: Text(l10n.glp_newPenBtn),
-                      ),
                     ],
                   ),
                 ],
               ),
+            ),
+            const SizedBox(height: 14),
+          ],
+
+          // 2. PEN / SUPPLY TRACKER CARD (FULL-BLEED LUMI DOSE ART CARD)
+          LumiArtCard(
+            assetPath: 'assets/lumi_cards/card_dose.webp',
+            accentColor: settings.penDosesRemaining <= 1
+                ? AppColors.warning
+                : AppColors.primary,
+            minHeight: 136,
+            artReserveWidth: 108,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        l10n.glp_penSupplyTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '${settings.penDosesRemaining} / ${settings.penDosesPerPen}',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: settings.penDosesRemaining <= 1
+                            ? AppColors.warning
+                            : AppColors.primary,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: LinearProgressIndicator(
+                    value: penRatio,
+                    minHeight: 8,
+                    backgroundColor: cs.surfaceContainerHigh,
+                    valueColor: AlwaysStoppedAnimation(
+                      settings.penDosesRemaining <= 1
+                          ? AppColors.warning
+                          : AppColors.primary,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  settings.penDosesRemaining <= 1
+                      ? l10n.glp_penLowWarning
+                      : l10n.glp_penDosesLeft(settings.penDosesRemaining),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurface.withValues(alpha: 0.72),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: () {
+                    HapticFeedback.lightImpact();
+                    ref.read(settingsProvider.notifier).startNewPen();
+                  },
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 34),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: const Icon(
+                    PhosphorIconsRegular.arrowsCounterClockwise,
+                    size: 15,
+                  ),
+                  label: Text(
+                    l10n.glp_newPenBtn,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 18),
@@ -262,25 +264,31 @@ class GlpShotsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 10),
           if (glp.injections.isEmpty)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  children: [
-                    Icon(
-                      PhosphorIconsDuotone.syringe,
-                      size: 36,
-                      color: cs.onSurface.withValues(alpha: 0.35),
+            LumiArtCard(
+              assetPath: 'assets/lumi_cards/card_lumi_shot_day.webp',
+              accentColor: AppColors.primary,
+              minHeight: 112,
+              artReserveWidth: 112,
+              onTap: () => _openShotSheet(context),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    l10n.glp_noShotsYet,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.glp_noShotsYet,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: cs.onSurface.withValues(alpha: 0.65),
-                      ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.glp_logShotBtn,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w800,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             )
           else
@@ -324,16 +332,31 @@ class GlpShotsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 8),
           if (glp.symptoms.isEmpty)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Text(
-                  l10n.glp_todayFeelEmpty,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: cs.onSurface.withValues(alpha: 0.65),
+            LumiArtCard(
+              assetPath: 'assets/lumi_cards/card_lumi_resting.webp',
+              accentColor: AppColors.levelViolet,
+              minHeight: 108,
+              artReserveWidth: 112,
+              onTap: () => _openSymptomSheet(context),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    l10n.glp_todayFeelEmpty,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.glp_checkInBtn,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppColors.levelViolet,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
               ),
             )
           else
@@ -467,8 +490,12 @@ class _ShotHistoryCard extends StatelessWidget {
       localeTag,
     ).add_Hm().format(injection.injectedAt);
 
-    return Card(
-      margin: EdgeInsets.zero,
+    return Container(
+      decoration: BoxDecoration(
+        color: lumiCardSurface(context),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: lumiCardBorder(context, doseColor)),
+      ),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
         leading: Container(
@@ -551,8 +578,13 @@ class _SymptomHistoryCard extends StatelessWidget {
       if (log.headache > 0) '${l10n.glp_symptomHeadache} ${log.headache}/3',
     ];
 
-    return Card(
-      margin: EdgeInsets.zero,
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: lumiCardSurface(context),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: lumiCardBorder(context, AppColors.levelViolet)),
+      ),
       child: InkWell(
         onTap: onEdit,
         borderRadius: BorderRadius.circular(22),

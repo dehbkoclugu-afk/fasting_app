@@ -1,0 +1,270 @@
+import 'package:flutter/material.dart';
+
+/// Resolves Light (`<stem>-light.webp`) vs Dark (`<stem>.webp`) full-bleed Lumi
+/// card artwork paths cleanly.
+String lumiThemedCardPath(String darkAssetPath, Brightness brightness) {
+  if (brightness == Brightness.dark) return darkAssetPath;
+  final dot = darkAssetPath.lastIndexOf('.');
+  if (dot <= 0) return darkAssetPath;
+  return '${darkAssetPath.substring(0, dot)}-light${darkAssetPath.substring(dot)}';
+}
+
+/// Consistent card surface tones matched to the Lumi full-bleed card artworks.
+Color lumiCardSurface(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark
+        ? const Color(0xFF0E1822)
+        : const Color(0xFFF7F4EE);
+
+Color lumiCardBorder(BuildContext context, [Color? accent]) {
+  final isDark = Theme.of(context).brightness == Brightness.dark;
+  if (accent != null) {
+    return accent.withValues(alpha: isDark ? 0.28 : 0.22);
+  }
+  return isDark
+      ? Colors.white.withValues(alpha: 0.10)
+      : const Color(0xFF1B1F3B).withValues(alpha: 0.08);
+}
+
+/// Full-bleed Lumi illustrated card with reserved start-side content zone and
+/// themed (Light + Dark) studio-lit Lumi artwork on the end side.
+/// Automatically flips artwork horizontally in RTL locales so copy never collides.
+class LumiArtCard extends StatelessWidget {
+  final String assetPath;
+  final Widget child;
+  final double minHeight;
+  final double artReserveWidth;
+  final double borderRadius;
+  final Color? accentColor;
+  final VoidCallback? onTap;
+  final EdgeInsetsGeometry padding;
+
+  const LumiArtCard({
+    super.key,
+    required this.assetPath,
+    required this.child,
+    this.minHeight = 112,
+    this.artReserveWidth = 116,
+    this.borderRadius = 24,
+    this.accentColor,
+    this.onTap,
+    this.padding = const EdgeInsets.all(16),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final resolved = lumiThemedCardPath(assetPath, brightness);
+    final radius = BorderRadius.circular(borderRadius);
+
+    final content = Container(
+      constraints: BoxConstraints(minHeight: minHeight),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: lumiCardSurface(context),
+        borderRadius: radius,
+        border: Border.all(color: lumiCardBorder(context, accentColor)),
+      ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Transform.flip(
+              flipX: isRtl,
+              child: Image.asset(
+                resolved,
+                fit: BoxFit.cover,
+                alignment: Alignment.centerRight,
+                filterQuality: FilterQuality.high,
+                excludeFromSemantics: true,
+                errorBuilder: (_, __, ___) =>
+                    ColoredBox(color: lumiCardSurface(context)),
+              ),
+            ),
+          ),
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: minHeight),
+            child: Padding(
+              padding: EdgeInsetsDirectional.only(end: artReserveWidth),
+              child: Padding(padding: padding, child: child),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (onTap == null) return content;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: content,
+      ),
+    );
+  }
+}
+
+/// Compact 2×2 Bento illustrated card with soft corner radial glow and a crisp
+/// transparent Lumi sprite tucked cleanly into the bottom-end corner.
+class LumiBentoArtCard extends StatelessWidget {
+  final String spritePath;
+  final Color accentColor;
+  final double height;
+  final double spriteSize;
+  final Widget child;
+  final VoidCallback? onTap;
+
+  const LumiBentoArtCard({
+    super.key,
+    required this.spritePath,
+    required this.accentColor,
+    required this.child,
+    this.height = 152,
+    this.spriteSize = 72,
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final radius = BorderRadius.circular(22);
+
+    final box = Container(
+      height: height,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: lumiCardSurface(context),
+        borderRadius: radius,
+        border: Border.all(color: lumiCardBorder(context, accentColor)),
+        gradient: RadialGradient(
+          center: AlignmentDirectional.bottomEnd.resolve(
+            Directionality.of(context),
+          ),
+          radius: 1.15,
+          colors: [
+            accentColor.withValues(alpha: isDark ? 0.22 : 0.14),
+            lumiCardSurface(context),
+          ],
+        ),
+      ),
+      child: Stack(
+        children: [
+          PositionedDirectional(
+            end: -4,
+            bottom: -4,
+            child: IgnorePointer(
+              child: Opacity(
+                opacity: isDark ? 0.92 : 0.96,
+                child: Image.asset(
+                  spritePath,
+                  width: spriteSize,
+                  height: spriteSize,
+                  fit: BoxFit.contain,
+                  filterQuality: FilterQuality.high,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: child,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (onTap == null) return box;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: box,
+      ),
+    );
+  }
+}
+
+/// Bespoke Lumi section card for charts, rotation grids, checklists & settings
+/// — replaces plain Material Cards with warm/obsidian Lumi surfaces, ambient
+/// corner studio glow, and a subtle illustrated Lumi emblem in the header corner.
+class LumiSectionCard extends StatelessWidget {
+  final Widget child;
+  final String? cornerSpritePath;
+  final Color accentColor;
+  final double cornerSpriteSize;
+  final EdgeInsetsGeometry padding;
+  final VoidCallback? onTap;
+
+  const LumiSectionCard({
+    super.key,
+    required this.child,
+    required this.accentColor,
+    this.cornerSpritePath,
+    this.cornerSpriteSize = 56,
+    this.padding = const EdgeInsets.all(16),
+    this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final radius = BorderRadius.circular(24);
+
+    final card = Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: lumiCardSurface(context),
+        borderRadius: radius,
+        border: Border.all(color: lumiCardBorder(context, accentColor)),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topEnd,
+          end: AlignmentDirectional.bottomStart,
+          colors: [
+            accentColor.withValues(alpha: isDark ? 0.14 : 0.08),
+            lumiCardSurface(context),
+            lumiCardSurface(context),
+          ],
+          stops: const [0.0, 0.42, 1.0],
+        ),
+      ),
+      child: Stack(
+        children: [
+          if (cornerSpritePath != null)
+            PositionedDirectional(
+              top: 6,
+              end: 8,
+              child: IgnorePointer(
+                child: Opacity(
+                  opacity: isDark ? 0.26 : 0.22,
+                  child: Image.asset(
+                    cornerSpritePath!,
+                    width: cornerSpriteSize,
+                    height: cornerSpriteSize,
+                    fit: BoxFit.contain,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                  ),
+                ),
+              ),
+            ),
+          Padding(padding: padding, child: child),
+        ],
+      ),
+    );
+
+    if (onTap == null) return card;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: card,
+      ),
+    );
+  }
+}

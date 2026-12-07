@@ -8,7 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../../../shared/widgets/section_header.dart';
-import '../../../shared/widgets/fasting_art_slot.dart';
+import '../../glp/widgets/lumi_art_card.dart';
 import '../providers/meal_provider.dart';
 import '../widgets/add_meal_sheet.dart';
 import '../../paywall/providers/subscription_provider.dart';
@@ -33,219 +33,209 @@ class MealsScreen extends ConsumerWidget {
             children: [
               const SizedBox(height: 8),
               if (BuildConfig.isFoodScanEnabled) ...[
-                InkWell(
+                LumiArtCard(
+                  assetPath: 'assets/lumi_cards/card_protein.webp',
+                  accentColor: AppColors.primary,
+                  minHeight: 168,
+                  artReserveWidth: 132,
+                  padding: const EdgeInsets.all(18),
                   onTap: () => context.push('/food-scan'),
-                  borderRadius: BorderRadius.circular(24),
-                  child: FastingSplitArtCard(
-                    assetPath: 'assets/images/editorial/v2/meal-planner.webp',
-                    minHeight: 196,
-                    artWidth: 164,
-                    alignment: Alignment.centerRight,
-                    semanticLabel: l10n.foodScan_scanCta,
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Text(
-                            l10n.meals_title,
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              color: fastingArtForeground(context),
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -.45,
-                            ),
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            l10n.foodScan_scanCtaDesc,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: fastingArtMutedForeground(context),
-                              height: 1.25,
-                            ),
-                          ),
-                          const SizedBox(height: 11),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 13,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  isPremium
-                                      ? PhosphorIcons.camera(
-                                        PhosphorIconsStyle.fill,
-                                      )
-                                      : PhosphorIcons.lockKey(
-                                        PhosphorIconsStyle.fill,
-                                      ),
-                                  color: Colors.white,
-                                  size: 17,
-                                ),
-                                const SizedBox(width: 5),
-                                Flexible(
-                                  child: Text(
-                                    l10n.foodScan_scanCta,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.labelMedium?.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        l10n.meals_title,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -.45,
+                        ),
                       ),
-                    ),
+                      const SizedBox(height: 5),
+                      Text(
+                        l10n.foodScan_scanCtaDesc,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.72,
+                          ),
+                          height: 1.25,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 13,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              isPremium
+                                  ? PhosphorIcons.camera(
+                                    PhosphorIconsStyle.fill,
+                                  )
+                                  : PhosphorIcons.lockKey(
+                                    PhosphorIconsStyle.fill,
+                                  ),
+                              color: Colors.white,
+                              size: 16,
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                l10n.foodScan_scanCta,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 10),
               ],
-              InkWell(
+              LumiArtCard(
+                assetPath: 'assets/lumi_cards/card_lumi_hungry.webp',
+                accentColor: AppColors.secondary,
+                minHeight: 92,
+                artReserveWidth: 104,
                 onTap: () => _showAddMealSheet(context),
-                borderRadius: BorderRadius.circular(20),
-                child: FastingArtSlot(
-                  assetPath: 'assets/images/editorial/v4/meal-manual-entry.webp',
-                  height: 96,
-                  borderRadius: 20,
-                  variant: FastingArtVariant.row,
-                  fit: BoxFit.cover,
-                  alignment: Alignment.centerRight,
-                  semanticLabel: l10n.meals_manualEntry,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 0, 88, 0),
-                    child: Row(
-                      children: [
-                        Icon(PhosphorIcons.pencilSimple(), size: 20, color: AppColors.primaryLight),
-                        const SizedBox(width: 9),
-                        Expanded(
-                          child: Text(
-                            l10n.meals_manualEntry,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Icon(
-                          Icons.arrow_forward_rounded,
-                          color: theme.colorScheme.onSurfaceVariant,
-                          size: 20,
-                        ),
-                      ],
+                child: Row(
+                  children: [
+                    Icon(
+                      PhosphorIcons.pencilSimple(),
+                      size: 20,
+                      color: AppColors.secondary,
                     ),
-                  ),
+                    const SizedBox(width: 9),
+                    Expanded(
+                      child: Text(
+                        l10n.meals_manualEntry,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 18),
 
-              // Calorie summary from real data
-              GridView.count(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                crossAxisCount: 2,
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: 2.25,
+              // 2×2 Lumi Illustrated Nutrient Grid
+              Row(
                 children: [
-                  _buildNutrientCard(
-                    context,
-                    label: l10n.meals_protein,
-                    value: '${mealState.totalProtein.toStringAsFixed(0)}g',
-                    target: '${mealState.proteinGoal}g',
-                    progress: mealState.proteinProgress,
-                    color: AppColors.secondary,
-                    artPath: 'assets/images/editorial/v4/macro-protein.webp',
+                  Expanded(
+                    child: _buildNutrientCard(
+                      context,
+                      label: l10n.meals_protein,
+                      value: '${mealState.totalProtein.toStringAsFixed(0)}g',
+                      target: '${mealState.proteinGoal}g',
+                      progress: mealState.proteinProgress,
+                      color: AppColors.secondary,
+                      spritePath: 'assets/lumi_cards/sprite_protein.webp',
+                    ),
                   ),
-                  _buildNutrientCard(
-                    context,
-                    label: l10n.glp_fiberLabel,
-                    value: '${mealState.totalFiber.toStringAsFixed(0)}g',
-                    target: '${mealState.fiberGoal}g',
-                    progress: mealState.fiberProgress,
-                    color: AppColors.fiberGreen,
-                    artPath: 'assets/images/editorial/v4/macro-carbs.webp',
-                  ),
-                  _buildNutrientCard(
-                    context,
-                    label: l10n.meals_calories,
-                    value: '${mealState.totalCalories}',
-                    target: '${mealState.calorieGoal}',
-                    progress: mealState.calorieGoal <= 0
-                        ? 0
-                        : mealState.totalCalories / mealState.calorieGoal,
-                    color: AppColors.primary,
-                    artPath: 'assets/images/editorial/v4/macro-calories.webp',
-                  ),
-                  _buildNutrientCard(
-                    context,
-                    label: l10n.meals_fat,
-                    value: '${mealState.totalFat.toStringAsFixed(0)}g',
-                    target: '60g',
-                    progress: mealState.totalFat / 60,
-                    color: AppColors.levelViolet,
-                    artPath: 'assets/images/editorial/v4/macro-fat.webp',
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _buildNutrientCard(
+                      context,
+                      label: l10n.glp_fiberLabel,
+                      value: '${mealState.totalFiber.toStringAsFixed(0)}g',
+                      target: '${mealState.fiberGoal}g',
+                      progress: mealState.fiberProgress,
+                      color: AppColors.fiberGreen,
+                      spritePath: 'assets/lumi_cards/sprite_fiber.webp',
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildNutrientCard(
+                      context,
+                      label: l10n.meals_calories,
+                      value: '${mealState.totalCalories}',
+                      target: '${mealState.calorieGoal}',
+                      progress: mealState.calorieGoal <= 0
+                          ? 0
+                          : mealState.totalCalories / mealState.calorieGoal,
+                      color: AppColors.primary,
+                      spritePath: 'assets/lumi_cards/sprite_water.webp',
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _buildNutrientCard(
+                      context,
+                      label: l10n.meals_fat,
+                      value: '${mealState.totalFat.toStringAsFixed(0)}g',
+                      target: '60g',
+                      progress: mealState.totalFat / 60,
+                      color: AppColors.levelViolet,
+                      spritePath: 'assets/mascot/companion_happy.webp',
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 22),
 
               // Today's meals from DB
               SectionHeader(title: l10n.meals_todayMeals),
               if (mealState.meals.isEmpty)
-                InkWell(
+                LumiArtCard(
+                  assetPath: 'assets/lumi_cards/card_fiber.webp',
+                  accentColor: AppColors.fiberGreen,
+                  minHeight: 118,
+                  artReserveWidth: 116,
                   onTap: () => BuildConfig.isFoodScanEnabled
                       ? context.push('/food-scan')
                       : _showAddMealSheet(context),
-                  borderRadius: BorderRadius.circular(22),
-                  child: FastingSplitArtCard(
-                    assetPath: 'assets/images/editorial/v2/meal-empty.webp',
-                    minHeight: 132,
-                    artWidth: 140,
-                    borderRadius: 22,
-                    semanticLabel: l10n.meals_noMeals,
-                    child: Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            PhosphorIcons.camera(PhosphorIconsStyle.fill),
-                            color: fastingArtForeground(context),
-                            size: 24,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            l10n.meals_noMeals,
-                            maxLines: 2,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              color: fastingArtForeground(context),
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          Text(
-                            BuildConfig.isFoodScanEnabled
-                                ? l10n.foodScan_scanCta
-                                : l10n.meals_addMeal,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: fastingArtMutedForeground(context),
-                            ),
-                          ),
-                        ],
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        PhosphorIcons.bowlFood(PhosphorIconsStyle.fill),
+                        color: AppColors.fiberGreen,
+                        size: 22,
                       ),
-                    ),
+                      const SizedBox(height: 6),
+                      Text(
+                        l10n.meals_noMeals,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        BuildConfig.isFoodScanEnabled
+                            ? l10n.foodScan_scanCta
+                            : l10n.meals_addMeal,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                   ),
                 )
               else
@@ -297,21 +287,21 @@ class MealsScreen extends ConsumerWidget {
                       context,
                       l10n.recipe_oatSmoothie,
                       '16g P · 7g ${l10n.glp_fiberShort}',
-                      'assets/images/editorial/v4/quick/oats.webp',
+                      'assets/lumi_cards/card_fiber.webp',
                     ),
                     const SizedBox(width: 12),
                     _buildRecipeCard(
                       context,
                       l10n.recipe_avocadoToast,
                       '22g P · 7g ${l10n.glp_fiberShort}',
-                      'assets/images/editorial/v4/quick/egg-toast.webp',
+                      'assets/lumi_cards/card_protein.webp',
                     ),
                     const SizedBox(width: 12),
                     _buildRecipeCard(
                       context,
                       l10n.recipe_yogurtBowl,
                       '20g P · 4g ${l10n.glp_fiberShort}',
-                      'assets/images/editorial/v4/quick/yogurt.webp',
+                      'assets/lumi_cards/card_lumi_hungry.webp',
                     ),
                   ],
                 ),
@@ -373,61 +363,63 @@ class MealsScreen extends ConsumerWidget {
     required String target,
     required double progress,
     required Color color,
-    required String artPath,
+    required String spritePath,
   }) {
     final theme = Theme.of(context);
-    return FastingArtSlot(
-      assetPath: artPath,
-      height: 82,
-      borderRadius: 20,
-      variant: FastingArtVariant.bare,
-      fit: BoxFit.cover,
-      alignment: Alignment.centerRight,
-      semanticLabel: label,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 8, 48, 8),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                Text.rich(
-                  TextSpan(
-                    text: value,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: fastingArtForeground(context),
-                      fontWeight: FontWeight.w800,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: ' / $target',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: fastingArtMutedForeground(context),
-                        ),
-                      ),
-                    ],
-                  ),
-                  maxLines: 1,
-                ),
-                const SizedBox(height: 5),
-                LinearProgressIndicator(
-                  value: progress.clamp(0, 1).toDouble(),
-                  minHeight: 3,
-                  borderRadius: BorderRadius.circular(4),
-                  backgroundColor: color.withValues(alpha: .12),
-                  valueColor: AlwaysStoppedAnimation(color),
-                ),
-            ],
+    return LumiBentoArtCard(
+      spritePath: spritePath,
+      accentColor: color,
+      height: 98,
+      spriteSize: 56,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: color,
+              fontWeight: FontWeight.w800,
+            ),
           ),
-        ),
-      );
+          const SizedBox(height: 2),
+          Text.rich(
+            TextSpan(
+              text: value,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+              children: [
+                TextSpan(
+                  text: ' / $target',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.58),
+                  ),
+                ),
+              ],
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 46),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: progress.clamp(0, 1).toDouble(),
+                minHeight: 5,
+                backgroundColor: color.withValues(alpha: .16),
+                valueColor: AlwaysStoppedAnimation(color),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildMealItem(
@@ -503,17 +495,20 @@ class MealsScreen extends ConsumerWidget {
         height: 184,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerLow,
+          color: lumiCardSurface(context),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: .42)),
+          border: Border.all(color: lumiCardBorder(context)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
               child: Image.asset(
-                themedEditorialAssetPath(artPath, theme.brightness),
+                lumiThemedCardPath(artPath, theme.brightness),
                 fit: BoxFit.cover,
+                alignment: Alignment.centerRight,
+                errorBuilder: (_, __, ___) =>
+                    ColoredBox(color: lumiCardSurface(context)),
               ),
             ),
             Padding(
