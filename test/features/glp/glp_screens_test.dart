@@ -217,7 +217,8 @@ void main() {
     // Step 1 -> 2 -> 3 -> 4 -> 5
     for (var i = 0; i < 4; i++) {
       await tester.tap(find.byType(FilledButton));
-      await tester.pumpAndSettle(const Duration(milliseconds: 350));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 200));
       expect(tester.takeException(), isNull, reason: 'Failed at step ${i + 2}');
     }
 
@@ -230,7 +231,7 @@ void main() {
     // Scroll to and accept disclaimer checkbox.
     final checkbox = find.byType(CheckboxListTile);
     await tester.ensureVisible(checkbox);
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(checkbox);
     await tester.pump();
 
