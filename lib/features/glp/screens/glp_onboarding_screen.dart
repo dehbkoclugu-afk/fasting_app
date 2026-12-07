@@ -400,7 +400,11 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
           ),
           const SizedBox(height: 22),
         ],
-        Card(
+        LumiSectionCard(
+          accentColor: AppColors.primary,
+          cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
+          cornerSpriteSize: 44,
+          padding: EdgeInsets.zero,
           child: ListTile(
             leading: const Icon(
               PhosphorIconsDuotone.bellRinging,
@@ -427,32 +431,32 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
           ),
         ),
         const SizedBox(height: 14),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.glp_penDosesPerPenLabel,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+        LumiSectionCard(
+          accentColor: AppColors.levelViolet,
+          cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.glp_penDosesPerPenLabel,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
                 ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final count in const [4, 5, 6, 8, 10])
-                      ChoiceChip(
-                        label: Text('$count'),
-                        selected: _penDoses == count,
-                        onSelected: (_) => setState(() => _penDoses = count),
-                      ),
-                  ],
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final count in const [4, 5, 6, 8, 10])
+                    ChoiceChip(
+                      label: Text('$count'),
+                      selected: _penDoses == count,
+                      onSelected: (_) => setState(() => _penDoses = count),
+                    ),
+                ],
+              ),
+            ],
           ),
         ),
       ],
@@ -515,53 +519,53 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
           ),
         ),
         const SizedBox(height: 20),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.glp_dailyTargetsTitle,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+        LumiSectionCard(
+          accentColor: AppColors.secondary,
+          cornerSpritePath: 'assets/lumi_cards/sprite_protein.webp',
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.glp_dailyTargetsTitle,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
                 ),
-                const SizedBox(height: 12),
-                _TargetSliderRow(
-                  label: l10n.meals_protein,
-                  valueLabel: '$_proteinGoal g',
-                  color: AppColors.secondary,
-                  value: _proteinGoal.toDouble(),
-                  min: 50,
-                  max: 180,
-                  divisions: 26,
-                  onChanged: (v) => setState(() => _proteinGoal = v.round()),
+              ),
+              const SizedBox(height: 12),
+              _TargetSliderRow(
+                label: l10n.meals_protein,
+                valueLabel: '$_proteinGoal g',
+                color: AppColors.secondary,
+                value: _proteinGoal.toDouble(),
+                min: 50,
+                max: 180,
+                divisions: 26,
+                onChanged: (v) => setState(() => _proteinGoal = v.round()),
+              ),
+              _TargetSliderRow(
+                label: l10n.glp_fiberLabel,
+                valueLabel: '$_fiberGoal g',
+                color: AppColors.fiberGreen,
+                value: _fiberGoal.toDouble(),
+                min: 15,
+                max: 50,
+                divisions: 35,
+                onChanged: (v) => setState(() => _fiberGoal = v.round()),
+              ),
+              _TargetSliderRow(
+                label: l10n.water_title,
+                valueLabel: '$_waterGoal ml',
+                color: AppColors.tertiary,
+                value: _waterGoal.toDouble(),
+                min: 1500,
+                max: 4000,
+                divisions: 25,
+                onChanged: (v) => setState(
+                  () => _waterGoal = ((v / 100).round() * 100),
                 ),
-                _TargetSliderRow(
-                  label: l10n.glp_fiberLabel,
-                  valueLabel: '$_fiberGoal g',
-                  color: AppColors.fiberGreen,
-                  value: _fiberGoal.toDouble(),
-                  min: 15,
-                  max: 50,
-                  divisions: 35,
-                  onChanged: (v) => setState(() => _fiberGoal = v.round()),
-                ),
-                _TargetSliderRow(
-                  label: l10n.water_title,
-                  valueLabel: '$_waterGoal ml',
-                  color: AppColors.tertiary,
-                  value: _waterGoal.toDouble(),
-                  min: 1500,
-                  max: 4000,
-                  divisions: 25,
-                  onChanged: (v) => setState(
-                    () => _waterGoal = ((v / 100).round() * 100),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ],
@@ -580,32 +584,32 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              children: [
-                _SummaryRow(
-                  label: l10n.glp_medicationLabel,
-                  value: '${_med.genericName} · ${_formatDose(_doseMg)} mg',
-                ),
-                const Divider(height: 20),
-                _SummaryRow(
-                  label: l10n.meals_protein,
-                  value: '$_proteinGoal g / ${l10n.glp_perDay}',
-                ),
-                const Divider(height: 20),
-                _SummaryRow(
-                  label: l10n.glp_fiberLabel,
-                  value: '$_fiberGoal g / ${l10n.glp_perDay}',
-                ),
-                const Divider(height: 20),
-                _SummaryRow(
-                  label: l10n.water_title,
-                  value: '$_waterGoal ml / ${l10n.glp_perDay}',
-                ),
-              ],
-            ),
+        LumiSectionCard(
+          accentColor: AppColors.primary,
+          cornerSpritePath: 'assets/mascot/companion_celebrate.webp',
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            children: [
+              _SummaryRow(
+                label: l10n.glp_medicationLabel,
+                value: '${_med.genericName} · ${_formatDose(_doseMg)} mg',
+              ),
+              const Divider(height: 20),
+              _SummaryRow(
+                label: l10n.meals_protein,
+                value: '$_proteinGoal g / ${l10n.glp_perDay}',
+              ),
+              const Divider(height: 20),
+              _SummaryRow(
+                label: l10n.glp_fiberLabel,
+                value: '$_fiberGoal g / ${l10n.glp_perDay}',
+              ),
+              const Divider(height: 20),
+              _SummaryRow(
+                label: l10n.water_title,
+                value: '$_waterGoal ml / ${l10n.glp_perDay}',
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 16),

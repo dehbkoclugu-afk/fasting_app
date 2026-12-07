@@ -732,59 +732,116 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
               const SizedBox(height: 14),
 
               // 5. 7-DAY ACTIVE LEVEL CURVE (SOLID HISTORY + DASHED FORECAST)
-              LumiSectionCard(
-                accentColor: AppColors.levelViolet,
-                cornerSpritePath: 'assets/lumi_cards/sprite_levels.webp',
-                onTap: () => context.go('/progress'),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(
-                          PhosphorIconsDuotone.chartLineUp,
-                          color: AppColors.levelViolet,
-                          size: 20,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            l10n.glp_estLevelCurveTitle,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
+              if (glp.shotRecords.isEmpty)
+                LumiArtCard(
+                  assetPath: 'assets/lumi_cards/card_levels.webp',
+                  accentColor: AppColors.levelViolet,
+                  minHeight: 132,
+                  artReserveWidth: 112,
+                  onTap: () => _openLogShot(context),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(
+                            PhosphorIconsDuotone.chartLineUp,
+                            color: AppColors.levelViolet,
+                            size: 18,
+                          ),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(
+                              l10n.glp_estLevelCurveTitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        l10n.glp_noShotsYet,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: cs.onSurface.withValues(alpha: 0.72),
                         ),
-                        Icon(
-                          PhosphorIconsRegular.caretRight,
-                          size: 16,
-                          color: cs.onSurface.withValues(alpha: 0.5),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    if (glp.shotRecords.isEmpty)
+                      ),
+                      const SizedBox(height: 10),
                       Container(
-                        height: 86,
-                        alignment: Alignment.center,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
                         decoration: BoxDecoration(
-                          color: cs.surfaceContainerHigh.withValues(
-                            alpha: 0.45,
-                          ),
-                          borderRadius: BorderRadius.circular(14),
+                          color: AppColors.levelViolet.withValues(alpha: 0.16),
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Text(
-                          l10n.glp_noShotsYet,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: cs.onSurface.withValues(alpha: 0.65),
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                l10n.glp_logShotBtn,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: AppColors.levelViolet,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            const Icon(
+                              PhosphorIconsBold.arrowRight,
+                              size: 12,
+                              color: AppColors.levelViolet,
+                            ),
+                          ],
                         ),
-                      )
-                    else
+                      ),
+                    ],
+                  ),
+                )
+              else
+                LumiSectionCard(
+                  accentColor: AppColors.levelViolet,
+                  cornerSpritePath: 'assets/lumi_cards/sprite_levels.webp',
+                  onTap: () => context.go('/progress'),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(
+                            PhosphorIconsDuotone.chartLineUp,
+                            color: AppColors.levelViolet,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              l10n.glp_estLevelCurveTitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            PhosphorIconsRegular.caretRight,
+                            size: 16,
+                            color: cs.onSurface.withValues(alpha: 0.5),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
                       SizedBox(
                         height: 118,
                         child: _MiniLevelChart(
@@ -792,17 +849,17 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                           now: now,
                         ),
                       ),
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n.glp_estLevelFootnote,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: cs.onSurface.withValues(alpha: 0.55),
-                        fontSize: 11,
+                      const SizedBox(height: 6),
+                      Text(
+                        l10n.glp_estLevelFootnote,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: cs.onSurface.withValues(alpha: 0.55),
+                          fontSize: 11,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
               const SizedBox(height: 14),
 
               // 6. TODAY'S SYMPTOMS & FOOD NOISE CHECK-IN (FULL-BLEED LUMI ART CARD)

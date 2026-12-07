@@ -13,6 +13,7 @@ import '../../../core/utils/glp_pharmacokinetics.dart';
 import '../../../data/database/app_database.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
+import 'lumi_art_card.dart';
 
 class LogShotSheet extends ConsumerStatefulWidget {
   final GlpInjection? existing;
@@ -381,8 +382,11 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
                       ),
                       const SizedBox(height: 16),
                     ],
-                    Card(
-                      margin: EdgeInsets.zero,
+                    LumiSectionCard(
+                      accentColor: AppColors.primary,
+                      cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
+                      cornerSpriteSize: 44,
+                      padding: EdgeInsets.zero,
                       child: ListTile(
                         leading: const Icon(
                           PhosphorIconsDuotone.calendarBlank,

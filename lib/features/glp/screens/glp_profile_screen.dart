@@ -539,6 +539,7 @@ class GlpProfileScreen extends ConsumerWidget {
           // Preferences
           LumiSectionCard(
             accentColor: AppColors.primary,
+            cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
             padding: EdgeInsets.zero,
             child: Column(
               children: [
@@ -677,6 +678,7 @@ class GlpProfileScreen extends ConsumerWidget {
           const SizedBox(height: 10),
           LumiSectionCard(
             accentColor: AppColors.fiberGreen,
+            cornerSpritePath: 'assets/lumi_cards/sprite_privacy.webp',
             padding: EdgeInsets.zero,
             child: Column(
               children: [
