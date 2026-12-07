@@ -239,52 +239,74 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
   Widget _buildWelcomeStep(AppLocalizations l10n, ThemeData theme) {
     final cs = theme.colorScheme;
     return ListView(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
       children: [
-        const SizedBox(height: 8),
-        const Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: GlpCompanionAvatar(
-            mood: GlpCompanionMood.happy,
-            size: 112,
+        Center(
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  AppColors.primary.withValues(alpha: 0.22),
+                  AppColors.levelViolet.withValues(alpha: 0.08),
+                  Colors.transparent,
+                ],
+              ),
+            ),
+            child: const GlpCompanionAvatar(
+              mood: GlpCompanionMood.happy,
+              size: 126,
+            ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 18),
         Text(
           l10n.glp_onboardingWelcomeTitle,
+          textAlign: TextAlign.center,
           style: theme.textTheme.headlineMedium?.copyWith(
             fontWeight: FontWeight.w800,
             height: 1.15,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         Text(
           l10n.glp_onboardingWelcomeSubtitle,
-          style: theme.textTheme.bodyLarge?.copyWith(
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyMedium?.copyWith(
             color: cs.onSurface.withValues(alpha: 0.72),
-            height: 1.45,
+            height: 1.48,
           ),
         ),
         const SizedBox(height: 28),
-        _FeatureTile(
-          assetPath: 'assets/lumi_cards/card_levels.webp',
-          color: AppColors.levelViolet,
-          title: l10n.glp_onboardingFeatLevelsTitle,
-          subtitle: l10n.glp_onboardingFeatLevelsDesc,
-        ),
-        const SizedBox(height: 12),
-        _FeatureTile(
-          assetPath: 'assets/lumi_cards/card_protein.webp',
-          color: AppColors.secondary,
-          title: l10n.glp_onboardingFeatProteinTitle,
-          subtitle: l10n.glp_onboardingFeatProteinDesc,
-        ),
-        const SizedBox(height: 12),
-        _FeatureTile(
-          assetPath: 'assets/lumi_cards/card_privacy.webp',
-          color: AppColors.primary,
-          title: l10n.glp_onboardingFeatPrivacyTitle,
-          subtitle: l10n.glp_onboardingFeatPrivacyDesc,
+        // Calm, breathing 3-row editorial list (replaces repetitive 3-card AI stack)
+        LumiSectionCard(
+          accentColor: AppColors.primary,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          child: Column(
+            children: [
+              _WelcomeFeatureRow(
+                icon: PhosphorIconsDuotone.chartLineUp,
+                color: AppColors.levelViolet,
+                title: l10n.glp_onboardingFeatLevelsTitle,
+                subtitle: l10n.glp_onboardingFeatLevelsDesc,
+              ),
+              Divider(height: 1, indent: 52, color: lumiCardBorder(context)),
+              _WelcomeFeatureRow(
+                icon: PhosphorIconsDuotone.bowlFood,
+                color: AppColors.secondary,
+                title: l10n.glp_onboardingFeatProteinTitle,
+                subtitle: l10n.glp_onboardingFeatProteinDesc,
+              ),
+              Divider(height: 1, indent: 52, color: lumiCardBorder(context)),
+              _WelcomeFeatureRow(
+                icon: PhosphorIconsDuotone.lockKey,
+                color: AppColors.primary,
+                title: l10n.glp_onboardingFeatPrivacyTitle,
+                subtitle: l10n.glp_onboardingFeatPrivacyDesc,
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -460,6 +482,50 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                 ],
                 selected: _penDoses,
                 onSelected: (count) => setState(() => _penDoses = count),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        // Live Schedule Preview Strip — fills bottom void with warm Lumi reassurance
+        LumiArtCard(
+          assetPath: 'assets/lumi_cards/card_lumi_shot_day.webp',
+          accentColor: AppColors.primary,
+          minHeight: 112,
+          artReserveWidth: 132,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                l10n.glp_reminderTimeLabel,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _intervalDays > 1
+                    ? '${weekdays.firstWhere((d) => d.$1 == _shotWeekday).$2} · ${_reminderTime.format(context)}'
+                    : _reminderTime.format(context),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                '${localizedMedicationName(_med, Localizations.localeOf(context).languageCode)} · ${_formatDose(_doseMg)} mg · ${l10n.glp_penDosesLeft(_penDoses)}',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: cs.onSurface.withValues(alpha: 0.68),
+                ),
               ),
             ],
           ),
@@ -681,14 +747,14 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
       dose == dose.roundToDouble() ? dose.toStringAsFixed(0) : dose.toString();
 }
 
-class _FeatureTile extends StatelessWidget {
-  final String assetPath;
+class _WelcomeFeatureRow extends StatelessWidget {
+  final IconData icon;
   final Color color;
   final String title;
   final String subtitle;
 
-  const _FeatureTile({
-    required this.assetPath,
+  const _WelcomeFeatureRow({
+    required this.icon,
     required this.color,
     required this.title,
     required this.subtitle,
@@ -697,27 +763,40 @@ class _FeatureTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return LumiArtCard(
-      assetPath: assetPath,
-      accentColor: color,
-      minHeight: 96,
-      artReserveWidth: 132,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Column(
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 13),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(
-            title,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w800,
+          Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.13),
+              borderRadius: BorderRadius.circular(12),
             ),
+            child: Icon(icon, color: color, size: 20),
           ),
-          const SizedBox(height: 3),
-          Text(
-            subtitle,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.68),
+                    height: 1.4,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

@@ -1483,7 +1483,6 @@ class _WeightBentoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
     final values = weights
         .map((e) => e.weight)
         .whereType<double>()
@@ -1567,12 +1566,27 @@ class _WeightBentoCard extends StatelessWidget {
                     ),
                   ),
                 )
-                : Text(
-                  emptyHint,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: cs.onSurface.withValues(alpha: 0.58),
+                : Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.levelViolet.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColors.levelViolet.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: Text(
+                    '+ $emptyHint',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontSize: 11,
+                      color: AppColors.levelViolet,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
           ),

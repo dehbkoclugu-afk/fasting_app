@@ -159,7 +159,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get heatmap_full => 'Tam';
 
   @override
-  String get meals_title => 'Yemek Planlayıcı';
+  String get meals_title => 'Beslenme ve Öğünler';
 
   @override
   String get meals_eatingWindow => 'Yemek Penceresi';
@@ -2085,7 +2085,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Doz renkli kilo grafiği için en az 2 kilo kaydı ekle.';
 
   @override
-  String get glp_cycleInsightsTitle => 'Doz Döngüsü Deseni';
+  String get glp_cycleInsightsTitle => 'Haftalık Döngü Özeti';
 
   @override
   String get glp_cycleInsightsSubtitle =>
@@ -2124,13 +2124,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hesap veya bulut takibi yok. İstediğin zaman yedek al.';
 
   @override
-  String get glp_exportBackupBtn => 'Yerel JSON Yedeğini Kopyala';
+  String get glp_exportBackupBtn => 'Verilerimi Yedekle';
 
   @override
   String get glp_backupCopied => 'Yedek JSON panoya kopyalandı';
 
   @override
-  String get glp_restoreBackupTitle => 'JSON Yedeğini Geri Yükle';
+  String get glp_restoreBackupTitle => 'Yedekten Geri Yükle';
 
   @override
   String get glp_restoreBackupHint =>
@@ -2148,7 +2148,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get glp_restoreFailed => 'Yedek JSON okunamadı';
 
   @override
-  String get glp_showCompanionLabel => 'Yoldaş Maskotu Göster';
+  String get glp_showCompanionLabel => 'Lumi\'yi Göster';
 
   @override
   String get glp_companionHappy =>

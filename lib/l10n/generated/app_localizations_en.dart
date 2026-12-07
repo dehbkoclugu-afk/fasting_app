@@ -160,7 +160,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get heatmap_full => 'Full';
 
   @override
-  String get meals_title => 'Meal Planner';
+  String get meals_title => 'Meals & Nutrition';
 
   @override
   String get meals_eatingWindow => 'Eating Window';
@@ -2126,13 +2126,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'No account or cloud tracking. Export a backup anytime.';
 
   @override
-  String get glp_exportBackupBtn => 'Copy Local JSON Backup';
+  String get glp_exportBackupBtn => 'Export Local Backup';
 
   @override
   String get glp_backupCopied => 'Backup JSON copied to clipboard';
 
   @override
-  String get glp_restoreBackupTitle => 'Restore JSON Backup';
+  String get glp_restoreBackupTitle => 'Restore Backup';
 
   @override
   String get glp_restoreBackupHint =>
@@ -2150,7 +2150,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get glp_restoreFailed => 'Could not read backup JSON';
 
   @override
-  String get glp_showCompanionLabel => 'Show Wellness Companion';
+  String get glp_showCompanionLabel => 'Show Lumi Companion';
 
   @override
   String get glp_companionHappy =>

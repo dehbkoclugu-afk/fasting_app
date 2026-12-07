@@ -17,6 +17,7 @@ import '../providers/glp_provider.dart';
 import '../widgets/log_shot_sheet.dart';
 import '../widgets/log_symptom_sheet.dart';
 import '../widgets/lumi_art_card.dart';
+import '../widgets/lumi_selectors.dart';
 
 class GlpProgressScreen extends ConsumerStatefulWidget {
   const GlpProgressScreen({super.key});
@@ -173,48 +174,43 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
       appBar: AppBar(
         title: Text(l10n.glp_progressTabTitle),
         actions: [
-          TextButton.icon(
-            onPressed: () => _logWeightDialog(context),
-            icon: const Icon(PhosphorIconsRegular.scales, size: 18),
-            label: Text(l10n.glp_logWeightBtn),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 14),
+            child: FilledButton.tonalIcon(
+              onPressed: () => _logWeightDialog(context),
+              icon: const Icon(PhosphorIconsRegular.scales, size: 16),
+              label: Text(l10n.glp_logWeightBtn),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 36),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                backgroundColor: AppColors.primary.withValues(alpha: 0.14),
+                foregroundColor: AppColors.primary,
+              ),
+            ),
           ),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
-          // Period switcher
-          SegmentedButton<int>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: 7,
-                label: Text(
-                  l10n.glp_range7d,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              ButtonSegment(
+          // Inset period switcher (replaces clunky M3 bordered SegmentedButton)
+          LumiSegmentedSelector<int>(
+            height: 44,
+            options: [
+              LumiSelectOption<int>(value: 7, label: l10n.glp_range7d),
+              LumiSelectOption<int>(
                 value: 30,
-                label: Text(
-                  isPremium ? l10n.glp_range30d : '${l10n.glp_range30d} ★',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                label:
+                    isPremium ? l10n.glp_range30d : '${l10n.glp_range30d} ★',
               ),
-              ButtonSegment(
+              LumiSelectOption<int>(
                 value: 90,
-                label: Text(
-                  isPremium ? l10n.glp_range90d : '${l10n.glp_range90d} ★',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                label:
+                    isPremium ? l10n.glp_range90d : '${l10n.glp_range90d} ★',
               ),
             ],
-            selected: {_days},
-            onSelectionChanged: (values) {
-              final next = values.first;
+            selected: _days,
+            onSelected: (next) {
               if (next > 7 && !isPremium) {
                 context.push('/paywall');
                 return;
@@ -224,51 +220,89 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
           ),
           const SizedBox(height: 16),
 
-          // 1. ESTIMATED ACTIVE MEDICATION LEVEL CURVE
+          // 1. ESTIMATED ACTIVE MEDICATION LEVEL CURVE (GHOST PREVIEW WHEN EMPTY)
           if (glp.shotRecords.isEmpty)
-            LumiArtCard(
-              assetPath: 'assets/lumi_cards/card_levels.webp',
+            LumiSectionCard(
               accentColor: AppColors.levelViolet,
-              minHeight: 136,
-              artReserveWidth: 112,
               onTap: () => _openLogShot(context),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Row(
                     children: [
                       const Icon(
                         PhosphorIconsDuotone.chartLineUp,
                         color: AppColors.levelViolet,
-                        size: 18,
+                        size: 20,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           l10n.glp_estLevelCurveTitle,
-                          maxLines: 2,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                       ),
+                      Text(
+                        '-- mg',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: cs.onSurface.withValues(alpha: 0.45),
+                          fontWeight: FontWeight.w700,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    l10n.glp_noShotsYet,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: cs.onSurface.withValues(alpha: 0.72),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    height: 132,
+                    width: double.infinity,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Positioned.fill(
+                          child: CustomPaint(
+                            painter: _GhostLevelCurvePainter(
+                              color: AppColors.levelViolet,
+                              accent: AppColors.primary,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: cs.surface.withValues(alpha: 0.88),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: lumiCardBorder(context)),
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                l10n.glp_noShotsYet,
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              _EmptyActionChip(
+                                label: l10n.glp_logShotBtn,
+                                color: AppColors.levelViolet,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                  _EmptyActionChip(
-                    label: l10n.glp_logShotBtn,
-                    color: AppColors.levelViolet,
                   ),
                 ],
               ),
@@ -330,62 +364,72 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
             ),
           const SizedBox(height: 14),
 
-          // 2. DOSE-COLOR-CODED WEIGHT CHART
+          // 2. DOSE-COLOR-CODED WEIGHT CHART (COMPACT METRIC + GHOST TRENDLINE WHEN <2)
           if (weights.length < 2)
-            LumiArtCard(
-              assetPath: 'assets/lumi_cards/card_weight.webp',
+            LumiSectionCard(
               accentColor: AppColors.primary,
-              minHeight: 136,
-              artReserveWidth: 112,
               onTap: () => _logWeightDialog(context),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Row(
                     children: [
                       const Icon(
                         PhosphorIconsDuotone.scales,
                         color: AppColors.primary,
-                        size: 18,
+                        size: 20,
                       ),
-                      const SizedBox(width: 6),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           l10n.stats_weightChange,
-                          maxLines: 2,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: theme.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                       ),
+                      if (currentWeight != null)
+                        Text(
+                          '${currentWeight.toStringAsFixed(1)} kg',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w800,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
                     ],
                   ),
-                  if (currentWeight != null) ...[
-                    const SizedBox(height: 4),
-                    Text(
-                      '${currentWeight.toStringAsFixed(1)} kg',
-                      style: theme.textTheme.titleMedium?.copyWith(
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    height: 64,
+                    width: double.infinity,
+                    child: CustomPaint(
+                      painter: _GhostWeightTrendPainter(
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w800,
-                        fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
-                  ],
-                  const SizedBox(height: 6),
-                  Text(
-                    l10n.glp_weightChartEmpty,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: cs.onSurface.withValues(alpha: 0.72),
-                    ),
                   ),
-                  const SizedBox(height: 10),
-                  _EmptyActionChip(
-                    label: l10n.glp_logWeightBtn,
-                    color: AppColors.primary,
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.glp_weightChartEmpty,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: cs.onSurface.withValues(alpha: 0.65),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      _EmptyActionChip(
+                        label: l10n.glp_logWeightBtn,
+                        color: AppColors.primary,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -1051,4 +1095,124 @@ class _EmptyActionChip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Faint Glapp/Shotsy-style pharmacokinetic ghost preview wave for empty state.
+class _GhostLevelCurvePainter extends CustomPainter {
+  final Color color;
+  final Color accent;
+
+  const _GhostLevelCurvePainter({required this.color, required this.accent});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final path =
+        Path()
+          ..moveTo(0, h * 0.78)
+          ..cubicTo(w * 0.14, h * 0.74, w * 0.22, h * 0.20, w * 0.36, h * 0.22)
+          ..cubicTo(w * 0.52, h * 0.25, w * 0.62, h * 0.64, w * 0.78, h * 0.68)
+          ..cubicTo(w * 0.88, h * 0.70, w * 0.94, h * 0.42, w, h * 0.38);
+
+    final area =
+        Path.from(path)
+          ..lineTo(w, h)
+          ..lineTo(0, h)
+          ..close();
+
+    canvas.drawPath(
+      area,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            color.withValues(alpha: 0.20),
+            accent.withValues(alpha: 0.04),
+            Colors.transparent,
+          ],
+        ).createShader(Rect.fromLTWH(0, 0, w, h)),
+    );
+
+    canvas.drawPath(
+      path,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            accent.withValues(alpha: 0.50),
+            color.withValues(alpha: 0.55),
+          ],
+        ).createShader(Rect.fromLTWH(0, 0, w, h))
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..strokeCap = StrokeCap.round,
+    );
+
+    // Subtle peak node glow
+    final peak = Offset(w * 0.36, h * 0.22);
+    canvas.drawCircle(peak, 8, Paint()..color = color.withValues(alpha: 0.18));
+    canvas.drawCircle(peak, 3.5, Paint()..color = color.withValues(alpha: 0.65));
+  }
+
+  @override
+  bool shouldRepaint(covariant _GhostLevelCurvePainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.accent != accent;
+}
+
+/// Subtle ghost downward weight trendline with 3 soft dose-colored nodes.
+class _GhostWeightTrendPainter extends CustomPainter {
+  final Color color;
+
+  const _GhostWeightTrendPainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final path =
+        Path()
+          ..moveTo(0, h * 0.24)
+          ..cubicTo(w * 0.28, h * 0.26, w * 0.36, h * 0.48, w * 0.56, h * 0.52)
+          ..cubicTo(w * 0.74, h * 0.56, w * 0.84, h * 0.72, w, h * 0.78);
+
+    final area =
+        Path.from(path)
+          ..lineTo(w, h)
+          ..lineTo(0, h)
+          ..close();
+
+    canvas.drawPath(
+      area,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [color.withValues(alpha: 0.16), Colors.transparent],
+        ).createShader(Rect.fromLTWH(0, 0, w, h)),
+    );
+
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color.withValues(alpha: 0.45)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..strokeCap = StrokeCap.round,
+    );
+
+    for (final pt in [
+      Offset(w * 0.18, h * 0.28),
+      Offset(w * 0.56, h * 0.52),
+      Offset(w * 0.88, h * 0.73),
+    ]) {
+      canvas.drawCircle(pt, 4, Paint()..color = color.withValues(alpha: 0.55));
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _GhostWeightTrendPainter oldDelegate) =>
+      oldDelegate.color != color;
 }

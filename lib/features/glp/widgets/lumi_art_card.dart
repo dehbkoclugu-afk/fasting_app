@@ -17,13 +17,12 @@ Color lumiCardSurface(BuildContext context) =>
         ? const Color(0xFF0E1822)
         : const Color(0xFFF7F4EE);
 
+/// Calm neutral hairline card border — avoids neon RGB rainbow outlines while
+/// preserving subtle surface separation in both Light and Dark themes.
 Color lumiCardBorder(BuildContext context, [Color? accent]) {
   final isDark = Theme.of(context).brightness == Brightness.dark;
-  if (accent != null) {
-    return accent.withValues(alpha: isDark ? 0.28 : 0.20);
-  }
   return isDark
-      ? Colors.white.withValues(alpha: 0.09)
+      ? Colors.white.withValues(alpha: 0.08)
       : const Color(0xFF1B1F3B).withValues(alpha: 0.08);
 }
 
@@ -230,7 +229,7 @@ class LumiBentoArtCard extends StatelessWidget {
           ),
           radius: 1.15,
           colors: [
-            accentColor.withValues(alpha: isDark ? 0.22 : 0.14),
+            accentColor.withValues(alpha: isDark ? 0.13 : 0.09),
             lumiCardSurface(context),
           ],
         ),

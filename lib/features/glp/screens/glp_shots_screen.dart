@@ -12,6 +12,7 @@ import '../../../core/utils/glp_pharmacokinetics.dart';
 import '../../../data/database/app_database.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
+import '../widgets/body_site_map.dart';
 import '../widgets/log_shot_sheet.dart';
 import '../widgets/log_symptom_sheet.dart';
 import '../widgets/lumi_art_card.dart';
@@ -88,22 +89,27 @@ class GlpShotsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.glp_shotsTabTitle),
         actions: [
-          IconButton(
+          IconButton.filledTonal(
             tooltip: l10n.glp_checkInBtn,
             onPressed: () => _openSymptomSheet(context),
-            icon: const Icon(PhosphorIconsRegular.heartbeat),
+            style: IconButton.styleFrom(
+              minimumSize: const Size(38, 38),
+              backgroundColor: cs.surfaceContainerHigh,
+            ),
+            icon: const Icon(PhosphorIconsRegular.heartbeat, size: 19),
           ),
+          const SizedBox(width: 6),
           Padding(
-            padding: const EdgeInsetsDirectional.only(end: 12),
+            padding: const EdgeInsetsDirectional.only(end: 14),
             child: FilledButton.icon(
               onPressed: () => _openShotSheet(context),
-              icon: const Icon(PhosphorIconsBold.plus, size: 16),
+              icon: const Icon(PhosphorIconsBold.plus, size: 15),
               label: Text(l10n.glp_logShotBtn),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 minimumSize: const Size(0, 38),
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
               ),
             ),
           ),
@@ -112,11 +118,10 @@ class GlpShotsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
-          // 1. 6-SITE ROTATION MAP (LUMI ILLUSTRATED SECTION CARD)
+          // 1. 6-SITE INTERACTIVE BODY ROTATION MAP
           if (!settings.medication.isOral) ...[
             LumiSectionCard(
               accentColor: AppColors.primary,
-              cornerSpritePath: 'assets/mascot/companion_shot_day.webp',
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -138,28 +143,51 @@ class GlpShotsScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  GridView(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          mainAxisExtent: 78,
-                          mainAxisSpacing: 8,
-                          crossAxisSpacing: 8,
-                        ),
+                  const SizedBox(height: 14),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      for (final site in InjectionSite.subcutaneousSites)
-                        _SiteRotationTile(
-                          name: localizedSiteName(l10n, site),
-                          lastUsed: lastUsedBySite[site],
-                          isRecommended: site == recommendedSite,
-                          recommendedLabel: l10n.glp_recommended,
-                          neverLabel: l10n.glp_neverUsed,
-                          localeTag: localeTag,
-                          onTap: () => _openShotSheet(context, site: site),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 8,
                         ),
+                        decoration: BoxDecoration(
+                          color: cs.surfaceContainerHigh.withValues(alpha: 0.45),
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(color: lumiCardBorder(context)),
+                        ),
+                        child: LumiBodySiteMap(
+                          recommendedSite: recommendedSite,
+                          lastUsedBySite: lastUsedBySite,
+                          onSelectSite:
+                              (site) => _openShotSheet(context, site: site),
+                          width: 106,
+                          height: 186,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            for (final site
+                                in InjectionSite.subcutaneousSites) ...[
+                              _SiteRotationRow(
+                                name: localizedSiteName(l10n, site),
+                                lastUsed: lastUsedBySite[site],
+                                isRecommended: site == recommendedSite,
+                                recommendedLabel: l10n.glp_recommended,
+                                neverLabel: l10n.glp_neverUsed,
+                                localeTag: localeTag,
+                                onTap:
+                                    () => _openShotSheet(context, site: site),
+                              ),
+                              if (site != InjectionSite.subcutaneousSites.last)
+                                const SizedBox(height: 5),
+                            ],
+                          ],
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -397,7 +425,7 @@ class GlpShotsScreen extends ConsumerWidget {
   }
 }
 
-class _SiteRotationTile extends StatelessWidget {
+class _SiteRotationRow extends StatelessWidget {
   final String name;
   final DateTime? lastUsed;
   final bool isRecommended;
@@ -406,7 +434,7 @@ class _SiteRotationTile extends StatelessWidget {
   final String localeTag;
   final VoidCallback onTap;
 
-  const _SiteRotationTile({
+  const _SiteRotationRow({
     required this.name,
     required this.lastUsed,
     required this.isRecommended,
@@ -420,81 +448,98 @@ class _SiteRotationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final dateText = lastUsed == null
-        ? neverLabel
-        : DateFormat.MMMd(localeTag).format(lastUsed!);
+    final dateText =
+        lastUsed == null
+            ? neverLabel
+            : DateFormat.MMMd(localeTag).format(lastUsed!);
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: isRecommended
-              ? AppColors.primary.withValues(alpha: 0.12)
-              : cs.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: isRecommended ? AppColors.primary : Colors.transparent,
-            width: isRecommended ? 1.5 : 1,
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: isRecommended ? AppColors.primary : null,
-                    ),
-                  ),
-                ),
-                if (isRecommended)
-                  const Icon(
-                    PhosphorIconsFill.starFour,
-                    size: 13,
-                    color: AppColors.primary,
-                  ),
-              ],
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        borderRadius: BorderRadius.circular(11),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+          decoration: BoxDecoration(
+            color:
+                isRecommended
+                    ? AppColors.primary.withValues(alpha: 0.13)
+                    : cs.surfaceContainerHigh.withValues(alpha: 0.42),
+            borderRadius: BorderRadius.circular(11),
+            border: Border.all(
+              color:
+                  isRecommended
+                      ? AppColors.primary.withValues(alpha: 0.7)
+                      : Colors.transparent,
+              width: 1.2,
             ),
-            if (isRecommended) ...[
-              const SizedBox(height: 3),
+          ),
+          child: Row(
+            children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                width: 7,
+                height: 7,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(6),
+                  shape: BoxShape.circle,
+                  color:
+                      isRecommended
+                          ? AppColors.primary
+                          : lastUsed != null
+                          ? AppColors.levelViolet.withValues(alpha: 0.75)
+                          : cs.onSurface.withValues(alpha: 0.25),
                 ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
                 child: Text(
-                  recommendedLabel,
+                  name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    fontSize: 9.5,
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w800,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontWeight: isRecommended ? FontWeight.w800 : FontWeight.w600,
+                    color: isRecommended ? AppColors.primary : null,
                   ),
                 ),
               ),
-            ],
-            const SizedBox(height: 2),
-            Text(
-              dateText,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelSmall?.copyWith(
-                fontSize: 10.5,
-                color: cs.onSurface.withValues(alpha: 0.62),
+              const SizedBox(width: 6),
+              Flexible(
+                child:
+                    isRecommended
+                        ? Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            recommendedLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              fontSize: 9.5,
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        )
+                        : Text(
+                          dateText,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            fontSize: 10.5,
+                            color: cs.onSurface.withValues(alpha: 0.55),
+                          ),
+                        ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

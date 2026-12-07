@@ -493,69 +493,101 @@ class GlpProfileScreen extends ConsumerWidget {
             const SizedBox(height: 12),
           ],
 
-          // GLP-1 Plan & Daily Targets (2 Full-Bleed Lumi Art Cards)
-          LumiArtCard(
-            assetPath: 'assets/lumi_cards/card_dose.webp',
-            accentColor: AppColors.primary,
-            minHeight: 96,
-            artReserveWidth: 108,
-            onTap: () => _editPlanDialog(context, ref),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  l10n.glp_planSettingsTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
+          // GLP-1 Plan & Daily Targets (Side-by-Side 2-Col Bento Summary — breaks 3-card stack)
+          Row(
+            children: [
+              Expanded(
+                child: LumiBentoArtCard(
+                  spritePath: 'assets/lumi_cards/sprite_dose.webp',
+                  accentColor: AppColors.primary,
+                  height: 118,
+                  spriteSize: 58,
+                  onTap: () => _editPlanDialog(context, ref),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.glp_planSettingsTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '${formatDoseMg(settings.currentDoseMg)} mg',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 42),
+                        child: Text(
+                          '${settings.medicationLabel} · ${settings.shotIntervalDays} ${l10n.common_days}',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: cs.onSurface.withValues(alpha: 0.62),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  '${settings.medicationLabel} · ${formatDoseMg(settings.currentDoseMg)} mg · ${settings.shotIntervalDays} ${l10n.common_days}',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: cs.onSurface.withValues(alpha: 0.72),
-                    fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: LumiBentoArtCard(
+                  spritePath: 'assets/lumi_cards/sprite_protein.webp',
+                  accentColor: AppColors.secondary,
+                  height: 118,
+                  spriteSize: 58,
+                  onTap: () => _editTargetsDialog(context, ref),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.glp_dailyTargetsTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: AppColors.secondary,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        '${settings.proteinGoalGrams}g / ${settings.fiberGoalGrams}g',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 42),
+                        child: Text(
+                          '${l10n.meals_protein} · ${l10n.glp_fiberLabel} · ${settings.waterGoalMl} ml',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: cs.onSurface.withValues(alpha: 0.62),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          LumiArtCard(
-            assetPath: 'assets/lumi_cards/card_protein.webp',
-            accentColor: AppColors.secondary,
-            minHeight: 96,
-            artReserveWidth: 108,
-            onTap: () => _editTargetsDialog(context, ref),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  l10n.glp_dailyTargetsTitle,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '${settings.proteinGoalGrams}g ${l10n.meals_protein} · ${settings.fiberGoalGrams}g ${l10n.glp_fiberLabel} · ${settings.waterGoalMl} ml',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: cs.onSurface.withValues(alpha: 0.72),
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
           const SizedBox(height: 14),
 
@@ -572,7 +604,7 @@ class GlpProfileScreen extends ConsumerWidget {
                   onChanged:
                       ref.read(settingsProvider.notifier).setNotifications,
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, indent: 54),
                 SwitchListTile(
                   secondary: const Icon(PhosphorIconsDuotone.drop),
                   title: Text(l10n.profile_waterReminder),
@@ -580,7 +612,7 @@ class GlpProfileScreen extends ConsumerWidget {
                   onChanged:
                       ref.read(settingsProvider.notifier).setWaterReminders,
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, indent: 54),
                 SwitchListTile(
                   secondary: const Icon(PhosphorIconsDuotone.pawPrint),
                   title: Text(l10n.glp_showCompanionLabel),
@@ -588,7 +620,7 @@ class GlpProfileScreen extends ConsumerWidget {
                   onChanged:
                       ref.read(settingsProvider.notifier).setShowCompanion,
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, indent: 54),
                 ListTile(
                   leading: const Icon(PhosphorIconsDuotone.globe),
                   title: Text(l10n.profile_language),
@@ -598,9 +630,9 @@ class GlpProfileScreen extends ConsumerWidget {
                   trailing: const Icon(PhosphorIconsRegular.caretRight),
                   onTap: () => _showLanguageSheet(context, ref),
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, indent: 54),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -610,42 +642,28 @@ class GlpProfileScreen extends ConsumerWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      SizedBox(
-                        width: double.infinity,
-                        child: SegmentedButton<ThemeMode>(
-                          showSelectedIcon: false,
-                          segments: [
-                            ButtonSegment(
-                              value: ThemeMode.system,
-                              label: Text(
-                                l10n.theme_system,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            ButtonSegment(
-                              value: ThemeMode.light,
-                              label: Text(
-                                l10n.theme_light,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                            ButtonSegment(
-                              value: ThemeMode.dark,
-                              label: Text(
-                                l10n.theme_dark,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
-                          selected: {settings.themeMode},
-                          onSelectionChanged: (v) => ref
-                              .read(settingsProvider.notifier)
-                              .setThemeMode(v.first),
-                        ),
+                      const SizedBox(height: 10),
+                      LumiSegmentedSelector<ThemeMode>(
+                        height: 42,
+                        options: [
+                          LumiSelectOption<ThemeMode>(
+                            value: ThemeMode.system,
+                            label: l10n.theme_system,
+                          ),
+                          LumiSelectOption<ThemeMode>(
+                            value: ThemeMode.light,
+                            label: l10n.theme_light,
+                          ),
+                          LumiSelectOption<ThemeMode>(
+                            value: ThemeMode.dark,
+                            label: l10n.theme_dark,
+                          ),
+                        ],
+                        selected: settings.themeMode,
+                        onSelected:
+                            (v) => ref
+                                .read(settingsProvider.notifier)
+                                .setThemeMode(v),
                       ),
                     ],
                   ),
@@ -708,7 +726,7 @@ class GlpProfileScreen extends ConsumerWidget {
                   title: Text(l10n.glp_exportBackupBtn),
                   onTap: () => _exportBackup(context, ref),
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, indent: 54),
                 ListTile(
                   leading: const Icon(PhosphorIconsRegular.downloadSimple),
                   title: Text(l10n.glp_restoreBackupTitle),
@@ -734,14 +752,14 @@ class GlpProfileScreen extends ConsumerWidget {
                   trailing: const Icon(PhosphorIconsRegular.caretRight),
                   onTap: () => _showMedicalSources(context),
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, indent: 54),
                 ListTile(
                   leading: const Icon(PhosphorIconsRegular.shieldCheck),
                   title: Text(l10n.profile_privacyPolicy),
                   trailing: const Icon(PhosphorIconsRegular.arrowSquareOut),
                   onTap: () => _openUrl(BuildConfig.privacyPolicyUrl),
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, indent: 54),
                 ListTile(
                   leading: const Icon(PhosphorIconsRegular.fileText),
                   title: Text(l10n.paywall_terms),

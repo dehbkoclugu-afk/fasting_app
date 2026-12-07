@@ -457,7 +457,7 @@ abstract class AppLocalizations {
   /// No description provided for @meals_title.
   ///
   /// In en, this message translates to:
-  /// **'Meal Planner'**
+  /// **'Meals & Nutrition'**
   String get meals_title;
 
   /// No description provided for @meals_eatingWindow.
@@ -4057,7 +4057,7 @@ abstract class AppLocalizations {
   /// No description provided for @glp_exportBackupBtn.
   ///
   /// In en, this message translates to:
-  /// **'Copy Local JSON Backup'**
+  /// **'Export Local Backup'**
   String get glp_exportBackupBtn;
 
   /// No description provided for @glp_backupCopied.
@@ -4069,7 +4069,7 @@ abstract class AppLocalizations {
   /// No description provided for @glp_restoreBackupTitle.
   ///
   /// In en, this message translates to:
-  /// **'Restore JSON Backup'**
+  /// **'Restore Backup'**
   String get glp_restoreBackupTitle;
 
   /// No description provided for @glp_restoreBackupHint.
@@ -4099,7 +4099,7 @@ abstract class AppLocalizations {
   /// No description provided for @glp_showCompanionLabel.
   ///
   /// In en, this message translates to:
-  /// **'Show Wellness Companion'**
+  /// **'Show Lumi Companion'**
   String get glp_showCompanionLabel;
 
   /// No description provided for @glp_companionHappy.
