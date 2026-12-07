@@ -10,11 +10,12 @@ String lumiThemedCardPath(String darkAssetPath, Brightness brightness) {
   return '${darkAssetPath.substring(0, dot)}-light${darkAssetPath.substring(dot)}';
 }
 
-/// Consistent card surface tones matched to the Lumi full-bleed card artworks.
+/// Consistent card surface tones matched pixel-for-pixel to the Lumi card
+/// artworks so right-aligned illustrations blend seamlessly with zero seams.
 Color lumiCardSurface(BuildContext context) =>
     Theme.of(context).brightness == Brightness.dark
         ? const Color(0xFF0E1822)
-        : const Color(0xFFFBF9F5);
+        : const Color(0xFFF7F4EE);
 
 Color lumiCardBorder(BuildContext context, [Color? accent]) {
   final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -46,7 +47,7 @@ List<BoxShadow> lumiCardShadow(BuildContext context, [Color? accent]) {
   ];
 }
 
-/// Tactile press-scale wrapper (0.975 on press, 120ms ease-out + selection haptic)
+/// Tactile press-scale wrapper (0.978 on press, 120ms ease-out + selection haptic)
 /// so interactive cards feel physically responsive rather than static flat boxes.
 class LumiPressable extends StatefulWidget {
   final Widget child;
@@ -91,9 +92,9 @@ class _LumiPressableState extends State<LumiPressable> {
   }
 }
 
-/// Full-bleed Lumi illustrated card with reserved start-side content zone and
-/// themed (Light + Dark) studio-lit Lumi artwork on the end side.
-/// Automatically flips artwork horizontally in RTL locales so copy never collides.
+/// Full-bleed Lumi illustrated card with guaranteed full-width sizing,
+/// uncropped right-aligned studio artwork (`BoxFit.contain`), protective
+/// text-side fade scrim so copy never collides with art, and automatic RTL flip.
 class LumiArtCard extends StatelessWidget {
   final String assetPath;
   final Widget child;
@@ -108,8 +109,8 @@ class LumiArtCard extends StatelessWidget {
     super.key,
     required this.assetPath,
     required this.child,
-    this.minHeight = 112,
-    this.artReserveWidth = 116,
+    this.minHeight = 114,
+    this.artReserveWidth = 132,
     this.borderRadius = 24,
     this.accentColor,
     this.onTap,
@@ -122,36 +123,62 @@ class LumiArtCard extends StatelessWidget {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final resolved = lumiThemedCardPath(assetPath, brightness);
     final radius = BorderRadius.circular(borderRadius);
+    final surface = lumiCardSurface(context);
+    final effectiveReserve = artReserveWidth < 130 ? 130.0 : artReserveWidth;
 
     final content = Container(
+      width: double.infinity,
       constraints: BoxConstraints(minHeight: minHeight),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: lumiCardSurface(context),
+        color: surface,
         borderRadius: radius,
         border: Border.all(color: lumiCardBorder(context, accentColor)),
         boxShadow: lumiCardShadow(context, accentColor),
       ),
       child: Stack(
         children: [
+          // Uncropped artwork aligned to the end edge (flipped cleanly in RTL).
           Positioned.fill(
-            child: Transform.flip(
-              flipX: isRtl,
-              child: Image.asset(
-                resolved,
-                fit: BoxFit.cover,
-                alignment: Alignment.centerRight,
-                filterQuality: FilterQuality.high,
-                excludeFromSemantics: true,
-                errorBuilder: (_, __, ___) =>
-                    ColoredBox(color: lumiCardSurface(context)),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Transform.flip(
+                flipX: isRtl,
+                child: Image.asset(
+                  resolved,
+                  fit: BoxFit.contain,
+                  alignment: Alignment.centerRight,
+                  filterQuality: FilterQuality.high,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, __, ___) => ColoredBox(color: surface),
+                ),
               ),
             ),
           ),
+          // Soft protective scrim so start-side copy is always 100% legible.
+          Positioned.fill(
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: AlignmentDirectional.centerStart,
+                    end: AlignmentDirectional.centerEnd,
+                    colors: [
+                      surface,
+                      surface.withValues(alpha: 0.94),
+                      surface.withValues(alpha: 0.0),
+                    ],
+                    stops: const [0.0, 0.48, 0.70],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Start-side copy with guaranteed clearance from the artwork zone.
           ConstrainedBox(
             constraints: BoxConstraints(minHeight: minHeight),
             child: Padding(
-              padding: EdgeInsetsDirectional.only(end: artReserveWidth),
+              padding: EdgeInsetsDirectional.only(end: effectiveReserve),
               child: Padding(padding: padding, child: child),
             ),
           ),
@@ -244,8 +271,8 @@ class LumiBentoArtCard extends StatelessWidget {
 }
 
 /// Bespoke Lumi section card for charts, rotation grids, checklists & settings
-/// — replaces plain Material Cards with warm/obsidian Lumi surfaces, ambient
-/// corner studio glow, and a subtle illustrated Lumi emblem in the header corner.
+/// — uses a soft corner radial aura (never harsh diagonal stripes) and an
+/// optional subtle header emblem only when trailing space is clear.
 class LumiSectionCard extends StatelessWidget {
   final Widget child;
   final String? cornerSpritePath;
@@ -259,7 +286,7 @@ class LumiSectionCard extends StatelessWidget {
     required this.child,
     required this.accentColor,
     this.cornerSpritePath,
-    this.cornerSpriteSize = 56,
+    this.cornerSpriteSize = 54,
     this.padding = const EdgeInsets.all(16),
     this.onTap,
   });
@@ -268,23 +295,25 @@ class LumiSectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final radius = BorderRadius.circular(24);
+    final surface = lumiCardSurface(context);
 
     final card = Container(
+      width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: lumiCardSurface(context),
+        color: surface,
         borderRadius: radius,
         border: Border.all(color: lumiCardBorder(context, accentColor)),
         boxShadow: lumiCardShadow(context),
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topEnd,
-          end: AlignmentDirectional.bottomStart,
+        gradient: RadialGradient(
+          center: AlignmentDirectional.topEnd.resolve(
+            Directionality.of(context),
+          ),
+          radius: 1.15,
           colors: [
-            accentColor.withValues(alpha: isDark ? 0.14 : 0.08),
-            lumiCardSurface(context),
-            lumiCardSurface(context),
+            accentColor.withValues(alpha: isDark ? 0.11 : 0.06),
+            surface,
           ],
-          stops: const [0.0, 0.42, 1.0],
         ),
       ),
       child: Stack(
@@ -295,7 +324,7 @@ class LumiSectionCard extends StatelessWidget {
               end: 8,
               child: IgnorePointer(
                 child: Opacity(
-                  opacity: isDark ? 0.24 : 0.20,
+                  opacity: isDark ? 0.22 : 0.18,
                   child: Image.asset(
                     cornerSpritePath!,
                     width: cornerSpriteSize,

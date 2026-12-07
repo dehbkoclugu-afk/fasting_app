@@ -130,7 +130,7 @@ class _MainShellState extends ConsumerState<MainShell>
       _LumiNavItem(
         icon: PhosphorIconsRegular.userCircle,
         selectedIcon: PhosphorIconsFill.userCircle,
-        label: l10n.tab_profile,
+        label: l10n.profile_title,
       ),
     ];
 

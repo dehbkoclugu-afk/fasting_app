@@ -177,7 +177,7 @@ class MealsScreen extends ConsumerWidget {
                           ? 0
                           : mealState.totalCalories / mealState.calorieGoal,
                       color: AppColors.primary,
-                      spritePath: 'assets/lumi_cards/sprite_water.webp',
+                      spritePath: 'assets/mascot/companion_hungry.webp',
                     ),
                   ),
                   const SizedBox(width: 10),

@@ -26,6 +26,21 @@ String localizedCyclePhase(AppLocalizations l10n, GlpCyclePhase phase) {
   };
 }
 
+String localizedMedicationName(GlpMedication med, String localeLanguageCode) {
+  if (med.id == 'custom' && localeLanguageCode == 'tr') {
+    return 'Özel GLP-1';
+  }
+  return med.genericName;
+}
+
+String localizedMedicationBrands(GlpMedication med, String localeLanguageCode) {
+  if (localeLanguageCode == 'tr') {
+    if (med.id == 'retatrutide') return 'Üçlü Agonist';
+    if (med.id == 'custom') return 'Özel / Bileşik';
+  }
+  return med.commonBrands;
+}
+
 String formatDoseMg(double dose) {
   if (dose == dose.roundToDouble()) return dose.toStringAsFixed(0);
   final s = dose.toStringAsFixed(2);

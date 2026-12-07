@@ -14,6 +14,7 @@ import '../../paywall/providers/subscription_provider.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
 import '../widgets/lumi_art_card.dart';
+import '../widgets/lumi_selectors.dart';
 
 class GlpProfileScreen extends ConsumerWidget {
   const GlpProfileScreen({super.key});
@@ -86,61 +87,83 @@ class GlpProfileScreen extends ConsumerWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) {
           final med = GlpMedication.byId(medId);
+          final langCode = Localizations.localeOf(ctx).languageCode;
           return AlertDialog(
             title: Text(l10n.glp_planSettingsTitle),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l10n.glp_medicationLabel),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      for (final m in GlpMedication.all)
-                        ChoiceChip(
-                          label: Text(m.genericName),
-                          selected: m.id == medId,
-                          onSelected: (_) => setState(() {
-                            medId = m.id;
-                            dose = m.presetDosesMg.first;
-                            interval = m.defaultIntervalDays;
-                          }),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Text(l10n.glp_currentDoseLabel),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      for (final d in med.presetDosesMg)
-                        ChoiceChip(
-                          label: Text('${formatDoseMg(d)} mg'),
-                          selected: (dose - d).abs() < 0.001,
-                          onSelected: (_) => setState(() => dose = d),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Text(l10n.glp_penDosesPerPenLabel),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      for (final c in const [4, 5, 6, 8, 10])
-                        ChoiceChip(
-                          label: Text('$c'),
-                          selected: penSize == c,
-                          onSelected: (_) => setState(() => penSize = c),
-                        ),
-                    ],
-                  ),
-                ],
+            content: SizedBox(
+              width: double.maxFinite,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.glp_medicationLabel,
+                      style: Theme.of(ctx).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    LumiOptionGrid<String>(
+                      columns: 2,
+                      itemHeight: 44,
+                      spacing: 8,
+                      options: [
+                        for (final m in GlpMedication.all)
+                          LumiSelectOption<String>(
+                            value: m.id,
+                            label: localizedMedicationName(m, langCode),
+                            dotColor: m.accentColor,
+                          ),
+                      ],
+                      isSelected: (id) => id == medId,
+                      onSelected: (id) {
+                        final nextMed = GlpMedication.byId(id);
+                        setState(() {
+                          medId = nextMed.id;
+                          dose = nextMed.presetDosesMg.first;
+                          interval = nextMed.defaultIntervalDays;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      l10n.glp_currentDoseLabel,
+                      style: Theme.of(ctx).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    LumiOptionGrid<double>(
+                      columns: 3,
+                      itemHeight: 42,
+                      spacing: 6,
+                      options: [
+                        for (final d in med.presetDosesMg)
+                          LumiSelectOption<double>(
+                            value: d,
+                            label: '${formatDoseMg(d)} mg',
+                          ),
+                      ],
+                      isSelected: (d) => (dose - d).abs() < 0.001,
+                      onSelected: (d) => setState(() => dose = d),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      l10n.glp_penDosesPerPenLabel,
+                      style: Theme.of(ctx).textTheme.labelLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    LumiSegmentedSelector<int>(
+                      height: 42,
+                      options: const [
+                        LumiSelectOption<int>(value: 4, label: '4'),
+                        LumiSelectOption<int>(value: 5, label: '5'),
+                        LumiSelectOption<int>(value: 6, label: '6'),
+                        LumiSelectOption<int>(value: 8, label: '8'),
+                        LumiSelectOption<int>(value: 10, label: '10'),
+                      ],
+                      selected: penSize,
+                      onSelected: (c) => setState(() => penSize = c),
+                    ),
+                  ],
+                ),
               ),
             ),
             actions: [
@@ -491,7 +514,7 @@ class GlpProfileScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${settings.medicationLabel} · ${formatDoseMg(settings.currentDoseMg)} mg · ${settings.shotIntervalDays}d',
+                  '${settings.medicationLabel} · ${formatDoseMg(settings.currentDoseMg)} mg · ${settings.shotIntervalDays} ${l10n.common_days}',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodySmall?.copyWith(
@@ -539,7 +562,6 @@ class GlpProfileScreen extends ConsumerWidget {
           // Preferences
           LumiSectionCard(
             accentColor: AppColors.primary,
-            cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
             padding: EdgeInsets.zero,
             child: Column(
               children: [
@@ -678,7 +700,6 @@ class GlpProfileScreen extends ConsumerWidget {
           const SizedBox(height: 10),
           LumiSectionCard(
             accentColor: AppColors.fiberGreen,
-            cornerSpritePath: 'assets/lumi_cards/sprite_privacy.webp',
             padding: EdgeInsets.zero,
             child: Column(
               children: [
@@ -701,7 +722,6 @@ class GlpProfileScreen extends ConsumerWidget {
           // Medical Disclaimer & Legal
           LumiSectionCard(
             accentColor: AppColors.warning,
-            cornerSpritePath: 'assets/mascot/companion_resting.webp',
             padding: EdgeInsets.zero,
             child: Column(
               children: [

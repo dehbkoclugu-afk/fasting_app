@@ -145,7 +145,7 @@ class GlpShotsScreen extends ConsumerWidget {
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
-                          mainAxisExtent: 68,
+                          mainAxisExtent: 78,
                           mainAxisSpacing: 8,
                           crossAxisSpacing: 8,
                         ),
@@ -174,8 +174,8 @@ class GlpShotsScreen extends ConsumerWidget {
             accentColor: settings.penDosesRemaining <= 1
                 ? AppColors.warning
                 : AppColors.primary,
-            minHeight: 136,
-            artReserveWidth: 108,
+            minHeight: 142,
+            artReserveWidth: 140,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -192,14 +192,27 @@ class GlpShotsScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      '${settings.penDosesRemaining} / ${settings.penDosesPerPen}',
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: settings.penDosesRemaining <= 1
-                            ? AppColors.warning
-                            : AppColors.primary,
-                        fontFeatures: const [FontFeature.tabularFigures()],
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: (settings.penDosesRemaining <= 1
+                                ? AppColors.warning
+                                : AppColors.primary)
+                            .withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        '${settings.penDosesRemaining}/${settings.penDosesPerPen}',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: settings.penDosesRemaining <= 1
+                              ? AppColors.warning
+                              : AppColors.primary,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                       ),
                     ),
                   ],
@@ -228,26 +241,30 @@ class GlpShotsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed: () {
-                    HapticFeedback.lightImpact();
-                    ref.read(settingsProvider.notifier).startNewPen();
-                  },
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 34),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      HapticFeedback.lightImpact();
+                      ref.read(settingsProvider.notifier).startNewPen();
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(0, 34),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
-                  ),
-                  icon: const Icon(
-                    PhosphorIconsRegular.arrowsCounterClockwise,
-                    size: 15,
-                  ),
-                  label: Text(
-                    l10n.glp_newPenBtn,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    icon: const Icon(
+                      PhosphorIconsRegular.arrowsCounterClockwise,
+                      size: 15,
+                    ),
+                    label: Text(
+                      l10n.glp_newPenBtn,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
               ],
@@ -442,18 +459,39 @@ class _SiteRotationTile extends StatelessWidget {
                 if (isRecommended)
                   const Icon(
                     PhosphorIconsFill.starFour,
-                    size: 14,
+                    size: 13,
                     color: AppColors.primary,
                   ),
               ],
             ),
-            const SizedBox(height: 3),
+            if (isRecommended) ...[
+              const SizedBox(height: 3),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  recommendedLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 9.5,
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(height: 2),
             Text(
-              isRecommended ? '$recommendedLabel · $dateText' : dateText,
+              dateText,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.labelSmall?.copyWith(
-                color: cs.onSurface.withValues(alpha: 0.6),
+                fontSize: 10.5,
+                color: cs.onSurface.withValues(alpha: 0.62),
               ),
             ),
           ],

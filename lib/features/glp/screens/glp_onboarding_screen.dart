@@ -7,12 +7,14 @@ import 'package:fasting_app/l10n/generated/app_localizations.dart';
 
 import '../../../core/constants/glp_medications.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/glp_l10n_helpers.dart';
 import '../../../core/utils/glp_pharmacokinetics.dart';
 import '../../../services/notification_service.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
 import '../widgets/glp_companion_card.dart';
 import '../widgets/lumi_art_card.dart';
+import '../widgets/lumi_selectors.dart';
 
 class GlpOnboardingScreen extends ConsumerStatefulWidget {
   const GlpOnboardingScreen({super.key});
@@ -290,6 +292,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
 
   Widget _buildMedicationStep(AppLocalizations l10n, ThemeData theme) {
     final cs = theme.colorScheme;
+    final langCode = Localizations.localeOf(context).languageCode;
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
       children: [
@@ -307,22 +310,30 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        for (final med in GlpMedication.all) ...[
-          _MedicationOptionCard(
-            medication: med,
-            selected: med.id == _medicationId,
-            onTap: () {
-              HapticFeedback.selectionClick();
-              setState(() {
-                _medicationId = med.id;
-                _doseMg = med.presetDosesMg.first;
-                _intervalDays = med.defaultIntervalDays;
-              });
-            },
-          ),
-          const SizedBox(height: 10),
-        ],
-        const SizedBox(height: 12),
+        LumiOptionGrid<String>(
+          columns: 2,
+          itemHeight: 62,
+          spacing: 10,
+          options: [
+            for (final med in GlpMedication.all)
+              LumiSelectOption<String>(
+                value: med.id,
+                label: localizedMedicationName(med, langCode),
+                subtitle: localizedMedicationBrands(med, langCode),
+                dotColor: med.accentColor,
+              ),
+          ],
+          isSelected: (id) => id == _medicationId,
+          onSelected: (id) {
+            final med = GlpMedication.byId(id);
+            setState(() {
+              _medicationId = med.id;
+              _doseMg = med.presetDosesMg.first;
+              _intervalDays = med.defaultIntervalDays;
+            });
+          },
+        ),
+        const SizedBox(height: 22),
         Text(
           l10n.glp_currentDoseLabel,
           style: theme.textTheme.titleSmall?.copyWith(
@@ -330,20 +341,19 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
           ),
         ),
         const SizedBox(height: 10),
-        Wrap(
+        LumiOptionGrid<double>(
+          columns: 3,
+          itemHeight: 46,
           spacing: 8,
-          runSpacing: 8,
-          children: [
+          options: [
             for (final dose in _med.presetDosesMg)
-              ChoiceChip(
-                label: Text('${_formatDose(dose)} mg'),
-                selected: (_doseMg - dose).abs() < 0.001,
-                onSelected: (_) {
-                  HapticFeedback.selectionClick();
-                  setState(() => _doseMg = dose);
-                },
+              LumiSelectOption<double>(
+                value: dose,
+                label: '${_formatDose(dose)} mg',
               ),
           ],
+          isSelected: (dose) => (_doseMg - dose).abs() < 0.001,
+          onSelected: (dose) => setState(() => _doseMg = dose),
         ),
       ],
     );
@@ -386,24 +396,19 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
+          LumiSegmentedSelector<int>(
+            height: 46,
+            options: [
               for (final day in weekdays)
-                ChoiceChip(
-                  label: Text(day.$2),
-                  selected: _shotWeekday == day.$1,
-                  onSelected: (_) => setState(() => _shotWeekday = day.$1),
-                ),
+                LumiSelectOption<int>(value: day.$1, label: day.$2),
             ],
+            selected: _shotWeekday,
+            onSelected: (day) => setState(() => _shotWeekday = day),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 20),
         ],
         LumiSectionCard(
           accentColor: AppColors.primary,
-          cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
-          cornerSpriteSize: 44,
           padding: EdgeInsets.zero,
           child: ListTile(
             leading: const Icon(
@@ -433,7 +438,6 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
         const SizedBox(height: 14),
         LumiSectionCard(
           accentColor: AppColors.levelViolet,
-          cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -444,17 +448,18 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final count in const [4, 5, 6, 8, 10])
-                    ChoiceChip(
-                      label: Text('$count'),
-                      selected: _penDoses == count,
-                      onSelected: (_) => setState(() => _penDoses = count),
-                    ),
+              const SizedBox(height: 12),
+              LumiSegmentedSelector<int>(
+                accentColor: AppColors.levelViolet,
+                options: const [
+                  LumiSelectOption<int>(value: 4, label: '4'),
+                  LumiSelectOption<int>(value: 5, label: '5'),
+                  LumiSelectOption<int>(value: 6, label: '6'),
+                  LumiSelectOption<int>(value: 8, label: '8'),
+                  LumiSelectOption<int>(value: 10, label: '10'),
                 ],
+                selected: _penDoses,
+                onSelected: (count) => setState(() => _penDoses = count),
               ),
             ],
           ),
@@ -695,8 +700,8 @@ class _FeatureTile extends StatelessWidget {
     return LumiArtCard(
       assetPath: assetPath,
       accentColor: color,
-      minHeight: 88,
-      artReserveWidth: 96,
+      minHeight: 96,
+      artReserveWidth: 132,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -716,80 +721,6 @@ class _FeatureTile extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _MedicationOptionCard extends StatelessWidget {
-  final GlpMedication medication;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _MedicationOptionCard({
-    required this.medication,
-    required this.selected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(
-          color: selected
-              ? AppColors.primary.withValues(alpha: 0.10)
-              : cs.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(
-            color: selected ? AppColors.primary : cs.outlineVariant,
-            width: selected ? 2 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 12,
-              height: 12,
-              decoration: BoxDecoration(
-                color: medication.accentColor,
-                shape: BoxShape.circle,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    medication.genericName,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Text(
-                    medication.commonBrands,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: cs.onSurface.withValues(alpha: 0.65),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (selected)
-              const Icon(
-                PhosphorIconsFill.checkCircle,
-                color: AppColors.primary,
-                size: 22,
-              ),
-          ],
-        ),
       ),
     );
   }

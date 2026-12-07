@@ -14,6 +14,7 @@ import '../../../data/database/app_database.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
 import 'lumi_art_card.dart';
+import 'lumi_selectors.dart';
 
 class LogShotSheet extends ConsumerStatefulWidget {
   final GlpInjection? existing;
@@ -208,28 +209,35 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Wrap(
+                    LumiOptionGrid<String>(
+                      columns: 2,
+                      itemHeight: 46,
                       spacing: 8,
-                      runSpacing: 8,
-                      children: [
+                      options: [
                         for (final med in GlpMedication.all)
-                          ChoiceChip(
-                            label: Text(med.genericName),
-                            selected: med.id == _medicationId,
-                            onSelected: (_) {
-                              setState(() {
-                                _medicationId = med.id;
-                                _doseMg = med.presetDosesMg.first;
-                                _customDoseCtrl.text = formatDoseMg(_doseMg);
-                                if (med.isOral) {
-                                  _site = InjectionSite.oral;
-                                } else if (_site == InjectionSite.oral) {
-                                  _site = InjectionSite.abdomenLeft;
-                                }
-                              });
-                            },
+                          LumiSelectOption<String>(
+                            value: med.id,
+                            label: localizedMedicationName(
+                              med,
+                              Localizations.localeOf(context).languageCode,
+                            ),
+                            dotColor: med.accentColor,
                           ),
                       ],
+                      isSelected: (id) => id == _medicationId,
+                      onSelected: (id) {
+                        final med = GlpMedication.byId(id);
+                        setState(() {
+                          _medicationId = med.id;
+                          _doseMg = med.presetDosesMg.first;
+                          _customDoseCtrl.text = formatDoseMg(_doseMg);
+                          if (med.isOral) {
+                            _site = InjectionSite.oral;
+                          } else if (_site == InjectionSite.oral) {
+                            _site = InjectionSite.abdomenLeft;
+                          }
+                        });
+                      },
                     ),
                     const SizedBox(height: 18),
                     Text(
@@ -239,22 +247,24 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Wrap(
+                    LumiOptionGrid<double>(
+                      columns: 3,
+                      itemHeight: 44,
                       spacing: 8,
-                      runSpacing: 8,
-                      children: [
+                      options: [
                         for (final dose in _med.presetDosesMg)
-                          ChoiceChip(
-                            label: Text('${formatDoseMg(dose)} mg'),
-                            selected: (_doseMg - dose).abs() < 0.001,
-                            onSelected: (_) {
-                              setState(() {
-                                _doseMg = dose;
-                                _customDoseCtrl.text = formatDoseMg(dose);
-                              });
-                            },
+                          LumiSelectOption<double>(
+                            value: dose,
+                            label: '${formatDoseMg(dose)} mg',
                           ),
                       ],
+                      isSelected: (dose) => (_doseMg - dose).abs() < 0.001,
+                      onSelected: (dose) {
+                        setState(() {
+                          _doseMg = dose;
+                          _customDoseCtrl.text = formatDoseMg(dose);
+                        });
+                      },
                     ),
                     const SizedBox(height: 10),
                     TextField(
@@ -384,8 +394,6 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
                     ],
                     LumiSectionCard(
                       accentColor: AppColors.primary,
-                      cornerSpritePath: 'assets/lumi_cards/sprite_dose.webp',
-                      cornerSpriteSize: 44,
                       padding: EdgeInsets.zero,
                       child: ListTile(
                         leading: const Icon(
