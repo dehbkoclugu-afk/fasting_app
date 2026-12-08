@@ -36,12 +36,12 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
   TimeOfDay _reminderTime = const TimeOfDay(hour: 9, minute: 0);
   int _penDoses = 4;
 
-  final _weightCtrl = TextEditingController(text: '85');
-  final _targetWeightCtrl = TextEditingController(text: '72');
-  final _heightCtrl = TextEditingController(text: '170');
-  int _proteinGoal = 102;
+  final _weightCtrl = TextEditingController();
+  final _targetWeightCtrl = TextEditingController();
+  final _heightCtrl = TextEditingController();
+  int _proteinGoal = 100;
   int _fiberGoal = 28;
-  int _waterGoal = 2800;
+  int _waterGoal = 2500;
   bool _disclaimerAccepted = false;
   bool _finishing = false;
 
@@ -89,11 +89,15 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
     if (!_disclaimerAccepted || _finishing) return;
     setState(() => _finishing = true);
     try {
-      final weight = double.tryParse(_weightCtrl.text.replaceAll(',', '.'));
-      final targetWeight = double.tryParse(
-        _targetWeightCtrl.text.replaceAll(',', '.'),
-      );
-      final height = double.tryParse(_heightCtrl.text.replaceAll(',', '.'));
+      // Empty or out-of-range input is skipped instead of saved as body data.
+      double? parse(TextEditingController c, double min, double max) {
+        final v = double.tryParse(c.text.replaceAll(',', '.'));
+        return v != null && v >= min && v <= max ? v : null;
+      }
+
+      final weight = parse(_weightCtrl, 30, 350);
+      final targetWeight = parse(_targetWeightCtrl, 30, 350);
+      final height = parse(_heightCtrl, 100, 250);
 
       final settingsNotifier = ref.read(settingsProvider.notifier);
       settingsNotifier.setGlpPlan(
@@ -596,6 +600,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                           ),
                           decoration: InputDecoration(
                             labelText: '${l10n.profile_weight} (kg)',
+                            hintText: '85',
                           ),
                           onChanged: (_) => _recalculateTargets(),
                         ),
@@ -609,6 +614,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                           ),
                           decoration: InputDecoration(
                             labelText: '${l10n.profile_targetWeight} (kg)',
+                            hintText: '72',
                           ),
                         ),
                       ),
@@ -622,6 +628,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                     ),
                     decoration: InputDecoration(
                       labelText: '${l10n.profile_height} (cm)',
+                      hintText: '170',
                     ),
                   ),
                 ],

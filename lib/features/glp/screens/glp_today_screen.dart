@@ -339,34 +339,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
               ),
               const SizedBox(height: 14),
 
-              // 1. EXPANDED LUMI COMPANION STAGE + LIVE RPG STAT BARS
-              if (settings.showCompanion) ...[
-                GlpCompanionCard(
-                  mood: companionMood,
-                  proteinProgress: meals.proteinProgress,
-                  fiberProgress: meals.fiberProgress,
-                  waterProgress: waterProgress,
-                  actionLabel: companionActionLabel,
-                  onAction: companionAction,
-                ),
-                const SizedBox(height: 14),
-              ],
-
-              // 2. SHOT DAY CHECKLIST (AUTO-APPEARS ON DOSE DAY / FIRST DOSE)
-              if (lastShot == null || isDue) ...[
-                _ShotDayChecklistCard(
-                  l10n: l10n,
-                  siteLabel: med.isOral
-                      ? null
-                      : localizedSiteName(l10n, nextSite),
-                  checkedTasks: _checkedTasks,
-                  onToggle: _toggleChecklistTask,
-                  onLogShot: () => _openLogShot(context),
-                ),
-                const SizedBox(height: 14),
-              ],
-
-              // 3. CLEAN GLAPP-STYLE CYCLE HERO CARD (SPACIOUS, ZERO OVERLAP)
+              // 1. NEXT DOSE: the answer a patient opens the app for
               Container(
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
@@ -646,6 +619,20 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
               ),
               const SizedBox(height: 16),
 
+              // 2. SHOT DAY CHECKLIST (AUTO-APPEARS ON DOSE DAY / FIRST DOSE)
+              if (lastShot == null || isDue) ...[
+                _ShotDayChecklistCard(
+                  l10n: l10n,
+                  siteLabel: med.isOral
+                      ? null
+                      : localizedSiteName(l10n, nextSite),
+                  checkedTasks: _checkedTasks,
+                  onToggle: _toggleChecklistTask,
+                  onLogShot: () => _openLogShot(context),
+                ),
+                const SizedBox(height: 14),
+              ],
+
               // 4. 2×2 BENTO DAILY ESSENTIALS GRID (4 DISTINCT VISUAL METAPHORS)
               Row(
                 children: [
@@ -907,6 +894,19 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                   ),
                 ),
               const SizedBox(height: 14),
+
+              // Companion: secondary, below the daily numbers
+              if (settings.showCompanion) ...[
+                GlpCompanionCard(
+                  mood: companionMood,
+                  proteinProgress: meals.proteinProgress,
+                  fiberProgress: meals.fiberProgress,
+                  waterProgress: waterProgress,
+                  actionLabel: companionActionLabel,
+                  onAction: companionAction,
+                ),
+                const SizedBox(height: 14),
+              ],
 
               // 6. TODAY'S SYMPTOMS & FOOD NOISE CHECK-IN (FULL-BLEED LUMI ART CARD)
               LumiArtCard(

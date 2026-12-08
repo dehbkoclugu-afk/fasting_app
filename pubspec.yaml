@@ -1,7 +1,7 @@
 name: fasting_app
 description: "GLP-1 Shot, Estimated Level & AI Protein/Fiber Companion"
 publish_to: 'none'
-version: 2.0.0+30
+version: 2.0.0+35
 
 environment:
   sdk: ^3.7.0-323.2.beta

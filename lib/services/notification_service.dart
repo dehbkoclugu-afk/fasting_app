@@ -248,12 +248,20 @@ class NotificationService {
         ? doseMg.toStringAsFixed(0)
         : doseMg.toString();
 
-    if (nextShotTime.isAfter(now)) {
+    // A missed dose used to schedule nothing until the next app open. Nudge at
+    // the reminder time on the next day instead of going silent.
+    // ponytail: fixed 4-day cap (shortest label missed-dose window,
+    // tirzepatide); per-drug windows if the app ever shows label guidance.
+    var dueTime = nextShotTime;
+    while (!dueTime.isAfter(now)) {
+      dueTime = dueTime.add(const Duration(days: 1));
+    }
+    if (dueTime.difference(nextShotTime).inDays <= 4) {
       await _scheduleNotification(
         id: glpShotDueId,
         title: _l10n.glp_notifShotDueTitle,
         body: _l10n.glp_notifShotDueBody(medicationName, doseStr),
-        scheduledTime: nextShotTime,
+        scheduledTime: dueTime,
       );
     }
 

@@ -36,7 +36,7 @@ String localizedMedicationName(GlpMedication med, String localeLanguageCode) {
 String localizedMedicationBrands(GlpMedication med, String localeLanguageCode) {
   if (localeLanguageCode == 'tr') {
     if (med.id == 'retatrutide') return 'Üçlü Agonist';
-    if (med.id == 'custom') return 'Özel / Bileşik';
+    if (med.id == 'custom') return 'Diğer / Özel';
   }
   return med.commonBrands;
 }
