@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +13,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/glp_l10n_helpers.dart';
 import '../../../core/utils/glp_pharmacokinetics.dart';
 import '../../../data/database/app_database.dart';
+import '../../../services/review_prompt_service.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
 import 'lumi_art_card.dart';
@@ -159,6 +162,7 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
         notes: _notesCtrl.text.trim(),
         decrementPen: _decrementPen,
       );
+      unawaited(ReviewPromptService.onShotLogged());
     }
     if (mounted) Navigator.pop(context, true);
   }
