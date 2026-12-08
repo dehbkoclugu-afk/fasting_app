@@ -58,6 +58,7 @@ dependencies:
   app_tracking_transparency: ^2.0.7
   url_launcher: ^6.3.2
   in_app_review: ^2.0.12
+  facebook_app_events: 0.28.0
 
 dev_dependencies:
   flutter_test:
