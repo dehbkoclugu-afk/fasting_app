@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +20,16 @@ import 'services/widget_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    for (final (family, file) in const [
+      ('Outfit', 'assets/fonts/OFL-Outfit.txt'),
+      ('Plus Jakarta Sans', 'assets/fonts/OFL-PlusJakartaSans.txt'),
+    ]) {
+      yield LicenseEntryWithLineBreaks([
+        family,
+      ], await rootBundle.loadString(file));
+    }
+  });
 
   // Android can destroy MainActivity while the system camera is open. Recover
   // the photo before building the router so the user returns to the analysis
