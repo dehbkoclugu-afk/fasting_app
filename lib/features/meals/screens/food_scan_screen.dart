@@ -681,10 +681,10 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
                       ),
                     ),
                   Text(
-                    'P:${item.protein.toStringAsFixed(0)}g '
-                    '${l10n.glp_fiberShort}:${item.fiber.toStringAsFixed(0)}g '
-                    'C:${item.carbs.toStringAsFixed(0)}g '
-                    'F:${item.fat.toStringAsFixed(0)}g',
+                    '${l10n.meals_protein} ${item.protein.toStringAsFixed(0)}g · '
+                    '${l10n.glp_fiberShort} ${item.fiber.toStringAsFixed(0)}g · '
+                    '${l10n.meals_carbs} ${item.carbs.toStringAsFixed(0)}g · '
+                    '${l10n.meals_fat} ${item.fat.toStringAsFixed(0)}g',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurface.withValues(alpha: .4),
                       fontSize: 11,
@@ -751,7 +751,9 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
   static String _languageCode(BuildContext context) =>
       Localizations.localeOf(context).languageCode;
 
-  static const _aiConsentKey = 'foodScanAiConsent';
+  // V2: the consent text now discloses Google's unpaid-tier data use, so
+  // earlier agreements do not cover it.
+  static const _aiConsentKey = 'foodScanAiConsentV2';
 
   /// App Review 5.1.2(i): ask once, explicitly, before the first photo goes
   /// to a third-party AI service.

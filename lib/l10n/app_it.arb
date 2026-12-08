@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "Hai esaurito le scansioni di oggi. Riprova domani.",
   "foodScan_privacyNote": "La foto viene inviata all'API Gemini di Google per l'analisi e non viene archiviata sui nostri server.",
   "foodScan_consentTitle": "Inviare le foto a Google Gemini?",
-  "foodScan_consentBody": "Per stimare calorie e macronutrienti, ogni foto del pasto che scatti o scegli viene inviata al servizio di IA Gemini di Google. La foto viene usata solo per questa analisi e non viene conservata sui nostri server.",
+  "foodScan_consentBody": "Per stimare calorie e macro, ogni foto del pasto scattata o scelta viene inviata al servizio di IA Gemini di Google. Google può usare le foto per migliorare i suoi prodotti e revisori umani possono vederle, quindi tieni fuori dall'inquadratura persone, documenti e altri dati personali. Non conserviamo le foto sui nostri server.",
   "foodScan_consentAgree": "Accetta e continua",
   "foodScan_analyzing": "Analisi del pasto…",
   "foodScan_analyzingHint": "Di solito bastano pochi secondi",
@@ -925,5 +925,9 @@
   "glp_shotDayChecklistTitle": "Checklist giorno di dose",
   "glp_checklistHydrate": "Bevi 500 ml d'acqua con elettroliti",
   "glp_checklistProtein": "Fai un pasto leggero ricco di proteine",
-  "glp_checklistSite": "Prepara e ruota il sito di iniezione"
+  "glp_checklistSite": "Prepara e ruota il sito di iniezione",
+  "paywall_trialThen": "{days} giorni di prova gratuita, poi {price} ({plan})",
+  "profile_deleteData": "Elimina tutti i miei dati",
+  "profile_deleteDataAction": "Elimina tutto",
+  "glp_deleteDataConfirm": "Questa azione elimina definitivamente iniezioni, sintomi, peso, pasti, acqua e impostazioni da questo dispositivo. Non può essere annullata. Gli abbonamenti si gestiscono nell'account dello store."
 }

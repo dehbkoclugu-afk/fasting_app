@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "Bạn đã dùng hết lượt quét hôm nay. Hãy thử lại vào ngày mai.",
   "foodScan_privacyNote": "Ảnh được gửi tới API Gemini của Google để phân tích và không được lưu trên máy chủ của chúng tôi.",
   "foodScan_consentTitle": "Gửi ảnh đến Google Gemini?",
-  "foodScan_consentBody": "Để ước tính calo và các chất dinh dưỡng đa lượng, mỗi ảnh bữa ăn bạn chụp hoặc chọn sẽ được gửi đến dịch vụ AI Gemini của Google. Ảnh chỉ được dùng cho lần phân tích này và không được lưu trên máy chủ của chúng tôi.",
+  "foodScan_consentBody": "Để ước tính calo và chất đa lượng, mỗi ảnh bữa ăn bạn chụp hoặc chọn sẽ được gửi đến dịch vụ AI Gemini của Google. Google có thể dùng ảnh để cải thiện sản phẩm và người đánh giá có thể xem ảnh, vì vậy đừng để người, giấy tờ hoặc thông tin cá nhân khác trong khung hình. Chúng tôi không lưu ảnh trên máy chủ của mình.",
   "foodScan_consentAgree": "Đồng ý và tiếp tục",
   "foodScan_analyzing": "Đang phân tích bữa ăn…",
   "foodScan_analyzingHint": "Quá trình này thường mất vài giây",
@@ -925,5 +925,9 @@
   "glp_shotDayChecklistTitle": "Danh sách ngày dùng liều",
   "glp_checklistHydrate": "Uống 500 ml nước + điện giải",
   "glp_checklistProtein": "Ăn bữa nhẹ giàu protein",
-  "glp_checklistSite": "Chuẩn bị & luân phiên vị trí tiêm"
+  "glp_checklistSite": "Chuẩn bị & luân phiên vị trí tiêm",
+  "paywall_trialThen": "Dùng thử miễn phí {days} ngày, sau đó {price} ({plan})",
+  "profile_deleteData": "Xóa tất cả dữ liệu của tôi",
+  "profile_deleteDataAction": "Xóa tất cả",
+  "glp_deleteDataConfirm": "Thao tác này xóa vĩnh viễn các mũi tiêm, triệu chứng, cân nặng, bữa ăn, nước uống và cài đặt khỏi thiết bị này. Không thể hoàn tác. Gói đăng ký được quản lý trong tài khoản cửa hàng."
 }

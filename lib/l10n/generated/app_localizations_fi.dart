@@ -1616,7 +1616,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Kalorien ja makroravinteiden arvioimiseksi jokainen ottamasi tai valitsemasi ateriakuva lähetetään Googlen Gemini-tekoälypalveluun. Kuvaa käytetään vain tähän analyysiin, eikä sitä tallenneta palvelimillemme.';
+      'Kalorien ja makrojen arvioimiseksi jokainen ottamasi tai valitsemasi ateriakuva lähetetään Googlen Gemini-tekoälypalveluun. Google voi käyttää kuvia tuotteidensa parantamiseen ja ihmistarkastajat voivat nähdä ne, joten pidä ihmiset, asiakirjat ja muut henkilötiedot poissa kuvasta. Emme säilytä kuvia palvelimillamme.';
 
   @override
   String get foodScan_consentAgree => 'Hyväksy ja jatka';
@@ -2192,4 +2192,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Valmistele & vaihda pistoskohta';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days päivän ilmainen kokeilu, sitten $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Poista kaikki tietoni';
+
+  @override
+  String get profile_deleteDataAction => 'Poista kaikki';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Tämä poistaa pistoksesi, oireesi, painon, ateriat, vesimerkinnät ja asetukset pysyvästi tästä laitteesta. Toimintoa ei voi kumota. Tilauksia hallitaan kauppatililläsi.';
 }

@@ -1619,7 +1619,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Om calorieën en macro\'s te schatten, wordt elke maaltijdfoto die je maakt of kiest naar de AI-dienst Gemini van Google gestuurd. De foto wordt alleen voor deze analyse gebruikt en niet op onze servers opgeslagen.';
+      'Om calorieën en macro\'s te schatten, wordt elke maaltijdfoto die je maakt of kiest naar de Gemini AI-dienst van Google gestuurd. Google kan foto\'s gebruiken om zijn producten te verbeteren en menselijke beoordelaars kunnen ze zien, dus houd personen, documenten en andere persoonlijke gegevens buiten beeld. Wij bewaren foto\'s niet op onze servers.';
 
   @override
   String get foodScan_consentAgree => 'Akkoord en doorgaan';
@@ -2195,4 +2195,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Bereid de injectieplaats voor & wissel af';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days dagen gratis proberen, daarna $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Al mijn gegevens verwijderen';
+
+  @override
+  String get profile_deleteDataAction => 'Alles verwijderen';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Hiermee worden je injecties, symptomen, gewicht, maaltijden, water en instellingen permanent van dit apparaat verwijderd. Dit kan niet ongedaan worden gemaakt. Abonnementen beheer je in je store-account.';
 }

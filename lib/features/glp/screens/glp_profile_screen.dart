@@ -11,6 +11,7 @@ import '../../../core/constants/glp_medications.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/glp_l10n_helpers.dart';
 import '../../paywall/providers/subscription_provider.dart';
+import '../../profile/providers/delete_user_data.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
 import '../widgets/lumi_art_card.dart';
@@ -294,6 +295,43 @@ class GlpProfileScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(l10n.glp_backupCopied)),
     );
+  }
+
+  Future<void> _confirmDeleteData(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.profile_deleteData),
+        content: Text(l10n.glp_deleteDataConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.common_cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.profile_deleteDataAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await deleteAllUserData(ref);
+      if (context.mounted) context.go('/onboarding');
+    } catch (error) {
+      debugPrint('Data erasure failed: $error');
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.common_retry)));
+      }
+    }
   }
 
   Future<void> _importBackup(BuildContext context, WidgetRef ref) async {
@@ -761,6 +799,18 @@ class GlpProfileScreen extends ConsumerWidget {
                   leading: const Icon(PhosphorIconsRegular.downloadSimple),
                   title: Text(l10n.glp_restoreBackupTitle),
                   onTap: () => _importBackup(context, ref),
+                ),
+                const Divider(height: 1, indent: 54),
+                ListTile(
+                  leading: Icon(
+                    PhosphorIconsRegular.trash,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                  title: Text(
+                    l10n.profile_deleteData,
+                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                  ),
+                  onTap: () => _confirmDeleteData(context, ref),
                 ),
               ],
             ),

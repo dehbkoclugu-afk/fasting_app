@@ -1567,7 +1567,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'カロリーと栄養素を推定するため、撮影または選択した食事の写真は Google の AI サービス Gemini に送信されます。写真はこの分析にのみ使用され、当社のサーバーには保存されません。';
+      'カロリーと栄養素を推定するため、撮影または選択した食事写真はそれぞれGoogleのGemini AIサービスに送信されます。Googleは写真を製品改善に使用する場合があり、人間の審査担当者が見る場合があるため、人物、書類、その他の個人情報を写さないでください。当社のサーバーに写真は保存しません。';
 
   @override
   String get foodScan_consentAgree => '同意して続ける';
@@ -2110,4 +2110,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get glp_checklistSite => '注射部位を準備してローテーション';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days日間の無料トライアル後、$price（$plan）';
+  }
+
+  @override
+  String get profile_deleteData => 'すべてのデータを削除';
+
+  @override
+  String get profile_deleteDataAction => 'すべて削除';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'この端末から注射、症状、体重、食事、水分、設定の記録が完全に削除されます。元に戻せません。サブスクリプションはストアのアカウントで管理します。';
 }

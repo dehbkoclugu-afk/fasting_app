@@ -1614,7 +1614,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Na odhad kalórií a makroživín sa každá fotka jedla, ktorú odfotíte alebo vyberiete, odošle do služby umelej inteligencie Google Gemini. Fotka sa použije len na túto analýzu a na našich serveroch sa neukladá.';
+      'Na odhad kalórií a makroživín sa každá nasnímaná alebo vybraná fotka jedla odošle do AI služby Gemini od Googlu. Google môže fotky použiť na zlepšovanie svojich produktov a môžu ich vidieť ľudskí kontrolóri, preto do záberu nedávajte osoby, dokumenty ani iné osobné údaje. Fotky na našich serveroch neukladáme.';
 
   @override
   String get foodScan_consentAgree => 'Súhlasím a pokračovať';
@@ -2188,4 +2188,19 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Pripravte a vystriedajte miesto vpichu';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return 'Skúšobná verzia zadarmo: $days dní, potom $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Vymazať všetky moje údaje';
+
+  @override
+  String get profile_deleteDataAction => 'Vymazať všetko';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Týmto natrvalo vymažete z tohto zariadenia svoje injekcie, príznaky, hmotnosť, jedlá, vodu a nastavenia. Nedá sa to vrátiť späť. Predplatné spravujete vo svojom účte obchodu.';
 }

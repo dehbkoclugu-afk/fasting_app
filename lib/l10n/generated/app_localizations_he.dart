@@ -1596,7 +1596,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'כדי להעריך קלוריות ומאקרו, כל תמונת ארוחה שתצלמו או תבחרו נשלחת לשירות הבינה המלאכותית Gemini של Google. התמונה משמשת רק לניתוח הזה ואינה נשמרת בשרתים שלנו.';
+      'כדי להעריך קלוריות ומקרו, כל תמונת ארוחה שמצלמים או בוחרים נשלחת לשירות ה-AI של Google בשם Gemini. Google עשויה להשתמש בתמונות לשיפור מוצריה ובודקים אנושיים עשויים לראות אותן, לכן אין לכלול בתמונה אנשים, מסמכים או פרטים אישיים אחרים. איננו שומרים תמונות בשרתים שלנו.';
 
   @override
   String get foodScan_consentAgree => 'אישור והמשך';
@@ -2163,4 +2163,19 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'הכינו והחליפו אזור הזרקה';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days ימי ניסיון בחינם, ואז $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'מחיקת כל הנתונים שלי';
+
+  @override
+  String get profile_deleteDataAction => 'מחיקת הכול';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'פעולה זו מוחקת לצמיתות מהמכשיר את הזריקות, התסמינים, המשקל, הארוחות, המים וההגדרות שלך. לא ניתן לבטל. המינויים מנוהלים בחשבון החנות.';
 }

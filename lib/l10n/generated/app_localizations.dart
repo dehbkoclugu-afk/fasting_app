@@ -3115,7 +3115,7 @@ abstract class AppLocalizations {
   /// No description provided for @foodScan_consentBody.
   ///
   /// In en, this message translates to:
-  /// **'To estimate calories and macros, each meal photo you take or choose is sent to Google\'s Gemini AI service. The photo is used only for this analysis and is not stored on our servers.'**
+  /// **'To estimate calories and macros, each meal photo you take or choose is sent to Google\'s Gemini AI service. Google may use photos to improve its products, and human reviewers may see them, so keep people, documents and other personal details out of the frame. We don\'t store photos on our servers.'**
   String get foodScan_consentBody;
 
   /// No description provided for @foodScan_consentAgree.
@@ -4161,6 +4161,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prep & rotate your injection site'**
   String get glp_checklistSite;
+
+  /// No description provided for @paywall_trialThen.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day free trial, then {price} ({plan})'**
+  String paywall_trialThen(int days, String price, String plan);
+
+  /// No description provided for @profile_deleteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all my data'**
+  String get profile_deleteData;
+
+  /// No description provided for @profile_deleteDataAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get profile_deleteDataAction;
+
+  /// No description provided for @glp_deleteDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your shots, symptoms, weight, meals, water and settings from this device. It cannot be undone. Subscriptions are managed in your store account.'**
+  String get glp_deleteDataConfirm;
 }
 
 class _AppLocalizationsDelegate

@@ -1608,7 +1608,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'कैलोरी और मैक्रो का अनुमान लगाने के लिए, आपकी ली गई या चुनी गई हर भोजन फ़ोटो Google की Gemini AI सेवा को भेजी जाती है। फ़ोटो का उपयोग केवल इस विश्लेषण के लिए होता है और इसे हमारे सर्वर पर संग्रहीत नहीं किया जाता।';
+      'कैलोरी और मैक्रो का अनुमान लगाने के लिए आपकी ली या चुनी गई हर भोजन फोटो Google की Gemini AI सेवा को भेजी जाती है। Google फोटो को अपने उत्पाद सुधारने के लिए उपयोग कर सकता है और मानव समीक्षक उन्हें देख सकते हैं, इसलिए फ्रेम में लोग, दस्तावेज़ या अन्य व्यक्तिगत जानकारी न रखें। हम फोटो अपने सर्वर पर संग्रहीत नहीं करते।';
 
   @override
   String get foodScan_consentAgree => 'सहमत हूँ, जारी रखें';
@@ -2183,4 +2183,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'इंजेक्शन स्थान तैयार करें और बदलें';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days दिन का मुफ्त ट्रायल, फिर $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'मेरा सारा डेटा हटाएं';
+
+  @override
+  String get profile_deleteDataAction => 'सब कुछ हटाएं';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'इससे आपके इंजेक्शन, लक्षण, वज़न, भोजन, पानी और सेटिंग्स इस डिवाइस से हमेशा के लिए मिट जाएंगे। इसे वापस नहीं किया जा सकता। सदस्यताएं आपके स्टोर खाते में प्रबंधित होती हैं।';
 }

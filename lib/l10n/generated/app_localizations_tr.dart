@@ -1607,7 +1607,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Kalori ve makroları tahmin etmek için çektiğin veya seçtiğin her yemek fotoğrafı Google\'ın Gemini yapay zekâ hizmetine gönderilir. Fotoğraf yalnızca bu analiz için kullanılır ve sunucularımızda saklanmaz.';
+      'Kalori ve makroları tahmin etmek için çektiğin veya seçtiğin her yemek fotoğrafı Google\'ın Gemini yapay zekâ hizmetine gönderilir. Google fotoğrafları ürünlerini geliştirmek için kullanabilir ve insan inceleyiciler görebilir; bu yüzden karede kişi, belge veya başka kişisel bilgi olmasın. Fotoğrafları kendi sunucularımızda saklamayız.';
 
   @override
   String get foodScan_consentAgree => 'Kabul et ve devam et';
@@ -2185,4 +2185,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Enjeksiyon bölgesini hazırla ve değiştir';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days gün ücretsiz deneme, sonra $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Tüm verilerimi sil';
+
+  @override
+  String get profile_deleteDataAction => 'Her şeyi sil';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Bu işlem dozlarını, belirtilerini, kilo, öğün ve su kayıtlarını ve ayarlarını bu cihazdan kalıcı olarak siler. Geri alınamaz. Abonelikler mağaza hesabından yönetilir.';
 }

@@ -20,7 +20,7 @@ class WidgetService implements FastingWidgetService {
   factory WidgetService() => _instance;
 
   // iOS widget group identifier (must match App Group in Xcode)
-  static const _appGroupId = 'group.com.fasttrack.widget';
+  static const _appGroupId = 'group.com.ceystudios.fasttrack';
   // Android widget class name
   static const _androidWidgetName = 'FastingWidgetProvider';
 

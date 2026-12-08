@@ -1630,7 +1630,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Pour estimer les calories et les macronutriments, chaque photo de repas que vous prenez ou choisissez est envoyée au service d\'IA Gemini de Google. La photo sert uniquement à cette analyse et n\'est pas conservée sur nos serveurs.';
+      'Pour estimer les calories et les macros, chaque photo de repas prise ou choisie est envoyée au service d\'IA Gemini de Google. Google peut utiliser les photos pour améliorer ses produits et des réviseurs humains peuvent les voir ; évitez donc de cadrer des personnes, des documents ou d\'autres données personnelles. Nous ne conservons pas les photos sur nos serveurs.';
 
   @override
   String get foodScan_consentAgree => 'Accepter et continuer';
@@ -2210,4 +2210,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Préparez et alternez le site d\'injection';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return 'Essai gratuit de $days jours, puis $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Supprimer toutes mes données';
+
+  @override
+  String get profile_deleteDataAction => 'Tout supprimer';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Cela supprime définitivement vos injections, symptômes, poids, repas, eau et réglages de cet appareil. Action irréversible. Les abonnements se gèrent dans votre compte du store.';
 }

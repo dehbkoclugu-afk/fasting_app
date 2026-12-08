@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "Du har använt dagens skanningar. Försök igen i morgon.",
   "foodScan_privacyNote": "Bilden skickas till Googles Gemini API för analys och lagras inte på våra servrar.",
   "foodScan_consentTitle": "Skicka foton till Google Gemini?",
-  "foodScan_consentBody": "För att uppskatta kalorier och makronäringsämnen skickas varje måltidsfoto du tar eller väljer till Googles AI-tjänst Gemini. Fotot används bara för den här analysen och sparas inte på våra servrar.",
+  "foodScan_consentBody": "För att uppskatta kalorier och makron skickas varje måltidsfoto du tar eller väljer till Googles AI-tjänst Gemini. Google kan använda foton för att förbättra sina produkter och mänskliga granskare kan se dem, så håll personer, dokument och andra personuppgifter utanför bilden. Vi lagrar inte foton på våra servrar.",
   "foodScan_consentAgree": "Godkänn och fortsätt",
   "foodScan_analyzing": "Analyserar din måltid…",
   "foodScan_analyzingHint": "Det tar vanligtvis några sekunder",
@@ -925,5 +925,9 @@
   "glp_shotDayChecklistTitle": "Checklista för dosdag",
   "glp_checklistHydrate": "Drick 500 ml vatten + elektrolyter",
   "glp_checklistProtein": "Ät en lätt, proteinrik måltid",
-  "glp_checklistSite": "Förbered & rotera injektionsställe"
+  "glp_checklistSite": "Förbered & rotera injektionsställe",
+  "paywall_trialThen": "{days} dagars gratis provperiod, sedan {price} ({plan})",
+  "profile_deleteData": "Radera alla mina data",
+  "profile_deleteDataAction": "Radera allt",
+  "glp_deleteDataConfirm": "Detta raderar permanent dina injektioner, symtom, vikt, måltider, vatten och inställningar från den här enheten. Det går inte att ångra. Prenumerationer hanteras i ditt butikskonto."
 }

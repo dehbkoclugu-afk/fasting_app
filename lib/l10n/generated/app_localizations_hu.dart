@@ -1615,7 +1615,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'A kalória és a makrotápanyagok becsléséhez minden általad készített vagy kiválasztott ételfotót elküldünk a Google Gemini MI-szolgáltatásának. A fotót csak ehhez az elemzéshez használjuk, és nem tároljuk a szervereinken.';
+      'A kalóriák és makrók becsléséhez minden készített vagy kiválasztott ételfotó a Google Gemini MI-szolgáltatásához kerül. A Google felhasználhatja a fotókat termékei fejlesztésére, és emberi ellenőrök is láthatják őket, ezért ne legyenek a képen személyek, dokumentumok vagy más személyes adatok. A fotókat nem tároljuk a saját szervereinken.';
 
   @override
   String get foodScan_consentAgree => 'Elfogadom és folytatom';
@@ -2192,4 +2192,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Készítsd elő és váltogasd a beadás helyét';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days nap ingyenes próba, utána $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Összes adatom törlése';
+
+  @override
+  String get profile_deleteDataAction => 'Minden törlése';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Ez véglegesen törli az injekcióidat, tüneteidet, testsúly-, étkezés- és vízbejegyzéseidet, valamint a beállításaidat erről az eszközről. Nem vonható vissza. Az előfizetéseket az áruházfiókodban kezelheted.';
 }

@@ -1621,7 +1621,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Pentru a estima caloriile și macronutrienții, fiecare fotografie cu masa pe care o faci sau o alegi este trimisă serviciului AI Gemini de la Google. Fotografia este folosită doar pentru această analiză și nu este stocată pe serverele noastre.';
+      'Pentru a estima caloriile și macronutrienții, fiecare fotografie a mesei făcută sau aleasă este trimisă către serviciul AI Gemini de la Google. Google poate folosi fotografiile pentru a-și îmbunătăți produsele, iar evaluatori umani le pot vedea, așa că lasă în afara cadrului persoane, documente și alte date personale. Nu stocăm fotografiile pe serverele noastre.';
 
   @override
   String get foodScan_consentAgree => 'Accept și continui';
@@ -2197,4 +2197,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Pregătește și rotește locul injecției';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days zile de probă gratuită, apoi $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Șterge toate datele mele';
+
+  @override
+  String get profile_deleteDataAction => 'Șterge tot';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Aceasta șterge definitiv injecțiile, simptomele, greutatea, mesele, apa și setările de pe acest dispozitiv. Acțiunea nu poate fi anulată. Abonamentele se gestionează din contul magazinului.';
 }

@@ -1615,7 +1615,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Щоб оцінити калорії та БЖВ, кожне зняте або вибране фото страви надсилається до ШІ-сервісу Google Gemini. Фото використовується лише для цього аналізу й не зберігається на наших серверах.';
+      'Щоб оцінити калорії та макронутрієнти, кожне зняте або вибране фото їжі надсилається до ШІ-сервісу Gemini від Google. Google може використовувати фото для покращення своїх продуктів, а перевіряльники-люди можуть їх бачити, тому не знімайте людей, документи та інші особисті дані. Ми не зберігаємо фото на своїх серверах.';
 
   @override
   String get foodScan_consentAgree => 'Погодитися й продовжити';
@@ -2188,4 +2188,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Підготуйте та змініть місце ін\'єкції';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return 'Безкоштовно: $days дн., потім $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Видалити всі мої дані';
+
+  @override
+  String get profile_deleteDataAction => 'Видалити все';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Це назавжди видалить із пристрою ваші ін\'єкції, симптоми, вагу, прийоми їжі, воду та налаштування. Скасувати неможливо. Підписками можна керувати в обліковому записі магазину.';
 }

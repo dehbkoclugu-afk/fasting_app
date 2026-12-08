@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "您已用完今天的扫描次数，请明天再试。",
   "foodScan_privacyNote": "照片会发送至Google的Gemini API进行分析，不会存储在我们的服务器上。",
   "foodScan_consentTitle": "要将照片发送给 Google Gemini 吗？",
-  "foodScan_consentBody": "为估算卡路里和宏量营养素，你拍摄或选择的每张餐食照片都会发送到 Google 的 Gemini AI 服务。照片仅用于此次分析，不会存储在我们的服务器上。",
+  "foodScan_consentBody": "为估算卡路里和宏量营养素，你拍摄或选择的每张餐食照片都会发送到 Google 的 Gemini AI 服务。Google 可能用照片改进产品，人工审核员也可能看到，因此请勿在画面中包含人物、证件或其他个人信息。我们不会将照片存储在自己的服务器上。",
   "foodScan_consentAgree": "同意并继续",
   "foodScan_analyzing": "正在分析您的膳食…",
   "foodScan_analyzingHint": "通常只需几秒钟",
@@ -925,5 +925,9 @@
   "glp_shotDayChecklistTitle": "用药日清单",
   "glp_checklistHydrate": "补充 500 ml 水分与电解质",
   "glp_checklistProtein": "吃一顿清淡的高蛋白餐",
-  "glp_checklistSite": "准备并轮换注射部位"
+  "glp_checklistSite": "准备并轮换注射部位",
+  "paywall_trialThen": "免费试用 {days} 天，之后 {price}（{plan}）",
+  "profile_deleteData": "删除我的所有数据",
+  "profile_deleteDataAction": "全部删除",
+  "glp_deleteDataConfirm": "这会从此设备永久删除你的注射、症状、体重、餐食、饮水记录和设置。此操作无法撤销。订阅请在商店账户中管理。"
 }

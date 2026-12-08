@@ -292,6 +292,15 @@ class AppDatabase extends _$AppDatabase {
     );
   }
 
+  /// Erases every table: shots, symptoms, metrics, meals, water, settings.
+  Future<void> deleteAllUserData() {
+    return transaction(() async {
+      for (final table in allTables) {
+        await delete(table).go();
+      }
+    });
+  }
+
   /// Replaces GLP-1 user records atomically during local JSON backup restore.
   Future<void> restoreAllGlpData({
     required List<GlpInjectionsCompanion> injections,
@@ -333,6 +342,12 @@ Future<File> _databaseFile() async {
 
 /// FastTrack 1.3.x encrypted this file in place; opening it as plaintext
 /// fails for every user upgrading from that version.
+/// Removes a database that could not be decrypted after its key was lost.
+Future<void> deleteUnreadableDatabaseCopy() async {
+  final copy = File(unreadableDatabasePath((await _databaseFile()).path));
+  if (copy.existsSync()) copy.deleteSync();
+}
+
 LazyDatabase _openConnection() {
   return LazyDatabase(() async => openEncryptedDatabase(await _databaseFile()));
 }

@@ -1620,7 +1620,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Para estimar calorías y macronutrientes, cada foto de comida que tomes o elijas se envía al servicio de IA Gemini de Google. La foto solo se usa para este análisis y no se guarda en nuestros servidores.';
+      'Para estimar calorías y macros, cada foto de comida que hagas o elijas se envía al servicio de IA Gemini de Google. Google puede usar las fotos para mejorar sus productos y pueden verlas revisores humanos, así que deja fuera del encuadre personas, documentos y otros datos personales. No guardamos las fotos en nuestros servidores.';
 
   @override
   String get foodScan_consentAgree => 'Aceptar y continuar';
@@ -2199,6 +2199,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Prepara y rota la zona de inyección';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days días de prueba gratis, luego $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Eliminar todos mis datos';
+
+  @override
+  String get profile_deleteDataAction => 'Eliminar todo';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Esto elimina de forma permanente tus inyecciones, síntomas, peso, comidas, agua y ajustes de este dispositivo. No se puede deshacer. Las suscripciones se gestionan en tu cuenta de la tienda.';
 }
 
 /// The translations for Spanish Castilian, as used in Latin America and the Caribbean (`es_419`).
@@ -3817,7 +3832,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get foodScan_consentBody =>
-      'Para estimar calorías y macronutrientes, cada foto de comida que tomes o elijas se envía al servicio de IA Gemini de Google. La foto solo se usa para este análisis y no se guarda en nuestros servidores.';
+      'Para estimar calorías y macros, cada foto de comida que hagas o elijas se envía al servicio de IA Gemini de Google. Google puede usar las fotos para mejorar sus productos y pueden verlas revisores humanos, así que deja fuera del encuadre personas, documentos y otros datos personales. No guardamos las fotos en nuestros servidores.';
 
   @override
   String get foodScan_consentAgree => 'Aceptar y continuar';
@@ -4395,6 +4410,21 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get glp_checklistSite => 'Prepara y rota tu zona de inyección';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days días de prueba gratis, luego $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Eliminar todos mis datos';
+
+  @override
+  String get profile_deleteDataAction => 'Eliminar todo';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Esto elimina de forma permanente tus inyecciones, síntomas, peso, comidas, agua y ajustes de este dispositivo. No se puede deshacer. Las suscripciones se gestionan en tu cuenta de la tienda.';
 }
 
 /// The translations for Spanish Castilian, as used in Spain (`es_ES`).
@@ -6013,7 +6043,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get foodScan_consentBody =>
-      'Para estimar calorías y macronutrientes, cada foto de comida que tomes o elijas se envía al servicio de IA Gemini de Google. La foto solo se usa para este análisis y no se guarda en nuestros servidores.';
+      'Para estimar calorías y macros, cada foto de comida que hagas o elijas se envía al servicio de IA Gemini de Google. Google puede usar las fotos para mejorar sus productos y pueden verlas revisores humanos, así que deja fuera del encuadre personas, documentos y otros datos personales. No guardamos las fotos en nuestros servidores.';
 
   @override
   String get foodScan_consentAgree => 'Aceptar y continuar';
@@ -6591,4 +6621,19 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get glp_checklistSite => 'Prepara y rota la zona de inyección';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days días de prueba gratis, luego $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Eliminar todos mis datos';
+
+  @override
+  String get profile_deleteDataAction => 'Eliminar todo';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Esto elimina de forma permanente tus inyecciones, síntomas, peso, comidas, agua y ajustes de este dispositivo. No se puede deshacer. Las suscripciones se gestionan en tu cuenta de la tienda.';
 }
