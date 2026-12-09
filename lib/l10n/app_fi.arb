@@ -858,6 +858,8 @@
   "glp_sevMild": "Lievä",
   "glp_sevModerate": "Koht.",
   "glp_sevSevere": "Voim.",
+  "glp_redFlagTitle": "Keskustele lääkärisi kanssa",
+  "glp_redFlagBody": "Merkitsit haittavaikutuksen voimakkaaksi. Keskustele siitä lääkärin tai farmaseutin kanssa. Hakeudu heti päivystykseen, jos sinulla on kova vatsakipu, joka ei mene ohi (se voi säteillä selkään), oksentelua niin, ettet pysty pitämään nesteitä sisälläsi, kasvojen tai kurkun turvotusta tai hengitysvaikeuksia.",
   "glp_logFirstShot": "Kirjaa 1. annos",
   "glp_shotDueNow": "Annospäivä!",
   "glp_daysHoursShort": "{days}pv {hours}t",

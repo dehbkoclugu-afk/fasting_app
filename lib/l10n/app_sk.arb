@@ -858,6 +858,8 @@
   "glp_sevMild": "Mierne",
   "glp_sevModerate": "Str.",
   "glp_sevSevere": "Silné",
+  "glp_redFlagTitle": "Poraďte sa s lekárom",
+  "glp_redFlagBody": "Označili ste vedľajší účinok ako silný. Poraďte sa o ňom s lekárom alebo lekárnikom. Okamžite vyhľadajte lekársku pomoc pri silnej bolesti brucha, ktorá neustupuje (môže vyžarovať do chrbta), vracaní, pre ktoré neudržíte tekutiny, opuchu tváre alebo hrdla alebo ťažkostiach s dýchaním.",
   "glp_logFirstShot": "Zapísať 1. dávku",
   "glp_shotDueNow": "Deň dávky!",
   "glp_daysHoursShort": "{days}d {hours}h",

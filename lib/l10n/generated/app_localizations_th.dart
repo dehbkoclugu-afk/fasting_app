@@ -1949,6 +1949,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get glp_sevSevere => 'มาก';
 
   @override
+  String get glp_redFlagTitle => 'ปรึกษาแพทย์ของคุณ';
+
+  @override
+  String get glp_redFlagBody =>
+      'คุณให้คะแนนผลข้างเคียงอยู่ในระดับสูง โปรดปรึกษาแพทย์หรือเภสัชกรของคุณ รีบไปพบแพทย์ทันทีหากมีอาการปวดท้องรุนแรงที่ไม่หายไป (อาจร้าวไปถึงหลัง) อาเจียนจนไม่สามารถดื่มน้ำได้ ใบหน้าหรือลำคอบวม หรือหายใจลำบาก';
+
+  @override
   String get glp_logFirstShot => 'บันทึกโดสแรก';
 
   @override

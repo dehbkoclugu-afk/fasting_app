@@ -1970,6 +1970,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get glp_sevSevere => 'Sever';
 
   @override
+  String get glp_redFlagTitle => 'Vorbește cu medicul tău';
+
+  @override
+  String get glp_redFlagBody =>
+      'Ai marcat un efect secundar ca puternic. Discută despre el cu medicul sau farmacistul. Solicită de urgență ajutor medical dacă ai durere abdominală puternică ce nu trece (se poate extinde spre spate), vărsături care te împiedică să reții lichidele, umflarea feței sau a gâtului ori dificultăți de respirație.';
+
+  @override
   String get glp_logFirstShot => 'Înregistrează 1-a doză';
 
   @override

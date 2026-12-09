@@ -830,6 +830,8 @@
   "glp_sevMild": "Leve",
   "glp_sevModerate": "Mod",
   "glp_sevSevere": "Alto",
+  "glp_redFlagTitle": "Fale com seu médico",
+  "glp_redFlagBody": "Você marcou um efeito colateral como alto. Converse sobre isso com seu médico ou farmacêutico. Procure atendimento médico urgente se tiver dor de estômago forte que não passa (pode se espalhar para as costas), vômitos que impedem você de manter líquidos, inchaço no rosto ou na garganta, ou dificuldade para respirar.",
   "glp_logFirstShot": "Registrar 1ª dose",
   "glp_shotDueNow": "Dia da dose!",
   "glp_daysHoursShort": "{days}d {hours}h",

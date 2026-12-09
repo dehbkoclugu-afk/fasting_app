@@ -1945,6 +1945,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get glp_sevSevere => 'شديد';
 
   @override
+  String get glp_redFlagTitle => 'تحدّث مع طبيبك';
+
+  @override
+  String get glp_redFlagBody =>
+      'لقد قيّمت أحد الأعراض الجانبية بأنه شديد. تحدّث مع طبيبك أو الصيدلي بشأنه. اطلب مساعدة طبية عاجلة إذا كان لديك ألم شديد في البطن لا يزول (قد يمتد إلى الظهر)، أو قيء يمنعك من الاحتفاظ بالسوائل، أو تورّم في الوجه أو الحلق، أو صعوبة في التنفس.';
+
+  @override
   String get glp_logFirstShot => 'سجّل أول جرعة';
 
   @override

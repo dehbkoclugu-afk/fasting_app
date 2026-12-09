@@ -830,6 +830,8 @@
   "glp_sevMild": "Hafif",
   "glp_sevModerate": "Orta",
   "glp_sevSevere": "Şiddetli",
+  "glp_redFlagTitle": "Doktorunla konuş",
+  "glp_redFlagBody": "Bir yan etkiyi şiddetli olarak işaretledin. Bunu doktoruna veya eczacına danış. Geçmeyen şiddetli karın ağrın varsa (sırtına yayılabilir), sıvıları tutamayacak kadar kusuyorsan, yüzünde veya boğazında şişlik ya da nefes almakta zorluk varsa hemen acil tıbbi yardım al.",
   "glp_logFirstShot": "İlk Dozu Kaydet",
   "glp_shotDueNow": "Doz Günü!",
   "glp_daysHoursShort": "{days}g {hours}s",

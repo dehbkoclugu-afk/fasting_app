@@ -830,6 +830,8 @@
   "glp_sevMild": "Leve",
   "glp_sevModerate": "Mod",
   "glp_sevSevere": "Alto",
+  "glp_redFlagTitle": "Habla con tu médico",
+  "glp_redFlagBody": "Has marcado un efecto secundario como alto. Consúltalo con tu médico o farmacéutico. Busca atención médica urgente si tienes un dolor de estómago intenso que no desaparece (puede extenderse a la espalda), vómitos que te impiden retener líquidos, hinchazón de la cara o la garganta, o dificultad para respirar.",
   "glp_logFirstShot": "Registra tu primera dosis",
   "glp_shotDueNow": "¡Día de dosis!",
   "glp_daysHoursShort": "{days}d {hours}h",

@@ -858,6 +858,8 @@
   "glp_sevMild": "Mild",
   "glp_sevModerate": "Medel",
   "glp_sevSevere": "Hög",
+  "glp_redFlagTitle": "Prata med din läkare",
+  "glp_redFlagBody": "Du har angett en biverkning som hög. Prata med din läkare eller farmaceut om det. Sök akut vård vid svår magsmärta som inte går över (den kan stråla ut i ryggen), kräkningar så att du inte kan behålla vätska, svullnad i ansikte eller hals eller andningssvårigheter.",
   "glp_logFirstShot": "Logga första dosen",
   "glp_shotDueNow": "Dosdag!",
   "glp_daysHoursShort": "{days}d {hours}t",

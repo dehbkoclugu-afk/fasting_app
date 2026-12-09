@@ -830,6 +830,8 @@
   "glp_sevMild": "Leve",
   "glp_sevModerate": "Mod",
   "glp_sevSevere": "Alto",
+  "glp_redFlagTitle": "Fale com o seu médico",
+  "glp_redFlagBody": "Indicou um efeito secundário como elevado. Fale sobre isso com o seu médico ou farmacêutico. Procure ajuda médica urgente se tiver dor de estômago intensa que não passa (pode estender-se às costas), vómitos que o impedem de reter líquidos, inchaço da cara ou da garganta, ou dificuldade em respirar.",
   "glp_logFirstShot": "Registrar 1ª dose",
   "glp_shotDueNow": "Dia da dose!",
   "glp_daysHoursShort": "{days}d {hours}h",

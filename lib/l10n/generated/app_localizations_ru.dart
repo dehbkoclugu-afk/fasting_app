@@ -1964,6 +1964,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get glp_sevSevere => 'Сильно';
 
   @override
+  String get glp_redFlagTitle => 'Обратитесь к врачу';
+
+  @override
+  String get glp_redFlagBody =>
+      'Вы отметили побочный эффект как сильный. Обсудите это с врачом или фармацевтом. Срочно обратитесь за медицинской помощью при сильной боли в животе, которая не проходит (может отдавать в спину), рвоте, из-за которой вы не можете удержать жидкость, отёке лица или горла либо затруднённом дыхании.';
+
+  @override
   String get glp_logFirstShot => 'Записать 1-ю дозу';
 
   @override

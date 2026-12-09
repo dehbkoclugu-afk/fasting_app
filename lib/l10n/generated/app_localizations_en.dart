@@ -1960,6 +1960,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get glp_sevSevere => 'High';
 
   @override
+  String get glp_redFlagTitle => 'Talk to your prescriber';
+
+  @override
+  String get glp_redFlagBody =>
+      'You rated a side effect as high. Contact your doctor or pharmacist about it. Get urgent medical help if you have severe stomach pain that won\'t go away (it may spread to your back), vomiting that stops you keeping fluids down, swelling of the face or throat, or trouble breathing.';
+
+  @override
   String get glp_logFirstShot => 'Log First Dose';
 
   @override

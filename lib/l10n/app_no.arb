@@ -858,6 +858,8 @@
   "glp_sevMild": "Mild",
   "glp_sevModerate": "Mod",
   "glp_sevSevere": "Høy",
+  "glp_redFlagTitle": "Snakk med legen din",
+  "glp_redFlagBody": "Du har angitt en bivirkning som høy. Snakk med legen din eller apoteket om det. Søk akutt legehjelp ved sterke magesmerter som ikke går over (de kan stråle ut i ryggen), oppkast som gjør at du ikke klarer å holde på væske, hevelse i ansikt eller hals eller pustevansker.",
   "glp_logFirstShot": "Logg første dose",
   "glp_shotDueNow": "Dosedag!",
   "glp_daysHoursShort": "{days}d {hours}t",

@@ -1899,6 +1899,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get glp_sevSevere => '심함';
 
   @override
+  String get glp_redFlagTitle => '담당 의사와 상담하세요';
+
+  @override
+  String get glp_redFlagBody =>
+      '부작용을 \'심함\'으로 기록했습니다. 의사나 약사와 상담하세요. 가라앉지 않는 심한 복통(등으로 퍼질 수 있음), 수분을 유지할 수 없을 정도의 구토, 얼굴이나 목의 부기, 호흡 곤란이 있으면 즉시 응급 진료를 받으세요.';
+
+  @override
   String get glp_logFirstShot => '첫 투여 기록';
 
   @override

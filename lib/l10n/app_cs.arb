@@ -858,6 +858,8 @@
   "glp_sevMild": "Mírné",
   "glp_sevModerate": "Stř.",
   "glp_sevSevere": "Silné",
+  "glp_redFlagTitle": "Poraďte se s lékařem",
+  "glp_redFlagBody": "Označili jste nežádoucí účinek jako silný. Poraďte se o něm s lékařem nebo lékárníkem. Okamžitě vyhledejte lékařskou pomoc při silné bolesti břicha, která neustupuje (může vystřelovat do zad), zvracení, kvůli kterému neudržíte tekutiny, otoku obličeje nebo hrdla nebo potížích s dýcháním.",
   "glp_logFirstShot": "Zapsat 1. dávku",
   "glp_shotDueNow": "Den dávky!",
   "glp_daysHoursShort": "{days}d {hours}h",

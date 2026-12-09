@@ -1965,6 +1965,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get glp_sevSevere => 'Erős';
 
   @override
+  String get glp_redFlagTitle => 'Beszélj az orvosoddal';
+
+  @override
+  String get glp_redFlagBody =>
+      'Egy mellékhatást erősnek jelöltél. Beszéld meg orvosoddal vagy gyógyszerészeddel. Azonnal kérj orvosi segítséget, ha erős, el nem múló hasi fájdalmad van (a hátba is kisugározhat), olyan hányásod, ami miatt nem tudod magadban tartani a folyadékot, az arc vagy a torok duzzanata, vagy nehézlégzés.';
+
+  @override
   String get glp_logFirstShot => '1. adag naplózása';
 
   @override

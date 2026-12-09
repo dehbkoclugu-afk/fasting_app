@@ -1962,6 +1962,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get glp_sevSevere => 'Сильно';
 
   @override
+  String get glp_redFlagTitle => 'Зверніться до лікаря';
+
+  @override
+  String get glp_redFlagBody =>
+      'Ви позначили побічний ефект як сильний. Обговоріть це з лікарем або фармацевтом. Терміново зверніться по медичну допомогу при сильному болю в животі, який не минає (може віддавати в спину), блюванні, через яке ви не можете втримати рідину, набряку обличчя чи горла або утрудненому диханні.';
+
+  @override
   String get glp_logFirstShot => 'Записати 1-шу дозу';
 
   @override

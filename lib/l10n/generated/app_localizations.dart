@@ -3754,6 +3754,18 @@ abstract class AppLocalizations {
   /// **'High'**
   String get glp_sevSevere;
 
+  /// No description provided for @glp_redFlagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to your prescriber'**
+  String get glp_redFlagTitle;
+
+  /// No description provided for @glp_redFlagBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You rated a side effect as high. Contact your doctor or pharmacist about it. Get urgent medical help if you have severe stomach pain that won\'t go away (it may spread to your back), vomiting that stops you keeping fluids down, swelling of the face or throat, or trouble breathing.'**
+  String get glp_redFlagBody;
+
   /// No description provided for @glp_logFirstShot.
   ///
   /// In en, this message translates to:

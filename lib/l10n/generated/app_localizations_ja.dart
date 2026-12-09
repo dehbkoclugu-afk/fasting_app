@@ -1896,6 +1896,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get glp_sevSevere => '強';
 
   @override
+  String get glp_redFlagTitle => '医師に相談してください';
+
+  @override
+  String get glp_redFlagBody =>
+      '副作用を「強い」と記録しました。医師または薬剤師に相談してください。治まらない激しい腹痛（背中に広がることがあります）、水分を保てないほどの嘔吐、顔やのどの腫れ、呼吸困難がある場合は、すぐに医療機関を受診してください。';
+
+  @override
   String get glp_logFirstShot => '初回を記録';
 
   @override

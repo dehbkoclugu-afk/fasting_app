@@ -1969,6 +1969,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get glp_sevSevere => 'Silny';
 
   @override
+  String get glp_redFlagTitle => 'Porozmawiaj z lekarzem';
+
+  @override
+  String get glp_redFlagBody =>
+      'Oznaczono działanie niepożądane jako silne. Skonsultuj to z lekarzem lub farmaceutą. Natychmiast zgłoś się po pomoc medyczną, jeśli masz silny ból brzucha, który nie mija (może promieniować do pleców), wymioty uniemożliwiające zatrzymanie płynów, obrzęk twarzy lub gardła albo trudności z oddychaniem.';
+
+  @override
   String get glp_logFirstShot => 'Zapisz 1. dawkę';
 
   @override

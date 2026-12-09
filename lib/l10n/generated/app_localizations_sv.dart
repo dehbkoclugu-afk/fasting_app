@@ -1959,6 +1959,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get glp_sevSevere => 'Hög';
 
   @override
+  String get glp_redFlagTitle => 'Prata med din läkare';
+
+  @override
+  String get glp_redFlagBody =>
+      'Du har angett en biverkning som hög. Prata med din läkare eller farmaceut om det. Sök akut vård vid svår magsmärta som inte går över (den kan stråla ut i ryggen), kräkningar så att du inte kan behålla vätska, svullnad i ansikte eller hals eller andningssvårigheter.';
+
+  @override
   String get glp_logFirstShot => 'Logga första dosen';
 
   @override

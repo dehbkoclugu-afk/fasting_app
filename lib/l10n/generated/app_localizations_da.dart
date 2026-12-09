@@ -1959,6 +1959,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get glp_sevSevere => 'Høj';
 
   @override
+  String get glp_redFlagTitle => 'Tal med din læge';
+
+  @override
+  String get glp_redFlagBody =>
+      'Du har angivet en bivirkning som høj. Tal med din læge eller dit apotek om det. Søg akut lægehjælp ved stærke mavesmerter, der ikke går over (de kan stråle ud i ryggen), opkastning, så du ikke kan holde væske i dig, hævelse i ansigt eller hals eller vejrtrækningsbesvær.';
+
+  @override
   String get glp_logFirstShot => 'Log første dosis';
 
   @override

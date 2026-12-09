@@ -858,6 +858,8 @@
   "glp_sevMild": "Lekki",
   "glp_sevModerate": "Śred.",
   "glp_sevSevere": "Silny",
+  "glp_redFlagTitle": "Porozmawiaj z lekarzem",
+  "glp_redFlagBody": "Oznaczono działanie niepożądane jako silne. Skonsultuj to z lekarzem lub farmaceutą. Natychmiast zgłoś się po pomoc medyczną, jeśli masz silny ból brzucha, który nie mija (może promieniować do pleców), wymioty uniemożliwiające zatrzymanie płynów, obrzęk twarzy lub gardła albo trudności z oddychaniem.",
   "glp_logFirstShot": "Zapisz 1. dawkę",
   "glp_shotDueNow": "Dzień dawki!",
   "glp_daysHoursShort": "{days}d {hours}g",

@@ -1969,6 +1969,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get glp_sevSevere => 'Hoog';
 
   @override
+  String get glp_redFlagTitle => 'Overleg met je arts';
+
+  @override
+  String get glp_redFlagBody =>
+      'Je hebt een bijwerking als hoog aangegeven. Bespreek dit met je arts of apotheker. Zoek direct medische hulp bij hevige buikpijn die niet overgaat (die kan uitstralen naar je rug), braken waardoor je geen vocht binnenhoudt, zwelling van gezicht of keel, of moeite met ademhalen.';
+
+  @override
   String get glp_logFirstShot => 'Log 1e dosis';
 
   @override

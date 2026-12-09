@@ -1980,6 +1980,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get glp_sevSevere => 'Stark';
 
   @override
+  String get glp_redFlagTitle => 'Sprich mit deiner Ärztin oder deinem Arzt';
+
+  @override
+  String get glp_redFlagBody =>
+      'Du hast eine Nebenwirkung als stark eingestuft. Sprich darüber mit deiner Ärztin, deinem Arzt oder in der Apotheke. Hol dir sofort ärztliche Hilfe bei starken Bauchschmerzen, die nicht weggehen (sie können in den Rücken ausstrahlen), bei Erbrechen, durch das du keine Flüssigkeit bei dir behalten kannst, bei Schwellungen im Gesicht oder Hals oder bei Atemnot.';
+
+  @override
   String get glp_logFirstShot => 'Erste Dosis eintragen';
 
   @override

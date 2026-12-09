@@ -1981,6 +1981,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get glp_sevSevere => 'Fort';
 
   @override
+  String get glp_redFlagTitle => 'Parlez-en à votre médecin';
+
+  @override
+  String get glp_redFlagBody =>
+      'Vous avez indiqué un effet secondaire comme élevé. Parlez-en à votre médecin ou à votre pharmacien. Consultez en urgence en cas de douleur abdominale intense qui ne passe pas (elle peut s\'étendre au dos), de vomissements qui vous empêchent de garder les liquides, de gonflement du visage ou de la gorge, ou de difficultés à respirer.';
+
+  @override
   String get glp_logFirstShot => 'Noter la 1re dose';
 
   @override

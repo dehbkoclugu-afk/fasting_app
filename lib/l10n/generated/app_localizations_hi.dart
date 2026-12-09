@@ -1955,6 +1955,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get glp_sevSevere => 'तेज़';
 
   @override
+  String get glp_redFlagTitle => 'अपने डॉक्टर से बात करें';
+
+  @override
+  String get glp_redFlagBody =>
+      'आपने किसी दुष्प्रभाव को तेज़ बताया है। इसके बारे में अपने डॉक्टर या फार्मासिस्ट से बात करें। तुरंत चिकित्सा सहायता लें अगर पेट में तेज़ दर्द हो जो ठीक न हो (यह पीठ तक फैल सकता है), इतनी उल्टी हो कि तरल पदार्थ पेट में न रुकें, चेहरे या गले में सूजन हो, या सांस लेने में परेशानी हो।';
+
+  @override
   String get glp_logFirstShot => 'पहली डोज़ लॉग करें';
 
   @override

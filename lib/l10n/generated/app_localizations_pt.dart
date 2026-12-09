@@ -1969,6 +1969,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get glp_sevSevere => 'Alto';
 
   @override
+  String get glp_redFlagTitle => 'Fale com o seu médico';
+
+  @override
+  String get glp_redFlagBody =>
+      'Indicou um efeito secundário como elevado. Fale sobre isso com o seu médico ou farmacêutico. Procure ajuda médica urgente se tiver dor de estômago intensa que não passa (pode estender-se às costas), vómitos que o impedem de reter líquidos, inchaço da cara ou da garganta, ou dificuldade em respirar.';
+
+  @override
   String get glp_logFirstShot => 'Registrar 1ª dose';
 
   @override
@@ -4177,6 +4184,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_sevSevere => 'Alto';
+
+  @override
+  String get glp_redFlagTitle => 'Fale com seu médico';
+
+  @override
+  String get glp_redFlagBody =>
+      'Você marcou um efeito colateral como alto. Converse sobre isso com seu médico ou farmacêutico. Procure atendimento médico urgente se tiver dor de estômago forte que não passa (pode se espalhar para as costas), vômitos que impedem você de manter líquidos, inchaço no rosto ou na garganta, ou dificuldade para respirar.';
 
   @override
   String get glp_logFirstShot => 'Registrar 1ª dose';

@@ -858,6 +858,8 @@
   "glp_sevMild": "약함",
   "glp_sevModerate": "보통",
   "glp_sevSevere": "심함",
+  "glp_redFlagTitle": "담당 의사와 상담하세요",
+  "glp_redFlagBody": "부작용을 '심함'으로 기록했습니다. 의사나 약사와 상담하세요. 가라앉지 않는 심한 복통(등으로 퍼질 수 있음), 수분을 유지할 수 없을 정도의 구토, 얼굴이나 목의 부기, 호흡 곤란이 있으면 즉시 응급 진료를 받으세요.",
   "glp_logFirstShot": "첫 투여 기록",
   "glp_shotDueNow": "투여일입니다!",
   "glp_daysHoursShort": "{days}일 {hours}시간",

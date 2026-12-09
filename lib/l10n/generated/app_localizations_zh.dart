@@ -1888,6 +1888,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_sevSevere => '重';
 
   @override
+  String get glp_redFlagTitle => '请咨询你的医生';
+
+  @override
+  String get glp_redFlagBody =>
+      '你将一项副作用标记为严重。请就此咨询医生或药师。如果出现持续不缓解的剧烈腹痛（可能放射到背部）、呕吐到无法留住液体、面部或喉咙肿胀，或呼吸困难，请立即就医。';
+
+  @override
   String get glp_logFirstShot => '记录首次剂量';
 
   @override
@@ -4001,6 +4008,13 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get glp_sevSevere => '重';
+
+  @override
+  String get glp_redFlagTitle => '请咨询你的医生';
+
+  @override
+  String get glp_redFlagBody =>
+      '你将一项副作用标记为严重。请就此咨询医生或药师。如果出现持续不缓解的剧烈腹痛（可能放射到背部）、呕吐到无法留住液体、面部或喉咙肿胀，或呼吸困难，请立即就医。';
 
   @override
   String get glp_logFirstShot => '记录首次剂量';

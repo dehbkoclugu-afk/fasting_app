@@ -1965,6 +1965,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get glp_sevSevere => 'Berat';
 
   @override
+  String get glp_redFlagTitle => 'Bicarakan dengan dokter Anda';
+
+  @override
+  String get glp_redFlagBody =>
+      'Anda menilai salah satu efek samping sebagai berat. Konsultasikan dengan dokter atau apoteker Anda. Segera cari pertolongan medis jika Anda mengalami nyeri perut hebat yang tidak hilang (bisa menjalar ke punggung), muntah hingga tidak bisa menahan cairan, bengkak di wajah atau tenggorokan, atau sulit bernapas.';
+
+  @override
   String get glp_logFirstShot => 'Catat Dosis Pertama';
 
   @override

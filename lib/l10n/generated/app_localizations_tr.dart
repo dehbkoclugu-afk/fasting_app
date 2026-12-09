@@ -1956,6 +1956,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get glp_sevSevere => 'Şiddetli';
 
   @override
+  String get glp_redFlagTitle => 'Doktorunla konuş';
+
+  @override
+  String get glp_redFlagBody =>
+      'Bir yan etkiyi şiddetli olarak işaretledin. Bunu doktoruna veya eczacına danış. Geçmeyen şiddetli karın ağrın varsa (sırtına yayılabilir), sıvıları tutamayacak kadar kusuyorsan, yüzünde veya boğazında şişlik ya da nefes almakta zorluk varsa hemen acil tıbbi yardım al.';
+
+  @override
   String get glp_logFirstShot => 'İlk Dozu Kaydet';
 
   @override

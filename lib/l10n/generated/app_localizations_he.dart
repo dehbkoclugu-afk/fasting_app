@@ -1939,6 +1939,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get glp_sevSevere => 'גבוה';
 
   @override
+  String get glp_redFlagTitle => 'שוחח/י עם הרופא/ה';
+
+  @override
+  String get glp_redFlagBody =>
+      'סימנת תופעת לוואי כחזקה. התייעץ/י על כך עם הרופא/ה או הרוקח/ת. פנה/י לעזרה רפואית דחופה אם יש לך כאב בטן חזק שאינו חולף (הוא עלול להקרין לגב), הקאות שמונעות ממך לשמור נוזלים, נפיחות בפנים או בגרון, או קושי בנשימה.';
+
+  @override
   String get glp_logFirstShot => 'תעד מנה ראשונה';
 
   @override

@@ -1965,6 +1965,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get glp_sevSevere => 'Voim.';
 
   @override
+  String get glp_redFlagTitle => 'Keskustele lääkärisi kanssa';
+
+  @override
+  String get glp_redFlagBody =>
+      'Merkitsit haittavaikutuksen voimakkaaksi. Keskustele siitä lääkärin tai farmaseutin kanssa. Hakeudu heti päivystykseen, jos sinulla on kova vatsakipu, joka ei mene ohi (se voi säteillä selkään), oksentelua niin, ettet pysty pitämään nesteitä sisälläsi, kasvojen tai kurkun turvotusta tai hengitysvaikeuksia.';
+
+  @override
   String get glp_logFirstShot => 'Kirjaa 1. annos';
 
   @override

@@ -858,6 +858,8 @@
   "glp_sevMild": "Ringan",
   "glp_sevModerate": "Sedang",
   "glp_sevSevere": "Berat",
+  "glp_redFlagTitle": "Bicarakan dengan dokter Anda",
+  "glp_redFlagBody": "Anda menilai salah satu efek samping sebagai berat. Konsultasikan dengan dokter atau apoteker Anda. Segera cari pertolongan medis jika Anda mengalami nyeri perut hebat yang tidak hilang (bisa menjalar ke punggung), muntah hingga tidak bisa menahan cairan, bengkak di wajah atau tenggorokan, atau sulit bernapas.",
   "glp_logFirstShot": "Catat Dosis Pertama",
   "glp_shotDueNow": "Hari Dosis!",
   "glp_daysHoursShort": "{days}h {hours}j",

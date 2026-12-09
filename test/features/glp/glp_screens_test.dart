@@ -37,8 +37,20 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMessageHandler('flutter/assets', (ByteData? message) async {
           final key = utf8.decode(message!.buffer.asUint8List());
+          // Serve the bundled fonts so google_fonts finds them offline,
+          // as the release app does.
+          final fonts = [
+            for (final f in Directory('assets/fonts').listSync())
+              if (f.path.endsWith('.ttf'))
+                'assets/fonts/${f.uri.pathSegments.last}',
+          ];
           if (key == 'AssetManifest.json') {
-            return ByteData.sublistView(utf8.encode('{}'));
+            return ByteData.sublistView(utf8.encode(jsonEncode({
+              for (final f in fonts) f: [f],
+            })));
+          }
+          if (fonts.contains(key)) {
+            return ByteData.sublistView(File(key).readAsBytesSync());
           }
           return null;
         });
@@ -168,6 +180,67 @@ void main() {
       }
     },
   );
+
+  for (final severe in const [true, false]) {
+    testWidgets('LogSymptomSheet safety prompt on save (severe: $severe)', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(390 * 2, 844 * 2);
+      tester.view.devicePixelRatio = 2.0;
+      addTearDown(tester.view.reset);
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(() async => db.close());
+
+      await tester.pumpWidget(
+        wrap(
+          db,
+          Scaffold(
+            body: Builder(
+              builder: (context) => TextButton(
+                onPressed: () => showModalBottomSheet<bool>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) => const LogSymptomSheet(),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(LogSymptomSheet)),
+      )!;
+      final level = severe ? l10n.glp_sevSevere : l10n.glp_sevModerate;
+      final nausea = find.ancestor(
+        of: find.text(l10n.glp_symptomNausea),
+        matching: find.byType(Row),
+      ).first;
+      final option = find.descendant(of: nausea, matching: find.text(level));
+      await tester.ensureVisible(option);
+      await tester.tap(option);
+      await tester.pump();
+
+      await tester.tap(find.text(l10n.common_save));
+      await tester.runAsync(() => Future<void>.delayed(
+            const Duration(milliseconds: 100),
+          ));
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.glp_redFlagTitle), severe ? findsOneWidget : findsNothing);
+      if (severe) {
+        expect(find.byType(LogSymptomSheet), findsOneWidget);
+        await tester.tap(find.text(l10n.common_ok));
+        await tester.pumpAndSettle();
+      }
+      expect(find.byType(LogSymptomSheet), findsNothing);
+      final logs = await tester.runAsync(db.getAllSymptomLogs);
+      expect(logs!.single.nausea, severe ? 3 : 2);
+    });
+  }
 
   testWidgets('LogShotSheet & LogSymptomSheet render cleanly on 360px (EN/DE/AR)', (
     tester,

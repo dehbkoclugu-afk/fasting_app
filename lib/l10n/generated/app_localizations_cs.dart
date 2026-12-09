@@ -1961,6 +1961,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get glp_sevSevere => 'Silné';
 
   @override
+  String get glp_redFlagTitle => 'Poraďte se s lékařem';
+
+  @override
+  String get glp_redFlagBody =>
+      'Označili jste nežádoucí účinek jako silný. Poraďte se o něm s lékařem nebo lékárníkem. Okamžitě vyhledejte lékařskou pomoc při silné bolesti břicha, která neustupuje (může vystřelovat do zad), zvracení, kvůli kterému neudržíte tekutiny, otoku obličeje nebo hrdla nebo potížích s dýcháním.';
+
+  @override
   String get glp_logFirstShot => 'Zapsat 1. dávku';
 
   @override
