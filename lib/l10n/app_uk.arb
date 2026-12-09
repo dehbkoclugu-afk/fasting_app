@@ -10,16 +10,11 @@
   "tab_meals": "Харчування",
   "tab_achievements": "Нагороди",
   "tab_profile": "Обліковий запис",
-  "timer_fasting": "Час голодування",
   "timer_remaining": "Залишилося",
   "timer_elapsed": "Минуло",
   "timer_start": "Почати",
   "timer_stop": "Зупинити",
   "timer_completed": "Вітаємо!",
-  "timer_completedMessage": "Ви успішно завершили голодування!",
-  "timer_selectPlan": "Виберіть план голодування",
-  "timer_stopConfirm": "Ви впевнені, що хочете завершити голодування раніше?",
-  "timer_stopTitle": "Завершити голодування",
   "timer_cancel": "Скасувати",
   "timer_confirmStop": "Так, завершити",
   "phase_anabolic": "Анаболічна",
@@ -36,14 +31,11 @@
   "stats_week": "Тиждень",
   "stats_month": "Місяць",
   "stats_year": "Рік",
-  "stats_totalFasts": "Усього голодувань",
   "stats_average": "Середнє",
-  "stats_fastDuration": "тривалість голодування",
   "stats_streak": "Серія",
   "stats_daysConsecutive": "днів поспіль",
   "stats_success": "Успіх",
   "stats_completion": "завершено",
-  "stats_weeklyFasting": "Голодування за тиждень",
   "stats_monthlyView": "Місячний огляд",
   "stats_weightChange": "Зміна ваги",
   "heatmap_none": "Немає",
@@ -51,9 +43,7 @@
   "heatmap_good": "Добре",
   "heatmap_full": "Повністю",
   "meals_title": "Планувальник харчування",
-  "meals_eatingWindow": "Вікно харчування",
   "meals_windowOpen": "Відкрите",
-  "meals_windowFasting": "Голодування",
   "meals_calories": "Калорії",
   "meals_protein": "Білки",
   "meals_carbs": "Вуглеводи",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Політика конфіденційності",
   "profile_version": "Версія",
   "onboarding_welcome": "Ласкаво просимо",
-  "onboarding_welcomeDesc": "Керуйте своєю подорожжю\nз інтервальним голодуванням",
-  "onboarding_featureTimer": "Розумний таймер голодування",
   "onboarding_featureStats": "Докладна статистика та графіки",
   "onboarding_featureMeals": "Планувальник харчування та поради щодо рецептів",
   "onboarding_getStarted": "Розпочати",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Дисципліна",
   "onboarding_goalDisciplineDesc": "Розвивайте самодисципліну",
   "onboarding_selectPlan": "Виберіть свій план",
-  "onboarding_selectPlanDesc": "Виберіть найкращий для себе план голодування",
   "onboarding_bodyInfo": "Введіть свої дані",
   "onboarding_bodyInfoDesc": "Для персональних рекомендацій",
   "onboarding_gender": "Стать",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Перейти на Premium",
   "paywall_subtitle": "Криві 30/90д, ШІ-сканер білка та звіт лікарю",
-  "paywall_allPlans": "Усі плани голодування",
   "paywall_advancedStats": "Розширена статистика",
   "paywall_mealPlanner": "Планувальник харчування",
   "paywall_themes": "Налаштування теми",
@@ -157,7 +143,6 @@
   "common_enable": "Увімкнути",
   "streakCard_currentStreak": "Поточна серія",
   "streakCard_longestStreak": "Найдовша серія",
-  "streakCard_totalSessions": "Усього голодувань",
   "meals_mealType": "Тип прийому їжі",
   "meals_breakfast": "Сніданок",
   "meals_lunch": "Обід",
@@ -241,14 +226,6 @@
   "month_oct": "Жовтень",
   "month_nov": "Листопад",
   "month_dec": "Грудень",
-  "meals_fastingWindow": "Голодування ({hours} год)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Харчування ({hours} год)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Тост з авокадо",
   "recipe_yogurtBowl": "Йогуртова миска",
   "elapsed_time": "Минулий час",
-  "fast_ends_on": "Ваше голодування завершиться о",
-  "end_fasting": "Завершити голодування",
-  "start_fasting": "Почати голодування",
   "water_tracker": "Облік води",
   "weight_tracker": "Облік ваги",
   "drink": "Випити",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Зменшує тиск ліги та сезону",
   "profile_editName": "Змінити ім’я",
   "profile_name": "Ім’я",
-  "circle_title": "Коло голодування",
   "circle_you": "Ви",
   "circle_tagline": "Разом, без тиску.",
   "circle_privacy": "Вага та приватні показники залишаються прихованими. Видно лише прогрес і підтримку.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Випийте склянку води",
   "crisis_waterDesc": "Потім зробіть три повільні вдихи.",
   "crisis_delayTitle": "Відкладіть рішення на 10 хвилин",
-  "crisis_delayDesc": "Якщо вам зле, завершити голодування, не поразка.",
   "crisis_hunger": "Голод",
   "crisis_habit": "Звичка",
   "crisis_stress": "Стрес",
   "crisis_tenMore": "Дайте собі 10 хвилин",
-  "stats_storyEmpty": "Перше голодування стане початком вашої особистої історії.",
-  "stats_story": "За цей період ви голодували {sessions} разів, зберігали ритм {hours} годин і досягли {rate}% завершення.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Історія вашого ритму",
   "home_todayRhythm": "Сьогоднішній ритм",
   "home_finalHourSupport": "Підтримка в останню годину",
@@ -357,25 +314,7 @@
   "weather_listen": "Ви пройшли довгий шлях; прислухайтеся до тіла.",
   "weather_onPlan": "Сьогоднішній темп відповідає вашому плану.",
   "weather_challenging": "Раніше ця година була складною; режим підтримки готовий.",
-  "replay_copied": "Підсумок голодування скопійовано",
   "replay_button": "Підсумок",
-  "replay_text": "Я завершив(-ла) голодування {plan} за {hours} год {minutes} хв · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Метаболічний шлях",
   "journey_now": "Зараз",
   "journey_next": "{time} до фази {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Посібник із голодування",
-  "explore_guideDesc": "Усе, що потрібно знати про інтервальне голодування",
   "explore_circleDesc": "Діліться спокійною підтримкою у своїй приватній групі.",
   "explore_faq": "Поширені запитання",
   "explore_education": "Цей матеріал призначений лише для загальної освіти й не є медичним діагнозом або порадою щодо лікування.",
   "explore_safety": "Здоров’я та безпека",
-  "explore_safetyDesc": "Якщо у вас є захворювання, ви регулярно приймаєте ліки, маєте тривожні симптоми, вагітні або годуєте грудьми, проконсультуйтеся з кваліфікованим медичним працівником перед голодуванням. Припиніть, якщо вам зле.",
   "explore_sources": "Джерела",
   "explore_sourcesDesc": "Матеріал спрощено на основі наведених нижче загальнодоступних джерел про здоров’я.",
   "explore_sourceError": "Не вдалося відкрити джерело",
   "explore_rules": "Важливі правила",
-  "explore_rule1": "Не вживайте калорійну їжу під час голодування",
   "explore_rule2": "Пийте достатньо води та інших рідин",
-  "explore_rule3": "Харчуйтеся збалансовано у вікно харчування",
   "explore_rule4": "Припиніть голодування, якщо вам зле",
-  "explore_rule5": "Вагітним і жінкам, які годують грудьми, не слід голодувати",
   "explore_rule6": "За хронічних захворювань проконсультуйтеся з лікарем",
   "tip_water": "Підтримуйте водний баланс",
   "tip_waterDesc": "Пийте воду, коли відчуваєте спрагу, та вживайте рідину під час їжі. Потреба залежить від здоров’я, погоди й активності.",
   "tip_food": "Харчуйтеся правильно",
-  "tip_foodDesc": "У вікно харчування обирайте продукти, багаті на білок і клітковину, а також корисні жири. Уникайте оброблених продуктів.",
   "tip_sleep": "Добре висипайтеся",
-  "tip_sleepDesc": "Регулярний і достатній сон підтримує загальне самопочуття. Плануйте голодування так, щоб воно не заважало сну.",
   "tip_exercise": "Легка активність",
-  "tip_exerciseDesc": "Під час голодування можна спокійно ходити або займатися йогою. Уникайте важких тренувань, особливо в перші тижні, поки організм адаптується.",
   "tip_drinks": "Дозволені напої",
-  "tip_drinksDesc": "Під час голодування можна пити воду, несолодкий чай і чорну каву без цукру та молока. Ці напої не переривають голодування.",
-  "faq_drinks": "Що можна пити під час голодування?",
-  "faq_drinksAnswer": "Можна пити воду, несолодкий чай і чорну каву без цукру та молока. Калорійні напої переривають голодування.",
-  "faq_plan": "Який план голодування вибрати?",
-  "faq_planAnswer": "Якщо ви новачок, почніть із 12:12 або 14:10. Якщо маєте досвід, спробуйте 16:8 або 18:6. 20:4 і OMAD призначені для досвідчених.",
-  "faq_exercise": "Чи можна тренуватися під час голодування?",
-  "faq_exerciseAnswer": "Так, але уникайте інтенсивних тренувань. Легке кардіо, ходьба та йога підійдуть найкраще. Силові тренування плануйте ближче до вікна харчування.",
-  "faq_weight": "Чи допомагає голодування знизити вагу?",
   "faq_weightAnswer": "У деяких людей обмеження часу прийому їжі може зменшити загальне споживання енергії. Результати різняться, а довгострокові наслідки ще вивчаються.",
   "plan_12_desc": "Для початківців",
   "plan_12_detail": "Ідеально для початківців. Голодуйте 12 годин, включно з часом сну.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Дієта воїна",
   "plan_warrior_detail": "Удень їжте легко, а основний прийом їжі влаштуйте в чотиригодинне вечірнє вікно.",
   "award_first_title": "Перший крок",
-  "award_first_desc": "Завершіть перше голодування",
   "award_rhythm3_title": "Триденний ритм",
   "award_rhythm3_desc": "Зберігайте ритм три дні",
   "award_hours24_title": "24 години",
-  "award_hours24_desc": "Голодуйте загалом 24 години",
   "award_week_title": "Тижневий ритм",
   "award_week_desc": "Створіть серію із семи днів",
-  "award_fasts10_title": "10 голодувань",
-  "award_fasts10_desc": "Завершіть десять голодувань",
   "award_hours100_title": "100 годин",
   "award_hours100_desc": "Досягніть 100 годин загалом",
   "award_rhythm30_title": "30-денний ритм",
   "award_rhythm30_desc": "Створіть серію з тридцяти днів",
-  "award_fasts50_title": "50 голодувань",
-  "award_fasts50_desc": "Завершіть п’ятдесят голодувань",
   "award_hours500_title": "500 годин",
   "award_hours500_desc": "Досягніть 500 годин загалом",
-  "award_fasts100_title": "100 голодувань",
-  "award_fasts100_desc": "Завершіть сто голодувань",
   "award_rhythm90_title": "90-денний ритм",
   "award_rhythm90_desc": "Створіть серію з дев’яноста днів",
   "award_year_title": "Річний шлях",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Наступна мета",
   "awards_allYours": "Усі досягнення ваші",
   "awards_dayStreak": "днів поспіль",
-  "awards_fasts": "голодувань",
   "awards_total": "усього",
   "awards_stageStart": "Початок",
   "awards_stageRhythm": "Ритм",
   "awards_stageEndurance": "Витривалість",
   "awards_stageMastery": "Майстерність",
   "awards_completed": "Завершено",
-  "awards_fastsRemaining": "Залишилося голодувань: {count}",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "Залишилося днів: {count}",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Один щит за кожні сім завершень. Пропущений день ніколи не стирає прогрес.",
   "game_league": "Приватна тижнева ліга",
-  "game_leagueDesc": "Ваш показник ритму перебуває в {percent}-му процентилі приватної локальної моделі. Вага та екстремальне голодування ніколи не ранжуються.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Рівень {level}, очки досвіду: {xp}",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Досягніть половини цілі щодо води",
   "quest_steady": "Захистіть свою серію",
   "badge_first_title": "Перший крок",
-  "badge_first_desc": "Запишіть перше голодування",
   "badge_rhythm7_title": "Охоронець ритму",
   "badge_rhythm7_desc": "Досягніть серії в 7 днів",
   "badge_rhythm3_title": "Триденний ритм",
   "badge_rhythm3_desc": "Досягніть серії в 3 дні",
   "badge_target1_title": "Перша ціль",
-  "badge_target1_desc": "Завершіть перше цільове голодування",
   "badge_target3_title": "Три кроки",
   "badge_target3_desc": "Виконайте 3 цілі",
   "badge_water_title": "Баланс",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Двадцять цілей",
   "badge_target20_desc": "Виконайте 20 цілей",
   "badge_fast16_title": "16 годин",
-  "badge_fast16_desc": "Досягніть 16 годин за одне голодування",
   "badge_hours50_title": "50 годин",
   "badge_hours50_desc": "Запишіть загалом 50 годин",
   "badge_hours100_title": "Сто годин",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Попередніх покупок не знайдено.",
   "paywall_restoreFailed": "Не вдалося відновити покупки.",
   "paywall_terms": "Умови використання",
-  "permission_notificationDesc": "Нагадування про голодування, оновлення фаз і сповіщення про завершення",
   "profile_privacyChoices": "Налаштування конфіденційності",
   "paywall_autoRenewInfo": "Підписки поновлюються автоматично, якщо їх не скасувати щонайменше за 24 години до завершення періоду. Керувати ними або скасувати їх можна в налаштуваннях App Store.",
   "paywall_perMonth": "{price} / місяць",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "Не вдалося проаналізувати це фото. Спробуйте інше.",
   "paywall_aiFoodScan": "ШІ-сканування їжі",
   "paywall_aiFoodScanDesc": "Сфотографуйте страву та запишіть калорії й макронутрієнти за кілька секунд",
-  "completion_earlyTitle": "Піст завершено",
   "completion_earlyMessage": "Сьогоднішній час збережено. Серія та прогрес досягнень не змінилися, оскільки ціль не була виконана.",
   "glp_continue": "Продовжити",
   "glp_weekdayMon": "Пн",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "Наступна доза {medication} запланована протягом 12 годин.",
   "glp_onboardingStart": "Розпочати",
   "glp_onboardingWelcomeTitle": "Ваш приватний щоденник GLP-1",
-  "glp_onboardingWelcomeSubtitle": "Відстежуйте дози, орієнтовний рівень, симптоми та білок, 100% на пристрої.",
+  "glp_onboardingWelcomeSubtitle": "Відстежуйте щотижневі ін'єкції, розрахунковий активний рівень, побічні ефекти та білок за день. Без акаунта.",
   "glp_onboardingFeatLevelsTitle": "Крива орієнтовного рівня",
   "glp_onboardingFeatLevelsDesc": "Переглядайте піки та спади протягом тижневого циклу.",
   "glp_onboardingFeatProteinTitle": "ШІ-сканер білка та клітковини",
-  "glp_onboardingFeatProteinDesc": "Фотографуйте страви для збереження м'язів і травлення.",
-  "glp_onboardingFeatPrivacyTitle": "100% локально та приватно",
-  "glp_onboardingFeatPrivacyDesc": "Без облікового запису. Дані залишаються на телефоні.",
+  "glp_onboardingFeatProteinDesc": "Сфотографуйте страву, щоб оцінити білок і клітковину.",
+  "glp_onboardingFeatPrivacyTitle": "Конфіденційність насамперед",
+  "glp_onboardingFeatPrivacyDesc": "Без акаунта. Ваш щоденник здоров'я зберігається на телефоні. Фото страв надсилаються на аналіз ШІ, лише коли ви їх скануєте.",
   "glp_onboardingMedTitle": "Який GLP-1 ви відстежуєте?",
   "glp_onboardingMedSubtitle": "Використовується лише для графіка та оцінки напіввиведення.",
   "glp_currentDoseLabel": "Поточна доза",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Скопійовано",
   "glp_planSettingsTitle": "Препарат і графік",
   "glp_proCardSubtitle": "Криві 30/90д, ШІ-сканер білка та звіт лікарю",
-  "glp_privacyLocalTitle": "100% локальна приватність",
-  "glp_privacyLocalDesc": "Без акаунту та хмари. Резервна копія в будь-який час.",
+  "glp_privacyLocalTitle": "Щоденник зберігається на телефоні",
+  "glp_privacyLocalDesc": "Без акаунта. Фото страв залишають телефон, лише коли ви їх скануєте. Експортуйте копію будь-коли.",
   "glp_exportBackupBtn": "Копіювати JSON-бекап",
   "glp_backupCopied": "JSON-бекап скопійовано",
   "glp_restoreBackupTitle": "Відновити з JSON",

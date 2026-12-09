@@ -10,16 +10,11 @@
   "tab_meals": "Repas",
   "tab_achievements": "Récompenses",
   "tab_profile": "Compte",
-  "timer_fasting": "Temps de jeûne",
   "timer_remaining": "Restant",
   "timer_elapsed": "Écoulé",
   "timer_start": "Commencer",
   "timer_stop": "Arrêt",
   "timer_completed": "Félicitations!",
-  "timer_completedMessage": "Vous avez terminé votre jeûne avec succès !",
-  "timer_selectPlan": "Sélectionnez un plan de jeûne",
-  "timer_stopConfirm": "Etes-vous sûr de vouloir mettre fin au jeûne plus tôt ?",
-  "timer_stopTitle": "Terminer rapidement",
   "timer_cancel": "Annuler",
   "timer_confirmStop": "Oui, fin",
   "phase_anabolic": "Anabolisant",
@@ -36,14 +31,11 @@
   "stats_week": "Semaine",
   "stats_month": "Mois",
   "stats_year": "Année",
-  "stats_totalFasts": "Jeûnes totaux",
   "stats_average": "Moyenne",
-  "stats_fastDuration": "durée rapide",
   "stats_streak": "Traînée",
   "stats_daysConsecutive": "jours consécutifs",
   "stats_success": "Succès",
   "stats_completion": "achèvement",
-  "stats_weeklyFasting": "Jeûne hebdomadaire",
   "stats_monthlyView": "Vue mensuelle",
   "stats_weightChange": "Changement de poids",
   "heatmap_none": "Aucun",
@@ -51,9 +43,7 @@
   "heatmap_good": "Bien",
   "heatmap_full": "Complet",
   "meals_title": "Planificateur de repas",
-  "meals_eatingWindow": "Fenêtre de restauration",
   "meals_windowOpen": "Ouvrir",
-  "meals_windowFasting": "Jeûne",
   "meals_calories": "Calories",
   "meals_protein": "Protéine",
   "meals_carbs": "Crabes",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "politique de confidentialité",
   "profile_version": "Version",
   "onboarding_welcome": "Accueillir",
-  "onboarding_welcomeDesc": "Prenez le contrôle de votre\nvoyage de jeûne intermittent",
-  "onboarding_featureTimer": "Minuterie de jeûne intelligente",
   "onboarding_featureStats": "Statistiques et graphiques détaillés",
   "onboarding_featureMeals": "Planificateur de repas et suggestions de recettes",
   "onboarding_getStarted": "Commencer",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Discipline",
   "onboarding_goalDisciplineDesc": "Développer l’autodiscipline",
   "onboarding_selectPlan": "Choisissez votre forfait",
-  "onboarding_selectPlanDesc": "Sélectionnez le meilleur plan de jeûne pour vous",
   "onboarding_bodyInfo": "Entrez vos informations",
   "onboarding_bodyInfoDesc": "Pour des recommandations personnalisées",
   "onboarding_gender": "Genre",
@@ -130,7 +117,6 @@
   "languageEnglish": "Anglais",
   "paywall_title": "Passer à Premium",
   "paywall_subtitle": "Courbes 30/90j, scanner IA protéines & résumé médecin",
-  "paywall_allPlans": "Tous les plans de jeûne",
   "paywall_advancedStats": "Statistiques avancées",
   "paywall_mealPlanner": "Planificateur de repas",
   "paywall_themes": "Personnalisation du thème",
@@ -157,7 +143,6 @@
   "common_enable": "Activer",
   "streakCard_currentStreak": "Série actuelle",
   "streakCard_longestStreak": "La plus longue séquence",
-  "streakCard_totalSessions": "Jeûnes totaux",
   "meals_mealType": "Type de repas",
   "meals_breakfast": "Petit-déjeuner",
   "meals_lunch": "Déjeuner",
@@ -241,14 +226,6 @@
   "month_oct": "Octobre",
   "month_nov": "Novembre",
   "month_dec": "Décembre",
-  "meals_fastingWindow": "Jeûne ({hours}h)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Manger ({hours}h)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Toast à l'avocat",
   "recipe_yogurtBowl": "Bol de yaourt",
   "elapsed_time": "Temps écoulé",
-  "fast_ends_on": "Votre jeûne se termine à",
-  "end_fasting": "Mettre fin au jeûne",
-  "start_fasting": "Commencez à jeûner",
   "water_tracker": "Traqueur d'eau",
   "weight_tracker": "Suivi du poids",
   "drink": "Boire",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Réduit la pression de la ligue et de la saison",
   "profile_editName": "Modifiez votre nom",
   "profile_name": "Nom",
-  "circle_title": "Cercle de jeûne",
   "circle_you": "Toi",
   "circle_tagline": "Ensemble, sans pression.",
   "circle_privacy": "Le poids et les mesures privées restent masqués. Seuls les progrès et le soutien sont visibles.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Boire un verre d'eau",
   "crisis_waterDesc": "Ensuite, prenez trois respirations lentes.",
   "crisis_delayTitle": "Retarder la décision de 10 minutes",
-  "crisis_delayDesc": "Si vous ne vous sentez pas bien, mettre fin au jeûne n’est pas un échec.",
   "crisis_hunger": "Faim",
   "crisis_habit": "Habitude",
   "crisis_stress": "Stresser",
   "crisis_tenMore": "Donnez-lui 10 minutes",
-  "stats_storyEmpty": "Votre premier jeûne commencera votre histoire personnelle.",
-  "stats_story": "Vous avez jeûné {sessions} fois pendant cette période, gardé votre rythme pendant {hours} heures et atteint un taux d'achèvement de {rate}%.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "L'histoire de ton rythme",
   "home_todayRhythm": "Le rythme d'aujourd'hui",
   "home_finalHourSupport": "Assistance de dernière heure",
@@ -357,25 +314,7 @@
   "weather_listen": "Vous êtes venu loin ; écoutez votre corps.",
   "weather_onPlan": "Le rythme d’aujourd’hui correspond à votre plan.",
   "weather_challenging": "Cette heure était un défi auparavant ; le mode support est prêt.",
-  "replay_copied": "Jeûne Replay copié",
   "replay_button": "Rejouer",
-  "replay_text": "J'ai terminé mon {plan} rapidement en {hours}h {minutes}m · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Voyage métabolique",
   "journey_now": "Maintenant",
   "journey_next": "{time} jusqu'à {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Guide du jeûne",
-  "explore_guideDesc": "Tout ce qu’il faut savoir sur le jeûne intermittent",
   "explore_circleDesc": "Partagez un soutien discret avec votre groupe privé.",
   "explore_faq": "Foire aux questions",
   "explore_education": "Ce contenu est destiné uniquement à l’éducation générale et ne constitue pas un diagnostic médical ni un conseil de traitement.",
   "explore_safety": "Santé et sécurité",
-  "explore_safetyDesc": "Si vous souffrez d'un problème de santé, prenez régulièrement des médicaments, présentez des symptômes inquiétants, êtes enceinte ou allaitez, consultez un professionnel de la santé qualifié avant de jeûner. Arrêtez-vous si vous ne vous sentez pas bien.",
   "explore_sources": "Sources",
   "explore_sourcesDesc": "Le contenu est simplifié à partir des références de santé publique ci-dessous.",
   "explore_sourceError": "La source n'a pas pu être ouverte",
   "explore_rules": "Règles importantes",
-  "explore_rule1": "Ne consommez pas d’aliments caloriques pendant le jeûne",
   "explore_rule2": "Boire beaucoup d'eau et de liquides",
-  "explore_rule3": "Mangez équilibré pendant votre fenêtre de repas",
   "explore_rule4": "Arrêtez de jeûner si vous ne vous sentez pas bien",
-  "explore_rule5": "Les femmes enceintes ou allaitantes ne devraient pas jeûner",
   "explore_rule6": "Consultez votre médecin si vous souffrez de maladies chroniques",
   "tip_water": "Restez hydraté",
   "tip_waterDesc": "Buvez de l’eau lorsque vous avez soif et incluez des liquides aux repas. Les besoins peuvent varier en fonction de la santé, de la météo et de l'activité.",
   "tip_food": "Mangez bien",
-  "tip_foodDesc": "Pendant les périodes de repas, choisissez des aliments riches en protéines, en fibres et en graisses saines. Évitez les aliments transformés.",
   "tip_sleep": "Dors bien",
-  "tip_sleepDesc": "Un sommeil régulier et suffisant favorise le bien-être général. Planifiez le jeûne afin qu'il ne perturbe pas votre sommeil.",
   "tip_exercise": "Exercice léger",
-  "tip_exerciseDesc": "Vous pouvez faire de la marche légère ou du yoga tout en jeûnant. Évitez les exercices intenses, surtout pendant les premières semaines jusqu'à ce que votre corps s'adapte.",
   "tip_drinks": "Boissons autorisées",
-  "tip_drinksDesc": "Pendant le jeûne, vous pouvez consommer de l’eau, du thé nature et du café noir (sans sucre, sans lait). Ces boissons ne rompront pas votre jeûne.",
-  "faq_drinks": "Que puis-je boire pendant le jeûne ?",
-  "faq_drinksAnswer": "Vous pouvez boire de l'eau, du thé nature et du café noir (sans sucre ni lait). Les boissons caloriques rompent le jeûne.",
-  "faq_plan": "Quel programme de jeûne dois-je choisir ?",
-  "faq_planAnswer": "Si vous êtes nouveau, commencez par 12h12 ou 14h10. Si vous êtes expérimenté, essayez le 16:8 ou le 18:6. 20:4 et OMAD sont destinés aux jeûneurs avancés.",
-  "faq_exercise": "Puis-je faire de l’exercice en jeûnant ?",
-  "faq_exerciseAnswer": "Oui, mais évitez les entraînements intenses. Le cardio léger, la marche et le yoga sont idéaux. Si vous soulevez des poids, programmez-le près de votre fenêtre de repas.",
-  "faq_weight": "Le jeûne aide-t-il à perdre du poids ?",
   "faq_weightAnswer": "Pour certaines personnes, limiter le temps consacré aux repas peut réduire l’apport énergétique total. Les résultats varient et les effets à long terme sont encore à l’étude.",
   "plan_12_desc": "Niveau débutant",
   "plan_12_detail": "Idéal pour les débutants. Rapide 12 heures incluant votre temps de sommeil.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Régime guerrier",
   "plan_warrior_detail": "Mangez léger pendant la journée (fruits, légumes), prenez votre repas principal dans une fenêtre de 4 heures en soirée.",
   "award_first_title": "Premier pas",
-  "award_first_desc": "Terminez votre premier jeûne",
   "award_rhythm3_title": "Rythme de 3 jours",
   "award_rhythm3_desc": "Gardez votre rythme pendant trois jours",
   "award_hours24_title": "24 heures",
-  "award_hours24_desc": "Rapide pendant 24 heures au total",
   "award_week_title": "Rythme d'une semaine",
   "award_week_desc": "Construisez une séquence de sept jours",
-  "award_fasts10_title": "10 jeûnes",
-  "award_fasts10_desc": "Effectuer dix jeûnes",
   "award_hours100_title": "100 heures",
   "award_hours100_desc": "Atteindre 100 heures au total",
   "award_rhythm30_title": "Rythme de 30 jours",
   "award_rhythm30_desc": "Construisez une séquence de trente jours",
-  "award_fasts50_title": "50 jeûnes",
-  "award_fasts50_desc": "Effectuer cinquante jeûnes",
   "award_hours500_title": "500 heures",
   "award_hours500_desc": "Atteindre 500 heures au total",
-  "award_fasts100_title": "100 jeûnes",
-  "award_fasts100_desc": "Effectuer cent jeûnes",
   "award_rhythm90_title": "Rythme de 90 jours",
   "award_rhythm90_desc": "Construisez une séquence de quatre-vingt-dix jours",
   "award_year_title": "Voyage d'un an",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Objectif suivant",
   "awards_allYours": "Chaque réalisation est à vous",
   "awards_dayStreak": "séquence d'une journée",
-  "awards_fasts": "jeûnes",
   "awards_total": "total",
   "awards_stageStart": "Commencer",
   "awards_stageRhythm": "Rythme",
   "awards_stageEndurance": "Endurance",
   "awards_stageMastery": "Maîtrise",
   "awards_completed": "Complété",
-  "awards_fastsRemaining": "{count} jeûne à emporter",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "{count} jours restants",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Obtenu toutes les sept réussites. Une journée manquée n’efface jamais vos progrès.",
   "game_league": "Ligue hebdomadaire privée",
-  "game_leagueDesc": "Votre score rythmique se situe dans le centile {percent} d’un modèle local privé. Le poids et le jeûne extrême ne sont jamais classés.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Points d'expérience de niveau {level}, {xp}",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Atteignez la moitié de votre objectif en eau",
   "quest_steady": "Protégez votre séquence",
   "badge_first_title": "Premier pas",
-  "badge_first_desc": "Enregistrez votre premier jeûne",
   "badge_rhythm7_title": "Gardien du rythme",
   "badge_rhythm7_desc": "Atteignez une séquence de 7 jours",
   "badge_rhythm3_title": "Rythme de trois jours",
   "badge_rhythm3_desc": "Atteignez une séquence de 3 jours",
   "badge_target1_title": "Première cible",
-  "badge_target1_desc": "Complétez rapidement votre premier objectif",
   "badge_target3_title": "Trois étapes",
   "badge_target3_desc": "Complétez 3 cibles",
   "badge_water_title": "Équilibré",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Vingt cibles",
   "badge_target20_desc": "Complétez 20 cibles",
   "badge_fast16_title": "16 heures",
-  "badge_fast16_desc": "Atteignez 16 heures en un seul jeûne",
   "badge_hours50_title": "50 heures",
   "badge_hours50_desc": "Enregistrez 50 heures au total",
   "badge_hours100_title": "Cent heures",
@@ -685,7 +579,6 @@
   "paywall_nothingToRestore": "Aucun achat antérieur n’a été trouvé.",
   "paywall_restoreFailed": "Les achats n’ont pas pu être restaurés.",
   "paywall_terms": "Conditions d’utilisation",
-  "permission_notificationDesc": "Rappels de jeûne, changements de phase et notifications de fin",
   "profile_privacyChoices": "Choix de confidentialité",
   "phase_hourMarker": "{hour}h",
   "@phase_hourMarker": {
@@ -745,7 +638,6 @@
   "foodScan_errorUnreadable": "Cette photo n'a pas pu être analysée. Essayez-en une autre.",
   "paywall_aiFoodScan": "Scan de repas par IA",
   "paywall_aiFoodScanDesc": "Photographiez un repas et enregistrez calories et macros en quelques secondes",
-  "completion_earlyTitle": "Jeûne terminé",
   "completion_earlyMessage": "La durée d’aujourd’hui a été enregistrée. La série et la progression des succès n’ont pas changé, car l’objectif n’a pas été atteint.",
   "glp_continue": "Continuer",
   "glp_weekdayMon": "Lun",
@@ -761,13 +653,13 @@
   "glp_notifShotSoonBody": "Votre prochaine dose de {medication} est prévue dans moins de 12 h.",
   "glp_onboardingStart": "Commencer mon suivi",
   "glp_onboardingWelcomeTitle": "Votre compagnon GLP-1 privé",
-  "glp_onboardingWelcomeSubtitle": "Suivez doses hebdomadaires, niveau estimé, symptômes et protéines, 100 % sur votre appareil.",
+  "glp_onboardingWelcomeSubtitle": "Suivez vos injections hebdomadaires, niveaux actifs estimés, effets secondaires et protéines du jour. Aucun compte requis.",
   "glp_onboardingFeatLevelsTitle": "Courbe de niveau estimé",
   "glp_onboardingFeatLevelsDesc": "Visualisez les pics et creux au fil de votre cycle.",
   "glp_onboardingFeatProteinTitle": "Scanner IA Protéines & Fibres",
-  "glp_onboardingFeatProteinDesc": "Photographiez vos repas pour protéger votre masse musculaire.",
-  "glp_onboardingFeatPrivacyTitle": "100 % local et privé",
-  "glp_onboardingFeatPrivacyDesc": "Aucun compte requis. Votre journal reste sur votre téléphone.",
+  "glp_onboardingFeatProteinDesc": "Photographiez un repas pour estimer ses protéines et fibres.",
+  "glp_onboardingFeatPrivacyTitle": "Confidentialité d'abord",
+  "glp_onboardingFeatPrivacyDesc": "Aucun compte requis. Votre journal de santé est stocké sur votre téléphone. Les photos de repas sont envoyées à l'analyse IA uniquement lors d'un scan.",
   "glp_onboardingMedTitle": "Quel GLP-1 suivez-vous ?",
   "glp_onboardingMedSubtitle": "Utilisé uniquement pour adapter votre planning et l'estimation de demi-vie.",
   "glp_currentDoseLabel": "Dose actuelle",
@@ -880,8 +772,8 @@
   "glp_copiedToClipboard": "Copié dans le presse-papiers",
   "glp_planSettingsTitle": "Traitement & planning",
   "glp_proCardSubtitle": "Courbes 30/90j, scanner IA protéines & résumé médecin",
-  "glp_privacyLocalTitle": "Confidentialité 100 % locale",
-  "glp_privacyLocalDesc": "Aucun compte ni cloud. Exportez une sauvegarde à tout moment.",
+  "glp_privacyLocalTitle": "Journal stocké sur votre téléphone",
+  "glp_privacyLocalDesc": "Aucun compte requis. Les photos de repas ne quittent votre téléphone que lors d'un scan. Exportez une sauvegarde à tout moment.",
   "glp_exportBackupBtn": "Copier la sauvegarde JSON",
   "glp_backupCopied": "Sauvegarde JSON copiée",
   "glp_restoreBackupTitle": "Restaurer une sauvegarde JSON",

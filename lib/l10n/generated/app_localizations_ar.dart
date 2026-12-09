@@ -39,9 +39,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tab_profile => 'الحساب';
 
   @override
-  String get timer_fasting => 'مدة الصيام';
-
-  @override
   String get timer_remaining => 'المتبقي';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get timer_completed => 'تهانينا!';
-
-  @override
-  String get timer_completedMessage => 'أتممت صيامك بنجاح!';
-
-  @override
-  String get timer_selectPlan => 'اختر خطة الصيام';
-
-  @override
-  String get timer_stopConfirm =>
-      'هل أنت متأكد من رغبتك في إنهاء الصيام مبكرًا؟';
-
-  @override
-  String get timer_stopTitle => 'إنهاء الصيام';
 
   @override
   String get timer_cancel => 'إلغاء';
@@ -118,13 +102,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stats_year => 'سنة';
 
   @override
-  String get stats_totalFasts => 'إجمالي مرات الصيام';
-
-  @override
   String get stats_average => 'المتوسط';
-
-  @override
-  String get stats_fastDuration => 'مدة الصيام';
 
   @override
   String get stats_streak => 'السلسلة';
@@ -137,9 +115,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stats_completion => 'الإكمال';
-
-  @override
-  String get stats_weeklyFasting => 'الصيام الأسبوعي';
 
   @override
   String get stats_monthlyView => 'العرض الشهري';
@@ -163,13 +138,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get meals_title => 'مخطط الوجبات';
 
   @override
-  String get meals_eatingWindow => 'نافذة الأكل';
-
-  @override
   String get meals_windowOpen => 'مفتوحة';
-
-  @override
-  String get meals_windowFasting => 'صيام';
 
   @override
   String get meals_calories => 'السعرات الحرارية';
@@ -265,12 +234,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboarding_welcome => 'مرحبًا';
 
   @override
-  String get onboarding_welcomeDesc => 'تحكم في رحلة\nالصيام المتقطع الخاصة بك';
-
-  @override
-  String get onboarding_featureTimer => 'مؤقت صيام ذكي';
-
-  @override
   String get onboarding_featureStats => 'إحصاءات ورسوم بيانية مفصلة';
 
   @override
@@ -323,9 +286,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'اختر خطتك';
-
-  @override
-  String get onboarding_selectPlanDesc => 'اختر خطة الصيام الأنسب لك';
 
   @override
   String get onboarding_bodyInfo => 'أدخل معلوماتك';
@@ -382,9 +342,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'افتح منحنيات 30/90 يومًا وماسح البروتين وملخص الطبيب';
-
-  @override
-  String get paywall_allPlans => 'جميع خطط الصيام';
 
   @override
   String get paywall_advancedStats => 'إحصاءات متقدمة';
@@ -464,9 +421,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'أطول سلسلة';
-
-  @override
-  String get streakCard_totalSessions => 'إجمالي مرات الصيام';
 
   @override
   String get meals_mealType => 'نوع الوجبة';
@@ -551,9 +505,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'المرحلة الأخيرة';
-
-  @override
-  String get completion_earlyTitle => 'انتهى الصيام';
 
   @override
   String get completion_earlyMessage =>
@@ -669,11 +620,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get month_dec => 'ديسمبر';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'الصيام ($hours س)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'الأكل ($hours س)';
   }
@@ -689,15 +635,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get elapsed_time => 'الوقت المنقضي';
-
-  @override
-  String get fast_ends_on => 'ينتهي صيامك عند';
-
-  @override
-  String get end_fasting => 'إنهاء الصيام';
-
-  @override
-  String get start_fasting => 'بدء الصيام';
 
   @override
   String get water_tracker => 'متتبع الماء';
@@ -783,9 +720,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profile_name => 'الاسم';
 
   @override
-  String get circle_title => 'دائرة الصيام';
-
-  @override
   String get circle_you => 'أنت';
 
   @override
@@ -822,9 +756,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get crisis_delayTitle => 'أجّل القرار 10 دقائق';
 
   @override
-  String get crisis_delayDesc => 'إذا شعرت بتوعك، فإن إنهاء الصيام ليس فشلًا.';
-
-  @override
   String get crisis_hunger => 'الجوع';
 
   @override
@@ -835,14 +766,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'امنحه 10 دقائق';
-
-  @override
-  String get stats_storyEmpty => 'سيبدأ صيامك الأول قصتك الشخصية.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'صمت $sessions مرات في هذه الفترة، وحافظت على إيقاعك $hours ساعة، وبلغ معدل إكمالك $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'قصة إيقاعك';
@@ -887,15 +810,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'كانت هذه الساعة صعبة سابقًا؛ وضع الدعم جاهز.';
 
   @override
-  String get replay_copied => 'تم نسخ ملخص الصيام';
-
-  @override
   String get replay_button => 'إعادة العرض';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'أكملت صيام $plan خلال $hoursس $minutesد · $phase';
-  }
 
   @override
   String get journey_label => 'رحلة الأيض';
@@ -1005,12 +920,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'دليل الصيام';
-
-  @override
-  String get explore_guideDesc => 'كل ما تحتاج معرفته عن الصيام المتقطع';
-
-  @override
   String get explore_circleDesc => 'شارك دعمًا هادئًا مع مجموعتك الخاصة.';
 
   @override
@@ -1022,10 +931,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get explore_safety => 'الصحة والسلامة';
-
-  @override
-  String get explore_safetyDesc =>
-      'إذا كنت تعاني حالة طبية أو تتناول دواءً بانتظام أو لديك أعراض مقلقة أو كنتِ حاملًا أو مرضعة، فاستشر مختصًا صحيًا مؤهلًا قبل الصيام. توقف إذا شعرت بتوعك.';
 
   @override
   String get explore_sources => 'المصادر';
@@ -1040,19 +945,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get explore_rules => 'قواعد مهمة';
 
   @override
-  String get explore_rule1 => 'لا تتناول أطعمة تحتوي سعرات أثناء الصيام';
-
-  @override
   String get explore_rule2 => 'اشرب الكثير من الماء والسوائل';
 
   @override
-  String get explore_rule3 => 'تناول طعامًا متوازنًا في نافذة الأكل';
-
-  @override
   String get explore_rule4 => 'توقف عن الصيام إذا شعرت بتوعك';
-
-  @override
-  String get explore_rule5 => 'ينبغي ألا تصوم الحوامل أو المرضعات';
 
   @override
   String get explore_rule6 => 'استشر طبيبك إذا كانت لديك حالات مزمنة';
@@ -1068,53 +964,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tip_food => 'تناول طعامًا صحيًا';
 
   @override
-  String get tip_foodDesc =>
-      'اختر في نوافذ الأكل أطعمة غنية بالبروتين والألياف والدهون الصحية. تجنب الأطعمة المصنعة.';
-
-  @override
   String get tip_sleep => 'نم جيدًا';
-
-  @override
-  String get tip_sleepDesc =>
-      'يدعم النوم المنتظم والكافي الصحة العامة. نظّم الصيام بحيث لا يعطل نومك.';
 
   @override
   String get tip_exercise => 'تمارين خفيفة';
 
   @override
-  String get tip_exerciseDesc =>
-      'يمكنك المشي الخفيف أو ممارسة اليوغا أثناء الصيام. تجنب التمارين الشديدة، خصوصًا في الأسابيع الأولى حتى يتكيف جسمك.';
-
-  @override
   String get tip_drinks => 'المشروبات المسموحة';
-
-  @override
-  String get tip_drinksDesc =>
-      'أثناء الصيام يمكنك شرب الماء والشاي السادة والقهوة السوداء (من دون سكر أو حليب). لن تقطع هذه المشروبات صيامك.';
-
-  @override
-  String get faq_drinks => 'ماذا يمكنني أن أشرب أثناء الصيام؟';
-
-  @override
-  String get faq_drinksAnswer =>
-      'يمكنك شرب الماء والشاي السادة والقهوة السوداء (من دون سكر أو حليب). المشروبات ذات السعرات تقطع الصيام.';
-
-  @override
-  String get faq_plan => 'أي خطة صيام أختار؟';
-
-  @override
-  String get faq_planAnswer =>
-      'إن كنت مبتدئًا فابدأ بـ12:12 أو 14:10. وإن كنت متمرسًا فجرب 16:8 أو 18:6. خطتا 20:4 وOMAD للمتقدمين.';
-
-  @override
-  String get faq_exercise => 'هل يمكنني ممارسة الرياضة أثناء الصيام؟';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'نعم، لكن تجنب التمارين الشديدة. المشي والكارديو الخفيف واليوغا مناسبة. اجعل تمارين الأوزان قرب نافذة الأكل.';
-
-  @override
-  String get faq_weight => 'هل يساعد الصيام على خسارة الوزن؟';
 
   @override
   String get faq_weightAnswer =>
@@ -1179,9 +1035,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get award_first_title => 'الخطوة الأولى';
 
   @override
-  String get award_first_desc => 'أكمل صيامك الأول';
-
-  @override
   String get award_rhythm3_title => 'إيقاع 3 أيام';
 
   @override
@@ -1191,19 +1044,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get award_hours24_title => '24 ساعة';
 
   @override
-  String get award_hours24_desc => 'صم 24 ساعة إجمالًا';
-
-  @override
   String get award_week_title => 'إيقاع أسبوع';
 
   @override
   String get award_week_desc => 'أنشئ سلسلة سبعة أيام';
-
-  @override
-  String get award_fasts10_title => '10 مرات صيام';
-
-  @override
-  String get award_fasts10_desc => 'أكمل عشر مرات صيام';
 
   @override
   String get award_hours100_title => '100 ساعة';
@@ -1218,22 +1062,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get award_rhythm30_desc => 'أنشئ سلسلة ثلاثين يومًا';
 
   @override
-  String get award_fasts50_title => '50 مرة صيام';
-
-  @override
-  String get award_fasts50_desc => 'أكمل خمسين مرة صيام';
-
-  @override
   String get award_hours500_title => '500 ساعة';
 
   @override
   String get award_hours500_desc => 'بلغ 500 ساعة إجمالًا';
-
-  @override
-  String get award_fasts100_title => '100 مرة صيام';
-
-  @override
-  String get award_fasts100_desc => 'أكمل مئة مرة صيام';
 
   @override
   String get award_rhythm90_title => 'إيقاع 90 يومًا';
@@ -1263,9 +1095,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get awards_dayStreak => 'أيام متتالية';
 
   @override
-  String get awards_fasts => 'مرات صيام';
-
-  @override
   String get awards_total => 'الإجمالي';
 
   @override
@@ -1282,11 +1111,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get awards_completed => 'مكتمل';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'تبقى $count من مرات الصيام';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1332,11 +1156,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get game_league => 'دوري أسبوعي خاص';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'درجة إيقاعك في المئين $percent ضمن نموذج محلي خاص. لا يُصنف الوزن أو الصيام المفرط أبدًا.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'المستوى $level، $xp نقطة خبرة';
   }
@@ -1366,9 +1185,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get badge_first_title => 'الخطوة الأولى';
 
   @override
-  String get badge_first_desc => 'سجّل صيامك الأول';
-
-  @override
   String get badge_rhythm7_title => 'حارس الإيقاع';
 
   @override
@@ -1382,9 +1198,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'الهدف الأول';
-
-  @override
-  String get badge_target1_desc => 'أكمل صيامك المستهدف الأول';
 
   @override
   String get badge_target3_title => 'ثلاث خطوات';
@@ -1424,9 +1237,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 ساعة';
-
-  @override
-  String get badge_fast16_desc => 'بلغ 16 ساعة في صيام واحد';
 
   @override
   String get badge_hours50_title => '50 ساعة';
@@ -1492,10 +1302,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paywall_terms => 'شروط الاستخدام';
-
-  @override
-  String get permission_notificationDesc =>
-      'تذكيرات الصيام وتحديثات المراحل وإشعارات الإكمال';
 
   @override
   String get profile_privacyChoices => 'خيارات الخصوصية';
@@ -1725,7 +1531,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'تابع الجرعات الأسبوعية والمستوى التقديري والأعراض والبروتين اليومي, 100% على جهازك.';
+      'تابع الحقن الأسبوعية والمستويات النشطة التقديرية والآثار الجانبية والبروتين اليومي. بدون حساب.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'منحنى المستوى التقديري';
@@ -1740,14 +1546,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'صوّر أي وجبة محلية لحماية الكتلة العضلية ودعم الهضم.';
+      'صوّر وجبتك لتقدير البروتين والألياف فيها.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => 'خصوصية محلية 100%';
+  String get glp_onboardingFeatPrivacyTitle => 'الخصوصية أولاً';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'لا يتطلب حسابًا. سجلك الصحي يبقى على هاتفك.';
+      'بدون حساب. يُحفظ سجلك الصحي على هاتفك. تُرسل صور الوجبات لتحليل الذكاء الاصطناعي فقط عند مسحها.';
 
   @override
   String get glp_onboardingMedTitle => 'أي دواء GLP-1 تتابع؟';
@@ -2112,11 +1918,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'افتح منحنيات 30/90 يومًا وماسح البروتين وملخص الطبيب';
 
   @override
-  String get glp_privacyLocalTitle => 'خصوصية 100% على الجهاز';
+  String get glp_privacyLocalTitle => 'سجلك محفوظ على هاتفك';
 
   @override
   String get glp_privacyLocalDesc =>
-      'بدون حساب أو تتبع سحابي. انسخ بياناتك احتياطيًا في أي وقت.';
+      'بدون حساب. لا تغادر صور الوجبات هاتفك إلا عند مسحها. صدّر نسخة احتياطية في أي وقت.';
 
   @override
   String get glp_exportBackupBtn => 'نسخ النسخة الاحتياطية JSON';

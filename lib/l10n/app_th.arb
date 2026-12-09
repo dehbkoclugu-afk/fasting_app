@@ -10,16 +10,11 @@
   "tab_meals": "มื้ออาหาร",
   "tab_achievements": "ความสำเร็จ",
   "tab_profile": "บัญชี",
-  "timer_fasting": "เวลาการอดอาหาร",
   "timer_remaining": "เหลือเวลา",
   "timer_elapsed": "เวลาที่ผ่านไป",
   "timer_start": "เริ่ม",
   "timer_stop": "หยุด",
   "timer_completed": "ยินดีด้วย!",
-  "timer_completedMessage": "คุณอดอาหารสำเร็จแล้ว!",
-  "timer_selectPlan": "เลือกแผนอดอาหาร",
-  "timer_stopConfirm": "คุณแน่ใจหรือไม่ว่าต้องการจบการอดอาหารก่อนเวลา?",
-  "timer_stopTitle": "จบการอดอาหาร",
   "timer_cancel": "ยกเลิก",
   "timer_confirmStop": "ใช่ จบเลย",
   "phase_anabolic": "ระยะแอนาบอลิก",
@@ -36,14 +31,11 @@
   "stats_week": "สัปดาห์",
   "stats_month": "เดือน",
   "stats_year": "ปี",
-  "stats_totalFasts": "จำนวนการอดอาหารทั้งหมด",
   "stats_average": "เฉลี่ย",
-  "stats_fastDuration": "ระยะเวลาอดอาหาร",
   "stats_streak": "สถิติต่อเนื่อง",
   "stats_daysConsecutive": "วันต่อเนื่อง",
   "stats_success": "สำเร็จ",
   "stats_completion": "การทำสำเร็จ",
-  "stats_weeklyFasting": "การอดอาหารรายสัปดาห์",
   "stats_monthlyView": "มุมมองรายเดือน",
   "stats_weightChange": "การเปลี่ยนแปลงน้ำหนัก",
   "heatmap_none": "ไม่มี",
@@ -51,9 +43,7 @@
   "heatmap_good": "ดี",
   "heatmap_full": "เต็ม",
   "meals_title": "วางแผนมื้ออาหาร",
-  "meals_eatingWindow": "ช่วงรับประทานอาหาร",
   "meals_windowOpen": "เปิด",
-  "meals_windowFasting": "กำลังอดอาหาร",
   "meals_calories": "แคลอรี",
   "meals_protein": "โปรตีน",
   "meals_carbs": "คาร์โบไฮเดรต",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "นโยบายความเป็นส่วนตัว",
   "profile_version": "เวอร์ชัน",
   "onboarding_welcome": "ยินดีต้อนรับ",
-  "onboarding_welcomeDesc": "ควบคุมเส้นทาง\nการอดอาหารเป็นช่วงของคุณ",
-  "onboarding_featureTimer": "ตัวจับเวลาอดอาหารอัจฉริยะ",
   "onboarding_featureStats": "สถิติและกราฟโดยละเอียด",
   "onboarding_featureMeals": "วางแผนมื้ออาหารและแนะนำสูตรอาหาร",
   "onboarding_getStarted": "เริ่มต้นใช้งาน",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "วินัย",
   "onboarding_goalDisciplineDesc": "สร้างวินัยในตนเอง",
   "onboarding_selectPlan": "เลือกแผนของคุณ",
-  "onboarding_selectPlanDesc": "เลือกแผนอดอาหารที่เหมาะกับคุณที่สุด",
   "onboarding_bodyInfo": "กรอกข้อมูลของคุณ",
   "onboarding_bodyInfoDesc": "เพื่อรับคำแนะนำเฉพาะบุคคล",
   "onboarding_gender": "เพศ",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "อัปเกรดเป็น Premium",
   "paywall_subtitle": "ปลดล็อกกราฟ 30/90ว สแกน AI และสรุปพบแพทย์",
-  "paywall_allPlans": "ทุกแผนอดอาหาร",
   "paywall_advancedStats": "สถิติขั้นสูง",
   "paywall_mealPlanner": "วางแผนมื้ออาหาร",
   "paywall_themes": "ปรับแต่งธีม",
@@ -157,7 +143,6 @@
   "common_enable": "เปิดใช้งาน",
   "streakCard_currentStreak": "สถิติต่อเนื่องปัจจุบัน",
   "streakCard_longestStreak": "สถิติต่อเนื่องยาวนานที่สุด",
-  "streakCard_totalSessions": "จำนวนการอดอาหารทั้งหมด",
   "meals_mealType": "ประเภทมื้ออาหาร",
   "meals_breakfast": "อาหารเช้า",
   "meals_lunch": "อาหารกลางวัน",
@@ -241,14 +226,6 @@
   "month_oct": "ตุลาคม",
   "month_nov": "พฤศจิกายน",
   "month_dec": "ธันวาคม",
-  "meals_fastingWindow": "อดอาหาร ({hours} ชม.)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "รับประทานอาหาร ({hours} ชม.)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "ขนมปังปิ้งอะโวคาโด",
   "recipe_yogurtBowl": "โยเกิร์ตโบวล์",
   "elapsed_time": "เวลาที่ผ่านไป",
-  "fast_ends_on": "การอดอาหารสิ้นสุดเวลา",
-  "end_fasting": "จบการอดอาหาร",
-  "start_fasting": "เริ่มอดอาหาร",
   "water_tracker": "ติดตามการดื่มน้ำ",
   "weight_tracker": "ติดตามน้ำหนัก",
   "drink": "ดื่ม",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "ลดแรงกดดันจากลีกและฤดูกาล",
   "profile_editName": "แก้ไขชื่อของคุณ",
   "profile_name": "ชื่อ",
-  "circle_title": "วงสนับสนุนการอดอาหาร",
   "circle_you": "คุณ",
   "circle_tagline": "ไปด้วยกันโดยไม่กดดัน",
   "circle_privacy": "น้ำหนักและข้อมูลส่วนตัวจะถูกซ่อน แสดงเฉพาะความคืบหน้าและการสนับสนุน",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "ดื่มน้ำหนึ่งแก้ว",
   "crisis_waterDesc": "จากนั้นหายใจช้า ๆ สามครั้ง",
   "crisis_delayTitle": "เลื่อนการตัดสินใจออกไป 10 นาที",
-  "crisis_delayDesc": "หากรู้สึกไม่สบาย การจบการอดอาหารไม่ใช่ความล้มเหลว",
   "crisis_hunger": "ความหิว",
   "crisis_habit": "ความเคยชิน",
   "crisis_stress": "ความเครียด",
   "crisis_tenMore": "ให้เวลาอีก 10 นาที",
-  "stats_storyEmpty": "การอดอาหารครั้งแรกจะเริ่มเรื่องราวส่วนตัวของคุณ",
-  "stats_story": "ช่วงนี้คุณอดอาหาร {sessions} ครั้ง รักษาจังหวะได้ {hours} ชั่วโมง และมีอัตราความสำเร็จ {rate}%",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "เรื่องราวของจังหวะคุณ",
   "home_todayRhythm": "จังหวะวันนี้",
   "home_finalHourSupport": "กำลังใจในชั่วโมงสุดท้าย",
@@ -357,25 +314,7 @@
   "weather_listen": "คุณมาไกลแล้ว รับฟังร่างกายของคุณ",
   "weather_onPlan": "จังหวะวันนี้ตรงกับแผนของคุณ",
   "weather_challenging": "ชั่วโมงนี้เคยท้าทายมาก่อน โหมดสนับสนุนพร้อมแล้ว",
-  "replay_copied": "คัดลอกสรุปการอดอาหารแล้ว",
   "replay_button": "ดูย้อนหลัง",
-  "replay_text": "ฉันทำการอดอาหาร {plan} สำเร็จใน {hours}ชม. {minutes}นาที · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "เส้นทางการเผาผลาญ",
   "journey_now": "ตอนนี้",
   "journey_next": "อีก {time} ถึง {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "คู่มือการอดอาหาร",
-  "explore_guideDesc": "ทุกสิ่งที่ควรรู้เกี่ยวกับการอดอาหารเป็นช่วง",
   "explore_circleDesc": "แบ่งปันกำลังใจอย่างสงบกับกลุ่มส่วนตัวของคุณ",
   "explore_faq": "คำถามที่พบบ่อย",
   "explore_education": "เนื้อหานี้มีไว้เพื่อให้ความรู้ทั่วไปเท่านั้น ไม่ใช่การวินิจฉัยหรือคำแนะนำการรักษาทางการแพทย์",
   "explore_safety": "สุขภาพและความปลอดภัย",
-  "explore_safetyDesc": "หากคุณมีโรคประจำตัว ใช้ยาเป็นประจำ มีอาการน่ากังวล กำลังตั้งครรภ์หรือให้นมบุตร โปรดปรึกษาผู้เชี่ยวชาญด้านสุขภาพก่อนอดอาหาร และหยุดหากรู้สึกไม่สบาย",
   "explore_sources": "แหล่งข้อมูล",
   "explore_sourcesDesc": "เนื้อหาถูกเรียบเรียงให้ง่ายขึ้นจากแหล่งข้อมูลสาธารณสุขด้านล่าง",
   "explore_sourceError": "ไม่สามารถเปิดแหล่งข้อมูลได้",
   "explore_rules": "กฎสำคัญ",
-  "explore_rule1": "อย่ารับประทานอาหารที่มีแคลอรีระหว่างอดอาหาร",
   "explore_rule2": "ดื่มน้ำและของเหลวให้เพียงพอ",
-  "explore_rule3": "รับประทานอาหารให้สมดุลในช่วงรับประทานอาหาร",
   "explore_rule4": "หยุดอดอาหารหากรู้สึกไม่สบาย",
-  "explore_rule5": "หญิงตั้งครรภ์หรือให้นมบุตรไม่ควรอดอาหาร",
   "explore_rule6": "ปรึกษาแพทย์หากมีโรคเรื้อรัง",
   "tip_water": "รักษาระดับน้ำในร่างกาย",
   "tip_waterDesc": "ดื่มน้ำเมื่อกระหายและรับของเหลวพร้อมมื้ออาหาร ความต้องการอาจต่างกันตามสุขภาพ อากาศ และกิจกรรม",
   "tip_food": "รับประทานให้เหมาะสม",
-  "tip_foodDesc": "ช่วงรับประทานอาหารให้เลือกอาหารโปรตีนสูงที่มีใยอาหารและไขมันดี หลีกเลี่ยงอาหารแปรรูป",
   "tip_sleep": "นอนหลับให้เพียงพอ",
-  "tip_sleepDesc": "การนอนอย่างสม่ำเสมอและเพียงพอช่วยสุขภาพโดยรวม จัดเวลาอดอาหารไม่ให้รบกวนการนอน",
   "tip_exercise": "ออกกำลังกายเบา ๆ",
-  "tip_exerciseDesc": "คุณเดินเบา ๆ หรือเล่นโยคะระหว่างอดอาหารได้ หลีกเลี่ยงการออกกำลังหนัก โดยเฉพาะช่วงสัปดาห์แรกที่ร่างกายกำลังปรับตัว",
   "tip_drinks": "เครื่องดื่มที่อนุญาต",
-  "tip_drinksDesc": "ระหว่างอดอาหาร คุณดื่มน้ำ ชาไม่ปรุงแต่ง และกาแฟดำได้ (ไม่ใส่น้ำตาลหรือนม) เครื่องดื่มเหล่านี้ไม่ทำให้การอดอาหารสิ้นสุด",
-  "faq_drinks": "ดื่มอะไรได้บ้างระหว่างอดอาหาร?",
-  "faq_drinksAnswer": "ดื่มน้ำ ชาไม่ปรุงแต่ง และกาแฟดำได้ (ไม่ใส่น้ำตาล/นม) เครื่องดื่มที่มีแคลอรีจะทำให้การอดอาหารสิ้นสุด",
-  "faq_plan": "ควรเลือกแผนอดอาหารใด?",
-  "faq_planAnswer": "หากเพิ่งเริ่ม ให้เริ่มจาก 12:12 หรือ 14:10 หากมีประสบการณ์ ลอง 16:8 หรือ 18:6 ส่วน 20:4 และ OMAD เหมาะกับผู้มีประสบการณ์สูง",
-  "faq_exercise": "ออกกำลังกายระหว่างอดอาหารได้หรือไม่?",
-  "faq_exerciseAnswer": "ได้ แต่ควรหลีกเลี่ยงการออกกำลังหนัก คาร์ดิโอเบา ๆ การเดิน และโยคะเหมาะที่สุด หากยกน้ำหนัก ให้จัดไว้ใกล้ช่วงรับประทานอาหาร",
-  "faq_weight": "การอดอาหารช่วยลดน้ำหนักหรือไม่?",
   "faq_weightAnswer": "สำหรับบางคน การจำกัดเวลารับประทานอาจลดพลังงานรวมที่ได้รับ ผลลัพธ์แตกต่างกันและผลระยะยาวยังอยู่ระหว่างการศึกษา",
   "plan_12_desc": "ระดับเริ่มต้น",
   "plan_12_detail": "เหมาะสำหรับผู้เริ่มต้น อดอาหาร 12 ชั่วโมงรวมเวลานอน",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "อาหารแบบนักรบ",
   "plan_warrior_detail": "รับประทานเบา ๆ ระหว่างวัน (ผลไม้ ผัก) และรับประทานมื้อหลักในช่วง 4 ชั่วโมงตอนเย็น",
   "award_first_title": "ก้าวแรก",
-  "award_first_desc": "ทำการอดอาหารครั้งแรกให้สำเร็จ",
   "award_rhythm3_title": "จังหวะ 3 วัน",
   "award_rhythm3_desc": "รักษาจังหวะเป็นเวลาสามวัน",
   "award_hours24_title": "24 ชั่วโมง",
-  "award_hours24_desc": "อดอาหารรวม 24 ชั่วโมง",
   "award_week_title": "จังหวะหนึ่งสัปดาห์",
   "award_week_desc": "สร้างสถิติต่อเนื่องเจ็ดวัน",
-  "award_fasts10_title": "อดอาหาร 10 ครั้ง",
-  "award_fasts10_desc": "ทำการอดอาหารสิบครั้งให้สำเร็จ",
   "award_hours100_title": "100 ชั่วโมง",
   "award_hours100_desc": "ทำให้ถึงทั้งหมด 100 ชั่วโมง",
   "award_rhythm30_title": "จังหวะ 30 วัน",
   "award_rhythm30_desc": "สร้างสถิติต่อเนื่องสามสิบวัน",
-  "award_fasts50_title": "อดอาหาร 50 ครั้ง",
-  "award_fasts50_desc": "ทำการอดอาหารห้าสิบครั้งให้สำเร็จ",
   "award_hours500_title": "500 ชั่วโมง",
   "award_hours500_desc": "ทำให้ถึงทั้งหมด 500 ชั่วโมง",
-  "award_fasts100_title": "อดอาหาร 100 ครั้ง",
-  "award_fasts100_desc": "ทำการอดอาหารหนึ่งร้อยครั้งให้สำเร็จ",
   "award_rhythm90_title": "จังหวะ 90 วัน",
   "award_rhythm90_desc": "สร้างสถิติต่อเนื่องเก้าสิบวัน",
   "award_year_title": "เส้นทางหนึ่งปี",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "เป้าหมายถัดไป",
   "awards_allYours": "ความสำเร็จทั้งหมดเป็นของคุณ",
   "awards_dayStreak": "วันต่อเนื่อง",
-  "awards_fasts": "ครั้งของการอดอาหาร",
   "awards_total": "ทั้งหมด",
   "awards_stageStart": "เริ่มต้น",
   "awards_stageRhythm": "จังหวะ",
   "awards_stageEndurance": "ความอดทน",
   "awards_stageMastery": "ความชำนาญ",
   "awards_completed": "สำเร็จแล้ว",
-  "awards_fastsRemaining": "เหลือการอดอาหาร {count} ครั้ง",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "เหลือ {count} วัน",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "ได้รับทุกครั้งที่ทำสำเร็จเจ็ดครั้ง การพลาดหนึ่งวันจะไม่ลบความคืบหน้าของคุณ",
   "game_league": "ลีกส่วนตัวรายสัปดาห์",
-  "game_leagueDesc": "คะแนนจังหวะของคุณอยู่ที่เปอร์เซ็นไทล์ {percent} ของแบบจำลองส่วนตัวในเครื่อง น้ำหนักและการอดอาหารแบบสุดโต่งจะไม่ถูกจัดอันดับ",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "ระดับ {level}, คะแนนประสบการณ์ {xp}",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "ดื่มน้ำให้ถึงครึ่งหนึ่งของเป้าหมาย",
   "quest_steady": "รักษาสถิติต่อเนื่องของคุณ",
   "badge_first_title": "ก้าวแรก",
-  "badge_first_desc": "บันทึกการอดอาหารครั้งแรก",
   "badge_rhythm7_title": "ผู้รักษาจังหวะ",
   "badge_rhythm7_desc": "ทำสถิติต่อเนื่อง 7 วัน",
   "badge_rhythm3_title": "จังหวะสามวัน",
   "badge_rhythm3_desc": "ทำสถิติต่อเนื่อง 3 วัน",
   "badge_target1_title": "เป้าหมายแรก",
-  "badge_target1_desc": "ทำการอดอาหารตามเป้าหมายครั้งแรกให้สำเร็จ",
   "badge_target3_title": "สามก้าว",
   "badge_target3_desc": "ทำ 3 เป้าหมายให้สำเร็จ",
   "badge_water_title": "สมดุล",
@@ -658,7 +553,6 @@
   "badge_target20_title": "ยี่สิบเป้าหมาย",
   "badge_target20_desc": "ทำ 20 เป้าหมายให้สำเร็จ",
   "badge_fast16_title": "16 ชั่วโมง",
-  "badge_fast16_desc": "อดอาหารครั้งเดียวให้ถึง 16 ชั่วโมง",
   "badge_hours50_title": "50 ชั่วโมง",
   "badge_hours50_desc": "บันทึกรวม 50 ชั่วโมง",
   "badge_hours100_title": "หนึ่งร้อยชั่วโมง",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "ไม่พบการซื้อก่อนหน้า",
   "paywall_restoreFailed": "ไม่สามารถกู้คืนการซื้อได้",
   "paywall_terms": "ข้อกำหนดการใช้งาน",
-  "permission_notificationDesc": "การเตือนอดอาหาร การอัปเดตระยะ และการแจ้งเตือนเมื่อเสร็จสิ้น",
   "profile_privacyChoices": "ตัวเลือกความเป็นส่วนตัว",
   "paywall_autoRenewInfo": "การสมัครจะต่ออายุอัตโนมัติ เว้นแต่ยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบ จัดการหรือยกเลิกได้ทุกเมื่อในการตั้งค่า App Store",
   "paywall_perMonth": "{price} / เดือน",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "ไม่สามารถวิเคราะห์ภาพนี้ได้ ลองใช้ภาพอื่น",
   "paywall_aiFoodScan": "สแกนอาหารด้วย AI",
   "paywall_aiFoodScanDesc": "ถ่ายภาพมื้ออาหารและบันทึกแคลอรีกับสารอาหารหลักในไม่กี่วินาที",
-  "completion_earlyTitle": "สิ้นสุดการอดอาหารแล้ว",
   "completion_earlyMessage": "บันทึกระยะเวลาของวันนี้แล้ว สถิติต่อเนื่องและความคืบหน้าของความสำเร็จไม่เปลี่ยนแปลง เนื่องจากยังไม่บรรลุเป้าหมาย",
   "glp_continue": "ถัดไป",
   "glp_weekdayMon": "จ",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "โดส {medication} ถัดไปของคุณอยู่ในอีก 12 ชั่วโมง",
   "glp_onboardingStart": "เริ่มต้นใช้งาน",
   "glp_onboardingWelcomeTitle": "ผู้ช่วย GLP-1 ส่วนตัวของคุณ",
-  "glp_onboardingWelcomeSubtitle": "ติดตามโดสรายสัปดาห์ ระดับประมาณการ อาการ และโปรตีนรายวัน, 100% บนเครื่องของคุณ",
+  "glp_onboardingWelcomeSubtitle": "ติดตามการฉีดยารายสัปดาห์ ระดับยาโดยประมาณ ผลข้างเคียง และโปรตีนรายวัน ไม่ต้องมีบัญชี",
   "glp_onboardingFeatLevelsTitle": "กราฟระดับประมาณการ",
   "glp_onboardingFeatLevelsDesc": "ดูช่วงพีคและช่วงลดระดับตลอดรอบสัปดาห์",
   "glp_onboardingFeatProteinTitle": "สแกนโปรตีนและไฟเบอร์ด้วย AI",
-  "glp_onboardingFeatProteinDesc": "ถ่ายภาพอาหารเพื่อดูแลกล้ามเนื้อและระบบย่อย",
-  "glp_onboardingFeatPrivacyTitle": "เป็นส่วนตัว 100% บนอุปกรณ์",
-  "glp_onboardingFeatPrivacyDesc": "ไม่ต้องสร้างบัญชี ข้อมูลสุขภาพอยู่ในโทรศัพท์ของคุณ",
+  "glp_onboardingFeatProteinDesc": "ถ่ายรูปอาหารเพื่อประมาณโปรตีนและใยอาหาร",
+  "glp_onboardingFeatPrivacyTitle": "ความเป็นส่วนตัวมาก่อน",
+  "glp_onboardingFeatPrivacyDesc": "ไม่ต้องมีบัญชี บันทึกสุขภาพของคุณเก็บไว้ในโทรศัพท์ รูปอาหารจะถูกส่งไปให้ AI วิเคราะห์เฉพาะเมื่อคุณสแกนเท่านั้น",
   "glp_onboardingMedTitle": "คุณติดตาม GLP-1 ชนิดใด?",
   "glp_onboardingMedSubtitle": "ใช้เพื่อตั้งค่าตารางและแบบจำลองครึ่งชีวิตส่วนตัวเท่านั้น",
   "glp_currentDoseLabel": "ขนาดโดสปัจจุบัน",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "คัดลอกแล้ว",
   "glp_planSettingsTitle": "ยาและตารางเวลา",
   "glp_proCardSubtitle": "ปลดล็อกกราฟ 30/90ว สแกน AI และสรุปพบแพทย์",
-  "glp_privacyLocalTitle": "ความเป็นส่วนตัวบนเครื่อง 100%",
-  "glp_privacyLocalDesc": "ไม่ต้องใช้บัญชีหรือคลาวด์ สำรองข้อมูลได้ทุกเมื่อ",
+  "glp_privacyLocalTitle": "บันทึกเก็บไว้ในโทรศัพท์",
+  "glp_privacyLocalDesc": "ไม่ต้องมีบัญชี รูปอาหารจะออกจากโทรศัพท์เฉพาะเมื่อคุณสแกนเท่านั้น ส่งออกข้อมูลสำรองได้ทุกเมื่อ",
   "glp_exportBackupBtn": "คัดลอกไฟล์สำรอง JSON",
   "glp_backupCopied": "คัดลอก JSON แล้ว",
   "glp_restoreBackupTitle": "กู้คืนข้อมูลจาก JSON",

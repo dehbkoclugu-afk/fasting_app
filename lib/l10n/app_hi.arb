@@ -10,16 +10,11 @@
   "tab_meals": "भोजन",
   "tab_achievements": "उपलब्धियाँ",
   "tab_profile": "खाता",
-  "timer_fasting": "उपवास का समय",
   "timer_remaining": "शेष",
   "timer_elapsed": "बीता समय",
   "timer_start": "शुरू करें",
   "timer_stop": "रोकें",
   "timer_completed": "बधाई हो!",
-  "timer_completedMessage": "आपने अपना उपवास सफलतापूर्वक पूरा किया!",
-  "timer_selectPlan": "उपवास योजना चुनें",
-  "timer_stopConfirm": "क्या आप उपवास समय से पहले समाप्त करना चाहते हैं?",
-  "timer_stopTitle": "उपवास समाप्त करें",
   "timer_cancel": "रद्द करें",
   "timer_confirmStop": "हाँ, समाप्त करें",
   "phase_anabolic": "उपचय चरण",
@@ -36,14 +31,11 @@
   "stats_week": "सप्ताह",
   "stats_month": "महीना",
   "stats_year": "वर्ष",
-  "stats_totalFasts": "कुल उपवास",
   "stats_average": "औसत",
-  "stats_fastDuration": "उपवास अवधि",
   "stats_streak": "लगातार क्रम",
   "stats_daysConsecutive": "लगातार दिन",
   "stats_success": "सफलता",
   "stats_completion": "पूर्णता",
-  "stats_weeklyFasting": "साप्ताहिक उपवास",
   "stats_monthlyView": "मासिक दृश्य",
   "stats_weightChange": "वजन में बदलाव",
   "heatmap_none": "कोई नहीं",
@@ -51,9 +43,7 @@
   "heatmap_good": "अच्छा",
   "heatmap_full": "पूरा",
   "meals_title": "भोजन योजनाकार",
-  "meals_eatingWindow": "भोजन अवधि",
   "meals_windowOpen": "खुली है",
-  "meals_windowFasting": "उपवास जारी",
   "meals_calories": "कैलोरी",
   "meals_protein": "प्रोटीन",
   "meals_carbs": "कार्बोहाइड्रेट",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "गोपनीयता नीति",
   "profile_version": "संस्करण",
   "onboarding_welcome": "स्वागत है",
-  "onboarding_welcomeDesc": "अपनी अंतराल उपवास यात्रा का\nनियंत्रण अपने हाथ में लें",
-  "onboarding_featureTimer": "स्मार्ट उपवास टाइमर",
   "onboarding_featureStats": "विस्तृत आँकड़े और चार्ट",
   "onboarding_featureMeals": "भोजन योजना और रेसिपी सुझाव",
   "onboarding_getStarted": "शुरू करें",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "अनुशासन",
   "onboarding_goalDisciplineDesc": "आत्म-अनुशासन विकसित करें",
   "onboarding_selectPlan": "अपनी योजना चुनें",
-  "onboarding_selectPlanDesc": "अपने लिए सबसे अच्छी उपवास योजना चुनें",
   "onboarding_bodyInfo": "अपनी जानकारी दर्ज करें",
   "onboarding_bodyInfoDesc": "व्यक्तिगत सुझावों के लिए",
   "onboarding_gender": "लिंग",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Premium में अपग्रेड करें",
   "paywall_subtitle": "30/90 दिन चार्ट, AI स्कैनर और डॉक्टर रिपोर्ट अनलॉक करें",
-  "paywall_allPlans": "सभी उपवास योजनाएँ",
   "paywall_advancedStats": "उन्नत आँकड़े",
   "paywall_mealPlanner": "भोजन योजनाकार",
   "paywall_themes": "थीम अनुकूलन",
@@ -157,7 +143,6 @@
   "common_enable": "चालू करें",
   "streakCard_currentStreak": "वर्तमान क्रम",
   "streakCard_longestStreak": "सबसे लंबा क्रम",
-  "streakCard_totalSessions": "कुल उपवास",
   "meals_mealType": "भोजन का प्रकार",
   "meals_breakfast": "नाश्ता",
   "meals_lunch": "दोपहर का भोजन",
@@ -241,14 +226,6 @@
   "month_oct": "अक्टूबर",
   "month_nov": "नवंबर",
   "month_dec": "दिसंबर",
-  "meals_fastingWindow": "उपवास ({hours} घंटे)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "भोजन ({hours} घंटे)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "एवोकाडो टोस्ट",
   "recipe_yogurtBowl": "योगर्ट बाउल",
   "elapsed_time": "बीता समय",
-  "fast_ends_on": "आपका उपवास समाप्त होगा",
-  "end_fasting": "उपवास समाप्त करें",
-  "start_fasting": "उपवास शुरू करें",
   "water_tracker": "पानी ट्रैकर",
   "weight_tracker": "वजन ट्रैकर",
   "drink": "पिएँ",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "लीग और सीज़न का दबाव कम करता है",
   "profile_editName": "अपना नाम बदलें",
   "profile_name": "नाम",
-  "circle_title": "उपवास मंडली",
   "circle_you": "आप",
   "circle_tagline": "बिना दबाव, साथ-साथ।",
   "circle_privacy": "वजन और निजी माप छिपे रहते हैं। केवल प्रगति और सहयोग दिखाई देते हैं।",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "एक गिलास पानी पिएँ",
   "crisis_waterDesc": "फिर तीन धीमी साँसें लें।",
   "crisis_delayTitle": "निर्णय को 10 मिनट टालें",
-  "crisis_delayDesc": "यदि आप अस्वस्थ महसूस करें तो उपवास समाप्त करना असफलता नहीं है।",
   "crisis_hunger": "भूख",
   "crisis_habit": "आदत",
   "crisis_stress": "तनाव",
   "crisis_tenMore": "इसे 10 मिनट दें",
-  "stats_storyEmpty": "आपका पहला उपवास आपकी निजी कहानी शुरू करेगा।",
-  "stats_story": "इस अवधि में आपने {sessions} बार उपवास किया, {hours} घंटे अपनी लय बनाए रखी और {rate}% पूर्णता दर हासिल की।",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "आपकी लय की कहानी",
   "home_todayRhythm": "आज की लय",
   "home_finalHourSupport": "अंतिम घंटे का सहयोग",
@@ -357,25 +314,7 @@
   "weather_listen": "आप बहुत आगे आ चुके हैं; अपने शरीर की सुनें।",
   "weather_onPlan": "आज की गति आपकी योजना के अनुरूप है।",
   "weather_challenging": "यह घंटा पहले कठिन था; सहयोग मोड तैयार है।",
-  "replay_copied": "उपवास रीप्ले कॉपी हुआ",
   "replay_button": "रीप्ले",
-  "replay_text": "मैंने {plan} उपवास {hours}घं {minutes}मि में पूरा किया · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "चयापचय यात्रा",
   "journey_now": "अभी",
   "journey_next": "{phase} तक {time}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "उपवास मार्गदर्शिका",
-  "explore_guideDesc": "अंतराल उपवास के बारे में जानने योग्य सब कुछ",
   "explore_circleDesc": "अपने निजी समूह के साथ सहज सहयोग साझा करें।",
   "explore_faq": "अक्सर पूछे जाने वाले प्रश्न",
   "explore_education": "यह सामग्री केवल सामान्य शिक्षा के लिए है, चिकित्सकीय निदान या उपचार सलाह नहीं।",
   "explore_safety": "स्वास्थ्य और सुरक्षा",
-  "explore_safetyDesc": "यदि आपको कोई बीमारी है, आप नियमित दवा लेते हैं, चिंताजनक लक्षण हैं, आप गर्भवती हैं या स्तनपान करा रही हैं, तो उपवास से पहले योग्य स्वास्थ्य विशेषज्ञ से सलाह लें। अस्वस्थ लगने पर रुक जाएँ।",
   "explore_sources": "स्रोत",
   "explore_sourcesDesc": "सामग्री को नीचे दिए सार्वजनिक स्वास्थ्य संदर्भों से सरल बनाया गया है।",
   "explore_sourceError": "स्रोत नहीं खोला जा सका",
   "explore_rules": "महत्वपूर्ण नियम",
-  "explore_rule1": "उपवास में कैलोरी वाला भोजन न लें",
   "explore_rule2": "पर्याप्त पानी और तरल पिएँ",
-  "explore_rule3": "भोजन अवधि में संतुलित आहार लें",
   "explore_rule4": "अस्वस्थ लगने पर उपवास रोकें",
-  "explore_rule5": "गर्भवती या स्तनपान कराने वाली महिलाओं को उपवास नहीं करना चाहिए",
   "explore_rule6": "पुरानी बीमारी हो तो डॉक्टर से सलाह लें",
   "tip_water": "शरीर में पानी बनाए रखें",
   "tip_waterDesc": "प्यास लगने पर पानी पिएँ और भोजन के साथ तरल लें। आवश्यकता स्वास्थ्य, मौसम और गतिविधि के अनुसार बदल सकती है।",
   "tip_food": "सही खाएँ",
-  "tip_foodDesc": "भोजन अवधि में फाइबर और स्वस्थ वसा वाले प्रोटीन-समृद्ध खाद्य चुनें। प्रसंस्कृत भोजन से बचें।",
   "tip_sleep": "अच्छी नींद लें",
-  "tip_sleepDesc": "नियमित और पर्याप्त नींद समग्र स्वास्थ्य में सहायक है। उपवास ऐसे रखें कि नींद बाधित न हो।",
   "tip_exercise": "हल्का व्यायाम",
-  "tip_exerciseDesc": "उपवास में हल्की सैर या योग कर सकते हैं। भारी व्यायाम से बचें, खासकर शुरुआती हफ्तों में जब शरीर अनुकूल हो रहा हो।",
   "tip_drinks": "अनुमत पेय",
-  "tip_drinksDesc": "उपवास में पानी, सादी चाय और ब्लैक कॉफ़ी (बिना चीनी और दूध) ले सकते हैं। ये पेय उपवास नहीं तोड़ेंगे।",
-  "faq_drinks": "उपवास में क्या पी सकता हूँ?",
-  "faq_drinksAnswer": "आप पानी, सादी चाय और ब्लैक कॉफ़ी (बिना चीनी/दूध) पी सकते हैं। कैलोरी वाले पेय उपवास तोड़ते हैं।",
-  "faq_plan": "मुझे कौन-सी उपवास योजना चुननी चाहिए?",
-  "faq_planAnswer": "यदि आप नए हैं तो 12:12 या 14:10 से शुरू करें। अनुभवी हैं तो 16:8 या 18:6 आज़माएँ। 20:4 और OMAD उन्नत उपवास करने वालों के लिए हैं।",
-  "faq_exercise": "क्या उपवास में व्यायाम कर सकता हूँ?",
-  "faq_exerciseAnswer": "हाँ, लेकिन तीव्र कसरत से बचें। हल्का कार्डियो, पैदल चलना और योग आदर्श हैं। वजन प्रशिक्षण भोजन अवधि के पास रखें।",
-  "faq_weight": "क्या उपवास वजन घटाने में मदद करता है?",
   "faq_weightAnswer": "कुछ लोगों में भोजन का समय सीमित करने से कुल ऊर्जा सेवन घट सकता है। परिणाम अलग-अलग होते हैं और दीर्घकालीन प्रभावों का अभी अध्ययन जारी है।",
   "plan_12_desc": "शुरुआती स्तर",
   "plan_12_detail": "शुरुआती लोगों के लिए आदर्श। नींद सहित 12 घंटे उपवास करें।",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "वॉरियर डाइट",
   "plan_warrior_detail": "दिन में हल्का खाएँ (फल, सब्ज़ियाँ), शाम की 4 घंटे की अवधि में मुख्य भोजन लें।",
   "award_first_title": "पहला कदम",
-  "award_first_desc": "अपना पहला उपवास पूरा करें",
   "award_rhythm3_title": "3-दिवसीय लय",
   "award_rhythm3_desc": "तीन दिन अपनी लय बनाए रखें",
   "award_hours24_title": "24 घंटे",
-  "award_hours24_desc": "कुल 24 घंटे उपवास करें",
   "award_week_title": "एक-सप्ताह की लय",
   "award_week_desc": "सात दिन का क्रम बनाएँ",
-  "award_fasts10_title": "10 उपवास",
-  "award_fasts10_desc": "दस उपवास पूरे करें",
   "award_hours100_title": "100 घंटे",
   "award_hours100_desc": "कुल 100 घंटे तक पहुँचें",
   "award_rhythm30_title": "30-दिवसीय लय",
   "award_rhythm30_desc": "तीस दिन का क्रम बनाएँ",
-  "award_fasts50_title": "50 उपवास",
-  "award_fasts50_desc": "पचास उपवास पूरे करें",
   "award_hours500_title": "500 घंटे",
   "award_hours500_desc": "कुल 500 घंटे तक पहुँचें",
-  "award_fasts100_title": "100 उपवास",
-  "award_fasts100_desc": "एक सौ उपवास पूरे करें",
   "award_rhythm90_title": "90-दिवसीय लय",
   "award_rhythm90_desc": "नब्बे दिन का क्रम बनाएँ",
   "award_year_title": "एक-वर्षीय यात्रा",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "अगला लक्ष्य",
   "awards_allYours": "हर उपलब्धि आपकी है",
   "awards_dayStreak": "दिन का क्रम",
-  "awards_fasts": "उपवास",
   "awards_total": "कुल",
   "awards_stageStart": "शुरुआत",
   "awards_stageRhythm": "लय",
   "awards_stageEndurance": "सहनशक्ति",
   "awards_stageMastery": "निपुणता",
   "awards_completed": "पूरा हुआ",
-  "awards_fastsRemaining": "{count} उपवास शेष",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "{count} दिन शेष",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "हर सात पूर्णताओं पर मिलता है। एक दिन छूटने से आपकी प्रगति कभी नहीं मिटती।",
   "game_league": "निजी साप्ताहिक लीग",
-  "game_leagueDesc": "आपका लय स्कोर निजी स्थानीय मॉडल के {percent}वें प्रतिशतक में है। वजन और अत्यधिक उपवास की कभी रैंकिंग नहीं होती।",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "स्तर {level}, {xp} अनुभव अंक",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "पानी के लक्ष्य का आधा पूरा करें",
   "quest_steady": "अपना क्रम सुरक्षित रखें",
   "badge_first_title": "पहला कदम",
-  "badge_first_desc": "अपना पहला उपवास दर्ज करें",
   "badge_rhythm7_title": "लय रक्षक",
   "badge_rhythm7_desc": "7 दिन का क्रम पूरा करें",
   "badge_rhythm3_title": "तीन-दिवसीय लय",
   "badge_rhythm3_desc": "3 दिन का क्रम पूरा करें",
   "badge_target1_title": "पहला लक्ष्य",
-  "badge_target1_desc": "अपना पहला लक्षित उपवास पूरा करें",
   "badge_target3_title": "तीन कदम",
   "badge_target3_desc": "3 लक्ष्य पूरे करें",
   "badge_water_title": "संतुलित",
@@ -658,7 +553,6 @@
   "badge_target20_title": "बीस लक्ष्य",
   "badge_target20_desc": "20 लक्ष्य पूरे करें",
   "badge_fast16_title": "16 घंटे",
-  "badge_fast16_desc": "एक उपवास में 16 घंटे तक पहुँचें",
   "badge_hours50_title": "50 घंटे",
   "badge_hours50_desc": "कुल 50 घंटे दर्ज करें",
   "badge_hours100_title": "एक सौ घंटे",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "कोई पिछली खरीदारी नहीं मिली।",
   "paywall_restoreFailed": "खरीदारी पुनर्स्थापित नहीं हो सकी।",
   "paywall_terms": "उपयोग की शर्तें",
-  "permission_notificationDesc": "उपवास रिमाइंडर, चरण अपडेट और पूर्णता सूचनाएँ",
   "profile_privacyChoices": "गोपनीयता विकल्प",
   "paywall_autoRenewInfo": "अवधि समाप्त होने से कम से कम 24 घंटे पहले रद्द न करने पर सदस्यता स्वतः नवीनीकृत होती है। App Store सेटिंग्स में कभी भी प्रबंधित या रद्द करें।",
   "paywall_perMonth": "{price} / महीना",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "इस तस्वीर का विश्लेषण नहीं हो सका। दूसरी तस्वीर आज़माएँ।",
   "paywall_aiFoodScan": "AI भोजन स्कैन",
   "paywall_aiFoodScanDesc": "भोजन की तस्वीर लें और सेकंडों में कैलोरी व मैक्रो दर्ज करें",
-  "completion_earlyTitle": "उपवास समाप्त हुआ",
   "completion_earlyMessage": "आज की अवधि सहेज ली गई। लक्ष्य पूरा न होने के कारण स्ट्रीक और उपलब्धि की प्रगति नहीं बदली।",
   "glp_continue": "जारी रखें",
   "glp_weekdayMon": "सोम",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "आपकी अगली {medication} डोज़ 12 घंटे के भीतर है।",
   "glp_onboardingStart": "शुरू करें",
   "glp_onboardingWelcomeTitle": "आपका निजी GLP-1 साथी",
-  "glp_onboardingWelcomeSubtitle": "साप्ताहिक डोज़, अनुमानित स्तर, लक्षण और दैनिक प्रोटीन ट्रैक करें, 100% आपके फ़ोन पर।",
+  "glp_onboardingWelcomeSubtitle": "साप्ताहिक इंजेक्शन, अनुमानित सक्रिय स्तर, साइड इफ़ेक्ट और रोज़ का प्रोटीन ट्रैक करें। कोई खाता नहीं चाहिए।",
   "glp_onboardingFeatLevelsTitle": "अनुमानित स्तर ग्राफ़",
   "glp_onboardingFeatLevelsDesc": "साप्ताहिक चक्र में स्तर के उतार-चढ़ाव देखें।",
   "glp_onboardingFeatProteinTitle": "AI प्रोटीन और फाइबर स्कैनर",
-  "glp_onboardingFeatProteinDesc": "मांसपेशियों और पाचन के लिए किसी भी भोजन की फोटो स्कैन करें।",
-  "glp_onboardingFeatPrivacyTitle": "100% स्थानीय और निजी",
-  "glp_onboardingFeatPrivacyDesc": "कोई अकाउंट नहीं। आपका डेटा फ़ोन में ही रहता है।",
+  "glp_onboardingFeatProteinDesc": "भोजन की फ़ोटो लेकर उसका प्रोटीन और फ़ाइबर अनुमानित करें।",
+  "glp_onboardingFeatPrivacyTitle": "निजता सबसे पहले",
+  "glp_onboardingFeatPrivacyDesc": "कोई खाता नहीं चाहिए। आपकी स्वास्थ्य डायरी आपके फ़ोन पर रहती है। भोजन की फ़ोटो केवल स्कैन करने पर AI विश्लेषण के लिए भेजी जाती है।",
   "glp_onboardingMedTitle": "आप कौन-सा GLP-1 ट्रैक करते हैं?",
   "glp_onboardingMedSubtitle": "केवल आपके शेड्यूल और हाफ-लाइफ अनुमान के लिए उपयोग किया जाता है।",
   "glp_currentDoseLabel": "वर्तमान डोज़",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "क्लिपबोर्ड पर कॉपी हो गया",
   "glp_planSettingsTitle": "दवा और शेड्यूल",
   "glp_proCardSubtitle": "30/90 दिन चार्ट, AI स्कैनर और डॉक्टर रिपोर्ट अनलॉक करें",
-  "glp_privacyLocalTitle": "100% डिवाइस प्राइवेसी",
-  "glp_privacyLocalDesc": "कोई अकाउंट या क्लाउड नहीं। कभी भी बैकअप लें।",
+  "glp_privacyLocalTitle": "डायरी आपके फ़ोन पर",
+  "glp_privacyLocalDesc": "कोई खाता नहीं चाहिए। भोजन की फ़ोटो केवल स्कैन करने पर ही फ़ोन से बाहर जाती है। कभी भी बैकअप एक्सपोर्ट करें।",
   "glp_exportBackupBtn": "स्थानीय JSON बैकअप कॉपी करें",
   "glp_backupCopied": "JSON बैकअप कॉपी हो गया",
   "glp_restoreBackupTitle": "JSON बैकअप रिस्टोर करें",

@@ -39,9 +39,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tab_profile => 'Cuenta';
 
   @override
-  String get timer_fasting => 'Tiempo de ayuno';
-
-  @override
   String get timer_remaining => 'Restante';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get timer_completed => '¡Felicidades!';
-
-  @override
-  String get timer_completedMessage => '¡Completaste tu ayuno con éxito!';
-
-  @override
-  String get timer_selectPlan => 'Seleccionar plan de ayuno';
-
-  @override
-  String get timer_stopConfirm =>
-      '¿Estás seguro de que quieres terminar el ayuno antes de tiempo?';
-
-  @override
-  String get timer_stopTitle => 'Terminar rápido';
 
   @override
   String get timer_cancel => 'Cancelar';
@@ -118,13 +102,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stats_year => 'Año';
 
   @override
-  String get stats_totalFasts => 'Ayunos totales';
-
-  @override
   String get stats_average => 'Promedio';
-
-  @override
-  String get stats_fastDuration => 'duración rápida';
 
   @override
   String get stats_streak => 'Racha';
@@ -137,9 +115,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stats_completion => 'terminación';
-
-  @override
-  String get stats_weeklyFasting => 'Ayuno Semanal';
 
   @override
   String get stats_monthlyView => 'Vista mensual';
@@ -163,13 +138,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get meals_title => 'Planificador de comidas';
 
   @override
-  String get meals_eatingWindow => 'ventana para comer';
-
-  @override
   String get meals_windowOpen => 'Abierto';
-
-  @override
-  String get meals_windowFasting => 'Ayuno';
 
   @override
   String get meals_calories => 'calorías';
@@ -265,13 +234,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboarding_welcome => 'Bienvenido';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Toma el control de tu\nviaje de ayuno intermitente';
-
-  @override
-  String get onboarding_featureTimer => 'Temporizador de ayuno inteligente';
-
-  @override
   String get onboarding_featureStats => 'Estadísticas y gráficos detallados';
 
   @override
@@ -326,10 +288,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Elige tu plan';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Selecciona el mejor plan de ayuno para ti';
 
   @override
   String get onboarding_bodyInfo => 'Ingrese su información';
@@ -387,9 +345,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Desbloquea curvas 30/90d, escáner IA y resumen médico';
-
-  @override
-  String get paywall_allPlans => 'Todos los planes de ayuno';
 
   @override
   String get paywall_advancedStats => 'Estadísticas avanzadas';
@@ -469,9 +424,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Racha más larga';
-
-  @override
-  String get streakCard_totalSessions => 'Ayunos totales';
 
   @override
   String get meals_mealType => 'Tipo de comida';
@@ -556,9 +508,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Última Fase';
-
-  @override
-  String get completion_earlyTitle => 'Ayuno finalizado';
 
   @override
   String get completion_earlyMessage =>
@@ -674,11 +623,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get month_dec => 'Diciembre';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Ayuno (${hours}h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Comer (${hours}h)';
   }
@@ -694,15 +638,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Tiempo transcurrido';
-
-  @override
-  String get fast_ends_on => 'Tu ayuno termina en';
-
-  @override
-  String get end_fasting => 'Terminar el ayuno';
-
-  @override
-  String get start_fasting => 'Empezar a ayunar';
 
   @override
   String get water_tracker => 'Rastreador de agua';
@@ -789,9 +724,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profile_name => 'Nombre';
 
   @override
-  String get circle_title => 'Círculo de ayuno';
-
-  @override
   String get circle_you => 'Tú';
 
   @override
@@ -828,10 +760,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get crisis_delayTitle => 'Retrasar la decisión durante 10 minutos.';
 
   @override
-  String get crisis_delayDesc =>
-      'Si no se siente bien, poner fin al ayuno no es un fracaso.';
-
-  @override
   String get crisis_hunger => 'Hambre';
 
   @override
@@ -842,15 +770,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Dale 10 minutos';
-
-  @override
-  String get stats_storyEmpty =>
-      'Tu primer ayuno comenzará tu historia personal.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Ayunaste $sessions veces durante este período, mantuviste tu ritmo durante $hours horas y alcanzaste una tasa de finalización de $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'La historia de tu ritmo.';
@@ -895,15 +814,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta hora antes era desafiante; El modo de soporte está listo.';
 
   @override
-  String get replay_copied => 'Repetición del ayuno copiada';
-
-  @override
   String get replay_button => 'Repetición';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Completé mi $plan rápido en ${hours}h ${minutes}m · $phase';
-  }
 
   @override
   String get journey_label => 'Viaje metabólico';
@@ -1015,13 +926,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Guía de ayuno';
-
-  @override
-  String get explore_guideDesc =>
-      'Todo lo que necesitas saber sobre el ayuno intermitente';
-
-  @override
   String get explore_circleDesc =>
       'Comparte apoyo silencioso con tu grupo privado.';
 
@@ -1034,10 +938,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get explore_safety => 'Salud y seguridad';
-
-  @override
-  String get explore_safetyDesc =>
-      'Si tiene una condición médica, toma medicamentos regularmente, tiene síntomas preocupantes, está embarazada o amamantando, consulte a un profesional de la salud calificado antes de ayunar. Deténgase si no se siente bien.';
 
   @override
   String get explore_sources => 'Fuentes';
@@ -1053,22 +953,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get explore_rules => 'Reglas importantes';
 
   @override
-  String get explore_rule1 =>
-      'No consumir alimentos calóricos durante el ayuno';
-
-  @override
   String get explore_rule2 => 'Beba mucha agua y líquidos.';
 
   @override
-  String get explore_rule3 =>
-      'Coma equilibrado durante su período de alimentación';
-
-  @override
   String get explore_rule4 => 'Deja de ayunar si no te sientes bien';
-
-  @override
-  String get explore_rule5 =>
-      'Las mujeres embarazadas o en período de lactancia no deben ayunar';
 
   @override
   String get explore_rule6 =>
@@ -1085,53 +973,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tip_food => 'comer bien';
 
   @override
-  String get tip_foodDesc =>
-      'Durante las ventanas para comer, elija alimentos ricos en proteínas, con fibra y grasas saludables. Evite los alimentos procesados.';
-
-  @override
   String get tip_sleep => 'Dormir bien';
-
-  @override
-  String get tip_sleepDesc =>
-      'Dormir lo suficiente y con regularidad contribuye al bienestar general. Programe el ayuno para que no interrumpa su sueño.';
 
   @override
   String get tip_exercise => 'Ejercicio ligero';
 
   @override
-  String get tip_exerciseDesc =>
-      'Puedes hacer caminatas ligeras o yoga en ayunas. Evite el ejercicio intenso, especialmente durante las primeras semanas hasta que su cuerpo se adapte.';
-
-  @override
   String get tip_drinks => 'Bebidas permitidas';
-
-  @override
-  String get tip_drinksDesc =>
-      'Durante el ayuno, puedes consumir agua, té natural y café negro (sin azúcar ni leche). Estas bebidas no romperán tu ayuno.';
-
-  @override
-  String get faq_drinks => '¿Qué puedo beber durante el ayuno?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Puede beber agua, té simple y café negro (sin azúcar ni leche). Las bebidas calóricas rompen el ayuno.';
-
-  @override
-  String get faq_plan => '¿Qué plan de ayuno debo elegir?';
-
-  @override
-  String get faq_planAnswer =>
-      'Si eres nuevo, comienza con las 12:12 o 14:10. Si tiene experiencia, pruebe con 16:8 o 18:6. 20:4 y OMAD son para ayunadores avanzados.';
-
-  @override
-  String get faq_exercise => '¿Puedo hacer ejercicio en ayunas?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Sí, pero evita los entrenamientos intensos. Lo ideal son ejercicios cardiovasculares ligeros, caminar y yoga. Si levanta pesas, programe un horario cerca de su ventana para comer.';
-
-  @override
-  String get faq_weight => '¿El ayuno ayuda a perder peso?';
 
   @override
   String get faq_weightAnswer =>
@@ -1197,9 +1045,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get award_first_title => 'Primer paso';
 
   @override
-  String get award_first_desc => 'Completa tu primer ayuno';
-
-  @override
   String get award_rhythm3_title => 'Ritmo de 3 días';
 
   @override
@@ -1209,19 +1054,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get award_hours24_title => '24 Horas';
 
   @override
-  String get award_hours24_desc => 'Ayuno durante 24 horas en total.';
-
-  @override
   String get award_week_title => 'Ritmo de una semana';
 
   @override
   String get award_week_desc => 'Crea una racha de siete días';
-
-  @override
-  String get award_fasts10_title => '10 ayunos';
-
-  @override
-  String get award_fasts10_desc => 'Completa diez ayunos';
 
   @override
   String get award_hours100_title => '100 horas';
@@ -1236,22 +1072,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get award_rhythm30_desc => 'Construya una racha de treinta días';
 
   @override
-  String get award_fasts50_title => '50 ayunos';
-
-  @override
-  String get award_fasts50_desc => 'Completa cincuenta ayunos';
-
-  @override
   String get award_hours500_title => '500 horas';
 
   @override
   String get award_hours500_desc => 'Llegar a 500 horas totales';
-
-  @override
-  String get award_fasts100_title => '100 ayunos';
-
-  @override
-  String get award_fasts100_desc => 'Completa cien ayunos';
 
   @override
   String get award_rhythm90_title => 'Ritmo de 90 días';
@@ -1281,9 +1105,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get awards_dayStreak => 'racha de dias';
 
   @override
-  String get awards_fasts => 'ayunos';
-
-  @override
   String get awards_total => 'total';
 
   @override
@@ -1300,11 +1121,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get awards_completed => 'Terminado';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count ayuna para llevar';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1350,11 +1166,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get game_league => 'Liga semanal privada';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Su puntuación de ritmo está en el percentil $percent de un modelo local privado. El peso y el ayuno extremo nunca se clasifican.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Nivel $level, puntos de experiencia $xp';
   }
@@ -1384,9 +1195,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get badge_first_title => 'Primer paso';
 
   @override
-  String get badge_first_desc => 'Registra tu primer ayuno';
-
-  @override
   String get badge_rhythm7_title => 'Guardián del ritmo';
 
   @override
@@ -1400,9 +1208,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Primer objetivo';
-
-  @override
-  String get badge_target1_desc => 'Completa tu primer objetivo rápidamente';
 
   @override
   String get badge_target3_title => 'Tres pasos';
@@ -1442,9 +1247,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 horas';
-
-  @override
-  String get badge_fast16_desc => 'Llega a las 16 horas en un ayuno';
 
   @override
   String get badge_hours50_title => '50 horas';
@@ -1511,10 +1313,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Términos de uso';
-
-  @override
-  String get permission_notificationDesc =>
-      'Recordatorios de ayuno, cambios de fase y avisos de finalización';
 
   @override
   String get profile_privacyChoices => 'Opciones de privacidad';
@@ -1749,7 +1547,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Registra dosis semanales, niveles estimados, síntomas y proteína diaria, 100 % en tu dispositivo.';
+      'Registra inyecciones semanales, niveles activos estimados, efectos secundarios y proteína diaria. Sin cuenta.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nivel estimado';
@@ -1763,14 +1561,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotografía tus platos para proteger tu músculo y digestión.';
+      'Fotografía una comida para estimar su proteína y fibra.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100 % local y privado';
+  String get glp_onboardingFeatPrivacyTitle => 'Privacidad primero';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Sin cuenta obligatoria. Tu diario permanece en tu teléfono.';
+      'Sin cuenta. Tu diario de salud se guarda en tu teléfono. Las fotos de comidas se envían al análisis con IA solo cuando escaneas una.';
 
   @override
   String get glp_onboardingMedTitle => '¿Qué GLP-1 registras?';
@@ -2138,11 +1936,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Desbloquea curvas 30/90d, escáner IA y resumen médico';
 
   @override
-  String get glp_privacyLocalTitle => 'Privacidad 100 % en el dispositivo';
+  String get glp_privacyLocalTitle => 'Diario guardado en tu teléfono';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Sin cuenta ni nube. Exporta copia de seguridad cuando quieras.';
+      'Sin cuenta. Las fotos de comidas solo salen de tu teléfono cuando escaneas una. Exporta una copia cuando quieras.';
 
   @override
   String get glp_exportBackupBtn => 'Copiar respaldo JSON local';
@@ -2258,9 +2056,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get tab_profile => 'Cuenta';
 
   @override
-  String get timer_fasting => 'Tiempo de ayuno';
-
-  @override
   String get timer_remaining => 'Restante';
 
   @override
@@ -2274,19 +2069,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get timer_completed => '¡Felicidades!';
-
-  @override
-  String get timer_completedMessage => '¡Completaste tu ayuno con éxito!';
-
-  @override
-  String get timer_selectPlan => 'Seleccionar plan de ayuno';
-
-  @override
-  String get timer_stopConfirm =>
-      '¿Estás seguro de que quieres terminar el ayuno antes de tiempo?';
-
-  @override
-  String get timer_stopTitle => 'Terminar rápido';
 
   @override
   String get timer_cancel => 'Cancelar';
@@ -2337,13 +2119,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get stats_year => 'Año';
 
   @override
-  String get stats_totalFasts => 'Ayunos totales';
-
-  @override
   String get stats_average => 'Promedio';
-
-  @override
-  String get stats_fastDuration => 'duración rápida';
 
   @override
   String get stats_streak => 'Racha';
@@ -2356,9 +2132,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get stats_completion => 'terminación';
-
-  @override
-  String get stats_weeklyFasting => 'Ayuno Semanal';
 
   @override
   String get stats_monthlyView => 'Vista mensual';
@@ -2382,13 +2155,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get meals_title => 'Planificador de comidas';
 
   @override
-  String get meals_eatingWindow => 'ventana para comer';
-
-  @override
   String get meals_windowOpen => 'Abierto';
-
-  @override
-  String get meals_windowFasting => 'Ayuno';
 
   @override
   String get meals_calories => 'calorías';
@@ -2484,13 +2251,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get onboarding_welcome => 'Bienvenido';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Toma el control de tu\nviaje de ayuno intermitente';
-
-  @override
-  String get onboarding_featureTimer => 'Temporizador de ayuno inteligente';
-
-  @override
   String get onboarding_featureStats => 'Estadísticas y gráficos detallados';
 
   @override
@@ -2545,10 +2305,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get onboarding_selectPlan => 'Elige tu plan';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Selecciona el mejor plan de ayuno para ti';
 
   @override
   String get onboarding_bodyInfo => 'Ingrese su información';
@@ -2606,9 +2362,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   @override
   String get paywall_subtitle =>
       'Desbloquea curvas 30/90d, escáner IA y resumen médico';
-
-  @override
-  String get paywall_allPlans => 'Todos los planes de ayuno';
 
   @override
   String get paywall_advancedStats => 'Estadísticas avanzadas';
@@ -2688,9 +2441,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get streakCard_longestStreak => 'Racha más larga';
-
-  @override
-  String get streakCard_totalSessions => 'Ayunos totales';
 
   @override
   String get meals_mealType => 'Tipo de comida';
@@ -2775,9 +2525,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get completion_lastPhase => 'Última Fase';
-
-  @override
-  String get completion_earlyTitle => 'Ayuno finalizado';
 
   @override
   String get completion_earlyMessage =>
@@ -2893,11 +2640,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get month_dec => 'Diciembre';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Ayuno (${hours}h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Comer (${hours}h)';
   }
@@ -2913,15 +2655,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get elapsed_time => 'Tiempo transcurrido';
-
-  @override
-  String get fast_ends_on => 'Tu ayuno termina en';
-
-  @override
-  String get end_fasting => 'Terminar el ayuno';
-
-  @override
-  String get start_fasting => 'Empezar a ayunar';
 
   @override
   String get water_tracker => 'Rastreador de agua';
@@ -3008,9 +2741,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get profile_name => 'Nombre';
 
   @override
-  String get circle_title => 'Círculo de ayuno';
-
-  @override
   String get circle_you => 'Tú';
 
   @override
@@ -3047,10 +2777,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get crisis_delayTitle => 'Retrasar la decisión durante 10 minutos.';
 
   @override
-  String get crisis_delayDesc =>
-      'Si no se siente bien, poner fin al ayuno no es un fracaso.';
-
-  @override
   String get crisis_hunger => 'Hambre';
 
   @override
@@ -3061,15 +2787,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get crisis_tenMore => 'Dale 10 minutos';
-
-  @override
-  String get stats_storyEmpty =>
-      'Tu primer ayuno comenzará tu historia personal.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Ayunaste $sessions veces durante este período, mantuviste tu ritmo durante $hours horas y alcanzaste una tasa de finalización de $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'La historia de tu ritmo.';
@@ -3114,15 +2831,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
       'Esta hora antes era desafiante; El modo de soporte está listo.';
 
   @override
-  String get replay_copied => 'Repetición del ayuno copiada';
-
-  @override
   String get replay_button => 'Repetición';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Completé mi $plan rápido en ${hours}h ${minutes}m · $phase';
-  }
 
   @override
   String get journey_label => 'Viaje metabólico';
@@ -3234,13 +2943,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   }
 
   @override
-  String get explore_guide => 'Guía de ayuno';
-
-  @override
-  String get explore_guideDesc =>
-      'Todo lo que necesitas saber sobre el ayuno intermitente';
-
-  @override
   String get explore_circleDesc =>
       'Comparte apoyo silencioso con tu grupo privado.';
 
@@ -3253,10 +2955,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get explore_safety => 'Salud y seguridad';
-
-  @override
-  String get explore_safetyDesc =>
-      'Si tiene una condición médica, toma medicamentos regularmente, tiene síntomas preocupantes, está embarazada o amamantando, consulte a un profesional de la salud calificado antes de ayunar. Deténgase si no se siente bien.';
 
   @override
   String get explore_sources => 'Fuentes';
@@ -3272,22 +2970,10 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get explore_rules => 'Reglas importantes';
 
   @override
-  String get explore_rule1 =>
-      'No consumir alimentos calóricos durante el ayuno';
-
-  @override
   String get explore_rule2 => 'Beba mucha agua y líquidos.';
 
   @override
-  String get explore_rule3 =>
-      'Coma equilibrado durante su período de alimentación';
-
-  @override
   String get explore_rule4 => 'Deja de ayunar si no te sientes bien';
-
-  @override
-  String get explore_rule5 =>
-      'Las mujeres embarazadas o en período de lactancia no deben ayunar';
 
   @override
   String get explore_rule6 =>
@@ -3304,53 +2990,13 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get tip_food => 'comer bien';
 
   @override
-  String get tip_foodDesc =>
-      'Durante las ventanas para comer, elija alimentos ricos en proteínas, con fibra y grasas saludables. Evite los alimentos procesados.';
-
-  @override
   String get tip_sleep => 'Dormir bien';
-
-  @override
-  String get tip_sleepDesc =>
-      'Dormir lo suficiente y con regularidad contribuye al bienestar general. Programe el ayuno para que no interrumpa su sueño.';
 
   @override
   String get tip_exercise => 'Ejercicio ligero';
 
   @override
-  String get tip_exerciseDesc =>
-      'Puedes hacer caminatas ligeras o yoga en ayunas. Evite el ejercicio intenso, especialmente durante las primeras semanas hasta que su cuerpo se adapte.';
-
-  @override
   String get tip_drinks => 'Bebidas permitidas';
-
-  @override
-  String get tip_drinksDesc =>
-      'Durante el ayuno, puedes consumir agua, té natural y café negro (sin azúcar ni leche). Estas bebidas no romperán tu ayuno.';
-
-  @override
-  String get faq_drinks => '¿Qué puedo beber durante el ayuno?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Puede beber agua, té simple y café negro (sin azúcar ni leche). Las bebidas calóricas rompen el ayuno.';
-
-  @override
-  String get faq_plan => '¿Qué plan de ayuno debo elegir?';
-
-  @override
-  String get faq_planAnswer =>
-      'Si eres nuevo, comienza con las 12:12 o 14:10. Si tiene experiencia, pruebe con 16:8 o 18:6. 20:4 y OMAD son para ayunadores avanzados.';
-
-  @override
-  String get faq_exercise => '¿Puedo hacer ejercicio en ayunas?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Sí, pero evita los entrenamientos intensos. Lo ideal son ejercicios cardiovasculares ligeros, caminar y yoga. Si levanta pesas, programe un horario cerca de su ventana para comer.';
-
-  @override
-  String get faq_weight => '¿El ayuno ayuda a perder peso?';
 
   @override
   String get faq_weightAnswer =>
@@ -3416,9 +3062,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get award_first_title => 'Primer paso';
 
   @override
-  String get award_first_desc => 'Completa tu primer ayuno';
-
-  @override
   String get award_rhythm3_title => 'Ritmo de 3 días';
 
   @override
@@ -3428,19 +3071,10 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get award_hours24_title => '24 Horas';
 
   @override
-  String get award_hours24_desc => 'Ayuno durante 24 horas en total.';
-
-  @override
   String get award_week_title => 'Ritmo de una semana';
 
   @override
   String get award_week_desc => 'Crea una racha de siete días';
-
-  @override
-  String get award_fasts10_title => '10 ayunos';
-
-  @override
-  String get award_fasts10_desc => 'Completa diez ayunos';
 
   @override
   String get award_hours100_title => '100 horas';
@@ -3455,22 +3089,10 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get award_rhythm30_desc => 'Construya una racha de treinta días';
 
   @override
-  String get award_fasts50_title => '50 ayunos';
-
-  @override
-  String get award_fasts50_desc => 'Completa cincuenta ayunos';
-
-  @override
   String get award_hours500_title => '500 horas';
 
   @override
   String get award_hours500_desc => 'Llegar a 500 horas totales';
-
-  @override
-  String get award_fasts100_title => '100 ayunos';
-
-  @override
-  String get award_fasts100_desc => 'Completa cien ayunos';
 
   @override
   String get award_rhythm90_title => 'Ritmo de 90 días';
@@ -3500,9 +3122,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get awards_dayStreak => 'racha de dias';
 
   @override
-  String get awards_fasts => 'ayunos';
-
-  @override
   String get awards_total => 'total';
 
   @override
@@ -3519,11 +3138,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get awards_completed => 'Terminado';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count ayuna para llevar';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -3569,11 +3183,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get game_league => 'Liga semanal privada';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Su puntuación de ritmo está en el percentil $percent de un modelo local privado. El peso y el ayuno extremo nunca se clasifican.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Nivel $level, puntos de experiencia $xp';
   }
@@ -3603,9 +3212,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get badge_first_title => 'Primer paso';
 
   @override
-  String get badge_first_desc => 'Registra tu primer ayuno';
-
-  @override
   String get badge_rhythm7_title => 'Guardián del ritmo';
 
   @override
@@ -3619,9 +3225,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get badge_target1_title => 'Primer objetivo';
-
-  @override
-  String get badge_target1_desc => 'Completa tu primer objetivo rápidamente';
 
   @override
   String get badge_target3_title => 'Tres pasos';
@@ -3661,9 +3264,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get badge_fast16_title => '16 horas';
-
-  @override
-  String get badge_fast16_desc => 'Llega a las 16 horas en un ayuno';
 
   @override
   String get badge_hours50_title => '50 horas';
@@ -3730,10 +3330,6 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get paywall_terms => 'Términos de uso';
-
-  @override
-  String get permission_notificationDesc =>
-      'Recordatorios de ayuno, cambios de fase y avisos de finalización';
 
   @override
   String get profile_privacyChoices => 'Opciones de privacidad';
@@ -3968,7 +3564,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Registra dosis semanales, niveles estimados, síntomas y proteína diaria, 100 % en tu dispositivo.';
+      'Registra inyecciones semanales, niveles activos estimados, efectos secundarios y proteína diaria. Sin cuenta.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nivel estimado';
@@ -3982,14 +3578,14 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotografía tus platos para proteger tu músculo y digestión.';
+      'Fotografía una comida para estimar su proteína y fibra.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100 % local y privado';
+  String get glp_onboardingFeatPrivacyTitle => 'Privacidad primero';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Sin cuenta obligatoria. Tu diario permanece en tu teléfono.';
+      'Sin cuenta. Tu diario de salud se guarda en tu teléfono. Las fotos de comidas se envían al análisis con IA solo cuando escaneas una.';
 
   @override
   String get glp_onboardingMedTitle => '¿Qué GLP-1 registras?';
@@ -4357,11 +3953,11 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
       'Desbloquea curvas 30/90d, escáner IA y resumen médico';
 
   @override
-  String get glp_privacyLocalTitle => 'Privacidad 100 % en el dispositivo';
+  String get glp_privacyLocalTitle => 'Diario guardado en tu teléfono';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Sin cuenta ni nube. Exporta copia de seguridad cuando quieras.';
+      'Sin cuenta. Las fotos de comidas solo salen de tu teléfono cuando escaneas una. Exporta una copia cuando quieras.';
 
   @override
   String get glp_exportBackupBtn => 'Copiar respaldo JSON local';
@@ -4476,9 +4072,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get tab_profile => 'Cuenta';
 
   @override
-  String get timer_fasting => 'Tiempo de ayuno';
-
-  @override
   String get timer_remaining => 'Restante';
 
   @override
@@ -4492,19 +4085,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get timer_completed => '¡Felicidades!';
-
-  @override
-  String get timer_completedMessage => '¡Completaste tu ayuno con éxito!';
-
-  @override
-  String get timer_selectPlan => 'Seleccionar plan de ayuno';
-
-  @override
-  String get timer_stopConfirm =>
-      '¿Estás seguro de que quieres terminar el ayuno antes de tiempo?';
-
-  @override
-  String get timer_stopTitle => 'Terminar rápido';
 
   @override
   String get timer_cancel => 'Cancelar';
@@ -4555,13 +4135,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get stats_year => 'Año';
 
   @override
-  String get stats_totalFasts => 'Ayunos totales';
-
-  @override
   String get stats_average => 'Promedio';
-
-  @override
-  String get stats_fastDuration => 'duración rápida';
 
   @override
   String get stats_streak => 'Racha';
@@ -4574,9 +4148,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get stats_completion => 'terminación';
-
-  @override
-  String get stats_weeklyFasting => 'Ayuno Semanal';
 
   @override
   String get stats_monthlyView => 'Vista mensual';
@@ -4600,13 +4171,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get meals_title => 'Planificador de comidas';
 
   @override
-  String get meals_eatingWindow => 'ventana para comer';
-
-  @override
   String get meals_windowOpen => 'Abierto';
-
-  @override
-  String get meals_windowFasting => 'Ayuno';
 
   @override
   String get meals_calories => 'calorías';
@@ -4702,13 +4267,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get onboarding_welcome => 'Bienvenido';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Toma el control de tu\nviaje de ayuno intermitente';
-
-  @override
-  String get onboarding_featureTimer => 'Temporizador de ayuno inteligente';
-
-  @override
   String get onboarding_featureStats => 'Estadísticas y gráficos detallados';
 
   @override
@@ -4763,10 +4321,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get onboarding_selectPlan => 'Elige tu plan';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Selecciona el mejor plan de ayuno para ti';
 
   @override
   String get onboarding_bodyInfo => 'Ingrese su información';
@@ -4824,9 +4378,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   @override
   String get paywall_subtitle =>
       'Desbloquea curvas 30/90d, escáner IA y resumen médico';
-
-  @override
-  String get paywall_allPlans => 'Todos los planes de ayuno';
 
   @override
   String get paywall_advancedStats => 'Estadísticas avanzadas';
@@ -4906,9 +4457,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get streakCard_longestStreak => 'Racha más larga';
-
-  @override
-  String get streakCard_totalSessions => 'Ayunos totales';
 
   @override
   String get meals_mealType => 'Tipo de comida';
@@ -4993,9 +4541,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get completion_lastPhase => 'Última Fase';
-
-  @override
-  String get completion_earlyTitle => 'Ayuno finalizado';
 
   @override
   String get completion_earlyMessage =>
@@ -5111,11 +4656,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get month_dec => 'Diciembre';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Ayuno (${hours}h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Comer (${hours}h)';
   }
@@ -5131,15 +4671,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get elapsed_time => 'Tiempo transcurrido';
-
-  @override
-  String get fast_ends_on => 'Tu ayuno termina en';
-
-  @override
-  String get end_fasting => 'Terminar el ayuno';
-
-  @override
-  String get start_fasting => 'Empezar a ayunar';
 
   @override
   String get water_tracker => 'Rastreador de agua';
@@ -5226,9 +4757,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get profile_name => 'Nombre';
 
   @override
-  String get circle_title => 'Círculo de ayuno';
-
-  @override
   String get circle_you => 'Tú';
 
   @override
@@ -5265,10 +4793,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get crisis_delayTitle => 'Retrasar la decisión durante 10 minutos.';
 
   @override
-  String get crisis_delayDesc =>
-      'Si no se siente bien, poner fin al ayuno no es un fracaso.';
-
-  @override
   String get crisis_hunger => 'Hambre';
 
   @override
@@ -5279,15 +4803,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get crisis_tenMore => 'Dale 10 minutos';
-
-  @override
-  String get stats_storyEmpty =>
-      'Tu primer ayuno comenzará tu historia personal.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Ayunaste $sessions veces durante este período, mantuviste tu ritmo durante $hours horas y alcanzaste una tasa de finalización de $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'La historia de tu ritmo.';
@@ -5332,15 +4847,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
       'Esta hora antes era desafiante; El modo de soporte está listo.';
 
   @override
-  String get replay_copied => 'Repetición del ayuno copiada';
-
-  @override
   String get replay_button => 'Repetición';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Completé mi $plan rápido en ${hours}h ${minutes}m · $phase';
-  }
 
   @override
   String get journey_label => 'Viaje metabólico';
@@ -5452,13 +4959,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   }
 
   @override
-  String get explore_guide => 'Guía de ayuno';
-
-  @override
-  String get explore_guideDesc =>
-      'Todo lo que necesitas saber sobre el ayuno intermitente';
-
-  @override
   String get explore_circleDesc =>
       'Comparte apoyo silencioso con tu grupo privado.';
 
@@ -5471,10 +4971,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get explore_safety => 'Salud y seguridad';
-
-  @override
-  String get explore_safetyDesc =>
-      'Si tiene una condición médica, toma medicamentos regularmente, tiene síntomas preocupantes, está embarazada o amamantando, consulte a un profesional de la salud calificado antes de ayunar. Deténgase si no se siente bien.';
 
   @override
   String get explore_sources => 'Fuentes';
@@ -5490,22 +4986,10 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get explore_rules => 'Reglas importantes';
 
   @override
-  String get explore_rule1 =>
-      'No consumir alimentos calóricos durante el ayuno';
-
-  @override
   String get explore_rule2 => 'Beba mucha agua y líquidos.';
 
   @override
-  String get explore_rule3 =>
-      'Coma equilibrado durante su período de alimentación';
-
-  @override
   String get explore_rule4 => 'Deja de ayunar si no te sientes bien';
-
-  @override
-  String get explore_rule5 =>
-      'Las mujeres embarazadas o en período de lactancia no deben ayunar';
 
   @override
   String get explore_rule6 =>
@@ -5522,53 +5006,13 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get tip_food => 'comer bien';
 
   @override
-  String get tip_foodDesc =>
-      'Durante las ventanas para comer, elija alimentos ricos en proteínas, con fibra y grasas saludables. Evite los alimentos procesados.';
-
-  @override
   String get tip_sleep => 'Dormir bien';
-
-  @override
-  String get tip_sleepDesc =>
-      'Dormir lo suficiente y con regularidad contribuye al bienestar general. Programe el ayuno para que no interrumpa su sueño.';
 
   @override
   String get tip_exercise => 'Ejercicio ligero';
 
   @override
-  String get tip_exerciseDesc =>
-      'Puedes hacer caminatas ligeras o yoga en ayunas. Evite el ejercicio intenso, especialmente durante las primeras semanas hasta que su cuerpo se adapte.';
-
-  @override
   String get tip_drinks => 'Bebidas permitidas';
-
-  @override
-  String get tip_drinksDesc =>
-      'Durante el ayuno, puedes consumir agua, té natural y café negro (sin azúcar ni leche). Estas bebidas no romperán tu ayuno.';
-
-  @override
-  String get faq_drinks => '¿Qué puedo beber durante el ayuno?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Puede beber agua, té simple y café negro (sin azúcar ni leche). Las bebidas calóricas rompen el ayuno.';
-
-  @override
-  String get faq_plan => '¿Qué plan de ayuno debo elegir?';
-
-  @override
-  String get faq_planAnswer =>
-      'Si eres nuevo, comienza con las 12:12 o 14:10. Si tiene experiencia, pruebe con 16:8 o 18:6. 20:4 y OMAD son para ayunadores avanzados.';
-
-  @override
-  String get faq_exercise => '¿Puedo hacer ejercicio en ayunas?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Sí, pero evita los entrenamientos intensos. Lo ideal son ejercicios cardiovasculares ligeros, caminar y yoga. Si levanta pesas, programe un horario cerca de su ventana para comer.';
-
-  @override
-  String get faq_weight => '¿El ayuno ayuda a perder peso?';
 
   @override
   String get faq_weightAnswer =>
@@ -5634,9 +5078,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get award_first_title => 'Primer paso';
 
   @override
-  String get award_first_desc => 'Completa tu primer ayuno';
-
-  @override
   String get award_rhythm3_title => 'Ritmo de 3 días';
 
   @override
@@ -5646,19 +5087,10 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get award_hours24_title => '24 Horas';
 
   @override
-  String get award_hours24_desc => 'Ayuno durante 24 horas en total.';
-
-  @override
   String get award_week_title => 'Ritmo de una semana';
 
   @override
   String get award_week_desc => 'Crea una racha de siete días';
-
-  @override
-  String get award_fasts10_title => '10 ayunos';
-
-  @override
-  String get award_fasts10_desc => 'Completa diez ayunos';
 
   @override
   String get award_hours100_title => '100 horas';
@@ -5673,22 +5105,10 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get award_rhythm30_desc => 'Construya una racha de treinta días';
 
   @override
-  String get award_fasts50_title => '50 ayunos';
-
-  @override
-  String get award_fasts50_desc => 'Completa cincuenta ayunos';
-
-  @override
   String get award_hours500_title => '500 horas';
 
   @override
   String get award_hours500_desc => 'Llegar a 500 horas totales';
-
-  @override
-  String get award_fasts100_title => '100 ayunos';
-
-  @override
-  String get award_fasts100_desc => 'Completa cien ayunos';
 
   @override
   String get award_rhythm90_title => 'Ritmo de 90 días';
@@ -5718,9 +5138,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get awards_dayStreak => 'racha de dias';
 
   @override
-  String get awards_fasts => 'ayunos';
-
-  @override
   String get awards_total => 'total';
 
   @override
@@ -5737,11 +5154,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get awards_completed => 'Terminado';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count ayuna para llevar';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -5787,11 +5199,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get game_league => 'Liga semanal privada';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Su puntuación de ritmo está en el percentil $percent de un modelo local privado. El peso y el ayuno extremo nunca se clasifican.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Nivel $level, puntos de experiencia $xp';
   }
@@ -5821,9 +5228,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
   String get badge_first_title => 'Primer paso';
 
   @override
-  String get badge_first_desc => 'Registra tu primer ayuno';
-
-  @override
   String get badge_rhythm7_title => 'Guardián del ritmo';
 
   @override
@@ -5837,9 +5241,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get badge_target1_title => 'Primer objetivo';
-
-  @override
-  String get badge_target1_desc => 'Completa tu primer objetivo rápidamente';
 
   @override
   String get badge_target3_title => 'Tres pasos';
@@ -5879,9 +5280,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get badge_fast16_title => '16 horas';
-
-  @override
-  String get badge_fast16_desc => 'Llega a las 16 horas en un ayuno';
 
   @override
   String get badge_hours50_title => '50 horas';
@@ -5948,10 +5346,6 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get paywall_terms => 'Términos de uso';
-
-  @override
-  String get permission_notificationDesc =>
-      'Recordatorios de ayuno, cambios de fase y avisos de finalización';
 
   @override
   String get profile_privacyChoices => 'Opciones de privacidad';
@@ -6186,7 +5580,7 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Registra dosis semanales, niveles estimados, síntomas y proteína diaria, 100 % en tu dispositivo.';
+      'Registra inyecciones semanales, niveles activos estimados, efectos secundarios y proteína diaria. Sin cuenta.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nivel estimado';
@@ -6200,14 +5594,14 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotografía tus platos para proteger tu músculo y digestión.';
+      'Haz una foto de una comida para estimar su proteína y fibra.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100 % local y privado';
+  String get glp_onboardingFeatPrivacyTitle => 'Privacidad primero';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Sin cuenta obligatoria. Tu diario permanece en tu teléfono.';
+      'Sin cuenta. Tu diario de salud se guarda en tu móvil. Las fotos de comidas se envían al análisis con IA solo cuando escaneas una.';
 
   @override
   String get glp_onboardingMedTitle => '¿Qué GLP-1 registras?';
@@ -6575,11 +5969,11 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
       'Desbloquea curvas 30/90d, escáner IA y resumen médico';
 
   @override
-  String get glp_privacyLocalTitle => 'Privacidad 100 % en el dispositivo';
+  String get glp_privacyLocalTitle => 'Diario guardado en tu móvil';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Sin cuenta ni nube. Exporta copia de seguridad cuando quieras.';
+      'Sin cuenta. Las fotos de comidas solo salen de tu móvil cuando escaneas una. Exporta una copia cuando quieras.';
 
   @override
   String get glp_exportBackupBtn => 'Copiar respaldo JSON local';

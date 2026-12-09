@@ -105,14 +105,8 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/images/
-    - assets/images/editorial/
-    - assets/images/editorial/v2/
-    - assets/images/editorial/v3/
     - assets/images/editorial/v4/
     - assets/images/editorial/v4/quick/
-    - assets/images/editorial/v5/
-    - assets/images/editorial/v6/
     - assets/icons/
     - assets/animations/
     - assets/mascot/

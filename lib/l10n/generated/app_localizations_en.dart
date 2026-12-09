@@ -39,9 +39,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tab_profile => 'Account';
 
   @override
-  String get timer_fasting => 'Fasting Time';
-
-  @override
   String get timer_remaining => 'Remaining';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timer_completed => 'Congratulations!';
-
-  @override
-  String get timer_completedMessage => 'You completed your fast successfully!';
-
-  @override
-  String get timer_selectPlan => 'Select Fasting Plan';
-
-  @override
-  String get timer_stopConfirm =>
-      'Are you sure you want to end the fast early?';
-
-  @override
-  String get timer_stopTitle => 'End Fast';
 
   @override
   String get timer_cancel => 'Cancel';
@@ -118,13 +102,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stats_year => 'Year';
 
   @override
-  String get stats_totalFasts => 'Total Fasts';
-
-  @override
   String get stats_average => 'Average';
-
-  @override
-  String get stats_fastDuration => 'fast duration';
 
   @override
   String get stats_streak => 'Streak';
@@ -137,9 +115,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stats_completion => 'completion';
-
-  @override
-  String get stats_weeklyFasting => 'Weekly Fasting';
 
   @override
   String get stats_monthlyView => 'Monthly View';
@@ -163,13 +138,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meals_title => 'Meals & Nutrition';
 
   @override
-  String get meals_eatingWindow => 'Eating Window';
-
-  @override
   String get meals_windowOpen => 'Open';
-
-  @override
-  String get meals_windowFasting => 'Fasting';
 
   @override
   String get meals_calories => 'Calories';
@@ -265,13 +234,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboarding_welcome => 'Welcome';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Take control of your\nintermittent fasting journey';
-
-  @override
-  String get onboarding_featureTimer => 'Smart fasting timer';
-
-  @override
   String get onboarding_featureStats => 'Detailed statistics and charts';
 
   @override
@@ -324,10 +286,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Choose Your Plan';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Select the best fasting plan for you';
 
   @override
   String get onboarding_bodyInfo => 'Enter Your Info';
@@ -385,9 +343,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Unlock 30/90d curves, AI protein scanner & doctor report';
-
-  @override
-  String get paywall_allPlans => 'All fasting plans';
 
   @override
   String get paywall_advancedStats => 'Advanced statistics';
@@ -467,9 +422,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Longest Streak';
-
-  @override
-  String get streakCard_totalSessions => 'Total Fasts';
 
   @override
   String get meals_mealType => 'Meal Type';
@@ -554,9 +506,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Last Phase';
-
-  @override
-  String get completion_earlyTitle => 'Fast ended';
 
   @override
   String get completion_earlyMessage =>
@@ -672,11 +621,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get month_dec => 'December';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Fasting (${hours}h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Eating (${hours}h)';
   }
@@ -692,15 +636,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Elapsed Time';
-
-  @override
-  String get fast_ends_on => 'Your fast ends at';
-
-  @override
-  String get end_fasting => 'End Fasting';
-
-  @override
-  String get start_fasting => 'Start Fasting';
 
   @override
   String get water_tracker => 'Water Tracker';
@@ -787,9 +722,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile_name => 'Name';
 
   @override
-  String get circle_title => 'Fasting Circle';
-
-  @override
   String get circle_you => 'You';
 
   @override
@@ -826,10 +758,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crisis_delayTitle => 'Delay the decision for 10 minutes';
 
   @override
-  String get crisis_delayDesc =>
-      'If you feel unwell, ending the fast is not failure.';
-
-  @override
   String get crisis_hunger => 'Hunger';
 
   @override
@@ -840,15 +768,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Give it 10 minutes';
-
-  @override
-  String get stats_storyEmpty =>
-      'Your first fast will begin your personal story.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'You fasted $sessions times this period, kept your rhythm for $hours hours, and reached a $rate% completion rate.';
-  }
 
   @override
   String get stats_storyTitle => 'The story of your rhythm';
@@ -893,15 +812,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This hour was challenging before; support mode is ready.';
 
   @override
-  String get replay_copied => 'Fasting Replay copied';
-
-  @override
   String get replay_button => 'Replay';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'I completed my $plan fast in ${hours}h ${minutes}m · $phase';
-  }
 
   @override
   String get journey_label => 'Metabolic journey';
@@ -1012,13 +923,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Fasting Guide';
-
-  @override
-  String get explore_guideDesc =>
-      'Everything you need to know about intermittent fasting';
-
-  @override
   String get explore_circleDesc =>
       'Share quiet support with your private group.';
 
@@ -1031,10 +935,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get explore_safety => 'Health and safety';
-
-  @override
-  String get explore_safetyDesc =>
-      'If you have a medical condition, take regular medication, have concerning symptoms, are pregnant, or are breastfeeding, consult a qualified health professional before fasting. Stop if you feel unwell.';
 
   @override
   String get explore_sources => 'Sources';
@@ -1050,19 +950,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get explore_rules => 'Important Rules';
 
   @override
-  String get explore_rule1 => 'Don’t consume caloric foods during fasting';
-
-  @override
   String get explore_rule2 => 'Drink plenty of water and fluids';
 
   @override
-  String get explore_rule3 => 'Eat balanced during your eating window';
-
-  @override
   String get explore_rule4 => 'Stop fasting if you feel unwell';
-
-  @override
-  String get explore_rule5 => 'Pregnant or breastfeeding women should not fast';
 
   @override
   String get explore_rule6 =>
@@ -1079,53 +970,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tip_food => 'Eat Right';
 
   @override
-  String get tip_foodDesc =>
-      'During eating windows, choose protein-rich foods with fiber and healthy fats. Avoid processed foods.';
-
-  @override
   String get tip_sleep => 'Sleep Well';
-
-  @override
-  String get tip_sleepDesc =>
-      'Regular, sufficient sleep supports general wellbeing. Schedule fasting so it does not disrupt your sleep.';
 
   @override
   String get tip_exercise => 'Light Exercise';
 
   @override
-  String get tip_exerciseDesc =>
-      'You can do light walking or yoga while fasting. Avoid heavy exercise, especially during the first weeks until your body adapts.';
-
-  @override
   String get tip_drinks => 'Allowed Drinks';
-
-  @override
-  String get tip_drinksDesc =>
-      'During fasting, you can consume water, plain tea, and black coffee (no sugar, no milk). These drinks won’t break your fast.';
-
-  @override
-  String get faq_drinks => 'What can I drink during fasting?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'You can drink water, plain tea, and black coffee (no sugar/milk). Caloric drinks break the fast.';
-
-  @override
-  String get faq_plan => 'Which fasting plan should I choose?';
-
-  @override
-  String get faq_planAnswer =>
-      'If you’re new, start with 12:12 or 14:10. If experienced, try 16:8 or 18:6. 20:4 and OMAD are for advanced fasters.';
-
-  @override
-  String get faq_exercise => 'Can I exercise while fasting?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Yes, but avoid intense workouts. Light cardio, walking, and yoga are ideal. If lifting weights, schedule near your eating window.';
-
-  @override
-  String get faq_weight => 'Does fasting help with weight loss?';
 
   @override
   String get faq_weightAnswer =>
@@ -1191,9 +1042,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get award_first_title => 'First Step';
 
   @override
-  String get award_first_desc => 'Complete your first fast';
-
-  @override
   String get award_rhythm3_title => '3-Day Rhythm';
 
   @override
@@ -1203,19 +1051,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get award_hours24_title => '24 Hours';
 
   @override
-  String get award_hours24_desc => 'Fast for 24 hours in total';
-
-  @override
   String get award_week_title => 'One-Week Rhythm';
 
   @override
   String get award_week_desc => 'Build a seven-day streak';
-
-  @override
-  String get award_fasts10_title => '10 Fasts';
-
-  @override
-  String get award_fasts10_desc => 'Complete ten fasts';
 
   @override
   String get award_hours100_title => '100 Hours';
@@ -1230,22 +1069,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get award_rhythm30_desc => 'Build a thirty-day streak';
 
   @override
-  String get award_fasts50_title => '50 Fasts';
-
-  @override
-  String get award_fasts50_desc => 'Complete fifty fasts';
-
-  @override
   String get award_hours500_title => '500 Hours';
 
   @override
   String get award_hours500_desc => 'Reach 500 total hours';
-
-  @override
-  String get award_fasts100_title => '100 Fasts';
-
-  @override
-  String get award_fasts100_desc => 'Complete one hundred fasts';
 
   @override
   String get award_rhythm90_title => '90-Day Rhythm';
@@ -1275,9 +1102,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get awards_dayStreak => 'day streak';
 
   @override
-  String get awards_fasts => 'fasts';
-
-  @override
   String get awards_total => 'total';
 
   @override
@@ -1294,11 +1118,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get awards_completed => 'Completed';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count fasts to go';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1344,11 +1163,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get game_league => 'Private weekly league';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Your rhythm score is in the ${percent}th percentile of a private local model. Weight and extreme fasting are never ranked.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Level $level, $xp experience points';
   }
@@ -1378,9 +1192,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badge_first_title => 'First Step';
 
   @override
-  String get badge_first_desc => 'Log your first fast';
-
-  @override
   String get badge_rhythm7_title => 'Rhythm Keeper';
 
   @override
@@ -1394,9 +1205,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'First Target';
-
-  @override
-  String get badge_target1_desc => 'Complete your first target fast';
 
   @override
   String get badge_target3_title => 'Three Steps';
@@ -1436,9 +1244,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 Hours';
-
-  @override
-  String get badge_fast16_desc => 'Reach 16 hours in one fast';
 
   @override
   String get badge_hours50_title => '50 Hours';
@@ -1504,10 +1309,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Terms of Use';
-
-  @override
-  String get permission_notificationDesc =>
-      'Fasting reminders, phase updates and completion notifications';
 
   @override
   String get profile_privacyChoices => 'Privacy choices';
@@ -1741,7 +1542,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Track weekly shots, estimated active levels, side effects, and daily protein, 100% on your device.';
+      'Track weekly shots, estimated active levels, side effects and daily protein. No account needed.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Estimated Level Curve';
@@ -1755,14 +1556,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Snap any local meal to protect lean muscle and support digestion.';
+      'Snap a meal to estimate its protein and fiber.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% Local & Private';
+  String get glp_onboardingFeatPrivacyTitle => 'Private by Design';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'No account required. Your health journal stays on your phone.';
+      'No account needed. Your health journal is stored on your phone. Meal photos are sent for AI analysis only when you scan one.';
 
   @override
   String get glp_onboardingMedTitle => 'Which GLP-1 do you track?';
@@ -2126,11 +1927,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Unlock 30/90d curves, AI protein scanner & doctor report';
 
   @override
-  String get glp_privacyLocalTitle => '100% On-Device Privacy';
+  String get glp_privacyLocalTitle => 'Journal Stored on Your Phone';
 
   @override
   String get glp_privacyLocalDesc =>
-      'No account or cloud tracking. Export a backup anytime.';
+      'No account needed. Meal photos leave your phone only when you scan one. Export a backup anytime.';
 
   @override
   String get glp_exportBackupBtn => 'Export Local Backup';

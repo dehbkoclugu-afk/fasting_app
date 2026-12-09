@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Sonraki GLP-1 dozunu ve tahmini seviyeyi gösterir.</string>
+    <string name="widget_status_active">Sonraki doz</string>
+    <string name="widget_status_idle">Doz kaydı yok</string>
+    <string name="widget_tap_hint">Doz kaydetmek için dokun</string>
+</resources>

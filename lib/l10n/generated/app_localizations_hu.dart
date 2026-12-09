@@ -39,9 +39,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tab_profile => 'Fiók';
 
   @override
-  String get timer_fasting => 'Böjt ideje';
-
-  @override
   String get timer_remaining => 'Hátralévő';
 
   @override
@@ -55,18 +52,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get timer_completed => 'Gratulálunk!';
-
-  @override
-  String get timer_completedMessage => 'Sikeresen teljesítetted a böjtöt!';
-
-  @override
-  String get timer_selectPlan => 'Böjtprogram kiválasztása';
-
-  @override
-  String get timer_stopConfirm => 'Biztosan idő előtt befejezed a böjtöt?';
-
-  @override
-  String get timer_stopTitle => 'Böjt befejezése';
 
   @override
   String get timer_cancel => 'Mégse';
@@ -117,13 +102,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get stats_year => 'Év';
 
   @override
-  String get stats_totalFasts => 'Összes böjt';
-
-  @override
   String get stats_average => 'Átlag';
-
-  @override
-  String get stats_fastDuration => 'böjt időtartama';
 
   @override
   String get stats_streak => 'Sorozat';
@@ -136,9 +115,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get stats_completion => 'teljesítés';
-
-  @override
-  String get stats_weeklyFasting => 'Heti böjt';
 
   @override
   String get stats_monthlyView => 'Havi nézet';
@@ -162,13 +138,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get meals_title => 'Étkezéstervező';
 
   @override
-  String get meals_eatingWindow => 'Étkezési időablak';
-
-  @override
   String get meals_windowOpen => 'Nyitva';
-
-  @override
-  String get meals_windowFasting => 'Böjt';
 
   @override
   String get meals_calories => 'Kalória';
@@ -265,13 +235,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onboarding_welcome => 'Üdvözlünk';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Vedd kézbe az időszakos böjttel\nkapcsolatos utadat';
-
-  @override
-  String get onboarding_featureTimer => 'Intelligens böjtidőzítő';
-
-  @override
   String get onboarding_featureStats => 'Részletes statisztikák és diagramok';
 
   @override
@@ -325,10 +288,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Válassz programot';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Válaszd ki a számodra legjobb böjtprogramot';
 
   @override
   String get onboarding_bodyInfo => 'Add meg az adataidat';
@@ -386,9 +345,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       '30/90n görbék, AI szkenner és orvosi jelentés';
-
-  @override
-  String get paywall_allPlans => 'Minden böjtprogram';
 
   @override
   String get paywall_advancedStats => 'Haladó statisztikák';
@@ -468,9 +424,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Leghosszabb sorozat';
-
-  @override
-  String get streakCard_totalSessions => 'Összes böjt';
 
   @override
   String get meals_mealType => 'Étkezés típusa';
@@ -556,9 +509,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Utolsó fázis';
-
-  @override
-  String get completion_earlyTitle => 'A böjt véget ért';
 
   @override
   String get completion_earlyMessage =>
@@ -674,11 +624,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get month_dec => 'December';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Böjt ($hours ó)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Étkezés ($hours ó)';
   }
@@ -694,15 +639,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Eltelt idő';
-
-  @override
-  String get fast_ends_on => 'A böjtöd ekkor ér véget:';
-
-  @override
-  String get end_fasting => 'Böjt befejezése';
-
-  @override
-  String get start_fasting => 'Böjt indítása';
 
   @override
   String get water_tracker => 'Vízfogyasztás-követő';
@@ -789,9 +725,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get profile_name => 'Név';
 
   @override
-  String get circle_title => 'Böjtkör';
-
-  @override
   String get circle_you => 'Te';
 
   @override
@@ -828,10 +761,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get crisis_delayTitle => 'Halaszd el a döntést 10 perccel';
 
   @override
-  String get crisis_delayDesc =>
-      'Ha rosszul érzed magad, a böjt befejezése nem kudarc.';
-
-  @override
   String get crisis_hunger => 'Éhség';
 
   @override
@@ -842,15 +771,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Adj neki 10 percet';
-
-  @override
-  String get stats_storyEmpty =>
-      'Az első böjtöddel elkezdődik a saját történeted.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Ebben az időszakban $sessions alkalommal böjtöltél, $hours órán át tartottad a ritmust, és $rate%-os teljesítési arányt értél el.';
-  }
 
   @override
   String get stats_storyTitle => 'A ritmusod története';
@@ -895,15 +815,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'Ez az óra korábban nehéz volt; a támogatási mód készen áll.';
 
   @override
-  String get replay_copied => 'Böjtösszefoglaló másolva';
-
-  @override
   String get replay_button => 'Összefoglaló';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'A(z) $plan böjtömet $hours óra $minutes perc alatt teljesítettem · $phase';
-  }
 
   @override
   String get journey_label => 'Anyagcsere-út';
@@ -1014,13 +926,6 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Böjtútmutató';
-
-  @override
-  String get explore_guideDesc =>
-      'Minden, amit az időszakos böjtről tudnod kell';
-
-  @override
   String get explore_circleDesc =>
       'Ossz meg csendes támogatást a privát csoportoddal.';
 
@@ -1033,10 +938,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get explore_safety => 'Egészség és biztonság';
-
-  @override
-  String get explore_safetyDesc =>
-      'Ha egészségügyi problémád van, rendszeresen gyógyszert szedsz, aggasztó tüneteid vannak, terhes vagy szoptatsz, böjt előtt kérd ki képzett egészségügyi szakember tanácsát. Hagyd abba, ha rosszul érzed magad.';
 
   @override
   String get explore_sources => 'Források';
@@ -1052,20 +953,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get explore_rules => 'Fontos szabályok';
 
   @override
-  String get explore_rule1 => 'Böjt alatt ne fogyassz kalóriatartalmú ételt';
-
-  @override
   String get explore_rule2 => 'Igyál sok vizet és folyadékot';
 
   @override
-  String get explore_rule3 =>
-      'Az étkezési időablakban táplálkozz kiegyensúlyozottan';
-
-  @override
   String get explore_rule4 => 'Hagyd abba a böjtöt, ha rosszul érzed magad';
-
-  @override
-  String get explore_rule5 => 'Terhes vagy szoptató nők ne böjtöljenek';
 
   @override
   String get explore_rule6 => 'Krónikus betegség esetén konzultálj orvossal';
@@ -1081,53 +972,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get tip_food => 'Táplálkozz helyesen';
 
   @override
-  String get tip_foodDesc =>
-      'Az étkezési időablakban válassz fehérjében és rostban gazdag ételeket, valamint egészséges zsírokat. Kerüld a feldolgozott élelmiszereket.';
-
-  @override
   String get tip_sleep => 'Aludj jól';
-
-  @override
-  String get tip_sleepDesc =>
-      'A rendszeres, elegendő alvás támogatja az általános jóllétet. Úgy időzítsd a böjtöt, hogy ne zavarja az alvásodat.';
 
   @override
   String get tip_exercise => 'Könnyű testmozgás';
 
   @override
-  String get tip_exerciseDesc =>
-      'Böjt alatt könnyű sétát vagy jógát végezhetsz. Kerüld a megerőltető edzést, különösen az első hetekben, amíg a tested alkalmazkodik.';
-
-  @override
   String get tip_drinks => 'Engedélyezett italok';
-
-  @override
-  String get tip_drinksDesc =>
-      'Böjt alatt vizet, ízesítetlen teát és feketekávét ihatsz cukor és tej nélkül. Ezek nem törik meg a böjtöt.';
-
-  @override
-  String get faq_drinks => 'Mit ihatok böjt alatt?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Vizet, ízesítetlen teát és feketekávét ihatsz cukor és tej nélkül. A kalóriatartalmú italok megtörik a böjtöt.';
-
-  @override
-  String get faq_plan => 'Melyik böjtprogramot válasszam?';
-
-  @override
-  String get faq_planAnswer =>
-      'Ha kezdő vagy, kezdd a 12:12 vagy 14:10 programmal. Ha tapasztaltabb vagy, próbáld a 16:8 vagy 18:6 programot. A 20:4 és az OMAD haladóknak való.';
-
-  @override
-  String get faq_exercise => 'Edzhetek böjt alatt?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Igen, de kerüld az intenzív edzést. A könnyű kardió, séta és jóga ideális. Az erősítő edzést időzítsd az étkezési időablak közelébe.';
-
-  @override
-  String get faq_weight => 'Segít a böjt a fogyásban?';
 
   @override
   String get faq_weightAnswer =>
@@ -1193,9 +1044,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get award_first_title => 'Első lépés';
 
   @override
-  String get award_first_desc => 'Teljesítsd az első böjtödet';
-
-  @override
   String get award_rhythm3_title => 'Háromnapos ritmus';
 
   @override
@@ -1205,19 +1053,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get award_hours24_title => '24 óra';
 
   @override
-  String get award_hours24_desc => 'Böjtölj összesen 24 órát';
-
-  @override
   String get award_week_title => 'Egyhetes ritmus';
 
   @override
   String get award_week_desc => 'Építs fel egy hétnapos sorozatot';
-
-  @override
-  String get award_fasts10_title => '10 böjt';
-
-  @override
-  String get award_fasts10_desc => 'Teljesíts tíz böjtöt';
 
   @override
   String get award_hours100_title => '100 óra';
@@ -1232,22 +1071,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get award_rhythm30_desc => 'Építs fel egy harmincnapos sorozatot';
 
   @override
-  String get award_fasts50_title => '50 böjt';
-
-  @override
-  String get award_fasts50_desc => 'Teljesíts ötven böjtöt';
-
-  @override
   String get award_hours500_title => '500 óra';
 
   @override
   String get award_hours500_desc => 'Érd el az összesen 500 órát';
-
-  @override
-  String get award_fasts100_title => '100 böjt';
-
-  @override
-  String get award_fasts100_desc => 'Teljesíts száz böjtöt';
 
   @override
   String get award_rhythm90_title => '90 napos ritmus';
@@ -1277,9 +1104,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get awards_dayStreak => 'napos sorozat';
 
   @override
-  String get awards_fasts => 'böjt';
-
-  @override
   String get awards_total => 'összesen';
 
   @override
@@ -1296,11 +1120,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get awards_completed => 'Teljesítve';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'Még $count böjt';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1346,11 +1165,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get game_league => 'Privát heti liga';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'A ritmuspontszámod egy privát helyi modell $percent. percentilisébe esik. A testsúlyt és a szélsőséges böjtöt soha nem rangsoroljuk.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return '$level. szint, $xp tapasztalati pont';
   }
@@ -1380,9 +1194,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get badge_first_title => 'Első lépés';
 
   @override
-  String get badge_first_desc => 'Rögzítsd az első böjtödet';
-
-  @override
   String get badge_rhythm7_title => 'Ritmusőrző';
 
   @override
@@ -1396,9 +1207,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Első cél';
-
-  @override
-  String get badge_target1_desc => 'Teljesítsd az első célböjtödet';
 
   @override
   String get badge_target3_title => 'Három lépés';
@@ -1438,9 +1246,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 óra';
-
-  @override
-  String get badge_fast16_desc => 'Érj el 16 órát egy böjt során';
 
   @override
   String get badge_hours50_title => '50 óra';
@@ -1507,10 +1312,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Felhasználási feltételek';
-
-  @override
-  String get permission_notificationDesc =>
-      'Böjtemlékeztetők, fázisfrissítések és befejezési értesítések';
 
   @override
   String get profile_privacyChoices => 'Adatvédelmi beállítások';
@@ -1745,7 +1546,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Kövesd a heti adagokat, becsült szintet, tüneteket és napi fehérjét, 100%-ban az eszközödön.';
+      'Kövesd a heti injekciókat, a becsült aktív szinteket, a mellékhatásokat és a napi fehérjét. Fiók nélkül.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Becsült szintgörbe';
@@ -1759,14 +1560,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotózd le az ételed az izomvédelem és emésztés érdekében.';
+      'Fotózd le az ételt, és becsüld meg a fehérje- és rosttartalmát.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% helyi és privát';
+  String get glp_onboardingFeatPrivacyTitle => 'Adatvédelem elsősorban';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Fiók nélkül. Az egészségnaplód a telefonodon marad.';
+      'Fiók nélkül. Az egészségnaplód a telefonodon tárolódik. Az ételfotók csak beolvasáskor kerülnek MI-elemzésre.';
 
   @override
   String get glp_onboardingMedTitle => 'Melyik GLP-1-et követed?';
@@ -2131,11 +1932,11 @@ class AppLocalizationsHu extends AppLocalizations {
       '30/90n görbék, AI szkenner és orvosi jelentés';
 
   @override
-  String get glp_privacyLocalTitle => '100% helyi adatvédelem';
+  String get glp_privacyLocalTitle => 'Napló a telefonodon';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Fiók és felhő nélkül. Bármikor készíthetsz mentést.';
+      'Fiók nélkül. Az ételfotók csak beolvasáskor hagyják el a telefont. Bármikor exportálhatsz biztonsági mentést.';
 
   @override
   String get glp_exportBackupBtn => 'Helyi JSON mentés másolása';

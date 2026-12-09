@@ -10,16 +10,11 @@
   "tab_meals": "Måltider",
   "tab_achievements": "Utmerkelser",
   "tab_profile": "Konto",
-  "timer_fasting": "Fastetid",
   "timer_remaining": "Gjenstår",
   "timer_elapsed": "Forløpt",
   "timer_start": "Start",
   "timer_stop": "Stopp",
   "timer_completed": "Gratulerer!",
-  "timer_completedMessage": "Du fullførte fasten!",
-  "timer_selectPlan": "Velg fasteplan",
-  "timer_stopConfirm": "Er du sikker på at du vil avslutte fasten tidlig?",
-  "timer_stopTitle": "Avslutt faste",
   "timer_cancel": "Avbryt",
   "timer_confirmStop": "Ja, avslutt",
   "phase_anabolic": "Anabolsk",
@@ -36,14 +31,11 @@
   "stats_week": "Uke",
   "stats_month": "Måned",
   "stats_year": "År",
-  "stats_totalFasts": "Faster totalt",
   "stats_average": "Gjennomsnitt",
-  "stats_fastDuration": "fastens varighet",
   "stats_streak": "Rekke",
   "stats_daysConsecutive": "dager på rad",
   "stats_success": "Suksess",
   "stats_completion": "fullført",
-  "stats_weeklyFasting": "Ukentlig faste",
   "stats_monthlyView": "Månedsvisning",
   "stats_weightChange": "Vektendring",
   "heatmap_none": "Ingen",
@@ -51,9 +43,7 @@
   "heatmap_good": "God",
   "heatmap_full": "Full",
   "meals_title": "Måltidsplanlegger",
-  "meals_eatingWindow": "Spisevindu",
   "meals_windowOpen": "Åpent",
-  "meals_windowFasting": "Faste",
   "meals_calories": "Kalorier",
   "meals_protein": "Protein",
   "meals_carbs": "Karbohydrater",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Personvernerklæring",
   "profile_version": "Versjon",
   "onboarding_welcome": "Velkommen",
-  "onboarding_welcomeDesc": "Ta kontroll over reisen din med\nperiodisk faste",
-  "onboarding_featureTimer": "Smart fastetidtaker",
   "onboarding_featureStats": "Detaljert statistikk og diagrammer",
   "onboarding_featureMeals": "Måltidsplanlegger og oppskriftsforslag",
   "onboarding_getStarted": "Kom i gang",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Disiplin",
   "onboarding_goalDisciplineDesc": "Bygg selvdisiplin",
   "onboarding_selectPlan": "Velg planen din",
-  "onboarding_selectPlanDesc": "Velg fasteplanen som passer best for deg",
   "onboarding_bodyInfo": "Oppgi informasjonen din",
   "onboarding_bodyInfoDesc": "For personlige anbefalinger",
   "onboarding_gender": "Kjønn",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Oppgrader til Premium",
   "paywall_subtitle": "Lås opp 30/90d-kurver, AI-skanner & legerapport",
-  "paywall_allPlans": "Alle fasteplaner",
   "paywall_advancedStats": "Avansert statistikk",
   "paywall_mealPlanner": "Måltidsplanlegger",
   "paywall_themes": "Tilpass tema",
@@ -157,7 +143,6 @@
   "common_enable": "Aktiver",
   "streakCard_currentStreak": "Nåværende rekke",
   "streakCard_longestStreak": "Lengste rekke",
-  "streakCard_totalSessions": "Faster totalt",
   "meals_mealType": "Måltidstype",
   "meals_breakfast": "Frokost",
   "meals_lunch": "Lunsj",
@@ -241,14 +226,6 @@
   "month_oct": "Oktober",
   "month_nov": "November",
   "month_dec": "Desember",
-  "meals_fastingWindow": "Faste ({hours} t)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Spising ({hours} t)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Avokadotoast",
   "recipe_yogurtBowl": "Yoghurtskål",
   "elapsed_time": "Forløpt tid",
-  "fast_ends_on": "Fasten din avsluttes kl.",
-  "end_fasting": "Avslutt faste",
-  "start_fasting": "Start faste",
   "water_tracker": "Vannmåler",
   "weight_tracker": "Vektmåler",
   "drink": "Drikk",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Reduserer presset fra liga og sesong",
   "profile_editName": "Rediger navnet ditt",
   "profile_name": "Navn",
-  "circle_title": "Fastekrets",
   "circle_you": "Deg",
   "circle_tagline": "Sammen, uten press.",
   "circle_privacy": "Vekt og private målinger forblir skjult. Bare fremgang og støtte er synlig.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Drikk et glass vann",
   "crisis_waterDesc": "Ta deretter tre rolige pust.",
   "crisis_delayTitle": "Utsett avgjørelsen i 10 minutter",
-  "crisis_delayDesc": "Hvis du føler deg uvel, er det ikke et nederlag å avslutte fasten.",
   "crisis_hunger": "Sult",
   "crisis_habit": "Vane",
   "crisis_stress": "Stress",
   "crisis_tenMore": "Gi det 10 minutter",
-  "stats_storyEmpty": "Din første faste blir starten på din personlige historie.",
-  "stats_story": "Du fastet {sessions} ganger i denne perioden, holdt rytmen i {hours} timer og nådde en fullføringsgrad på {rate}%.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Historien om rytmen din",
   "home_todayRhythm": "Dagens rytme",
   "home_finalHourSupport": "Støtte i den siste timen",
@@ -357,25 +314,7 @@
   "weather_listen": "Du har kommet langt; lytt til kroppen din.",
   "weather_onPlan": "Dagens tempo passer til planen din.",
   "weather_challenging": "Denne timen har vært krevende før; støttemodus er klar.",
-  "replay_copied": "Fasteoppsummering kopiert",
   "replay_button": "Oppsummering",
-  "replay_text": "Jeg fullførte {plan}-fasten på {hours} t {minutes} min · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Metabolsk reise",
   "journey_now": "Nå",
   "journey_next": "{time} til {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Fasteguide",
-  "explore_guideDesc": "Alt du trenger å vite om periodisk faste",
   "explore_circleDesc": "Del stille støtte med den private gruppen din.",
   "explore_faq": "Ofte stilte spørsmål",
   "explore_education": "Dette innholdet er kun til generell informasjon og er ikke en medisinsk diagnose eller behandlingsråd.",
   "explore_safety": "Helse og sikkerhet",
-  "explore_safetyDesc": "Hvis du har en sykdom, tar faste medisiner, har bekymringsfulle symptomer, er gravid eller ammer, bør du rådføre deg med kvalifisert helsepersonell før du faster. Stopp hvis du føler deg uvel.",
   "explore_sources": "Kilder",
   "explore_sourcesDesc": "Innholdet er forenklet fra de offentlige helsekildene nedenfor.",
   "explore_sourceError": "Kilden kunne ikke åpnes",
   "explore_rules": "Viktige regler",
-  "explore_rule1": "Ikke innta kaloriholdig mat under fasten",
   "explore_rule2": "Drikk rikelig med vann og væske",
-  "explore_rule3": "Spis balansert i spisevinduet",
   "explore_rule4": "Stopp fasten hvis du føler deg uvel",
-  "explore_rule5": "Gravide eller ammende bør ikke faste",
   "explore_rule6": "Rådfør deg med legen hvis du har kroniske sykdommer",
   "tip_water": "Hold væskebalansen",
   "tip_waterDesc": "Drikk vann når du er tørst, og få i deg væske til måltidene. Behovet kan variere med helse, vær og aktivitet.",
   "tip_food": "Spis riktig",
-  "tip_foodDesc": "Velg proteinrike og fiberrike matvarer samt sunt fett i spisevinduene. Unngå bearbeidet mat.",
   "tip_sleep": "Sov godt",
-  "tip_sleepDesc": "Regelmessig og tilstrekkelig søvn støtter generell velvære. Planlegg fasten slik at den ikke forstyrrer søvnen.",
   "tip_exercise": "Lett trening",
-  "tip_exerciseDesc": "Du kan gå rolige turer eller gjøre yoga under fasten. Unngå hard trening, særlig de første ukene mens kroppen tilpasser seg.",
   "tip_drinks": "Tillatte drikker",
-  "tip_drinksDesc": "Under fasten kan du drikke vann, ren te og svart kaffe uten sukker eller melk. Disse drikkene bryter ikke fasten.",
-  "faq_drinks": "Hva kan jeg drikke under fasten?",
-  "faq_drinksAnswer": "Du kan drikke vann, ren te og svart kaffe uten sukker eller melk. Kaloriholdige drikker bryter fasten.",
-  "faq_plan": "Hvilken fasteplan bør jeg velge?",
-  "faq_planAnswer": "Hvis du er ny, begynn med 12:12 eller 14:10. Har du erfaring, kan du prøve 16:8 eller 18:6. 20:4 og OMAD er for viderekomne.",
-  "faq_exercise": "Kan jeg trene under fasten?",
-  "faq_exerciseAnswer": "Ja, men unngå intensive økter. Lett kondisjonstrening, gåturer og yoga er ideelt. Legg styrketreningen nær spisevinduet.",
-  "faq_weight": "Hjelper faste med vektnedgang?",
   "faq_weightAnswer": "For noen kan et begrenset spisevindu redusere det totale energiinntaket. Resultatene varierer, og langtidseffektene undersøkes fortsatt.",
   "plan_12_desc": "Nybegynnernivå",
   "plan_12_detail": "Ideell for nybegynnere. Fast i 12 timer, inkludert sovetiden.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Krigerdiett",
   "plan_warrior_detail": "Spis lett på dagtid, og ta hovedmåltidet i et fire timers spisevindu om kvelden.",
   "award_first_title": "Første steg",
-  "award_first_desc": "Fullfør din første faste",
   "award_rhythm3_title": "Tredagersrytme",
   "award_rhythm3_desc": "Hold rytmen i tre dager",
   "award_hours24_title": "24 timer",
-  "award_hours24_desc": "Fast i totalt 24 timer",
   "award_week_title": "En ukes rytme",
   "award_week_desc": "Bygg en rekke på sju dager",
-  "award_fasts10_title": "10 faster",
-  "award_fasts10_desc": "Fullfør ti faster",
   "award_hours100_title": "100 timer",
   "award_hours100_desc": "Nå 100 timer totalt",
   "award_rhythm30_title": "30-dagersrytme",
   "award_rhythm30_desc": "Bygg en rekke på tretti dager",
-  "award_fasts50_title": "50 faster",
-  "award_fasts50_desc": "Fullfør femti faster",
   "award_hours500_title": "500 timer",
   "award_hours500_desc": "Nå 500 timer totalt",
-  "award_fasts100_title": "100 faster",
-  "award_fasts100_desc": "Fullfør hundre faster",
   "award_rhythm90_title": "90-dagersrytme",
   "award_rhythm90_desc": "Bygg en rekke på nitti dager",
   "award_year_title": "Ett års reise",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Neste mål",
   "awards_allYours": "Alle prestasjonene er dine",
   "awards_dayStreak": "dager på rad",
-  "awards_fasts": "faster",
   "awards_total": "totalt",
   "awards_stageStart": "Start",
   "awards_stageRhythm": "Rytme",
   "awards_stageEndurance": "Utholdenhet",
   "awards_stageMastery": "Mestring",
   "awards_completed": "Fullført",
-  "awards_fastsRemaining": "{count} faster igjen",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "{count} dager igjen",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Du får ett for hver sju fullføringer. En utelatt dag sletter aldri fremdriften.",
   "game_league": "Privat ukesliga",
-  "game_leagueDesc": "Rytmepoengsummen din er i {percent}. persentil i en privat lokal modell. Vekt og ekstrem faste blir aldri rangert.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Nivå {level}, {xp} erfaringspoeng",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Nå halvparten av vannmålet",
   "quest_steady": "Beskytt rekken din",
   "badge_first_title": "Første steg",
-  "badge_first_desc": "Registrer din første faste",
   "badge_rhythm7_title": "Rytmeholder",
   "badge_rhythm7_desc": "Nå en rekke på 7 dager",
   "badge_rhythm3_title": "Tredagersrytme",
   "badge_rhythm3_desc": "Nå en rekke på 3 dager",
   "badge_target1_title": "Første mål",
-  "badge_target1_desc": "Fullfør din første målfaste",
   "badge_target3_title": "Tre steg",
   "badge_target3_desc": "Fullfør 3 mål",
   "badge_water_title": "I balanse",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Tjue mål",
   "badge_target20_desc": "Fullfør 20 mål",
   "badge_fast16_title": "16 timer",
-  "badge_fast16_desc": "Nå 16 timer i én faste",
   "badge_hours50_title": "50 timer",
   "badge_hours50_desc": "Registrer 50 timer totalt",
   "badge_hours100_title": "Hundre timer",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Fant ingen tidligere kjøp.",
   "paywall_restoreFailed": "Kjøpene kunne ikke gjenopprettes.",
   "paywall_terms": "Vilkår for bruk",
-  "permission_notificationDesc": "Fastepåminnelser, faseoppdateringer og fullføringsvarsler",
   "profile_privacyChoices": "Personvernvalg",
   "paywall_autoRenewInfo": "Abonnementer fornyes automatisk med mindre de sies opp minst 24 timer før perioden utløper. Administrer eller si opp når som helst i App Store-innstillingene.",
   "paywall_perMonth": "{price} / måned",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "Dette bildet kunne ikke analyseres. Prøv et annet.",
   "paywall_aiFoodScan": "KI-matskanning",
   "paywall_aiFoodScanDesc": "Ta bilde av et måltid og registrer kalorier og makronæringsstoffer på få sekunder",
-  "completion_earlyTitle": "Fasten er avsluttet",
   "completion_earlyMessage": "Dagens tid ble lagret. Rekken og fremdriften for prestasjoner ble ikke endret fordi målet ikke ble nådd.",
   "glp_continue": "Fortsett",
   "glp_weekdayMon": "Man",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "Din neste {medication}-dose er planlagt innen 12 timer.",
   "glp_onboardingStart": "Start reisen",
   "glp_onboardingWelcomeTitle": "Din private GLP-1 følgesvenn",
-  "glp_onboardingWelcomeSubtitle": "Spor ukentlige doser, estimert nivå, symptomer og daglig protein, 100 % på enheten din.",
+  "glp_onboardingWelcomeSubtitle": "Følg ukentlige injeksjoner, anslåtte aktive nivåer, bivirkninger og daglig protein. Ingen konto nødvendig.",
   "glp_onboardingFeatLevelsTitle": "Estimert nivåkurve",
   "glp_onboardingFeatLevelsDesc": "Se topper og bunner gjennom ukesyklusen.",
   "glp_onboardingFeatProteinTitle": "AI Protein- & Fiberskanner",
-  "glp_onboardingFeatProteinDesc": "Ta bilde av måltider for muskler og fordøyelse.",
-  "glp_onboardingFeatPrivacyTitle": "100 % lokalt & privat",
-  "glp_onboardingFeatPrivacyDesc": "Ingen konto nødvendig. Dagboken blir på mobilen.",
+  "glp_onboardingFeatProteinDesc": "Ta bilde av et måltid for å anslå protein og fiber.",
+  "glp_onboardingFeatPrivacyTitle": "Personvern først",
+  "glp_onboardingFeatPrivacyDesc": "Ingen konto nødvendig. Helsedagboken lagres på telefonen. Måltidsbilder sendes bare til AI-analyse når du skanner et.",
   "glp_onboardingMedTitle": "Hvilken GLP-1 sporer du?",
   "glp_onboardingMedSubtitle": "Brukes kun til å tilpasse din plan og halveringstid.",
   "glp_currentDoseLabel": "Nåværende dose",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Kopiert til utklippstavle",
   "glp_planSettingsTitle": "Medisin & plan",
   "glp_proCardSubtitle": "Lås opp 30/90d-kurver, AI-skanner & legerapport",
-  "glp_privacyLocalTitle": "100 % lokalt personvern",
-  "glp_privacyLocalDesc": "Ingen konto eller sky. Eksporter backup når som helst.",
+  "glp_privacyLocalTitle": "Dagbok lagret på telefonen",
+  "glp_privacyLocalDesc": "Ingen konto nødvendig. Måltidsbilder forlater telefonen bare når du skanner et. Eksporter en sikkerhetskopi når som helst.",
   "glp_exportBackupBtn": "Kopier lokal JSON-backup",
   "glp_backupCopied": "JSON-backup kopiert",
   "glp_restoreBackupTitle": "Gjenopprett JSON-backup",

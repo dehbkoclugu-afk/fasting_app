@@ -39,9 +39,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tab_profile => 'Tài khoản';
 
   @override
-  String get timer_fasting => 'Thời gian nhịn ăn';
-
-  @override
   String get timer_remaining => 'Còn lại';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get timer_completed => 'Chúc mừng!';
-
-  @override
-  String get timer_completedMessage => 'Bạn đã hoàn thành kỳ nhịn ăn!';
-
-  @override
-  String get timer_selectPlan => 'Chọn kế hoạch nhịn ăn';
-
-  @override
-  String get timer_stopConfirm =>
-      'Bạn có chắc muốn kết thúc kỳ nhịn ăn sớm không?';
-
-  @override
-  String get timer_stopTitle => 'Kết thúc nhịn ăn';
 
   @override
   String get timer_cancel => 'Hủy';
@@ -118,13 +102,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get stats_year => 'Năm';
 
   @override
-  String get stats_totalFasts => 'Tổng số lần nhịn ăn';
-
-  @override
   String get stats_average => 'Trung bình';
-
-  @override
-  String get stats_fastDuration => 'thời lượng nhịn ăn';
 
   @override
   String get stats_streak => 'Chuỗi';
@@ -137,9 +115,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get stats_completion => 'hoàn thành';
-
-  @override
-  String get stats_weeklyFasting => 'Nhịn ăn hằng tuần';
 
   @override
   String get stats_monthlyView => 'Xem theo tháng';
@@ -163,13 +138,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get meals_title => 'Lập kế hoạch bữa ăn';
 
   @override
-  String get meals_eatingWindow => 'Khung giờ ăn';
-
-  @override
   String get meals_windowOpen => 'Đang mở';
-
-  @override
-  String get meals_windowFasting => 'Nhịn ăn';
 
   @override
   String get meals_calories => 'Calo';
@@ -265,13 +234,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboarding_welcome => 'Chào mừng';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Làm chủ hành trình\nnhịn ăn gián đoạn của bạn';
-
-  @override
-  String get onboarding_featureTimer => 'Bộ hẹn giờ nhịn ăn thông minh';
-
-  @override
   String get onboarding_featureStats => 'Thống kê và biểu đồ chi tiết';
 
   @override
@@ -326,9 +288,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Chọn kế hoạch của bạn';
-
-  @override
-  String get onboarding_selectPlanDesc => 'Chọn kế hoạch nhịn ăn phù hợp nhất';
 
   @override
   String get onboarding_bodyInfo => 'Nhập thông tin của bạn';
@@ -386,9 +345,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Mở khóa biểu đồ 30/90n, quét AI & tóm tắt bác sĩ';
-
-  @override
-  String get paywall_allPlans => 'Mọi kế hoạch nhịn ăn';
 
   @override
   String get paywall_advancedStats => 'Thống kê nâng cao';
@@ -468,9 +424,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Chuỗi dài nhất';
-
-  @override
-  String get streakCard_totalSessions => 'Tổng số lần nhịn ăn';
 
   @override
   String get meals_mealType => 'Loại bữa ăn';
@@ -555,9 +508,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Giai đoạn cuối';
-
-  @override
-  String get completion_earlyTitle => 'Đã kết thúc nhịn ăn';
 
   @override
   String get completion_earlyMessage =>
@@ -673,11 +623,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get month_dec => 'Tháng 12';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Nhịn ăn ($hours giờ)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Ăn ($hours giờ)';
   }
@@ -693,15 +638,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Thời gian đã qua';
-
-  @override
-  String get fast_ends_on => 'Kỳ nhịn ăn kết thúc lúc';
-
-  @override
-  String get end_fasting => 'Kết thúc nhịn ăn';
-
-  @override
-  String get start_fasting => 'Bắt đầu nhịn ăn';
 
   @override
   String get water_tracker => 'Theo dõi nước';
@@ -787,9 +723,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get profile_name => 'Tên';
 
   @override
-  String get circle_title => 'Vòng tròn nhịn ăn';
-
-  @override
   String get circle_you => 'Bạn';
 
   @override
@@ -826,10 +759,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get crisis_delayTitle => 'Trì hoãn quyết định trong 10 phút';
 
   @override
-  String get crisis_delayDesc =>
-      'Nếu bạn thấy không khỏe, kết thúc nhịn ăn không phải là thất bại.';
-
-  @override
   String get crisis_hunger => 'Đói';
 
   @override
@@ -840,15 +769,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Cho bản thân thêm 10 phút';
-
-  @override
-  String get stats_storyEmpty =>
-      'Lần nhịn ăn đầu tiên sẽ mở đầu câu chuyện của riêng bạn.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Bạn đã nhịn ăn $sessions lần trong giai đoạn này, duy trì nhịp điệu trong $hours giờ và đạt tỷ lệ hoàn thành $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'Câu chuyện về nhịp điệu của bạn';
@@ -894,15 +814,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Giờ này trước đây từng khó khăn; chế độ hỗ trợ đã sẵn sàng.';
 
   @override
-  String get replay_copied => 'Đã sao chép bản tóm tắt nhịn ăn';
-
-  @override
   String get replay_button => 'Xem lại';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Tôi đã hoàn thành kỳ nhịn ăn $plan trong ${hours}g ${minutes}p · $phase';
-  }
 
   @override
   String get journey_label => 'Hành trình chuyển hóa';
@@ -1015,12 +927,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Hướng dẫn nhịn ăn';
-
-  @override
-  String get explore_guideDesc => 'Mọi điều bạn cần biết về nhịn ăn gián đoạn';
-
-  @override
   String get explore_circleDesc =>
       'Chia sẻ sự động viên nhẹ nhàng với nhóm riêng tư của bạn.';
 
@@ -1033,10 +939,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get explore_safety => 'Sức khỏe và an toàn';
-
-  @override
-  String get explore_safetyDesc =>
-      'Nếu bạn có bệnh lý, dùng thuốc thường xuyên, có triệu chứng đáng lo, đang mang thai hoặc cho con bú, hãy hỏi ý kiến chuyên gia y tế đủ chuyên môn trước khi nhịn ăn. Hãy dừng lại nếu thấy không khỏe.';
 
   @override
   String get explore_sources => 'Nguồn';
@@ -1052,21 +954,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get explore_rules => 'Quy tắc quan trọng';
 
   @override
-  String get explore_rule1 =>
-      'Không dùng thực phẩm có calo trong thời gian nhịn ăn';
-
-  @override
   String get explore_rule2 => 'Uống nhiều nước và chất lỏng';
 
   @override
-  String get explore_rule3 => 'Ăn cân bằng trong khung giờ ăn';
-
-  @override
   String get explore_rule4 => 'Dừng nhịn ăn nếu bạn thấy không khỏe';
-
-  @override
-  String get explore_rule5 =>
-      'Phụ nữ mang thai hoặc cho con bú không nên nhịn ăn';
 
   @override
   String get explore_rule6 => 'Tham khảo bác sĩ nếu bạn có bệnh mạn tính';
@@ -1082,53 +973,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tip_food => 'Ăn đúng cách';
 
   @override
-  String get tip_foodDesc =>
-      'Trong khung giờ ăn, hãy chọn thực phẩm giàu protein, chất xơ và chất béo lành mạnh. Tránh thực phẩm chế biến sẵn.';
-
-  @override
   String get tip_sleep => 'Ngủ ngon';
-
-  @override
-  String get tip_sleepDesc =>
-      'Giấc ngủ đều đặn và đầy đủ hỗ trợ sức khỏe tổng thể. Hãy sắp xếp nhịn ăn để không làm gián đoạn giấc ngủ.';
 
   @override
   String get tip_exercise => 'Vận động nhẹ';
 
   @override
-  String get tip_exerciseDesc =>
-      'Bạn có thể đi bộ nhẹ hoặc tập yoga khi nhịn ăn. Tránh vận động nặng, đặc biệt trong những tuần đầu khi cơ thể chưa thích nghi.';
-
-  @override
   String get tip_drinks => 'Đồ uống được phép';
-
-  @override
-  String get tip_drinksDesc =>
-      'Trong thời gian nhịn ăn, bạn có thể uống nước, trà nguyên chất và cà phê đen (không đường, không sữa). Những đồ uống này không phá vỡ kỳ nhịn ăn.';
-
-  @override
-  String get faq_drinks => 'Tôi có thể uống gì khi nhịn ăn?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Bạn có thể uống nước, trà nguyên chất và cà phê đen (không đường/sữa). Đồ uống có calo sẽ phá vỡ kỳ nhịn ăn.';
-
-  @override
-  String get faq_plan => 'Tôi nên chọn kế hoạch nhịn ăn nào?';
-
-  @override
-  String get faq_planAnswer =>
-      'Nếu mới bắt đầu, hãy thử 12:12 hoặc 14:10. Nếu đã có kinh nghiệm, hãy thử 16:8 hoặc 18:6. 20:4 và OMAD dành cho người nhịn ăn nâng cao.';
-
-  @override
-  String get faq_exercise => 'Tôi có thể tập thể dục khi nhịn ăn không?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Có, nhưng hãy tránh tập cường độ cao. Cardio nhẹ, đi bộ và yoga là lựa chọn lý tưởng. Nếu tập tạ, hãy sắp xếp gần khung giờ ăn.';
-
-  @override
-  String get faq_weight => 'Nhịn ăn có giúp giảm cân không?';
 
   @override
   String get faq_weightAnswer =>
@@ -1194,9 +1045,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get award_first_title => 'Bước đầu tiên';
 
   @override
-  String get award_first_desc => 'Hoàn thành lần nhịn ăn đầu tiên';
-
-  @override
   String get award_rhythm3_title => 'Nhịp điệu 3 ngày';
 
   @override
@@ -1206,19 +1054,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get award_hours24_title => '24 giờ';
 
   @override
-  String get award_hours24_desc => 'Nhịn ăn tổng cộng 24 giờ';
-
-  @override
   String get award_week_title => 'Nhịp điệu một tuần';
 
   @override
   String get award_week_desc => 'Tạo chuỗi bảy ngày';
-
-  @override
-  String get award_fasts10_title => '10 lần nhịn ăn';
-
-  @override
-  String get award_fasts10_desc => 'Hoàn thành mười lần nhịn ăn';
 
   @override
   String get award_hours100_title => '100 giờ';
@@ -1233,22 +1072,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get award_rhythm30_desc => 'Tạo chuỗi ba mươi ngày';
 
   @override
-  String get award_fasts50_title => '50 lần nhịn ăn';
-
-  @override
-  String get award_fasts50_desc => 'Hoàn thành năm mươi lần nhịn ăn';
-
-  @override
   String get award_hours500_title => '500 giờ';
 
   @override
   String get award_hours500_desc => 'Đạt tổng cộng 500 giờ';
-
-  @override
-  String get award_fasts100_title => '100 lần nhịn ăn';
-
-  @override
-  String get award_fasts100_desc => 'Hoàn thành một trăm lần nhịn ăn';
 
   @override
   String get award_rhythm90_title => 'Nhịp điệu 90 ngày';
@@ -1278,9 +1105,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get awards_dayStreak => 'ngày liên tiếp';
 
   @override
-  String get awards_fasts => 'lần nhịn ăn';
-
-  @override
   String get awards_total => 'tổng cộng';
 
   @override
@@ -1297,11 +1121,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get awards_completed => 'Đã hoàn thành';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'Còn $count lần nhịn ăn';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1347,11 +1166,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get game_league => 'Giải đấu tuần riêng tư';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Điểm nhịp điệu của bạn nằm ở phân vị $percent trong mô hình cục bộ riêng tư. Cân nặng và nhịn ăn cực đoan không bao giờ được xếp hạng.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Cấp $level, $xp điểm kinh nghiệm';
   }
@@ -1381,9 +1195,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get badge_first_title => 'Bước đầu tiên';
 
   @override
-  String get badge_first_desc => 'Ghi lại lần nhịn ăn đầu tiên';
-
-  @override
   String get badge_rhythm7_title => 'Người giữ nhịp';
 
   @override
@@ -1397,9 +1208,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Mục tiêu đầu tiên';
-
-  @override
-  String get badge_target1_desc => 'Hoàn thành kỳ nhịn ăn mục tiêu đầu tiên';
 
   @override
   String get badge_target3_title => 'Ba bước';
@@ -1439,9 +1247,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 giờ';
-
-  @override
-  String get badge_fast16_desc => 'Đạt 16 giờ trong một lần nhịn ăn';
 
   @override
   String get badge_hours50_title => '50 giờ';
@@ -1508,10 +1313,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Điều khoản sử dụng';
-
-  @override
-  String get permission_notificationDesc =>
-      'Nhắc nhở nhịn ăn, cập nhật giai đoạn và thông báo hoàn thành';
 
   @override
   String get profile_privacyChoices => 'Lựa chọn quyền riêng tư';
@@ -1745,7 +1546,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Theo dõi liều hàng tuần, mức ước tính, triệu chứng và đạm hàng ngày, 100% trên thiết bị.';
+      'Theo dõi mũi tiêm hằng tuần, mức hoạt tính ước tính, tác dụng phụ và đạm mỗi ngày. Không cần tài khoản.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Biểu đồ mức ước tính';
@@ -1759,14 +1560,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Chụp ảnh món ăn để bảo vệ cơ bắp và tiêu hóa.';
+      'Chụp bữa ăn để ước tính lượng đạm và chất xơ.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% cục bộ & riêng tư';
+  String get glp_onboardingFeatPrivacyTitle => 'Quyền riêng tư là trên hết';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Không cần tài khoản. Dữ liệu luôn ở trên điện thoại.';
+      'Không cần tài khoản. Nhật ký sức khỏe được lưu trên điện thoại. Ảnh bữa ăn chỉ được gửi để AI phân tích khi bạn quét.';
 
   @override
   String get glp_onboardingMedTitle => 'Bạn đang theo dõi GLP-1 nào?';
@@ -2131,11 +1932,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mở khóa biểu đồ 30/90n, quét AI & tóm tắt bác sĩ';
 
   @override
-  String get glp_privacyLocalTitle => 'Riêng tư 100% trên máy';
+  String get glp_privacyLocalTitle => 'Nhật ký lưu trên điện thoại';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Không tài khoản, không đám mây. Sao lưu bất cứ lúc nào.';
+      'Không cần tài khoản. Ảnh bữa ăn chỉ rời điện thoại khi bạn quét. Xuất bản sao lưu bất cứ lúc nào.';
 
   @override
   String get glp_exportBackupBtn => 'Sao chép bản sao lưu JSON';

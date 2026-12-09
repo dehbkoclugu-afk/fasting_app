@@ -39,9 +39,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tab_profile => '账户';
 
   @override
-  String get timer_fasting => '禁食时间';
-
-  @override
   String get timer_remaining => '剩余时间';
 
   @override
@@ -55,18 +52,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get timer_completed => '恭喜！';
-
-  @override
-  String get timer_completedMessage => '您已成功完成禁食！';
-
-  @override
-  String get timer_selectPlan => '选择禁食计划';
-
-  @override
-  String get timer_stopConfirm => '确定要提前结束禁食吗？';
-
-  @override
-  String get timer_stopTitle => '结束禁食';
 
   @override
   String get timer_cancel => '取消';
@@ -117,13 +102,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stats_year => '年';
 
   @override
-  String get stats_totalFasts => '禁食总次数';
-
-  @override
   String get stats_average => '平均';
-
-  @override
-  String get stats_fastDuration => '禁食时长';
 
   @override
   String get stats_streak => '连续记录';
@@ -136,9 +115,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get stats_completion => '完成率';
-
-  @override
-  String get stats_weeklyFasting => '每周禁食';
 
   @override
   String get stats_monthlyView => '月度视图';
@@ -162,13 +138,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get meals_title => '膳食计划';
 
   @override
-  String get meals_eatingWindow => '进食窗口';
-
-  @override
   String get meals_windowOpen => '已开放';
-
-  @override
-  String get meals_windowFasting => '禁食中';
 
   @override
   String get meals_calories => '卡路里';
@@ -263,12 +233,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboarding_welcome => '欢迎';
 
   @override
-  String get onboarding_welcomeDesc => '掌控您的\n间歇性禁食之旅';
-
-  @override
-  String get onboarding_featureTimer => '智能禁食计时器';
-
-  @override
   String get onboarding_featureStats => '详细统计和图表';
 
   @override
@@ -323,9 +287,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboarding_selectPlan => '选择您的计划';
 
   @override
-  String get onboarding_selectPlanDesc => '选择最适合您的禁食计划';
-
-  @override
   String get onboarding_bodyInfo => '输入您的信息';
 
   @override
@@ -378,9 +339,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywall_subtitle => '解锁30/90天曲线、AI扫描与医生摘要';
-
-  @override
-  String get paywall_allPlans => '所有禁食计划';
 
   @override
   String get paywall_advancedStats => '高级统计';
@@ -459,9 +417,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => '最长连续记录';
-
-  @override
-  String get streakCard_totalSessions => '禁食总次数';
 
   @override
   String get meals_mealType => '膳食类型';
@@ -546,9 +501,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get completion_lastPhase => '最后阶段';
-
-  @override
-  String get completion_earlyTitle => '禁食已结束';
 
   @override
   String get completion_earlyMessage => '今天的时长已保存。由于未完成目标，连续记录和成就进度没有变化。';
@@ -662,11 +614,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get month_dec => '十二月';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return '禁食（$hours小时）';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return '进食（$hours小时）';
   }
@@ -682,15 +629,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get elapsed_time => '已用时间';
-
-  @override
-  String get fast_ends_on => '您的禁食结束于';
-
-  @override
-  String get end_fasting => '结束禁食';
-
-  @override
-  String get start_fasting => '开始禁食';
 
   @override
   String get water_tracker => '饮水追踪';
@@ -776,9 +714,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profile_name => '姓名';
 
   @override
-  String get circle_title => '禁食圈';
-
-  @override
   String get circle_you => '您';
 
   @override
@@ -814,9 +749,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get crisis_delayTitle => '将决定推迟10分钟';
 
   @override
-  String get crisis_delayDesc => '如果感觉不适，结束禁食并不意味着失败。';
-
-  @override
   String get crisis_hunger => '饥饿';
 
   @override
@@ -827,14 +759,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get crisis_tenMore => '再给自己10分钟';
-
-  @override
-  String get stats_storyEmpty => '第一次禁食将开启您的个人故事。';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return '本阶段您禁食了$sessions次，保持节奏$hours小时，完成率达到$rate%。';
-  }
 
   @override
   String get stats_storyTitle => '您的节奏故事';
@@ -878,15 +802,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weather_challenging => '过去这个小时比较难熬，支持模式已准备好。';
 
   @override
-  String get replay_copied => '禁食回顾已复制';
-
-  @override
   String get replay_button => '回顾';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return '我用$hours小时$minutes分钟完成了$plan禁食 · $phase';
-  }
 
   @override
   String get journey_label => '代谢之旅';
@@ -993,12 +909,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => '禁食指南';
-
-  @override
-  String get explore_guideDesc => '您需要了解的间歇性禁食知识';
-
-  @override
   String get explore_circleDesc => '与您的私人小组安静地互相支持。';
 
   @override
@@ -1009,10 +919,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get explore_safety => '健康与安全';
-
-  @override
-  String get explore_safetyDesc =>
-      '如果您有疾病、长期服药、出现令人担忧的症状、正在怀孕或哺乳，请在禁食前咨询合格的医疗专业人员。如感觉不适，请停止禁食。';
 
   @override
   String get explore_sources => '资料来源';
@@ -1027,19 +933,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get explore_rules => '重要规则';
 
   @override
-  String get explore_rule1 => '禁食期间不要摄入含热量的食物';
-
-  @override
   String get explore_rule2 => '饮用充足的水和液体';
 
   @override
-  String get explore_rule3 => '在进食窗口内均衡饮食';
-
-  @override
   String get explore_rule4 => '如感觉不适，请停止禁食';
-
-  @override
-  String get explore_rule5 => '孕妇或哺乳期女性不应禁食';
 
   @override
   String get explore_rule6 => '如有慢性疾病，请咨询医生';
@@ -1054,48 +951,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tip_food => '合理饮食';
 
   @override
-  String get tip_foodDesc => '进食期间请选择富含蛋白质、纤维和健康脂肪的食物，避免加工食品。';
-
-  @override
   String get tip_sleep => '保证睡眠';
-
-  @override
-  String get tip_sleepDesc => '规律且充足的睡眠有益于整体健康。请安排好禁食，避免影响睡眠。';
 
   @override
   String get tip_exercise => '轻度运动';
 
   @override
-  String get tip_exerciseDesc => '禁食期间可以轻松散步或练习瑜伽。避免剧烈运动，尤其是在身体适应前的最初几周。';
-
-  @override
   String get tip_drinks => '允许的饮品';
-
-  @override
-  String get tip_drinksDesc => '禁食期间可以饮用水、纯茶和黑咖啡（不加糖、不加奶），这些饮品不会中断禁食。';
-
-  @override
-  String get faq_drinks => '禁食期间可以喝什么？';
-
-  @override
-  String get faq_drinksAnswer => '可以饮用水、纯茶和黑咖啡（不加糖/奶）。含热量的饮品会中断禁食。';
-
-  @override
-  String get faq_plan => '我该选择哪种禁食计划？';
-
-  @override
-  String get faq_planAnswer =>
-      '新手可从12:12或14:10开始。有经验者可尝试16:8或18:6。20:4和OMAD适合高级禁食者。';
-
-  @override
-  String get faq_exercise => '禁食期间可以运动吗？';
-
-  @override
-  String get faq_exerciseAnswer =>
-      '可以，但请避免高强度训练。轻度有氧、散步和瑜伽较为理想。力量训练请安排在进食窗口附近。';
-
-  @override
-  String get faq_weight => '禁食有助于减重吗？';
 
   @override
   String get faq_weightAnswer => '对一些人来说，限制进食时间可能减少总能量摄入。效果因人而异，长期影响仍在研究中。';
@@ -1152,9 +1014,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get award_first_title => '第一步';
 
   @override
-  String get award_first_desc => '完成第一次禁食';
-
-  @override
   String get award_rhythm3_title => '3天节奏';
 
   @override
@@ -1164,19 +1023,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get award_hours24_title => '24小时';
 
   @override
-  String get award_hours24_desc => '累计禁食24小时';
-
-  @override
   String get award_week_title => '一周节奏';
 
   @override
   String get award_week_desc => '建立连续七天记录';
-
-  @override
-  String get award_fasts10_title => '禁食10次';
-
-  @override
-  String get award_fasts10_desc => '完成十次禁食';
 
   @override
   String get award_hours100_title => '100小时';
@@ -1191,22 +1041,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get award_rhythm30_desc => '建立连续三十天记录';
 
   @override
-  String get award_fasts50_title => '禁食50次';
-
-  @override
-  String get award_fasts50_desc => '完成五十次禁食';
-
-  @override
   String get award_hours500_title => '500小时';
 
   @override
   String get award_hours500_desc => '累计达到500小时';
-
-  @override
-  String get award_fasts100_title => '禁食100次';
-
-  @override
-  String get award_fasts100_desc => '完成一百次禁食';
 
   @override
   String get award_rhythm90_title => '90天节奏';
@@ -1236,9 +1074,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get awards_dayStreak => '天连续';
 
   @override
-  String get awards_fasts => '次禁食';
-
-  @override
   String get awards_total => '总计';
 
   @override
@@ -1255,11 +1090,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get awards_completed => '已完成';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '还需$count次禁食';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1304,11 +1134,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get game_league => '私人周联赛';
 
   @override
-  String game_leagueDesc(int percent) {
-    return '您的节奏得分在私人本地模型中位于第$percent百分位。体重和极端禁食永远不会参与排名。';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return '等级$level，$xp经验值';
   }
@@ -1338,9 +1163,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get badge_first_title => '第一步';
 
   @override
-  String get badge_first_desc => '记录第一次禁食';
-
-  @override
   String get badge_rhythm7_title => '节奏守护者';
 
   @override
@@ -1354,9 +1176,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get badge_target1_title => '第一个目标';
-
-  @override
-  String get badge_target1_desc => '完成第一次目标禁食';
 
   @override
   String get badge_target3_title => '三步';
@@ -1396,9 +1215,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16小时';
-
-  @override
-  String get badge_fast16_desc => '单次禁食达到16小时';
 
   @override
   String get badge_hours50_title => '50小时';
@@ -1463,9 +1279,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywall_terms => '使用条款';
-
-  @override
-  String get permission_notificationDesc => '禁食提醒、阶段更新和完成通知';
 
   @override
   String get profile_privacyChoices => '隐私选项';
@@ -1679,8 +1492,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_onboardingWelcomeTitle => '您的私密 GLP-1 伴侣';
 
   @override
-  String get glp_onboardingWelcomeSubtitle =>
-      '记录每周剂量、估算活性水平、反应与每日蛋白质, , 100% 保存在本机。';
+  String get glp_onboardingWelcomeSubtitle => '记录每周注射、估算活性水平、副作用和每日蛋白质。无需账户。';
 
   @override
   String get glp_onboardingFeatLevelsTitle => '估算水平曲线';
@@ -1692,13 +1504,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_onboardingFeatProteinTitle => 'AI 蛋白质与膳食纤维扫描';
 
   @override
-  String get glp_onboardingFeatProteinDesc => '拍照识别各地家常菜，守护肌肉与肠道健康。';
+  String get glp_onboardingFeatProteinDesc => '拍下餐食，估算蛋白质和膳食纤维。';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% 本地隐私';
+  String get glp_onboardingFeatPrivacyTitle => '隐私优先';
 
   @override
-  String get glp_onboardingFeatPrivacyDesc => '无需注册账号，健康日志仅留存在手机中。';
+  String get glp_onboardingFeatPrivacyDesc =>
+      '无需账户。你的健康日志保存在手机上。餐食照片仅在你扫描时发送进行 AI 分析。';
 
   @override
   String get glp_onboardingMedTitle => '您正在记录哪种 GLP-1？';
@@ -2049,10 +1862,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_proCardSubtitle => '解锁30/90天曲线、AI扫描与医生摘要';
 
   @override
-  String get glp_privacyLocalTitle => '100% 本机隐私';
+  String get glp_privacyLocalTitle => '日志保存在你的手机上';
 
   @override
-  String get glp_privacyLocalDesc => '无账号无云端追踪，随时本地备份。';
+  String get glp_privacyLocalDesc => '无需账户。餐食照片仅在你扫描时离开手机。随时导出备份。';
 
   @override
   String get glp_exportBackupBtn => '复制本地 JSON 备份';
@@ -2161,9 +1974,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get tab_profile => '账户';
 
   @override
-  String get timer_fasting => '禁食时间';
-
-  @override
   String get timer_remaining => '剩余时间';
 
   @override
@@ -2177,18 +1987,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get timer_completed => '恭喜！';
-
-  @override
-  String get timer_completedMessage => '您已成功完成禁食！';
-
-  @override
-  String get timer_selectPlan => '选择禁食计划';
-
-  @override
-  String get timer_stopConfirm => '确定要提前结束禁食吗？';
-
-  @override
-  String get timer_stopTitle => '结束禁食';
 
   @override
   String get timer_cancel => '取消';
@@ -2239,13 +2037,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get stats_year => '年';
 
   @override
-  String get stats_totalFasts => '禁食总次数';
-
-  @override
   String get stats_average => '平均';
-
-  @override
-  String get stats_fastDuration => '禁食时长';
 
   @override
   String get stats_streak => '连续记录';
@@ -2258,9 +2050,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get stats_completion => '完成率';
-
-  @override
-  String get stats_weeklyFasting => '每周禁食';
 
   @override
   String get stats_monthlyView => '月度视图';
@@ -2284,13 +2073,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get meals_title => '膳食计划';
 
   @override
-  String get meals_eatingWindow => '进食窗口';
-
-  @override
   String get meals_windowOpen => '已开放';
-
-  @override
-  String get meals_windowFasting => '禁食中';
 
   @override
   String get meals_calories => '卡路里';
@@ -2385,12 +2168,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get onboarding_welcome => '欢迎';
 
   @override
-  String get onboarding_welcomeDesc => '掌控您的\n间歇性禁食之旅';
-
-  @override
-  String get onboarding_featureTimer => '智能禁食计时器';
-
-  @override
   String get onboarding_featureStats => '详细统计和图表';
 
   @override
@@ -2445,9 +2222,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get onboarding_selectPlan => '选择您的计划';
 
   @override
-  String get onboarding_selectPlanDesc => '选择最适合您的禁食计划';
-
-  @override
   String get onboarding_bodyInfo => '输入您的信息';
 
   @override
@@ -2500,9 +2274,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get paywall_subtitle => '解锁30/90天曲线、AI扫描与医生摘要';
-
-  @override
-  String get paywall_allPlans => '所有禁食计划';
 
   @override
   String get paywall_advancedStats => '高级统计';
@@ -2581,9 +2352,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get streakCard_longestStreak => '最长连续记录';
-
-  @override
-  String get streakCard_totalSessions => '禁食总次数';
 
   @override
   String get meals_mealType => '膳食类型';
@@ -2668,9 +2436,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get completion_lastPhase => '最后阶段';
-
-  @override
-  String get completion_earlyTitle => '禁食已结束';
 
   @override
   String get completion_earlyMessage => '今天的时长已保存。由于未完成目标，连续记录和成就进度没有变化。';
@@ -2784,11 +2549,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get month_dec => '十二月';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return '禁食（$hours小时）';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return '进食（$hours小时）';
   }
@@ -2804,15 +2564,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get elapsed_time => '已用时间';
-
-  @override
-  String get fast_ends_on => '您的禁食结束于';
-
-  @override
-  String get end_fasting => '结束禁食';
-
-  @override
-  String get start_fasting => '开始禁食';
 
   @override
   String get water_tracker => '饮水追踪';
@@ -2898,9 +2649,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get profile_name => '姓名';
 
   @override
-  String get circle_title => '禁食圈';
-
-  @override
   String get circle_you => '您';
 
   @override
@@ -2936,9 +2684,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get crisis_delayTitle => '将决定推迟10分钟';
 
   @override
-  String get crisis_delayDesc => '如果感觉不适，结束禁食并不意味着失败。';
-
-  @override
   String get crisis_hunger => '饥饿';
 
   @override
@@ -2949,14 +2694,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get crisis_tenMore => '再给自己10分钟';
-
-  @override
-  String get stats_storyEmpty => '第一次禁食将开启您的个人故事。';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return '本阶段您禁食了$sessions次，保持节奏$hours小时，完成率达到$rate%。';
-  }
 
   @override
   String get stats_storyTitle => '您的节奏故事';
@@ -3000,15 +2737,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get weather_challenging => '过去这个小时比较难熬，支持模式已准备好。';
 
   @override
-  String get replay_copied => '禁食回顾已复制';
-
-  @override
   String get replay_button => '回顾';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return '我用$hours小时$minutes分钟完成了$plan禁食 · $phase';
-  }
 
   @override
   String get journey_label => '代谢之旅';
@@ -3115,12 +2844,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   }
 
   @override
-  String get explore_guide => '禁食指南';
-
-  @override
-  String get explore_guideDesc => '您需要了解的间歇性禁食知识';
-
-  @override
   String get explore_circleDesc => '与您的私人小组安静地互相支持。';
 
   @override
@@ -3131,10 +2854,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get explore_safety => '健康与安全';
-
-  @override
-  String get explore_safetyDesc =>
-      '如果您有疾病、长期服药、出现令人担忧的症状、正在怀孕或哺乳，请在禁食前咨询合格的医疗专业人员。如感觉不适，请停止禁食。';
 
   @override
   String get explore_sources => '资料来源';
@@ -3149,19 +2868,10 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get explore_rules => '重要规则';
 
   @override
-  String get explore_rule1 => '禁食期间不要摄入含热量的食物';
-
-  @override
   String get explore_rule2 => '饮用充足的水和液体';
 
   @override
-  String get explore_rule3 => '在进食窗口内均衡饮食';
-
-  @override
   String get explore_rule4 => '如感觉不适，请停止禁食';
-
-  @override
-  String get explore_rule5 => '孕妇或哺乳期女性不应禁食';
 
   @override
   String get explore_rule6 => '如有慢性疾病，请咨询医生';
@@ -3176,48 +2886,13 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get tip_food => '合理饮食';
 
   @override
-  String get tip_foodDesc => '进食期间请选择富含蛋白质、纤维和健康脂肪的食物，避免加工食品。';
-
-  @override
   String get tip_sleep => '保证睡眠';
-
-  @override
-  String get tip_sleepDesc => '规律且充足的睡眠有益于整体健康。请安排好禁食，避免影响睡眠。';
 
   @override
   String get tip_exercise => '轻度运动';
 
   @override
-  String get tip_exerciseDesc => '禁食期间可以轻松散步或练习瑜伽。避免剧烈运动，尤其是在身体适应前的最初几周。';
-
-  @override
   String get tip_drinks => '允许的饮品';
-
-  @override
-  String get tip_drinksDesc => '禁食期间可以饮用水、纯茶和黑咖啡（不加糖、不加奶），这些饮品不会中断禁食。';
-
-  @override
-  String get faq_drinks => '禁食期间可以喝什么？';
-
-  @override
-  String get faq_drinksAnswer => '可以饮用水、纯茶和黑咖啡（不加糖/奶）。含热量的饮品会中断禁食。';
-
-  @override
-  String get faq_plan => '我该选择哪种禁食计划？';
-
-  @override
-  String get faq_planAnswer =>
-      '新手可从12:12或14:10开始。有经验者可尝试16:8或18:6。20:4和OMAD适合高级禁食者。';
-
-  @override
-  String get faq_exercise => '禁食期间可以运动吗？';
-
-  @override
-  String get faq_exerciseAnswer =>
-      '可以，但请避免高强度训练。轻度有氧、散步和瑜伽较为理想。力量训练请安排在进食窗口附近。';
-
-  @override
-  String get faq_weight => '禁食有助于减重吗？';
 
   @override
   String get faq_weightAnswer => '对一些人来说，限制进食时间可能减少总能量摄入。效果因人而异，长期影响仍在研究中。';
@@ -3274,9 +2949,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get award_first_title => '第一步';
 
   @override
-  String get award_first_desc => '完成第一次禁食';
-
-  @override
   String get award_rhythm3_title => '3天节奏';
 
   @override
@@ -3286,19 +2958,10 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get award_hours24_title => '24小时';
 
   @override
-  String get award_hours24_desc => '累计禁食24小时';
-
-  @override
   String get award_week_title => '一周节奏';
 
   @override
   String get award_week_desc => '建立连续七天记录';
-
-  @override
-  String get award_fasts10_title => '禁食10次';
-
-  @override
-  String get award_fasts10_desc => '完成十次禁食';
 
   @override
   String get award_hours100_title => '100小时';
@@ -3313,22 +2976,10 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get award_rhythm30_desc => '建立连续三十天记录';
 
   @override
-  String get award_fasts50_title => '禁食50次';
-
-  @override
-  String get award_fasts50_desc => '完成五十次禁食';
-
-  @override
   String get award_hours500_title => '500小时';
 
   @override
   String get award_hours500_desc => '累计达到500小时';
-
-  @override
-  String get award_fasts100_title => '禁食100次';
-
-  @override
-  String get award_fasts100_desc => '完成一百次禁食';
 
   @override
   String get award_rhythm90_title => '90天节奏';
@@ -3358,9 +3009,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get awards_dayStreak => '天连续';
 
   @override
-  String get awards_fasts => '次禁食';
-
-  @override
   String get awards_total => '总计';
 
   @override
@@ -3377,11 +3025,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get awards_completed => '已完成';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '还需$count次禁食';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -3426,11 +3069,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get game_league => '私人周联赛';
 
   @override
-  String game_leagueDesc(int percent) {
-    return '您的节奏得分在私人本地模型中位于第$percent百分位。体重和极端禁食永远不会参与排名。';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return '等级$level，$xp经验值';
   }
@@ -3460,9 +3098,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get badge_first_title => '第一步';
 
   @override
-  String get badge_first_desc => '记录第一次禁食';
-
-  @override
   String get badge_rhythm7_title => '节奏守护者';
 
   @override
@@ -3476,9 +3111,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get badge_target1_title => '第一个目标';
-
-  @override
-  String get badge_target1_desc => '完成第一次目标禁食';
 
   @override
   String get badge_target3_title => '三步';
@@ -3518,9 +3150,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get badge_fast16_title => '16小时';
-
-  @override
-  String get badge_fast16_desc => '单次禁食达到16小时';
 
   @override
   String get badge_hours50_title => '50小时';
@@ -3585,9 +3214,6 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get paywall_terms => '使用条款';
-
-  @override
-  String get permission_notificationDesc => '禁食提醒、阶段更新和完成通知';
 
   @override
   String get profile_privacyChoices => '隐私选项';
@@ -3801,8 +3427,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get glp_onboardingWelcomeTitle => '您的私密 GLP-1 伴侣';
 
   @override
-  String get glp_onboardingWelcomeSubtitle =>
-      '记录每周剂量、估算活性水平、反应与每日蛋白质, , 100% 保存在本机。';
+  String get glp_onboardingWelcomeSubtitle => '记录每周注射、估算活性水平、副作用和每日蛋白质。无需账户。';
 
   @override
   String get glp_onboardingFeatLevelsTitle => '估算水平曲线';
@@ -3814,13 +3439,14 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get glp_onboardingFeatProteinTitle => 'AI 蛋白质与膳食纤维扫描';
 
   @override
-  String get glp_onboardingFeatProteinDesc => '拍照识别各地家常菜，守护肌肉与肠道健康。';
+  String get glp_onboardingFeatProteinDesc => '拍下餐食，估算蛋白质和膳食纤维。';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% 本地隐私';
+  String get glp_onboardingFeatPrivacyTitle => '隐私优先';
 
   @override
-  String get glp_onboardingFeatPrivacyDesc => '无需注册账号，健康日志仅留存在手机中。';
+  String get glp_onboardingFeatPrivacyDesc =>
+      '无需账户。你的健康日志保存在手机上。餐食照片仅在你扫描时发送进行 AI 分析。';
 
   @override
   String get glp_onboardingMedTitle => '您正在记录哪种 GLP-1？';
@@ -4171,10 +3797,10 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get glp_proCardSubtitle => '解锁30/90天曲线、AI扫描与医生摘要';
 
   @override
-  String get glp_privacyLocalTitle => '100% 本机隐私';
+  String get glp_privacyLocalTitle => '日志保存在你的手机上';
 
   @override
-  String get glp_privacyLocalDesc => '无账号无云端追踪，随时本地备份。';
+  String get glp_privacyLocalDesc => '无需账户。餐食照片仅在你扫描时离开手机。随时导出备份。';
 
   @override
   String get glp_exportBackupBtn => '复制本地 JSON 备份';

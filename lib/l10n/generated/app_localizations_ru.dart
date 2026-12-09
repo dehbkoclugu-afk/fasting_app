@@ -39,9 +39,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tab_profile => 'Аккаунт';
 
   @override
-  String get timer_fasting => 'Время голодания';
-
-  @override
   String get timer_remaining => 'Осталось';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get timer_completed => 'Поздравляем!';
-
-  @override
-  String get timer_completedMessage => 'Вы успешно завершили голодание!';
-
-  @override
-  String get timer_selectPlan => 'Выберите план голодания';
-
-  @override
-  String get timer_stopConfirm =>
-      'Вы уверены, что хотите завершить голодание раньше?';
-
-  @override
-  String get timer_stopTitle => 'Завершить голодание';
 
   @override
   String get timer_cancel => 'Отмена';
@@ -118,13 +102,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stats_year => 'Год';
 
   @override
-  String get stats_totalFasts => 'Всего голоданий';
-
-  @override
   String get stats_average => 'Среднее';
-
-  @override
-  String get stats_fastDuration => 'длительность голодания';
 
   @override
   String get stats_streak => 'Серия';
@@ -137,9 +115,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get stats_completion => 'завершено';
-
-  @override
-  String get stats_weeklyFasting => 'Голодание за неделю';
 
   @override
   String get stats_monthlyView => 'Месячный обзор';
@@ -163,13 +138,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get meals_title => 'Планировщик питания';
 
   @override
-  String get meals_eatingWindow => 'Окно питания';
-
-  @override
   String get meals_windowOpen => 'Открыто';
-
-  @override
-  String get meals_windowFasting => 'Голодание';
 
   @override
   String get meals_calories => 'Калории';
@@ -265,13 +234,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onboarding_welcome => 'Добро пожаловать';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Управляйте своим путём\nинтервального голодания';
-
-  @override
-  String get onboarding_featureTimer => 'Умный таймер голодания';
-
-  @override
   String get onboarding_featureStats => 'Подробная статистика и графики';
 
   @override
@@ -326,10 +288,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Выберите свой план';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Выберите наиболее подходящий план голодания';
 
   @override
   String get onboarding_bodyInfo => 'Введите свои данные';
@@ -387,9 +345,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Кривые 30/90д, ИИ-сканер белка и отчет для врача';
-
-  @override
-  String get paywall_allPlans => 'Все планы голодания';
 
   @override
   String get paywall_advancedStats => 'Расширенная статистика';
@@ -469,9 +424,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Самая длинная серия';
-
-  @override
-  String get streakCard_totalSessions => 'Всего голоданий';
 
   @override
   String get meals_mealType => 'Тип приёма пищи';
@@ -557,9 +509,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Последняя фаза';
-
-  @override
-  String get completion_earlyTitle => 'Пост завершён';
 
   @override
   String get completion_earlyMessage =>
@@ -675,11 +624,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get month_dec => 'Декабрь';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Голодание ($hours ч)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Питание ($hours ч)';
   }
@@ -695,15 +639,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Прошедшее время';
-
-  @override
-  String get fast_ends_on => 'Ваше голодание завершится в';
-
-  @override
-  String get end_fasting => 'Завершить голодание';
-
-  @override
-  String get start_fasting => 'Начать голодание';
 
   @override
   String get water_tracker => 'Учёт воды';
@@ -789,9 +724,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profile_name => 'Имя';
 
   @override
-  String get circle_title => 'Круг голодания';
-
-  @override
   String get circle_you => 'Вы';
 
   @override
@@ -828,10 +760,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get crisis_delayTitle => 'Отложите решение на 10 минут';
 
   @override
-  String get crisis_delayDesc =>
-      'Если вы плохо себя чувствуете, завершить голодание, не поражение.';
-
-  @override
   String get crisis_hunger => 'Голод';
 
   @override
@@ -842,15 +770,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Дайте себе 10 минут';
-
-  @override
-  String get stats_storyEmpty =>
-      'Первое голодание станет началом вашей личной истории.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'За этот период вы голодали $sessions раз, сохраняли ритм $hours часов и достигли $rate% завершения.';
-  }
 
   @override
   String get stats_storyTitle => 'История вашего ритма';
@@ -895,15 +814,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Раньше этот час был сложным; режим поддержки готов.';
 
   @override
-  String get replay_copied => 'Сводка голодания скопирована';
-
-  @override
   String get replay_button => 'Сводка';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Я завершил(а) голодание $plan за $hours ч $minutes мин · $phase';
-  }
 
   @override
   String get journey_label => 'Метаболический путь';
@@ -1015,13 +926,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Руководство по голоданию';
-
-  @override
-  String get explore_guideDesc =>
-      'Всё, что нужно знать об интервальном голодании';
-
-  @override
   String get explore_circleDesc =>
       'Делитесь спокойной поддержкой в своей закрытой группе.';
 
@@ -1034,10 +938,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get explore_safety => 'Здоровье и безопасность';
-
-  @override
-  String get explore_safetyDesc =>
-      'Если у вас есть заболевание, вы регулярно принимаете лекарства, испытываете тревожные симптомы, беременны или кормите грудью, проконсультируйтесь с квалифицированным медицинским специалистом перед голоданием. Прекратите голодание при плохом самочувствии.';
 
   @override
   String get explore_sources => 'Источники';
@@ -1053,21 +953,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get explore_rules => 'Важные правила';
 
   @override
-  String get explore_rule1 =>
-      'Не употребляйте калорийную пищу во время голодания';
-
-  @override
   String get explore_rule2 => 'Пейте достаточно воды и других жидкостей';
 
   @override
-  String get explore_rule3 => 'Питайтесь сбалансированно в окно питания';
-
-  @override
   String get explore_rule4 => 'Прекратите голодание при плохом самочувствии';
-
-  @override
-  String get explore_rule5 =>
-      'Беременным и кормящим женщинам не следует голодать';
 
   @override
   String get explore_rule6 =>
@@ -1084,53 +973,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tip_food => 'Питайтесь правильно';
 
   @override
-  String get tip_foodDesc =>
-      'В окно питания выбирайте продукты, богатые белком и клетчаткой, а также полезные жиры. Избегайте переработанных продуктов.';
-
-  @override
   String get tip_sleep => 'Хорошо высыпайтесь';
-
-  @override
-  String get tip_sleepDesc =>
-      'Регулярный и достаточный сон поддерживает общее самочувствие. Планируйте голодание так, чтобы оно не мешало сну.';
 
   @override
   String get tip_exercise => 'Лёгкая активность';
 
   @override
-  String get tip_exerciseDesc =>
-      'Во время голодания можно спокойно ходить или заниматься йогой. Избегайте тяжёлых тренировок, особенно в первые недели, пока организм адаптируется.';
-
-  @override
   String get tip_drinks => 'Разрешённые напитки';
-
-  @override
-  String get tip_drinksDesc =>
-      'Во время голодания можно пить воду, несладкий чай и чёрный кофе без сахара и молока. Эти напитки не прерывают голодание.';
-
-  @override
-  String get faq_drinks => 'Что можно пить во время голодания?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Можно пить воду, несладкий чай и чёрный кофе без сахара и молока. Калорийные напитки прерывают голодание.';
-
-  @override
-  String get faq_plan => 'Какой план голодания выбрать?';
-
-  @override
-  String get faq_planAnswer =>
-      'Если вы новичок, начните с 12:12 или 14:10. Если есть опыт, попробуйте 16:8 или 18:6. 20:4 и OMAD предназначены для опытных.';
-
-  @override
-  String get faq_exercise => 'Можно ли тренироваться во время голодания?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Да, но избегайте интенсивных тренировок. Лёгкое кардио, ходьба и йога подойдут лучше всего. Силовые тренировки планируйте ближе к окну питания.';
-
-  @override
-  String get faq_weight => 'Помогает ли голодание снизить вес?';
 
   @override
   String get faq_weightAnswer =>
@@ -1196,9 +1045,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get award_first_title => 'Первый шаг';
 
   @override
-  String get award_first_desc => 'Завершите первое голодание';
-
-  @override
   String get award_rhythm3_title => 'Трёхдневный ритм';
 
   @override
@@ -1208,19 +1054,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get award_hours24_title => '24 часа';
 
   @override
-  String get award_hours24_desc => 'Голодайте в общей сложности 24 часа';
-
-  @override
   String get award_week_title => 'Недельный ритм';
 
   @override
   String get award_week_desc => 'Создайте серию из семи дней';
-
-  @override
-  String get award_fasts10_title => '10 голоданий';
-
-  @override
-  String get award_fasts10_desc => 'Завершите десять голоданий';
 
   @override
   String get award_hours100_title => '100 часов';
@@ -1235,22 +1072,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get award_rhythm30_desc => 'Создайте серию из тридцати дней';
 
   @override
-  String get award_fasts50_title => '50 голоданий';
-
-  @override
-  String get award_fasts50_desc => 'Завершите пятьдесят голоданий';
-
-  @override
   String get award_hours500_title => '500 часов';
 
   @override
   String get award_hours500_desc => 'Достигните 500 часов в сумме';
-
-  @override
-  String get award_fasts100_title => '100 голоданий';
-
-  @override
-  String get award_fasts100_desc => 'Завершите сто голоданий';
 
   @override
   String get award_rhythm90_title => '90-дневный ритм';
@@ -1280,9 +1105,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get awards_dayStreak => 'дней подряд';
 
   @override
-  String get awards_fasts => 'голоданий';
-
-  @override
   String get awards_total => 'всего';
 
   @override
@@ -1299,11 +1121,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get awards_completed => 'Завершено';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'Осталось голоданий: $count';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1349,11 +1166,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get game_league => 'Закрытая недельная лига';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Ваш показатель ритма находится в $percent-м процентиле частной локальной модели. Вес и экстремальное голодание никогда не ранжируются.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Уровень $level, очки опыта: $xp';
   }
@@ -1383,9 +1195,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get badge_first_title => 'Первый шаг';
 
   @override
-  String get badge_first_desc => 'Запишите первое голодание';
-
-  @override
   String get badge_rhythm7_title => 'Хранитель ритма';
 
   @override
@@ -1399,9 +1208,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Первая цель';
-
-  @override
-  String get badge_target1_desc => 'Завершите первое целевое голодание';
 
   @override
   String get badge_target3_title => 'Три шага';
@@ -1441,9 +1247,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 часов';
-
-  @override
-  String get badge_fast16_desc => 'Достигните 16 часов за одно голодание';
 
   @override
   String get badge_hours50_title => '50 часов';
@@ -1509,10 +1312,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Условия использования';
-
-  @override
-  String get permission_notificationDesc =>
-      'Напоминания о голодании, обновления фаз и уведомления о завершении';
 
   @override
   String get profile_privacyChoices => 'Настройки конфиденциальности';
@@ -1745,7 +1544,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Учет инъекций, расчетного уровня, симптомов и белка, 100% на вашем устройстве.';
+      'Отслеживайте еженедельные инъекции, расчётный активный уровень, побочные эффекты и белок за день. Без аккаунта.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Кривая расчетного уровня';
@@ -1759,14 +1558,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Снимайте блюда для сохранения мышц и комфорта пищеварения.';
+      'Сфотографируйте блюдо, чтобы оценить белок и клетчатку.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% локально и приватно';
+  String get glp_onboardingFeatPrivacyTitle =>
+      'Конфиденциальность прежде всего';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Без аккаунта. Все данные остаются на телефоне.';
+      'Без аккаунта. Ваш дневник здоровья хранится на телефоне. Фото блюд отправляются на анализ ИИ, только когда вы их сканируете.';
 
   @override
   String get glp_onboardingMedTitle => 'Какой GLP-1 вы отмечаете?';
@@ -2130,11 +1930,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Кривые 30/90д, ИИ-сканер белка и отчет для врача';
 
   @override
-  String get glp_privacyLocalTitle => '100% локальная приватность';
+  String get glp_privacyLocalTitle => 'Дневник хранится на телефоне';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Без аккаунта и облака. Резервная копия в любой момент.';
+      'Без аккаунта. Фото блюд покидают телефон, только когда вы их сканируете. Экспортируйте копию в любое время.';
 
   @override
   String get glp_exportBackupBtn => 'Копировать JSON-бэкап';

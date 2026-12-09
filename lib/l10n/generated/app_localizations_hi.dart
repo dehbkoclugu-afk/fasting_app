@@ -39,9 +39,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tab_profile => 'खाता';
 
   @override
-  String get timer_fasting => 'उपवास का समय';
-
-  @override
   String get timer_remaining => 'शेष';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get timer_completed => 'बधाई हो!';
-
-  @override
-  String get timer_completedMessage => 'आपने अपना उपवास सफलतापूर्वक पूरा किया!';
-
-  @override
-  String get timer_selectPlan => 'उपवास योजना चुनें';
-
-  @override
-  String get timer_stopConfirm =>
-      'क्या आप उपवास समय से पहले समाप्त करना चाहते हैं?';
-
-  @override
-  String get timer_stopTitle => 'उपवास समाप्त करें';
 
   @override
   String get timer_cancel => 'रद्द करें';
@@ -118,13 +102,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get stats_year => 'वर्ष';
 
   @override
-  String get stats_totalFasts => 'कुल उपवास';
-
-  @override
   String get stats_average => 'औसत';
-
-  @override
-  String get stats_fastDuration => 'उपवास अवधि';
 
   @override
   String get stats_streak => 'लगातार क्रम';
@@ -137,9 +115,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get stats_completion => 'पूर्णता';
-
-  @override
-  String get stats_weeklyFasting => 'साप्ताहिक उपवास';
 
   @override
   String get stats_monthlyView => 'मासिक दृश्य';
@@ -163,13 +138,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get meals_title => 'भोजन योजनाकार';
 
   @override
-  String get meals_eatingWindow => 'भोजन अवधि';
-
-  @override
   String get meals_windowOpen => 'खुली है';
-
-  @override
-  String get meals_windowFasting => 'उपवास जारी';
 
   @override
   String get meals_calories => 'कैलोरी';
@@ -265,13 +234,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get onboarding_welcome => 'स्वागत है';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'अपनी अंतराल उपवास यात्रा का\nनियंत्रण अपने हाथ में लें';
-
-  @override
-  String get onboarding_featureTimer => 'स्मार्ट उपवास टाइमर';
-
-  @override
   String get onboarding_featureStats => 'विस्तृत आँकड़े और चार्ट';
 
   @override
@@ -325,10 +287,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'अपनी योजना चुनें';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'अपने लिए सबसे अच्छी उपवास योजना चुनें';
 
   @override
   String get onboarding_bodyInfo => 'अपनी जानकारी दर्ज करें';
@@ -386,9 +344,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       '30/90 दिन चार्ट, AI स्कैनर और डॉक्टर रिपोर्ट अनलॉक करें';
-
-  @override
-  String get paywall_allPlans => 'सभी उपवास योजनाएँ';
 
   @override
   String get paywall_advancedStats => 'उन्नत आँकड़े';
@@ -468,9 +423,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'सबसे लंबा क्रम';
-
-  @override
-  String get streakCard_totalSessions => 'कुल उपवास';
 
   @override
   String get meals_mealType => 'भोजन का प्रकार';
@@ -555,9 +507,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'अंतिम चरण';
-
-  @override
-  String get completion_earlyTitle => 'उपवास समाप्त हुआ';
 
   @override
   String get completion_earlyMessage =>
@@ -673,11 +622,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get month_dec => 'दिसंबर';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'उपवास ($hours घंटे)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'भोजन ($hours घंटे)';
   }
@@ -693,15 +637,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get elapsed_time => 'बीता समय';
-
-  @override
-  String get fast_ends_on => 'आपका उपवास समाप्त होगा';
-
-  @override
-  String get end_fasting => 'उपवास समाप्त करें';
-
-  @override
-  String get start_fasting => 'उपवास शुरू करें';
 
   @override
   String get water_tracker => 'पानी ट्रैकर';
@@ -787,9 +722,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get profile_name => 'नाम';
 
   @override
-  String get circle_title => 'उपवास मंडली';
-
-  @override
   String get circle_you => 'आप';
 
   @override
@@ -826,10 +758,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get crisis_delayTitle => 'निर्णय को 10 मिनट टालें';
 
   @override
-  String get crisis_delayDesc =>
-      'यदि आप अस्वस्थ महसूस करें तो उपवास समाप्त करना असफलता नहीं है।';
-
-  @override
   String get crisis_hunger => 'भूख';
 
   @override
@@ -840,14 +768,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'इसे 10 मिनट दें';
-
-  @override
-  String get stats_storyEmpty => 'आपका पहला उपवास आपकी निजी कहानी शुरू करेगा।';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'इस अवधि में आपने $sessions बार उपवास किया, $hours घंटे अपनी लय बनाए रखी और $rate% पूर्णता दर हासिल की।';
-  }
 
   @override
   String get stats_storyTitle => 'आपकी लय की कहानी';
@@ -891,15 +811,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get weather_challenging => 'यह घंटा पहले कठिन था; सहयोग मोड तैयार है।';
 
   @override
-  String get replay_copied => 'उपवास रीप्ले कॉपी हुआ';
-
-  @override
   String get replay_button => 'रीप्ले';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'मैंने $plan उपवास $hoursघं $minutesमि में पूरा किया · $phase';
-  }
 
   @override
   String get journey_label => 'चयापचय यात्रा';
@@ -1010,12 +922,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'उपवास मार्गदर्शिका';
-
-  @override
-  String get explore_guideDesc => 'अंतराल उपवास के बारे में जानने योग्य सब कुछ';
-
-  @override
   String get explore_circleDesc => 'अपने निजी समूह के साथ सहज सहयोग साझा करें।';
 
   @override
@@ -1027,10 +933,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get explore_safety => 'स्वास्थ्य और सुरक्षा';
-
-  @override
-  String get explore_safetyDesc =>
-      'यदि आपको कोई बीमारी है, आप नियमित दवा लेते हैं, चिंताजनक लक्षण हैं, आप गर्भवती हैं या स्तनपान करा रही हैं, तो उपवास से पहले योग्य स्वास्थ्य विशेषज्ञ से सलाह लें। अस्वस्थ लगने पर रुक जाएँ।';
 
   @override
   String get explore_sources => 'स्रोत';
@@ -1046,20 +948,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get explore_rules => 'महत्वपूर्ण नियम';
 
   @override
-  String get explore_rule1 => 'उपवास में कैलोरी वाला भोजन न लें';
-
-  @override
   String get explore_rule2 => 'पर्याप्त पानी और तरल पिएँ';
 
   @override
-  String get explore_rule3 => 'भोजन अवधि में संतुलित आहार लें';
-
-  @override
   String get explore_rule4 => 'अस्वस्थ लगने पर उपवास रोकें';
-
-  @override
-  String get explore_rule5 =>
-      'गर्भवती या स्तनपान कराने वाली महिलाओं को उपवास नहीं करना चाहिए';
 
   @override
   String get explore_rule6 => 'पुरानी बीमारी हो तो डॉक्टर से सलाह लें';
@@ -1075,53 +967,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tip_food => 'सही खाएँ';
 
   @override
-  String get tip_foodDesc =>
-      'भोजन अवधि में फाइबर और स्वस्थ वसा वाले प्रोटीन-समृद्ध खाद्य चुनें। प्रसंस्कृत भोजन से बचें।';
-
-  @override
   String get tip_sleep => 'अच्छी नींद लें';
-
-  @override
-  String get tip_sleepDesc =>
-      'नियमित और पर्याप्त नींद समग्र स्वास्थ्य में सहायक है। उपवास ऐसे रखें कि नींद बाधित न हो।';
 
   @override
   String get tip_exercise => 'हल्का व्यायाम';
 
   @override
-  String get tip_exerciseDesc =>
-      'उपवास में हल्की सैर या योग कर सकते हैं। भारी व्यायाम से बचें, खासकर शुरुआती हफ्तों में जब शरीर अनुकूल हो रहा हो।';
-
-  @override
   String get tip_drinks => 'अनुमत पेय';
-
-  @override
-  String get tip_drinksDesc =>
-      'उपवास में पानी, सादी चाय और ब्लैक कॉफ़ी (बिना चीनी और दूध) ले सकते हैं। ये पेय उपवास नहीं तोड़ेंगे।';
-
-  @override
-  String get faq_drinks => 'उपवास में क्या पी सकता हूँ?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'आप पानी, सादी चाय और ब्लैक कॉफ़ी (बिना चीनी/दूध) पी सकते हैं। कैलोरी वाले पेय उपवास तोड़ते हैं।';
-
-  @override
-  String get faq_plan => 'मुझे कौन-सी उपवास योजना चुननी चाहिए?';
-
-  @override
-  String get faq_planAnswer =>
-      'यदि आप नए हैं तो 12:12 या 14:10 से शुरू करें। अनुभवी हैं तो 16:8 या 18:6 आज़माएँ। 20:4 और OMAD उन्नत उपवास करने वालों के लिए हैं।';
-
-  @override
-  String get faq_exercise => 'क्या उपवास में व्यायाम कर सकता हूँ?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'हाँ, लेकिन तीव्र कसरत से बचें। हल्का कार्डियो, पैदल चलना और योग आदर्श हैं। वजन प्रशिक्षण भोजन अवधि के पास रखें।';
-
-  @override
-  String get faq_weight => 'क्या उपवास वजन घटाने में मदद करता है?';
 
   @override
   String get faq_weightAnswer =>
@@ -1187,9 +1039,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get award_first_title => 'पहला कदम';
 
   @override
-  String get award_first_desc => 'अपना पहला उपवास पूरा करें';
-
-  @override
   String get award_rhythm3_title => '3-दिवसीय लय';
 
   @override
@@ -1199,19 +1048,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get award_hours24_title => '24 घंटे';
 
   @override
-  String get award_hours24_desc => 'कुल 24 घंटे उपवास करें';
-
-  @override
   String get award_week_title => 'एक-सप्ताह की लय';
 
   @override
   String get award_week_desc => 'सात दिन का क्रम बनाएँ';
-
-  @override
-  String get award_fasts10_title => '10 उपवास';
-
-  @override
-  String get award_fasts10_desc => 'दस उपवास पूरे करें';
 
   @override
   String get award_hours100_title => '100 घंटे';
@@ -1226,22 +1066,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get award_rhythm30_desc => 'तीस दिन का क्रम बनाएँ';
 
   @override
-  String get award_fasts50_title => '50 उपवास';
-
-  @override
-  String get award_fasts50_desc => 'पचास उपवास पूरे करें';
-
-  @override
   String get award_hours500_title => '500 घंटे';
 
   @override
   String get award_hours500_desc => 'कुल 500 घंटे तक पहुँचें';
-
-  @override
-  String get award_fasts100_title => '100 उपवास';
-
-  @override
-  String get award_fasts100_desc => 'एक सौ उपवास पूरे करें';
 
   @override
   String get award_rhythm90_title => '90-दिवसीय लय';
@@ -1271,9 +1099,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get awards_dayStreak => 'दिन का क्रम';
 
   @override
-  String get awards_fasts => 'उपवास';
-
-  @override
   String get awards_total => 'कुल';
 
   @override
@@ -1290,11 +1115,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get awards_completed => 'पूरा हुआ';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count उपवास शेष';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1340,11 +1160,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get game_league => 'निजी साप्ताहिक लीग';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'आपका लय स्कोर निजी स्थानीय मॉडल के $percentवें प्रतिशतक में है। वजन और अत्यधिक उपवास की कभी रैंकिंग नहीं होती।';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'स्तर $level, $xp अनुभव अंक';
   }
@@ -1374,9 +1189,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get badge_first_title => 'पहला कदम';
 
   @override
-  String get badge_first_desc => 'अपना पहला उपवास दर्ज करें';
-
-  @override
   String get badge_rhythm7_title => 'लय रक्षक';
 
   @override
@@ -1390,9 +1202,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'पहला लक्ष्य';
-
-  @override
-  String get badge_target1_desc => 'अपना पहला लक्षित उपवास पूरा करें';
 
   @override
   String get badge_target3_title => 'तीन कदम';
@@ -1432,9 +1241,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 घंटे';
-
-  @override
-  String get badge_fast16_desc => 'एक उपवास में 16 घंटे तक पहुँचें';
 
   @override
   String get badge_hours50_title => '50 घंटे';
@@ -1500,10 +1306,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywall_terms => 'उपयोग की शर्तें';
-
-  @override
-  String get permission_notificationDesc =>
-      'उपवास रिमाइंडर, चरण अपडेट और पूर्णता सूचनाएँ';
 
   @override
   String get profile_privacyChoices => 'गोपनीयता विकल्प';
@@ -1736,7 +1538,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'साप्ताहिक डोज़, अनुमानित स्तर, लक्षण और दैनिक प्रोटीन ट्रैक करें, 100% आपके फ़ोन पर।';
+      'साप्ताहिक इंजेक्शन, अनुमानित सक्रिय स्तर, साइड इफ़ेक्ट और रोज़ का प्रोटीन ट्रैक करें। कोई खाता नहीं चाहिए।';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'अनुमानित स्तर ग्राफ़';
@@ -1750,14 +1552,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'मांसपेशियों और पाचन के लिए किसी भी भोजन की फोटो स्कैन करें।';
+      'भोजन की फ़ोटो लेकर उसका प्रोटीन और फ़ाइबर अनुमानित करें।';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% स्थानीय और निजी';
+  String get glp_onboardingFeatPrivacyTitle => 'निजता सबसे पहले';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'कोई अकाउंट नहीं। आपका डेटा फ़ोन में ही रहता है।';
+      'कोई खाता नहीं चाहिए। आपकी स्वास्थ्य डायरी आपके फ़ोन पर रहती है। भोजन की फ़ोटो केवल स्कैन करने पर AI विश्लेषण के लिए भेजी जाती है।';
 
   @override
   String get glp_onboardingMedTitle => 'आप कौन-सा GLP-1 ट्रैक करते हैं?';
@@ -2122,11 +1924,11 @@ class AppLocalizationsHi extends AppLocalizations {
       '30/90 दिन चार्ट, AI स्कैनर और डॉक्टर रिपोर्ट अनलॉक करें';
 
   @override
-  String get glp_privacyLocalTitle => '100% डिवाइस प्राइवेसी';
+  String get glp_privacyLocalTitle => 'डायरी आपके फ़ोन पर';
 
   @override
   String get glp_privacyLocalDesc =>
-      'कोई अकाउंट या क्लाउड नहीं। कभी भी बैकअप लें।';
+      'कोई खाता नहीं चाहिए। भोजन की फ़ोटो केवल स्कैन करने पर ही फ़ोन से बाहर जाती है। कभी भी बैकअप एक्सपोर्ट करें।';
 
   @override
   String get glp_exportBackupBtn => 'स्थानीय JSON बैकअप कॉपी करें';

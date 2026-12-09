@@ -39,9 +39,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tab_profile => 'Cont';
 
   @override
-  String get timer_fasting => 'Timp de post';
-
-  @override
   String get timer_remaining => 'Rămas';
 
   @override
@@ -55,18 +52,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get timer_completed => 'Felicitări!';
-
-  @override
-  String get timer_completedMessage => 'Ai încheiat postul cu succes!';
-
-  @override
-  String get timer_selectPlan => 'Alege planul de post';
-
-  @override
-  String get timer_stopConfirm => 'Sigur vrei să închei postul mai devreme?';
-
-  @override
-  String get timer_stopTitle => 'Încheie postul';
 
   @override
   String get timer_cancel => 'Anulează';
@@ -117,13 +102,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get stats_year => 'An';
 
   @override
-  String get stats_totalFasts => 'Total posturi';
-
-  @override
   String get stats_average => 'Medie';
-
-  @override
-  String get stats_fastDuration => 'durata postului';
 
   @override
   String get stats_streak => 'Serie';
@@ -136,9 +115,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get stats_completion => 'finalizare';
-
-  @override
-  String get stats_weeklyFasting => 'Post săptămânal';
 
   @override
   String get stats_monthlyView => 'Vizualizare lunară';
@@ -162,13 +138,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get meals_title => 'Planificator de mese';
 
   @override
-  String get meals_eatingWindow => 'Fereastră de alimentație';
-
-  @override
   String get meals_windowOpen => 'Deschisă';
-
-  @override
-  String get meals_windowFasting => 'Post';
 
   @override
   String get meals_calories => 'Calorii';
@@ -264,13 +234,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get onboarding_welcome => 'Bun venit';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Preia controlul asupra călătoriei tale\ncu postul intermitent';
-
-  @override
-  String get onboarding_featureTimer => 'Cronometru inteligent pentru post';
-
-  @override
   String get onboarding_featureStats => 'Statistici și grafice detaliate';
 
   @override
@@ -325,10 +288,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Alege-ți planul';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Alege planul de post potrivit pentru tine';
 
   @override
   String get onboarding_bodyInfo => 'Introdu datele tale';
@@ -386,9 +345,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Deblochează curbe 30/90z, scanner AI și raport medic';
-
-  @override
-  String get paywall_allPlans => 'Toate planurile de post';
 
   @override
   String get paywall_advancedStats => 'Statistici avansate';
@@ -468,9 +424,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Cea mai lungă serie';
-
-  @override
-  String get streakCard_totalSessions => 'Total posturi';
 
   @override
   String get meals_mealType => 'Tipul mesei';
@@ -556,9 +509,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Ultima fază';
-
-  @override
-  String get completion_earlyTitle => 'Post încheiat';
 
   @override
   String get completion_earlyMessage =>
@@ -674,11 +624,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get month_dec => 'Decembrie';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Post ($hours h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Alimentație ($hours h)';
   }
@@ -694,15 +639,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Timp scurs';
-
-  @override
-  String get fast_ends_on => 'Postul tău se încheie la';
-
-  @override
-  String get end_fasting => 'Încheie postul';
-
-  @override
-  String get start_fasting => 'Începe postul';
 
   @override
   String get water_tracker => 'Monitor de apă';
@@ -789,9 +725,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get profile_name => 'Nume';
 
   @override
-  String get circle_title => 'Cercul de post';
-
-  @override
   String get circle_you => 'Tu';
 
   @override
@@ -828,10 +761,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get crisis_delayTitle => 'Amână decizia cu 10 minute';
 
   @override
-  String get crisis_delayDesc =>
-      'Dacă nu te simți bine, încheierea postului nu este un eșec.';
-
-  @override
   String get crisis_hunger => 'Foame';
 
   @override
@@ -842,15 +771,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Acordă-i 10 minute';
-
-  @override
-  String get stats_storyEmpty =>
-      'Primul tău post va începe povestea ta personală.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Ai ținut post de $sessions ori în această perioadă, ți-ai menținut ritmul timp de $hours ore și ai atins o rată de finalizare de $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'Povestea ritmului tău';
@@ -895,15 +815,7 @@ class AppLocalizationsRo extends AppLocalizations {
       'Această oră a fost dificilă înainte; modul de sprijin este pregătit.';
 
   @override
-  String get replay_copied => 'Recapitularea postului a fost copiată';
-
-  @override
   String get replay_button => 'Recapitulare';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Am finalizat postul $plan în $hours h $minutes min · $phase';
-  }
 
   @override
   String get journey_label => 'Călătorie metabolică';
@@ -1016,13 +928,6 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Ghid de post';
-
-  @override
-  String get explore_guideDesc =>
-      'Tot ce trebuie să știi despre postul intermitent';
-
-  @override
   String get explore_circleDesc =>
       'Împărtășește sprijin discret cu grupul tău privat.';
 
@@ -1035,10 +940,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get explore_safety => 'Sănătate și siguranță';
-
-  @override
-  String get explore_safetyDesc =>
-      'Dacă ai o afecțiune medicală, iei medicamente regulat, ai simptome îngrijorătoare, ești însărcinată sau alăptezi, consultă un cadru medical calificat înainte de a ține post. Oprește-te dacă nu te simți bine.';
 
   @override
   String get explore_sources => 'Surse';
@@ -1054,21 +955,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get explore_rules => 'Reguli importante';
 
   @override
-  String get explore_rule1 =>
-      'Nu consuma alimente cu calorii în timpul postului';
-
-  @override
   String get explore_rule2 => 'Bea suficientă apă și lichide';
 
   @override
-  String get explore_rule3 => 'Mănâncă echilibrat în fereastra de alimentație';
-
-  @override
   String get explore_rule4 => 'Oprește postul dacă nu te simți bine';
-
-  @override
-  String get explore_rule5 =>
-      'Femeile însărcinate sau care alăptează nu ar trebui să țină post';
 
   @override
   String get explore_rule6 => 'Consultă medicul dacă ai afecțiuni cronice';
@@ -1084,53 +974,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get tip_food => 'Mănâncă sănătos';
 
   @override
-  String get tip_foodDesc =>
-      'În ferestrele de alimentație, alege alimente bogate în proteine și fibre, precum și grăsimi sănătoase. Evită alimentele procesate.';
-
-  @override
   String get tip_sleep => 'Dormi bine';
-
-  @override
-  String get tip_sleepDesc =>
-      'Somnul regulat și suficient susține starea generală de bine. Programează postul astfel încât să nu-ți perturbe somnul.';
 
   @override
   String get tip_exercise => 'Mișcare ușoară';
 
   @override
-  String get tip_exerciseDesc =>
-      'Poți face plimbări ușoare sau yoga în timpul postului. Evită exercițiile intense, mai ales în primele săptămâni, până când corpul se adaptează.';
-
-  @override
   String get tip_drinks => 'Băuturi permise';
-
-  @override
-  String get tip_drinksDesc =>
-      'În timpul postului poți bea apă, ceai simplu și cafea neagră fără zahăr sau lapte. Aceste băuturi nu întrerup postul.';
-
-  @override
-  String get faq_drinks => 'Ce pot bea în timpul postului?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Poți bea apă, ceai simplu și cafea neagră fără zahăr sau lapte. Băuturile cu calorii întrerup postul.';
-
-  @override
-  String get faq_plan => 'Ce plan de post ar trebui să aleg?';
-
-  @override
-  String get faq_planAnswer =>
-      'Dacă ești începător, începe cu 12:12 sau 14:10. Dacă ai experiență, încearcă 16:8 sau 18:6. 20:4 și OMAD sunt pentru avansați.';
-
-  @override
-  String get faq_exercise => 'Pot face mișcare în timpul postului?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Da, dar evită antrenamentele intense. Exercițiile cardio ușoare, mersul și yoga sunt ideale. Programează antrenamentul de forță aproape de fereastra de alimentație.';
-
-  @override
-  String get faq_weight => 'Postul ajută la slăbit?';
 
   @override
   String get faq_weightAnswer =>
@@ -1196,9 +1046,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get award_first_title => 'Primul pas';
 
   @override
-  String get award_first_desc => 'Finalizează primul post';
-
-  @override
   String get award_rhythm3_title => 'Ritm de 3 zile';
 
   @override
@@ -1208,19 +1055,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get award_hours24_title => '24 de ore';
 
   @override
-  String get award_hours24_desc => 'Ține post în total 24 de ore';
-
-  @override
   String get award_week_title => 'Ritm de o săptămână';
 
   @override
   String get award_week_desc => 'Construiește o serie de șapte zile';
-
-  @override
-  String get award_fasts10_title => '10 posturi';
-
-  @override
-  String get award_fasts10_desc => 'Finalizează zece posturi';
 
   @override
   String get award_hours100_title => '100 de ore';
@@ -1235,22 +1073,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get award_rhythm30_desc => 'Construiește o serie de treizeci de zile';
 
   @override
-  String get award_fasts50_title => '50 de posturi';
-
-  @override
-  String get award_fasts50_desc => 'Finalizează cincizeci de posturi';
-
-  @override
   String get award_hours500_title => '500 de ore';
 
   @override
   String get award_hours500_desc => 'Atinge 500 de ore în total';
-
-  @override
-  String get award_fasts100_title => '100 de posturi';
-
-  @override
-  String get award_fasts100_desc => 'Finalizează o sută de posturi';
 
   @override
   String get award_rhythm90_title => 'Ritm de 90 de zile';
@@ -1280,9 +1106,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get awards_dayStreak => 'zile consecutive';
 
   @override
-  String get awards_fasts => 'posturi';
-
-  @override
   String get awards_total => 'total';
 
   @override
@@ -1299,11 +1122,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get awards_completed => 'Finalizat';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'Mai sunt $count posturi';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1350,11 +1168,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get game_league => 'Ligă săptămânală privată';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Scorul ritmului tău se află în percentila $percent a unui model local privat. Greutatea și postul extrem nu sunt niciodată clasificate.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Nivel $level, $xp puncte de experiență';
   }
@@ -1384,9 +1197,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get badge_first_title => 'Primul pas';
 
   @override
-  String get badge_first_desc => 'Înregistrează primul post';
-
-  @override
   String get badge_rhythm7_title => 'Păstrătorul ritmului';
 
   @override
@@ -1400,9 +1210,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Primul obiectiv';
-
-  @override
-  String get badge_target1_desc => 'Finalizează primul post-țintă';
 
   @override
   String get badge_target3_title => 'Trei pași';
@@ -1442,9 +1249,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 ore';
-
-  @override
-  String get badge_fast16_desc => 'Atinge 16 ore într-un singur post';
 
   @override
   String get badge_hours50_title => '50 de ore';
@@ -1511,10 +1315,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Condiții de utilizare';
-
-  @override
-  String get permission_notificationDesc =>
-      'Mementouri de post, actualizări de fază și notificări de finalizare';
 
   @override
   String get profile_privacyChoices => 'Opțiuni de confidențialitate';
@@ -1750,7 +1550,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Urmărește dozele săptămânale, nivelul estimat, simptomele și proteina zilnică, 100% pe dispozitiv.';
+      'Urmărește injecțiile săptămânale, nivelurile active estimate, efectele adverse și proteinele zilnice. Fără cont.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curba nivelului estimat';
@@ -1764,14 +1564,15 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotografiază mesele pentru protejarea masei musculare.';
+      'Fotografiază o masă pentru a estima proteinele și fibrele.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% local și privat';
+  String get glp_onboardingFeatPrivacyTitle =>
+      'Confidențialitate în primul rând';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Fără cont. Jurnalul tău rămâne pe telefon.';
+      'Fără cont. Jurnalul tău de sănătate este stocat pe telefon. Fotografiile meselor sunt trimise la analiza AI doar când scanezi una.';
 
   @override
   String get glp_onboardingMedTitle => 'Ce GLP-1 urmărești?';
@@ -2136,11 +1937,11 @@ class AppLocalizationsRo extends AppLocalizations {
       'Deblochează curbe 30/90z, scanner AI și raport medic';
 
   @override
-  String get glp_privacyLocalTitle => 'Confidențialitate 100% locală';
+  String get glp_privacyLocalTitle => 'Jurnal stocat pe telefon';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Fără cont sau cloud. Exportă backup oricând.';
+      'Fără cont. Fotografiile meselor părăsesc telefonul doar când scanezi una. Exportă o copie oricând.';
 
   @override
   String get glp_exportBackupBtn => 'Copiază backup JSON local';

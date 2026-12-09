@@ -10,16 +10,11 @@
   "tab_meals": "食事",
   "tab_achievements": "実績",
   "tab_profile": "アカウント",
-  "timer_fasting": "断食時間",
   "timer_remaining": "残り時間",
   "timer_elapsed": "経過時間",
   "timer_start": "開始",
   "timer_stop": "停止",
   "timer_completed": "おめでとうございます！",
-  "timer_completedMessage": "断食を無事に完了しました！",
-  "timer_selectPlan": "断食プランを選択",
-  "timer_stopConfirm": "断食を早めに終了してもよろしいですか？",
-  "timer_stopTitle": "断食を終了",
   "timer_cancel": "キャンセル",
   "timer_confirmStop": "はい、終了します",
   "phase_anabolic": "同化期",
@@ -36,14 +31,11 @@
   "stats_week": "週",
   "stats_month": "月",
   "stats_year": "年",
-  "stats_totalFasts": "断食の合計",
   "stats_average": "平均",
-  "stats_fastDuration": "断食時間",
   "stats_streak": "連続記録",
   "stats_daysConsecutive": "連続日数",
   "stats_success": "成功",
   "stats_completion": "完了率",
-  "stats_weeklyFasting": "週間断食",
   "stats_monthlyView": "月間表示",
   "stats_weightChange": "体重の変化",
   "heatmap_none": "なし",
@@ -51,9 +43,7 @@
   "heatmap_good": "良好",
   "heatmap_full": "十分",
   "meals_title": "食事プランナー",
-  "meals_eatingWindow": "食事時間",
   "meals_windowOpen": "食事可能",
-  "meals_windowFasting": "断食中",
   "meals_calories": "カロリー",
   "meals_protein": "たんぱく質",
   "meals_carbs": "炭水化物",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "プライバシーポリシー",
   "profile_version": "バージョン",
   "onboarding_welcome": "ようこそ",
-  "onboarding_welcomeDesc": "間欠的断食の旅を\n自分の手で管理しましょう",
-  "onboarding_featureTimer": "スマート断食タイマー",
   "onboarding_featureStats": "詳細な統計とグラフ",
   "onboarding_featureMeals": "食事プランナーとレシピ提案",
   "onboarding_getStarted": "始める",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "自律",
   "onboarding_goalDisciplineDesc": "自己管理力を養う",
   "onboarding_selectPlan": "プランを選択",
-  "onboarding_selectPlanDesc": "あなたに最適な断食プランを選びましょう",
   "onboarding_bodyInfo": "情報を入力",
   "onboarding_bodyInfoDesc": "個別のおすすめを提供するために使用します",
   "onboarding_gender": "性別",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Premiumにアップグレード",
   "paywall_subtitle": "30/90日曲線・AIスキャン・医師用サマリーを解放",
-  "paywall_allPlans": "すべての断食プラン",
   "paywall_advancedStats": "高度な統計",
   "paywall_mealPlanner": "食事プランナー",
   "paywall_themes": "テーマのカスタマイズ",
@@ -157,7 +143,6 @@
   "common_enable": "有効にする",
   "streakCard_currentStreak": "現在の連続記録",
   "streakCard_longestStreak": "最長連続記録",
-  "streakCard_totalSessions": "断食の合計",
   "meals_mealType": "食事の種類",
   "meals_breakfast": "朝食",
   "meals_lunch": "昼食",
@@ -241,14 +226,6 @@
   "month_oct": "10月",
   "month_nov": "11月",
   "month_dec": "12月",
-  "meals_fastingWindow": "断食（{hours}時間）",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "食事（{hours}時間）",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "アボカドトースト",
   "recipe_yogurtBowl": "ヨーグルトボウル",
   "elapsed_time": "経過時間",
-  "fast_ends_on": "断食終了時刻",
-  "end_fasting": "断食を終了",
-  "start_fasting": "断食を開始",
   "water_tracker": "水分トラッカー",
   "weight_tracker": "体重トラッカー",
   "drink": "飲む",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "リーグやシーズンのプレッシャーを軽減します",
   "profile_editName": "名前を編集",
   "profile_name": "名前",
-  "circle_title": "断食サークル",
   "circle_you": "あなた",
   "circle_tagline": "プレッシャーなく、一緒に。",
   "circle_privacy": "体重と個人指標は非公開です。進捗と応援だけが表示されます。",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "コップ一杯の水を飲む",
   "crisis_waterDesc": "そのあと、ゆっくり3回呼吸しましょう。",
   "crisis_delayTitle": "決断を10分先延ばしにする",
-  "crisis_delayDesc": "気分が悪いときに断食を終えることは失敗ではありません。",
   "crisis_hunger": "空腹",
   "crisis_habit": "習慣",
   "crisis_stress": "ストレス",
   "crisis_tenMore": "あと10分待つ",
-  "stats_storyEmpty": "最初の断食から、あなた自身の物語が始まります。",
-  "stats_story": "この期間に{sessions}回断食し、{hours}時間リズムを保ち、完了率{rate}%を達成しました。",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "あなたのリズムの物語",
   "home_todayRhythm": "今日のリズム",
   "home_finalHourSupport": "最後の1時間のサポート",
@@ -357,25 +314,7 @@
   "weather_listen": "ここまでよく進みました。身体の声に耳を傾けましょう。",
   "weather_onPlan": "今日のペースはプランどおりです。",
   "weather_challenging": "以前はこの時間が難所でした。サポートモードを利用できます。",
-  "replay_copied": "断食リプレイをコピーしました",
   "replay_button": "リプレイ",
-  "replay_text": "{plan}断食を{hours}時間{minutes}分で完了しました · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "代謝の旅",
   "journey_now": "現在",
   "journey_next": "{phase}まで{time}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "断食ガイド",
-  "explore_guideDesc": "間欠的断食について知っておきたいすべてのこと",
   "explore_circleDesc": "非公開グループで穏やかに応援し合いましょう。",
   "explore_faq": "よくある質問",
   "explore_education": "この内容は一般的な教育のみを目的としており、医学的診断や治療の助言ではありません。",
   "explore_safety": "健康と安全",
-  "explore_safetyDesc": "持病がある、常用薬を服用している、気になる症状がある、妊娠中または授乳中の場合は、断食を始める前に資格を持つ医療専門家に相談してください。気分が悪くなったら中止してください。",
   "explore_sources": "出典",
   "explore_sourcesDesc": "内容は以下の公衆衛生資料をもとに簡略化しています。",
   "explore_sourceError": "出典を開けませんでした",
   "explore_rules": "重要なルール",
-  "explore_rule1": "断食中はカロリーのある食品を摂らない",
   "explore_rule2": "水や水分を十分に摂る",
-  "explore_rule3": "食事時間にはバランスよく食べる",
   "explore_rule4": "気分が悪くなったら断食を中止する",
-  "explore_rule5": "妊娠中または授乳中の方は断食しない",
   "explore_rule6": "慢性疾患がある場合は医師に相談する",
   "tip_water": "水分を保つ",
   "tip_waterDesc": "喉が渇いたら水を飲み、食事にも水分を取り入れましょう。必要量は健康状態、天候、活動量によって異なります。",
   "tip_food": "正しく食べる",
-  "tip_foodDesc": "食事時間には、食物繊維と良質な脂質を含む高たんぱく食品を選び、加工食品を避けましょう。",
   "tip_sleep": "よく眠る",
-  "tip_sleepDesc": "規則正しく十分な睡眠は健康全般を支えます。睡眠を妨げないよう断食時間を調整してください。",
   "tip_exercise": "軽い運動",
-  "tip_exerciseDesc": "断食中も軽い散歩やヨガはできます。特に身体が慣れるまでの最初の数週間は激しい運動を避けてください。",
   "tip_drinks": "飲めるもの",
-  "tip_drinksDesc": "断食中は水、無糖のお茶、ブラックコーヒー（砂糖・ミルクなし）を飲めます。これらは断食を中断しません。",
-  "faq_drinks": "断食中に何を飲めますか？",
-  "faq_drinksAnswer": "水、無糖のお茶、ブラックコーヒー（砂糖・ミルクなし）を飲めます。カロリーのある飲み物は断食を中断します。",
-  "faq_plan": "どの断食プランを選べばよいですか？",
-  "faq_planAnswer": "初心者は12:12または14:10から始めましょう。経験者は16:8または18:6を試せます。20:4とOMADは上級者向けです。",
-  "faq_exercise": "断食中に運動できますか？",
-  "faq_exerciseAnswer": "はい。ただし激しい運動は避けてください。軽い有酸素運動、散歩、ヨガが適しています。筋力トレーニングは食事時間の近くに行いましょう。",
-  "faq_weight": "断食は減量に役立ちますか？",
   "faq_weightAnswer": "食事時間を制限すると総摂取エネルギーが減る人もいます。結果には個人差があり、長期的な影響は現在も研究中です。",
   "plan_12_desc": "初心者向け",
   "plan_12_detail": "初心者に最適。睡眠時間を含めて12時間断食します。",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "ウォリアーダイエット",
   "plan_warrior_detail": "日中は果物や野菜などを軽く食べ、夜の4時間枠で主な食事を摂ります。",
   "award_first_title": "最初の一歩",
-  "award_first_desc": "最初の断食を完了する",
   "award_rhythm3_title": "3日間のリズム",
   "award_rhythm3_desc": "3日間リズムを保つ",
   "award_hours24_title": "24時間",
-  "award_hours24_desc": "合計24時間断食する",
   "award_week_title": "1週間のリズム",
   "award_week_desc": "7日間の連続記録を作る",
-  "award_fasts10_title": "断食10回",
-  "award_fasts10_desc": "断食を10回完了する",
   "award_hours100_title": "100時間",
   "award_hours100_desc": "合計100時間に達する",
   "award_rhythm30_title": "30日間のリズム",
   "award_rhythm30_desc": "30日間の連続記録を作る",
-  "award_fasts50_title": "断食50回",
-  "award_fasts50_desc": "断食を50回完了する",
   "award_hours500_title": "500時間",
   "award_hours500_desc": "合計500時間に達する",
-  "award_fasts100_title": "断食100回",
-  "award_fasts100_desc": "断食を100回完了する",
   "award_rhythm90_title": "90日間のリズム",
   "award_rhythm90_desc": "90日間の連続記録を作る",
   "award_year_title": "1年間の旅",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "次の目標",
   "awards_allYours": "すべての実績を獲得しました",
   "awards_dayStreak": "日連続",
-  "awards_fasts": "回の断食",
   "awards_total": "合計",
   "awards_stageStart": "開始",
   "awards_stageRhythm": "リズム",
   "awards_stageEndurance": "持久力",
   "awards_stageMastery": "熟練",
   "awards_completed": "完了",
-  "awards_fastsRemaining": "あと{count}回の断食",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "あと{count}日",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "7回完了するごとに獲得できます。1日休んでも進捗が消えることはありません。",
   "game_league": "非公開の週間リーグ",
-  "game_leagueDesc": "あなたのリズムスコアは非公開のローカルモデルで{percent}パーセンタイルです。体重や極端な断食を順位付けすることはありません。",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "レベル{level}、経験値{xp}",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "水分目標の半分に達する",
   "quest_steady": "連続記録を守る",
   "badge_first_title": "最初の一歩",
-  "badge_first_desc": "最初の断食を記録する",
   "badge_rhythm7_title": "リズムキーパー",
   "badge_rhythm7_desc": "7日連続を達成する",
   "badge_rhythm3_title": "3日間のリズム",
   "badge_rhythm3_desc": "3日連続を達成する",
   "badge_target1_title": "最初の目標",
-  "badge_target1_desc": "最初の目標断食を完了する",
   "badge_target3_title": "3つのステップ",
   "badge_target3_desc": "目標を3つ完了する",
   "badge_water_title": "バランス",
@@ -658,7 +553,6 @@
   "badge_target20_title": "20の目標",
   "badge_target20_desc": "目標を20回完了する",
   "badge_fast16_title": "16時間",
-  "badge_fast16_desc": "1回の断食で16時間に達する",
   "badge_hours50_title": "50時間",
   "badge_hours50_desc": "合計50時間を記録する",
   "badge_hours100_title": "100時間",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "以前の購入が見つかりませんでした。",
   "paywall_restoreFailed": "購入を復元できませんでした。",
   "paywall_terms": "利用規約",
-  "permission_notificationDesc": "断食リマインダー、フェーズ更新、完了通知",
   "profile_privacyChoices": "プライバシーの選択",
   "paywall_autoRenewInfo": "期間終了の24時間以上前に解約しない限り、サブスクリプションは自動更新されます。App Storeの設定からいつでも管理または解約できます。",
   "paywall_perMonth": "月額 {price}",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "この写真を分析できませんでした。別の写真をお試しください。",
   "paywall_aiFoodScan": "AI食事スキャン",
   "paywall_aiFoodScanDesc": "食事を撮影し、カロリーと主要栄養素を数秒で記録します",
-  "completion_earlyTitle": "断食を終了しました",
   "completion_earlyMessage": "今日の時間を保存しました。目標を達成していないため、連続記録と実績の進行状況は変わりません。",
   "glp_continue": "次へ",
   "glp_weekdayMon": "月",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "次の{medication}の投与まで12時間以内です。",
   "glp_onboardingStart": "記録を始める",
   "glp_onboardingWelcomeTitle": "あなた専用のGLP-1記録帳",
-  "glp_onboardingWelcomeSubtitle": "週次投与、推定レベル、体調、毎日のタンパク質を端末内で安全に管理。",
+  "glp_onboardingWelcomeSubtitle": "週1回の注射、推定有効レベル、副作用、毎日のたんぱく質を記録。アカウント不要。",
   "glp_onboardingFeatLevelsTitle": "推定レベル曲線",
   "glp_onboardingFeatLevelsDesc": "週サイクル内のピークと低下を視覚化します。",
   "glp_onboardingFeatProteinTitle": "AIタンパク質・食物繊維スキャナー",
-  "glp_onboardingFeatProteinDesc": "食事を撮影して筋肉維持と腸内ケアをサポート。",
-  "glp_onboardingFeatPrivacyTitle": "100%ローカル＆プライバシー保護",
-  "glp_onboardingFeatPrivacyDesc": "アカウント不要。記録はすべてスマホ内に保存されます。",
+  "glp_onboardingFeatProteinDesc": "食事を撮影して、たんぱく質と食物繊維を推定。",
+  "glp_onboardingFeatPrivacyTitle": "プライバシー重視",
+  "glp_onboardingFeatPrivacyDesc": "アカウント不要。健康記録はスマホに保存されます。食事の写真はスキャンしたときだけAI解析に送信されます。",
   "glp_onboardingMedTitle": "記録するGLP-1を選択",
   "glp_onboardingMedSubtitle": "スケジュールと半減期モデルの調整にのみ使用します。",
   "glp_currentDoseLabel": "現在の用量",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "コピーしました",
   "glp_planSettingsTitle": "薬剤とスケジュール",
   "glp_proCardSubtitle": "30/90日曲線・AIスキャン・医師用サマリーを解放",
-  "glp_privacyLocalTitle": "100%端末内プライバシー",
-  "glp_privacyLocalDesc": "アカウント・クラウド不要。いつでもバックアップ可能。",
+  "glp_privacyLocalTitle": "記録はスマホに保存",
+  "glp_privacyLocalDesc": "アカウント不要。食事の写真はスキャンしたときだけスマホの外に送られます。いつでもバックアップを書き出せます。",
   "glp_exportBackupBtn": "JSONバックアップをコピー",
   "glp_backupCopied": "JSONをコピーしました",
   "glp_restoreBackupTitle": "JSONバックアップを復元",

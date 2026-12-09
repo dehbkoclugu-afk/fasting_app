@@ -39,9 +39,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tab_profile => 'Hesap';
 
   @override
-  String get timer_fasting => 'Oruç Süresi';
-
-  @override
   String get timer_remaining => 'Kalan';
 
   @override
@@ -55,18 +52,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get timer_completed => 'Tebrikler!';
-
-  @override
-  String get timer_completedMessage => 'Orucunu başarıyla tamamladın!';
-
-  @override
-  String get timer_selectPlan => 'Oruç Planı Seç';
-
-  @override
-  String get timer_stopConfirm => 'Orucu erken bitirmek istediğine emin misin?';
-
-  @override
-  String get timer_stopTitle => 'Orucu Bitir';
 
   @override
   String get timer_cancel => 'İptal';
@@ -117,13 +102,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get stats_year => 'Yıl';
 
   @override
-  String get stats_totalFasts => 'Toplam Oruç';
-
-  @override
   String get stats_average => 'Ortalama';
-
-  @override
-  String get stats_fastDuration => 'oruç süresi';
 
   @override
   String get stats_streak => 'Seri';
@@ -136,9 +115,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stats_completion => 'tamamlama';
-
-  @override
-  String get stats_weeklyFasting => 'Haftalık Oruç';
 
   @override
   String get stats_monthlyView => 'Aylık Görünüm';
@@ -162,13 +138,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get meals_title => 'Beslenme ve Öğünler';
 
   @override
-  String get meals_eatingWindow => 'Yemek Penceresi';
-
-  @override
   String get meals_windowOpen => 'Açık';
-
-  @override
-  String get meals_windowFasting => 'Oruç';
 
   @override
   String get meals_calories => 'Kalori';
@@ -264,13 +234,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboarding_welcome => 'Hoş Geldin';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Intermittent fasting yolculuğunu\nkontrol altına al';
-
-  @override
-  String get onboarding_featureTimer => 'Akıllı oruç zamanlayıcı';
-
-  @override
   String get onboarding_featureStats => 'Detaylı istatistikler ve grafikler';
 
   @override
@@ -323,9 +286,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Planını Seç';
-
-  @override
-  String get onboarding_selectPlanDesc => 'Sana en uygun oruç planını seç';
 
   @override
   String get onboarding_bodyInfo => 'Bilgilerini Gir';
@@ -383,9 +343,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       '30/90 günlük eğriler, AI protein tarayıcı ve doktor özeti';
-
-  @override
-  String get paywall_allPlans => 'Tüm oruç planları';
 
   @override
   String get paywall_advancedStats => 'Gelişmiş istatistikler';
@@ -465,9 +422,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'En Uzun Seri';
-
-  @override
-  String get streakCard_totalSessions => 'Toplam Oruç';
 
   @override
   String get meals_mealType => 'Öğün';
@@ -552,9 +506,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Son Faz';
-
-  @override
-  String get completion_earlyTitle => 'Oruç sona erdi';
 
   @override
   String get completion_earlyMessage =>
@@ -670,11 +621,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get month_dec => 'Aralık';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Oruç (${hours}s)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Yemek (${hours}s)';
   }
@@ -690,15 +636,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Geçen Süre';
-
-  @override
-  String get fast_ends_on => 'Orucun bitiş saati';
-
-  @override
-  String get end_fasting => 'Orucu Bitir';
-
-  @override
-  String get start_fasting => 'Oruç Başlat';
 
   @override
   String get water_tracker => 'Su Takibi';
@@ -784,9 +721,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get profile_name => 'Ad';
 
   @override
-  String get circle_title => 'Oruç Çemberi';
-
-  @override
   String get circle_you => 'Sen';
 
   @override
@@ -823,10 +757,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get crisis_delayTitle => 'Kararı 10 dakika ertele';
 
   @override
-  String get crisis_delayDesc =>
-      'İyi hissetmiyorsan orucu bitirmek başarısızlık değildir.';
-
-  @override
   String get crisis_hunger => 'Açlık';
 
   @override
@@ -837,15 +767,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get crisis_tenMore => '10 dakika daha';
-
-  @override
-  String get stats_storyEmpty =>
-      'İlk orucun, kişisel hikâyenin başlangıcı olacak.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Bu dönemde $sessions oruç tuttun. Toplam $hours saat boyunca ritmini korudun ve %$rate tamamlama oranına ulaştın.';
-  }
 
   @override
   String get stats_storyTitle => 'Ritminin hikâyesi';
@@ -890,15 +811,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu saat daha önce zorlayıcı olmuştu; destek modu hazır.';
 
   @override
-  String get replay_copied => 'Fasting Replay kopyalandı';
-
-  @override
   String get replay_button => 'Replay';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return '$plan orucumu ${hours}sa ${minutes}dk ile tamamladım · $phase';
-  }
 
   @override
   String get journey_label => 'Metabolik yolculuk';
@@ -1009,12 +922,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Oruç Rehberi';
-
-  @override
-  String get explore_guideDesc => 'Aralıklı oruç hakkında bilmeniz gerekenler.';
-
-  @override
   String get explore_circleDesc => 'Özel grubunla sessizce destekleş.';
 
   @override
@@ -1026,10 +933,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get explore_safety => 'Sağlık ve güvenlik';
-
-  @override
-  String get explore_safetyDesc =>
-      'Bir hastalığın, düzenli ilacın veya endişe veren belirtin varsa; hamileysen ya da emziriyorsan oruç planına başlamadan önce yetkin bir sağlık uzmanına danış. Kendini kötü hissedersen orucu sonlandır.';
 
   @override
   String get explore_sources => 'Kaynaklar';
@@ -1045,19 +948,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get explore_rules => 'Önemli Kurallar';
 
   @override
-  String get explore_rule1 => 'Oruç süresince kalorili gıda tüketmeyin';
-
-  @override
   String get explore_rule2 => 'Bol su ve sıvı tüketin';
 
   @override
-  String get explore_rule3 => 'Yemek penceresinde dengeli beslenin';
-
-  @override
   String get explore_rule4 => 'Kendinizi kötü hissederseniz orucu bırakın';
-
-  @override
-  String get explore_rule5 => 'Hamile veya emziren kadınlar oruç tutmamalı';
 
   @override
   String get explore_rule6 => 'Kronik hastalığınız varsa doktora danışın';
@@ -1073,53 +967,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get tip_food => 'Doğru Beslen';
 
   @override
-  String get tip_foodDesc =>
-      'Yemek penceresinde protein ağırlıklı, lifli ve sağlıklı yağlar içeren besinler tercih edin. İşlenmiş gıdalardan kaçının.';
-
-  @override
   String get tip_sleep => 'Yeterli Uyu';
-
-  @override
-  String get tip_sleepDesc =>
-      'Düzenli ve yeterli uyku genel iyilik hâlini destekler. Oruç planını uykunuzu bozmayacak saatlere yerleştirin.';
 
   @override
   String get tip_exercise => 'Hafif Egzersiz';
 
   @override
-  String get tip_exerciseDesc =>
-      'Oruç sırasında hafif yürüyüş veya yoga yapabilirsiniz. Ağır egzersizlerden kaçının, özellikle ilk haftalarda vücudunuz adapte olana kadar.';
-
-  @override
   String get tip_drinks => 'İzin Verilen İçecekler';
-
-  @override
-  String get tip_drinksDesc =>
-      'Oruç süresince su, sade çay, sade kahve (şekersiz, sütsüz) tüketebilirsiniz. Bu içecekler orucu bozmaz.';
-
-  @override
-  String get faq_drinks => 'Oruç sırasında ne içebilirim?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Su, sade çay, sade kahve (şekersiz ve sütsüz) içebilirsiniz. Kalorili içecekler orucu bozar.';
-
-  @override
-  String get faq_plan => 'Hangi oruç planını seçmeliyim?';
-
-  @override
-  String get faq_planAnswer =>
-      'Yeni başlıyorsanız 12:12 veya 14:10 ile başlayın. Deneyimliyseniz 16:8 veya 18:6 deneyin. 20:4 ve OMAD ileri seviye için uygundur.';
-
-  @override
-  String get faq_exercise => 'Oruç tutarken spor yapabilir miyim?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Evet, ancak yoğun egzersizlerden kaçının. Hafif kardiyo, yürüyüş ve yoga idealdir. Ağırlık çalışması yapacaksanız yemek penceresine yakın saatleri tercih edin.';
-
-  @override
-  String get faq_weight => 'Oruç kilo verdirir mi?';
 
   @override
   String get faq_weightAnswer =>
@@ -1185,9 +1039,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get award_first_title => 'İlk Adım';
 
   @override
-  String get award_first_desc => 'İlk orucunu tamamla';
-
-  @override
   String get award_rhythm3_title => '3 Günlük Ritim';
 
   @override
@@ -1197,19 +1048,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get award_hours24_title => '24 Saat';
 
   @override
-  String get award_hours24_desc => 'Toplam 24 saat oruç tut';
-
-  @override
   String get award_week_title => 'Bir Haftalık Ritim';
 
   @override
   String get award_week_desc => 'Yedi günlük seri oluştur';
-
-  @override
-  String get award_fasts10_title => '10 Oruç';
-
-  @override
-  String get award_fasts10_desc => 'On orucu tamamla';
 
   @override
   String get award_hours100_title => '100 Saat';
@@ -1224,22 +1066,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get award_rhythm30_desc => 'Otuz günlük seri oluştur';
 
   @override
-  String get award_fasts50_title => '50 Oruç';
-
-  @override
-  String get award_fasts50_desc => 'Elli orucu tamamla';
-
-  @override
   String get award_hours500_title => '500 Saat';
 
   @override
   String get award_hours500_desc => 'Toplam 500 saate ulaş';
-
-  @override
-  String get award_fasts100_title => '100 Oruç';
-
-  @override
-  String get award_fasts100_desc => 'Yüz orucu tamamla';
 
   @override
   String get award_rhythm90_title => '90 Günlük Ritim';
@@ -1269,9 +1099,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get awards_dayStreak => 'gün seri';
 
   @override
-  String get awards_fasts => 'oruç';
-
-  @override
   String get awards_total => 'toplam';
 
   @override
@@ -1288,11 +1115,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get awards_completed => 'Tamamlandı';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count oruç kaldı';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1338,11 +1160,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get game_league => 'Özel haftalık lig';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Ritim puanın anonim yerel modelin %$percent diliminde. Kimseyle kilo veya açlık süresi yarıştırılmaz.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Seviye $level, $xp deneyim puanı';
   }
@@ -1372,9 +1189,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get badge_first_title => 'İlk Adım';
 
   @override
-  String get badge_first_desc => 'İlk orucunu kaydet';
-
-  @override
   String get badge_rhythm7_title => 'Ritim Ustası';
 
   @override
@@ -1388,9 +1202,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'İlk Hedef';
-
-  @override
-  String get badge_target1_desc => 'İlk hedef orucunu tamamla';
 
   @override
   String get badge_target3_title => 'Üçlü Adım';
@@ -1430,9 +1241,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 Saat';
-
-  @override
-  String get badge_fast16_desc => 'Tek oruçta 16 saate ulaş';
 
   @override
   String get badge_hours50_title => '50 Saat';
@@ -1499,10 +1307,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Kullanım Şartları';
-
-  @override
-  String get permission_notificationDesc =>
-      'Oruç hatırlatmaları, faz güncellemeleri ve tamamlanma bildirimleri';
 
   @override
   String get profile_privacyChoices => 'Gizlilik tercihleri';
@@ -1736,7 +1540,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Haftalık dozları, tahmini aktif seviyeyi, yan etkileri ve günlük proteini takip et, %100 cihazında.';
+      'Haftalık dozları, tahmini aktif seviyeyi, yan etkileri ve günlük proteini takip et. Hesap gerekmez.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Tahmini İlaç Seviyesi Eğrisi';
@@ -1750,14 +1554,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Kas kaybını önlemek ve sindirimi desteklemek için tabağını tara.';
+      'Tabağını çek, protein ve lif miktarını tahmin et.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '%100 Yerel ve Gizli';
+  String get glp_onboardingFeatPrivacyTitle => 'Gizlilik Öncelikli';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Hesap gerekmez. Sağlık günlüğün telefonundan çıkmaz.';
+      'Hesap gerekmez. Sağlık günlüğün telefonunda saklanır. Yemek fotoğrafı yalnızca tarama yaptığında yapay zekâ analizine gönderilir.';
 
   @override
   String get glp_onboardingMedTitle => 'Hangi GLP-1\'i takip ediyorsun?';
@@ -2124,11 +1928,11 @@ class AppLocalizationsTr extends AppLocalizations {
       '30/90 günlük eğriler, AI protein tarayıcı ve doktor özeti';
 
   @override
-  String get glp_privacyLocalTitle => '%100 Cihaz İçi Gizlilik';
+  String get glp_privacyLocalTitle => 'Günlüğün Telefonunda Saklanır';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Hesap veya bulut takibi yok. İstediğin zaman yedek al.';
+      'Hesap gerekmez. Yemek fotoğrafı yalnızca tarama yaptığında telefonundan çıkar. İstediğin zaman yedek al.';
 
   @override
   String get glp_exportBackupBtn => 'Verilerimi Yedekle';

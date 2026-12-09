@@ -10,16 +10,11 @@
   "tab_meals": "Maaltijden",
   "tab_achievements": "Beloningen",
   "tab_profile": "Account",
-  "timer_fasting": "Vastentijd",
   "timer_remaining": "Resterend",
   "timer_elapsed": "Verstreken",
   "timer_start": "Starten",
   "timer_stop": "Stoppen",
   "timer_completed": "Gefeliciteerd!",
-  "timer_completedMessage": "Je hebt je vasten succesvol voltooid!",
-  "timer_selectPlan": "Kies een vastenplan",
-  "timer_stopConfirm": "Weet je zeker dat je het vasten voortijdig wilt beëindigen?",
-  "timer_stopTitle": "Vasten beëindigen",
   "timer_cancel": "Annuleren",
   "timer_confirmStop": "Ja, beëindigen",
   "phase_anabolic": "Anabool",
@@ -36,14 +31,11 @@
   "stats_week": "Week",
   "stats_month": "Maand",
   "stats_year": "Jaar",
-  "stats_totalFasts": "Totaal aantal vastenperiodes",
   "stats_average": "Gemiddelde",
-  "stats_fastDuration": "vastenduur",
   "stats_streak": "Reeks",
   "stats_daysConsecutive": "opeenvolgende dagen",
   "stats_success": "Succes",
   "stats_completion": "voltooiing",
-  "stats_weeklyFasting": "Wekelijks vasten",
   "stats_monthlyView": "Maandoverzicht",
   "stats_weightChange": "Gewichtsverandering",
   "heatmap_none": "Geen",
@@ -51,9 +43,7 @@
   "heatmap_good": "Goed",
   "heatmap_full": "Volledig",
   "meals_title": "Maaltijdplanner",
-  "meals_eatingWindow": "Eetvenster",
   "meals_windowOpen": "Open",
-  "meals_windowFasting": "Vasten",
   "meals_calories": "Calorieën",
   "meals_protein": "Eiwitten",
   "meals_carbs": "Koolhydraten",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Privacybeleid",
   "profile_version": "Versie",
   "onboarding_welcome": "Welkom",
-  "onboarding_welcomeDesc": "Neem de regie over je\nreis met periodiek vasten",
-  "onboarding_featureTimer": "Slimme vastentimer",
   "onboarding_featureStats": "Gedetailleerde statistieken en grafieken",
   "onboarding_featureMeals": "Maaltijdplanner en receptsuggesties",
   "onboarding_getStarted": "Aan de slag",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Discipline",
   "onboarding_goalDisciplineDesc": "Zelfdiscipline opbouwen",
   "onboarding_selectPlan": "Kies je plan",
-  "onboarding_selectPlanDesc": "Kies het vastenplan dat het beste bij je past",
   "onboarding_bodyInfo": "Vul je gegevens in",
   "onboarding_bodyInfoDesc": "Voor persoonlijke aanbevelingen",
   "onboarding_gender": "Geslacht",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Upgraden naar Premium",
   "paywall_subtitle": "Ontgrendel 30/90d-curven, AI-scanner & artsrapport",
-  "paywall_allPlans": "Alle vastenplannen",
   "paywall_advancedStats": "Geavanceerde statistieken",
   "paywall_mealPlanner": "Maaltijdplanner",
   "paywall_themes": "Thema aanpassen",
@@ -157,7 +143,6 @@
   "common_enable": "Inschakelen",
   "streakCard_currentStreak": "Huidige reeks",
   "streakCard_longestStreak": "Langste reeks",
-  "streakCard_totalSessions": "Totaal aantal vastenperiodes",
   "meals_mealType": "Maaltijdtype",
   "meals_breakfast": "Ontbijt",
   "meals_lunch": "Lunch",
@@ -241,14 +226,6 @@
   "month_oct": "Oktober",
   "month_nov": "November",
   "month_dec": "December",
-  "meals_fastingWindow": "Vasten ({hours} u)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Eten ({hours} u)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Avocadotoast",
   "recipe_yogurtBowl": "Yoghurtkom",
   "elapsed_time": "Verstreken tijd",
-  "fast_ends_on": "Je vasten eindigt om",
-  "end_fasting": "Vasten beëindigen",
-  "start_fasting": "Vasten starten",
   "water_tracker": "Watertracker",
   "weight_tracker": "Gewichtstracker",
   "drink": "Drinken",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Vermindert de druk van competities en seizoenen",
   "profile_editName": "Je naam bewerken",
   "profile_name": "Naam",
-  "circle_title": "Vastenkring",
   "circle_you": "Jij",
   "circle_tagline": "Samen, zonder druk.",
   "circle_privacy": "Gewicht en persoonlijke metingen blijven verborgen. Alleen voortgang en steun zijn zichtbaar.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Drink een glas water",
   "crisis_waterDesc": "Adem daarna drie keer langzaam in en uit.",
   "crisis_delayTitle": "Stel de beslissing 10 minuten uit",
-  "crisis_delayDesc": "Als je je niet goed voelt, is stoppen met vasten geen mislukking.",
   "crisis_hunger": "Honger",
   "crisis_habit": "Gewoonte",
   "crisis_stress": "Stress",
   "crisis_tenMore": "Geef het 10 minuten",
-  "stats_storyEmpty": "Je eerste vastenperiode begint jouw persoonlijke verhaal.",
-  "stats_story": "Je hebt in deze periode {sessions} keer gevast, je ritme {hours} uur volgehouden en een voltooiingspercentage van {rate}% bereikt.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Het verhaal van jouw ritme",
   "home_todayRhythm": "Het ritme van vandaag",
   "home_finalHourSupport": "Steun voor het laatste uur",
@@ -357,25 +314,7 @@
   "weather_listen": "Je bent al ver gekomen; luister naar je lichaam.",
   "weather_onPlan": "Het tempo van vandaag past bij je plan.",
   "weather_challenging": "Dit uur was eerder lastig; de ondersteuningsmodus staat klaar.",
-  "replay_copied": "Vastenoverzicht gekopieerd",
   "replay_button": "Overzicht",
-  "replay_text": "Ik voltooide mijn vasten volgens {plan} in {hours} u {minutes} min · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Metabole reis",
   "journey_now": "Nu",
   "journey_next": "Nog {time} tot {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Vastengids",
-  "explore_guideDesc": "Alles wat je moet weten over periodiek vasten",
   "explore_circleDesc": "Deel rustige steun met je privégroep.",
   "explore_faq": "Veelgestelde vragen",
   "explore_education": "Deze inhoud is uitsluitend bedoeld voor algemene voorlichting en is geen medische diagnose of behandeladvies.",
   "explore_safety": "Gezondheid en veiligheid",
-  "explore_safetyDesc": "Heb je een medische aandoening, gebruik je regelmatig medicijnen, heb je zorgwekkende klachten, ben je zwanger of geef je borstvoeding? Raadpleeg dan vóór het vasten een bevoegde zorgverlener. Stop als je je niet goed voelt.",
   "explore_sources": "Bronnen",
   "explore_sourcesDesc": "De inhoud is vereenvoudigd op basis van de onderstaande bronnen voor volksgezondheid.",
   "explore_sourceError": "De bron kon niet worden geopend",
   "explore_rules": "Belangrijke regels",
-  "explore_rule1": "Gebruik tijdens het vasten geen calorierijk eten",
   "explore_rule2": "Drink voldoende water en andere vloeistoffen",
-  "explore_rule3": "Eet evenwichtig tijdens je eetvenster",
   "explore_rule4": "Stop met vasten als je je niet goed voelt",
-  "explore_rule5": "Zwangere vrouwen en vrouwen die borstvoeding geven, moeten niet vasten",
   "explore_rule6": "Raadpleeg je arts als je een chronische aandoening hebt",
   "tip_water": "Blijf gehydrateerd",
   "tip_waterDesc": "Drink water wanneer je dorst hebt en neem vocht bij de maaltijden. Je behoefte kan verschillen door gezondheid, weer en activiteit.",
   "tip_food": "Eet gezond",
-  "tip_foodDesc": "Kies tijdens eetvensters voor eiwitrijke voeding met vezels en gezonde vetten. Vermijd sterk bewerkte voeding.",
   "tip_sleep": "Slaap goed",
-  "tip_sleepDesc": "Regelmatige en voldoende slaap ondersteunt je algemene welzijn. Plan het vasten zo dat het je slaap niet verstoort.",
   "tip_exercise": "Lichte beweging",
-  "tip_exerciseDesc": "Tijdens het vasten kun je rustig wandelen of yoga doen. Vermijd zware inspanning, vooral in de eerste weken terwijl je lichaam zich aanpast.",
   "tip_drinks": "Toegestane dranken",
-  "tip_drinksDesc": "Tijdens het vasten kun je water, thee zonder toevoegingen en zwarte koffie drinken (zonder suiker of melk). Deze dranken verbreken het vasten niet.",
-  "faq_drinks": "Wat kan ik drinken tijdens het vasten?",
-  "faq_drinksAnswer": "Je kunt water, thee zonder toevoegingen en zwarte koffie drinken (zonder suiker of melk). Calorierijke dranken verbreken het vasten.",
-  "faq_plan": "Welk vastenplan moet ik kiezen?",
-  "faq_planAnswer": "Begin als nieuwkomer met 12:12 of 14:10. Heb je ervaring, probeer dan 16:8 of 18:6. 20:4 en OMAD zijn bedoeld voor gevorderden.",
-  "faq_exercise": "Kan ik sporten tijdens het vasten?",
-  "faq_exerciseAnswer": "Ja, maar vermijd intensieve trainingen. Lichte cardio, wandelen en yoga zijn ideaal. Plan krachttraining dicht bij je eetvenster.",
-  "faq_weight": "Helpt vasten bij gewichtsverlies?",
   "faq_weightAnswer": "Voor sommige mensen kan een beperkt eetvenster de totale energie-inname verlagen. Resultaten verschillen en de langetermijneffecten worden nog onderzocht.",
   "plan_12_desc": "Beginnersniveau",
   "plan_12_detail": "Ideaal voor beginners. Vast 12 uur, inclusief je slaaptijd.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Krijgersdieet",
   "plan_warrior_detail": "Eet overdag licht (fruit en groenten) en neem je hoofdmaaltijd binnen een eetvenster van 4 uur in de avond.",
   "award_first_title": "Eerste stap",
-  "award_first_desc": "Voltooi je eerste vastenperiode",
   "award_rhythm3_title": "Driedaags ritme",
   "award_rhythm3_desc": "Houd je ritme drie dagen vol",
   "award_hours24_title": "24 uur",
-  "award_hours24_desc": "Vast in totaal 24 uur",
   "award_week_title": "Een week ritme",
   "award_week_desc": "Bouw een reeks van zeven dagen op",
-  "award_fasts10_title": "10 vastenperiodes",
-  "award_fasts10_desc": "Voltooi tien vastenperiodes",
   "award_hours100_title": "100 uur",
   "award_hours100_desc": "Bereik in totaal 100 uur",
   "award_rhythm30_title": "30-daags ritme",
   "award_rhythm30_desc": "Bouw een reeks van dertig dagen op",
-  "award_fasts50_title": "50 vastenperiodes",
-  "award_fasts50_desc": "Voltooi vijftig vastenperiodes",
   "award_hours500_title": "500 uur",
   "award_hours500_desc": "Bereik in totaal 500 uur",
-  "award_fasts100_title": "100 vastenperiodes",
-  "award_fasts100_desc": "Voltooi honderd vastenperiodes",
   "award_rhythm90_title": "90-daags ritme",
   "award_rhythm90_desc": "Bouw een reeks van negentig dagen op",
   "award_year_title": "Een jaar onderweg",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Volgend doel",
   "awards_allYours": "Alle prestaties zijn van jou",
   "awards_dayStreak": "dagen op rij",
-  "awards_fasts": "vastenperiodes",
   "awards_total": "totaal",
   "awards_stageStart": "Begin",
   "awards_stageRhythm": "Ritme",
   "awards_stageEndurance": "Uithoudingsvermogen",
   "awards_stageMastery": "Meesterschap",
   "awards_completed": "Voltooid",
-  "awards_fastsRemaining": "Nog {count} vastenperiodes te gaan",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "Nog {count} dagen te gaan",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Je verdient er één na elke zeven voltooide stappen. Een gemiste dag wist je voortgang nooit.",
   "game_league": "Privé-weekcompetitie",
-  "game_leagueDesc": "Je ritmescore valt binnen het {percent}e percentiel van een privé lokaal model. Gewicht en extreem vasten worden nooit gerangschikt.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Niveau {level}, {xp} ervaringspunten",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Bereik de helft van je waterdoel",
   "quest_steady": "Bescherm je reeks",
   "badge_first_title": "Eerste stap",
-  "badge_first_desc": "Registreer je eerste vastenperiode",
   "badge_rhythm7_title": "Ritmebewaker",
   "badge_rhythm7_desc": "Bereik een reeks van 7 dagen",
   "badge_rhythm3_title": "Driedaags ritme",
   "badge_rhythm3_desc": "Bereik een reeks van 3 dagen",
   "badge_target1_title": "Eerste doel",
-  "badge_target1_desc": "Voltooi je eerste vastendoel",
   "badge_target3_title": "Drie stappen",
   "badge_target3_desc": "Voltooi 3 doelen",
   "badge_water_title": "In balans",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Twintig doelen",
   "badge_target20_desc": "Voltooi 20 doelen",
   "badge_fast16_title": "16 uur",
-  "badge_fast16_desc": "Bereik 16 uur in één vastenperiode",
   "badge_hours50_title": "50 uur",
   "badge_hours50_desc": "Registreer in totaal 50 uur",
   "badge_hours100_title": "Honderd uur",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Er is geen eerdere aankoop gevonden.",
   "paywall_restoreFailed": "Aankopen konden niet worden hersteld.",
   "paywall_terms": "Gebruiksvoorwaarden",
-  "permission_notificationDesc": "Herinneringen voor vasten, fase-updates en meldingen bij voltooiing",
   "profile_privacyChoices": "Privacykeuzes",
   "paywall_autoRenewInfo": "Abonnementen worden automatisch verlengd, tenzij ze minstens 24 uur voor het einde van de periode worden opgezegd. Je kunt je abonnement op elk moment beheren of opzeggen in de instellingen van de App Store.",
   "paywall_perMonth": "{price} / maand",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "Deze foto kon niet worden geanalyseerd. Probeer een andere foto.",
   "paywall_aiFoodScan": "AI-voedingsscan",
   "paywall_aiFoodScanDesc": "Fotografeer een maaltijd en registreer binnen enkele seconden de calorieën en macro's",
-  "completion_earlyTitle": "Vasten beëindigd",
   "completion_earlyMessage": "De tijd van vandaag is opgeslagen. Je reeks en prestatievoortgang zijn niet gewijzigd omdat het doel niet is behaald.",
   "glp_continue": "Doorgaan",
   "glp_weekdayMon": "Ma",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "Je volgende {medication}-dosis is binnen 12 uur gepland.",
   "glp_onboardingStart": "Start mijn traject",
   "glp_onboardingWelcomeTitle": "Jouw privé GLP-1 dagboek",
-  "glp_onboardingWelcomeSubtitle": "Volg wekelijkse doses, geschatte niveaus, bijwerkingen en dagelijkse eiwitten, 100% op je apparaat.",
+  "glp_onboardingWelcomeSubtitle": "Volg wekelijkse injecties, geschatte actieve niveaus, bijwerkingen en dagelijkse eiwitten. Geen account nodig.",
   "glp_onboardingFeatLevelsTitle": "Geschatte niveaucurve",
   "glp_onboardingFeatLevelsDesc": "Zie pieken en dalen door je weekcyclus heen.",
   "glp_onboardingFeatProteinTitle": "AI Eiwit- & Vezelscanner",
-  "glp_onboardingFeatProteinDesc": "Fotografeer maaltijden voor spierbehoud en spijsvertering.",
-  "glp_onboardingFeatPrivacyTitle": "100% lokaal & privé",
-  "glp_onboardingFeatPrivacyDesc": "Geen account nodig. Je gegevens blijven op je telefoon.",
+  "glp_onboardingFeatProteinDesc": "Fotografeer een maaltijd om eiwitten en vezels te schatten.",
+  "glp_onboardingFeatPrivacyTitle": "Privacy voorop",
+  "glp_onboardingFeatPrivacyDesc": "Geen account nodig. Je gezondheidsdagboek wordt op je telefoon bewaard. Maaltijdfoto's worden alleen voor AI-analyse verstuurd als je er een scant.",
   "glp_onboardingMedTitle": "Welke GLP-1 volg je?",
   "glp_onboardingMedSubtitle": "Alleen gebruikt voor je schema en halfwaardetijd-schatting.",
   "glp_currentDoseLabel": "Huidige dosis",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Gekopieerd naar klembord",
   "glp_planSettingsTitle": "Medicatie & schema",
   "glp_proCardSubtitle": "Ontgrendel 30/90d-curven, AI-scanner & artsrapport",
-  "glp_privacyLocalTitle": "100% lokale privacy",
-  "glp_privacyLocalDesc": "Geen account of cloud. Exporteer altijd een back-up.",
+  "glp_privacyLocalTitle": "Dagboek op je telefoon",
+  "glp_privacyLocalDesc": "Geen account nodig. Maaltijdfoto's verlaten je telefoon alleen als je er een scant. Exporteer altijd een back-up.",
   "glp_exportBackupBtn": "Kopieer lokale JSON back-up",
   "glp_backupCopied": "JSON back-up gekopieerd",
   "glp_restoreBackupTitle": "JSON back-up herstellen",

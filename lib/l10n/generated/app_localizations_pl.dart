@@ -39,9 +39,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tab_profile => 'Konto';
 
   @override
-  String get timer_fasting => 'Czas postu';
-
-  @override
   String get timer_remaining => 'Pozostało';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get timer_completed => 'Gratulacje!';
-
-  @override
-  String get timer_completedMessage => 'Udało Ci się ukończyć post!';
-
-  @override
-  String get timer_selectPlan => 'Wybierz plan postu';
-
-  @override
-  String get timer_stopConfirm =>
-      'Czy na pewno chcesz zakończyć post wcześniej?';
-
-  @override
-  String get timer_stopTitle => 'Zakończ post';
 
   @override
   String get timer_cancel => 'Anuluj';
@@ -118,13 +102,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get stats_year => 'Rok';
 
   @override
-  String get stats_totalFasts => 'Łączna liczba postów';
-
-  @override
   String get stats_average => 'Średnia';
-
-  @override
-  String get stats_fastDuration => 'czas trwania postu';
 
   @override
   String get stats_streak => 'Seria';
@@ -137,9 +115,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get stats_completion => 'ukończenie';
-
-  @override
-  String get stats_weeklyFasting => 'Post tygodniowy';
 
   @override
   String get stats_monthlyView => 'Widok miesiąca';
@@ -163,13 +138,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get meals_title => 'Planer posiłków';
 
   @override
-  String get meals_eatingWindow => 'Okno żywieniowe';
-
-  @override
   String get meals_windowOpen => 'Otwarte';
-
-  @override
-  String get meals_windowFasting => 'Post';
 
   @override
   String get meals_calories => 'Kalorie';
@@ -265,13 +234,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get onboarding_welcome => 'Witaj';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Przejmij kontrolę nad swoją drogą\nz postem przerywanym';
-
-  @override
-  String get onboarding_featureTimer => 'Inteligentny minutnik postu';
-
-  @override
   String get onboarding_featureStats => 'Szczegółowe statystyki i wykresy';
 
   @override
@@ -326,10 +288,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Wybierz swój plan';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Wybierz najlepszy dla siebie plan postu';
 
   @override
   String get onboarding_bodyInfo => 'Wprowadź swoje dane';
@@ -388,9 +346,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Odblokuj wykresy 30/90d, skaner AI i raport dla lekarza';
-
-  @override
-  String get paywall_allPlans => 'Wszystkie plany postu';
 
   @override
   String get paywall_advancedStats => 'Zaawansowane statystyki';
@@ -470,9 +425,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Najdłuższa seria';
-
-  @override
-  String get streakCard_totalSessions => 'Łączna liczba postów';
 
   @override
   String get meals_mealType => 'Rodzaj posiłku';
@@ -557,9 +509,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Ostatnia faza';
-
-  @override
-  String get completion_earlyTitle => 'Post zakończony';
 
   @override
   String get completion_earlyMessage =>
@@ -675,11 +624,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get month_dec => 'Grudzień';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Post ($hours godz.)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Jedzenie ($hours godz.)';
   }
@@ -695,15 +639,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Czas, który upłynął';
-
-  @override
-  String get fast_ends_on => 'Twój post kończy się o';
-
-  @override
-  String get end_fasting => 'Zakończ post';
-
-  @override
-  String get start_fasting => 'Rozpocznij post';
 
   @override
   String get water_tracker => 'Monitor wody';
@@ -789,9 +724,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get profile_name => 'Imię';
 
   @override
-  String get circle_title => 'Krąg postu';
-
-  @override
   String get circle_you => 'Ty';
 
   @override
@@ -828,10 +760,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get crisis_delayTitle => 'Odłóż decyzję o 10 minut';
 
   @override
-  String get crisis_delayDesc =>
-      'Jeśli źle się czujesz, zakończenie postu nie jest porażką.';
-
-  @override
   String get crisis_hunger => 'Głód';
 
   @override
@@ -842,15 +770,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Daj sobie 10 minut';
-
-  @override
-  String get stats_storyEmpty =>
-      'Twój pierwszy post rozpocznie Twoją osobistą historię.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'W tym okresie pościłeś(-aś) $sessions razy, utrzymałeś(-aś) rytm przez $hours godzin i osiągnąłeś(-aś) $rate% ukończenia.';
-  }
 
   @override
   String get stats_storyTitle => 'Historia Twojego rytmu';
@@ -895,15 +814,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Ta godzina była wcześniej trudna; tryb wsparcia jest gotowy.';
 
   @override
-  String get replay_copied => 'Podsumowanie postu skopiowane';
-
-  @override
   String get replay_button => 'Podsumowanie';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Ukończyłem(-am) post $plan w $hours godz. $minutes min · $phase';
-  }
 
   @override
   String get journey_label => 'Podróż metaboliczna';
@@ -1016,13 +927,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Przewodnik po poście';
-
-  @override
-  String get explore_guideDesc =>
-      'Wszystko, co musisz wiedzieć o poście przerywanym';
-
-  @override
   String get explore_circleDesc =>
       'Dziel się spokojnym wsparciem ze swoją prywatną grupą.';
 
@@ -1035,10 +939,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get explore_safety => 'Zdrowie i bezpieczeństwo';
-
-  @override
-  String get explore_safetyDesc =>
-      'Jeśli masz chorobę, regularnie przyjmujesz leki, masz niepokojące objawy, jesteś w ciąży lub karmisz piersią, skonsultuj się z wykwalifikowanym pracownikiem ochrony zdrowia przed rozpoczęciem postu. Przerwij, jeśli źle się czujesz.';
 
   @override
   String get explore_sources => 'Źródła';
@@ -1054,21 +954,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get explore_rules => 'Ważne zasady';
 
   @override
-  String get explore_rule1 =>
-      'Nie spożywaj kalorycznych produktów podczas postu';
-
-  @override
   String get explore_rule2 => 'Pij dużo wody i płynów';
 
   @override
-  String get explore_rule3 => 'Jedz zbilansowane posiłki w oknie żywieniowym';
-
-  @override
   String get explore_rule4 => 'Przerwij post, jeśli źle się czujesz';
-
-  @override
-  String get explore_rule5 =>
-      'Kobiety w ciąży lub karmiące piersią nie powinny pościć';
 
   @override
   String get explore_rule6 =>
@@ -1085,53 +974,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tip_food => 'Odżywiaj się zdrowo';
 
   @override
-  String get tip_foodDesc =>
-      'W oknie żywieniowym wybieraj produkty bogate w białko i błonnik oraz zdrowe tłuszcze. Unikaj żywności przetworzonej.';
-
-  @override
   String get tip_sleep => 'Wysypiaj się';
-
-  @override
-  String get tip_sleepDesc =>
-      'Regularny i wystarczający sen wspiera ogólne samopoczucie. Zaplanuj post tak, aby nie zakłócał snu.';
 
   @override
   String get tip_exercise => 'Lekka aktywność';
 
   @override
-  String get tip_exerciseDesc =>
-      'Podczas postu możesz spacerować lub ćwiczyć jogę. Unikaj ciężkich treningów, zwłaszcza w pierwszych tygodniach, zanim organizm się przystosuje.';
-
-  @override
   String get tip_drinks => 'Dozwolone napoje';
-
-  @override
-  String get tip_drinksDesc =>
-      'Podczas postu możesz pić wodę, czystą herbatę i czarną kawę bez cukru i mleka. Te napoje nie przerywają postu.';
-
-  @override
-  String get faq_drinks => 'Co mogę pić podczas postu?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Możesz pić wodę, czystą herbatę i czarną kawę bez cukru i mleka. Kaloryczne napoje przerywają post.';
-
-  @override
-  String get faq_plan => 'Który plan postu wybrać?';
-
-  @override
-  String get faq_planAnswer =>
-      'Jeśli zaczynasz, wybierz 12:12 lub 14:10. Jeśli masz doświadczenie, spróbuj 16:8 lub 18:6. 20:4 i OMAD są dla zaawansowanych.';
-
-  @override
-  String get faq_exercise => 'Czy mogę ćwiczyć podczas postu?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Tak, ale unikaj intensywnych treningów. Lekkie kardio, spacery i joga są idealne. Trening siłowy zaplanuj blisko okna żywieniowego.';
-
-  @override
-  String get faq_weight => 'Czy post pomaga schudnąć?';
 
   @override
   String get faq_weightAnswer =>
@@ -1197,9 +1046,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get award_first_title => 'Pierwszy krok';
 
   @override
-  String get award_first_desc => 'Ukończ swój pierwszy post';
-
-  @override
   String get award_rhythm3_title => 'Trzydniowy rytm';
 
   @override
@@ -1209,19 +1055,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get award_hours24_title => '24 godziny';
 
   @override
-  String get award_hours24_desc => 'Pość łącznie przez 24 godziny';
-
-  @override
   String get award_week_title => 'Tygodniowy rytm';
 
   @override
   String get award_week_desc => 'Zbuduj serię siedmiu dni';
-
-  @override
-  String get award_fasts10_title => '10 postów';
-
-  @override
-  String get award_fasts10_desc => 'Ukończ dziesięć postów';
 
   @override
   String get award_hours100_title => '100 godzin';
@@ -1236,22 +1073,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get award_rhythm30_desc => 'Zbuduj serię trzydziestu dni';
 
   @override
-  String get award_fasts50_title => '50 postów';
-
-  @override
-  String get award_fasts50_desc => 'Ukończ pięćdziesiąt postów';
-
-  @override
   String get award_hours500_title => '500 godzin';
 
   @override
   String get award_hours500_desc => 'Osiągnij łącznie 500 godzin';
-
-  @override
-  String get award_fasts100_title => '100 postów';
-
-  @override
-  String get award_fasts100_desc => 'Ukończ sto postów';
 
   @override
   String get award_rhythm90_title => '90-dniowy rytm';
@@ -1281,9 +1106,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get awards_dayStreak => 'dni z rzędu';
 
   @override
-  String get awards_fasts => 'postów';
-
-  @override
   String get awards_total => 'łącznie';
 
   @override
@@ -1300,11 +1122,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get awards_completed => 'Ukończono';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'Pozostało $count postów';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1350,11 +1167,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get game_league => 'Prywatna liga tygodniowa';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Twój wynik rytmu znajduje się w $percent. percentylu prywatnego modelu lokalnego. Masa ciała i skrajny post nigdy nie są klasyfikowane.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Poziom $level, $xp punktów doświadczenia';
   }
@@ -1384,9 +1196,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get badge_first_title => 'Pierwszy krok';
 
   @override
-  String get badge_first_desc => 'Zapisz swój pierwszy post';
-
-  @override
   String get badge_rhythm7_title => 'Strażnik rytmu';
 
   @override
@@ -1400,9 +1209,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Pierwszy cel';
-
-  @override
-  String get badge_target1_desc => 'Ukończ pierwszy post docelowy';
 
   @override
   String get badge_target3_title => 'Trzy kroki';
@@ -1442,9 +1248,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 godzin';
-
-  @override
-  String get badge_fast16_desc => 'Osiągnij 16 godzin w jednym poście';
 
   @override
   String get badge_hours50_title => '50 godzin';
@@ -1511,10 +1314,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Warunki użytkowania';
-
-  @override
-  String get permission_notificationDesc =>
-      'Przypomnienia o poście, aktualizacje faz i powiadomienia o ukończeniu';
 
   @override
   String get profile_privacyChoices => 'Opcje prywatności';
@@ -1749,7 +1548,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Śledź dawki, szacowany poziom leku, objawy i dzienne białko, w 100% lokalnie.';
+      'Śledź cotygodniowe zastrzyki, szacowane poziomy aktywne, skutki uboczne i dzienne białko. Bez konta.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Krzywa szacowanego poziomu';
@@ -1763,14 +1562,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Zrób zdjęcie posiłku, by chronić mięśnie i trawienie.';
+      'Zrób zdjęcie posiłku, aby oszacować białko i błonnik.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% prywatności na urządzeniu';
+  String get glp_onboardingFeatPrivacyTitle => 'Prywatność przede wszystkim';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Bez konta. Twój dziennik zdrowia zostaje w telefonie.';
+      'Bez konta. Twój dziennik zdrowia jest zapisany w telefonie. Zdjęcia posiłków są wysyłane do analizy AI tylko podczas skanowania.';
 
   @override
   String get glp_onboardingMedTitle => 'Jaki GLP-1 śledzisz?';
@@ -2137,11 +1936,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Odblokuj wykresy 30/90d, skaner AI i raport dla lekarza';
 
   @override
-  String get glp_privacyLocalTitle => '100% prywatności lokalnej';
+  String get glp_privacyLocalTitle => 'Dziennik zapisany w telefonie';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Bez konta i chmury. Eksportuj kopię w dowolnej chwili.';
+      'Bez konta. Zdjęcia posiłków opuszczają telefon tylko podczas skanowania. Eksportuj kopię zapasową w każdej chwili.';
 
   @override
   String get glp_exportBackupBtn => 'Kopiuj kopię JSON';

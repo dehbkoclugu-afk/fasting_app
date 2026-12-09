@@ -10,16 +10,11 @@
   "tab_meals": "Pasti",
   "tab_achievements": "Premi",
   "tab_profile": "Account",
-  "timer_fasting": "Tempo di digiuno",
   "timer_remaining": "Rimanente",
   "timer_elapsed": "Trascorso",
   "timer_start": "Inizia",
   "timer_stop": "Termina",
   "timer_completed": "Congratulazioni!",
-  "timer_completedMessage": "Hai completato il digiuno con successo!",
-  "timer_selectPlan": "Seleziona il piano di digiuno",
-  "timer_stopConfirm": "Vuoi davvero terminare il digiuno in anticipo?",
-  "timer_stopTitle": "Termina il digiuno",
   "timer_cancel": "Annulla",
   "timer_confirmStop": "Sì, termina",
   "phase_anabolic": "Anabolica",
@@ -36,14 +31,11 @@
   "stats_week": "Settimana",
   "stats_month": "Mese",
   "stats_year": "Anno",
-  "stats_totalFasts": "Digiuni totali",
   "stats_average": "Media",
-  "stats_fastDuration": "durata del digiuno",
   "stats_streak": "Serie",
   "stats_daysConsecutive": "giorni consecutivi",
   "stats_success": "Successo",
   "stats_completion": "completamento",
-  "stats_weeklyFasting": "Digiuno settimanale",
   "stats_monthlyView": "Vista mensile",
   "stats_weightChange": "Variazione di peso",
   "heatmap_none": "Nessuno",
@@ -51,9 +43,7 @@
   "heatmap_good": "Buono",
   "heatmap_full": "Completo",
   "meals_title": "Pianificatore dei pasti",
-  "meals_eatingWindow": "Finestra alimentare",
   "meals_windowOpen": "Aperta",
-  "meals_windowFasting": "Digiuno",
   "meals_calories": "Calorie",
   "meals_protein": "Proteine",
   "meals_carbs": "Carboidrati",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Informativa sulla privacy",
   "profile_version": "Versione",
   "onboarding_welcome": "Benvenuto",
-  "onboarding_welcomeDesc": "Prendi il controllo del tuo\npercorso di digiuno intermittente",
-  "onboarding_featureTimer": "Timer di digiuno intelligente",
   "onboarding_featureStats": "Statistiche e grafici dettagliati",
   "onboarding_featureMeals": "Pianificatore dei pasti e suggerimenti di ricette",
   "onboarding_getStarted": "Inizia",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Disciplina",
   "onboarding_goalDisciplineDesc": "Sviluppa l'autodisciplina",
   "onboarding_selectPlan": "Scegli il tuo piano",
-  "onboarding_selectPlanDesc": "Seleziona il piano di digiuno più adatto a te",
   "onboarding_bodyInfo": "Inserisci i tuoi dati",
   "onboarding_bodyInfoDesc": "Per consigli personalizzati",
   "onboarding_gender": "Genere",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Passa a Premium",
   "paywall_subtitle": "Sblocca curve 30/90g, scanner IA proteine e report medico",
-  "paywall_allPlans": "Tutti i piani di digiuno",
   "paywall_advancedStats": "Statistiche avanzate",
   "paywall_mealPlanner": "Pianificatore dei pasti",
   "paywall_themes": "Personalizzazione del tema",
@@ -157,7 +143,6 @@
   "common_enable": "Abilita",
   "streakCard_currentStreak": "Serie attuale",
   "streakCard_longestStreak": "Serie più lunga",
-  "streakCard_totalSessions": "Digiuni totali",
   "meals_mealType": "Tipo di pasto",
   "meals_breakfast": "Colazione",
   "meals_lunch": "Pranzo",
@@ -241,14 +226,6 @@
   "month_oct": "Ottobre",
   "month_nov": "Novembre",
   "month_dec": "Dicembre",
-  "meals_fastingWindow": "Digiuno ({hours} h)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Alimentazione ({hours} h)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Toast all'avocado",
   "recipe_yogurtBowl": "Ciotola di yogurt",
   "elapsed_time": "Tempo trascorso",
-  "fast_ends_on": "Il digiuno termina alle",
-  "end_fasting": "Termina il digiuno",
-  "start_fasting": "Inizia il digiuno",
   "water_tracker": "Monitoraggio dell'acqua",
   "weight_tracker": "Monitoraggio del peso",
   "drink": "Bevi",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Riduce la pressione di leghe e stagioni",
   "profile_editName": "Modifica il tuo nome",
   "profile_name": "Nome",
-  "circle_title": "Cerchia del digiuno",
   "circle_you": "Tu",
   "circle_tagline": "Insieme, senza pressioni.",
   "circle_privacy": "Il peso e le misure private restano nascosti. Sono visibili solo i progressi e il sostegno.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Bevi un bicchiere d'acqua",
   "crisis_waterDesc": "Poi fai tre respiri lenti.",
   "crisis_delayTitle": "Rimanda la decisione di 10 minuti",
-  "crisis_delayDesc": "Se non ti senti bene, interrompere il digiuno non è un fallimento.",
   "crisis_hunger": "Fame",
   "crisis_habit": "Abitudine",
   "crisis_stress": "Stress",
   "crisis_tenMore": "Aspetta 10 minuti",
-  "stats_storyEmpty": "Il tuo primo digiuno darà inizio alla tua storia personale.",
-  "stats_story": "In questo periodo hai digiunato {sessions} volte, hai mantenuto il ritmo per {hours} ore e hai raggiunto un tasso di completamento del {rate}%.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "La storia del tuo ritmo",
   "home_todayRhythm": "Il ritmo di oggi",
   "home_finalHourSupport": "Supporto per l'ultima ora",
@@ -357,25 +314,7 @@
   "weather_listen": "Hai fatto molta strada; ascolta il tuo corpo.",
   "weather_onPlan": "Il ritmo di oggi è in linea con il tuo piano.",
   "weather_challenging": "Quest'ora è già stata difficile in passato; la modalità supporto è pronta.",
-  "replay_copied": "Riepilogo del digiuno copiato",
   "replay_button": "Riepilogo",
-  "replay_text": "Ho completato il digiuno {plan} in {hours} h {minutes} min · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Percorso metabolico",
   "journey_now": "Ora",
   "journey_next": "{time} alla fase {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Guida al digiuno",
-  "explore_guideDesc": "Tutto ciò che devi sapere sul digiuno intermittente",
   "explore_circleDesc": "Condividi un sostegno discreto con il tuo gruppo privato.",
   "explore_faq": "Domande frequenti",
   "explore_education": "Questo contenuto ha esclusivamente finalità educative generali e non costituisce diagnosi medica né consiglio terapeutico.",
   "explore_safety": "Salute e sicurezza",
-  "explore_safetyDesc": "Se hai una patologia, assumi farmaci regolarmente, presenti sintomi preoccupanti, sei in gravidanza o stai allattando, consulta un professionista sanitario qualificato prima di digiunare. Interrompi il digiuno se non ti senti bene.",
   "explore_sources": "Fonti",
   "explore_sourcesDesc": "I contenuti sono semplificati a partire dalle fonti di sanità pubblica riportate di seguito.",
   "explore_sourceError": "Impossibile aprire la fonte",
   "explore_rules": "Regole importanti",
-  "explore_rule1": "Non consumare alimenti calorici durante il digiuno",
   "explore_rule2": "Bevi molta acqua e altri liquidi",
-  "explore_rule3": "Segui un'alimentazione equilibrata durante la finestra alimentare",
   "explore_rule4": "Interrompi il digiuno se non ti senti bene",
-  "explore_rule5": "Le donne in gravidanza o che allattano non dovrebbero digiunare",
   "explore_rule6": "Consulta il medico se hai patologie croniche",
   "tip_water": "Mantieniti idratato",
   "tip_waterDesc": "Bevi quando hai sete e assumi liquidi durante i pasti. Il fabbisogno può variare in base a salute, clima e attività.",
   "tip_food": "Mangia bene",
-  "tip_foodDesc": "Durante le finestre alimentari, scegli alimenti ricchi di proteine, fibre e grassi sani. Evita gli alimenti trasformati.",
   "tip_sleep": "Dormi bene",
-  "tip_sleepDesc": "Un sonno regolare e sufficiente favorisce il benessere generale. Organizza il digiuno in modo che non disturbi il sonno.",
   "tip_exercise": "Attività fisica leggera",
-  "tip_exerciseDesc": "Durante il digiuno puoi camminare o fare yoga leggero. Evita l'attività intensa, soprattutto nelle prime settimane, finché il corpo non si adatta.",
   "tip_drinks": "Bevande consentite",
-  "tip_drinksDesc": "Durante il digiuno puoi bere acqua, tè non zuccherato e caffè nero (senza zucchero né latte). Queste bevande non interrompono il digiuno.",
-  "faq_drinks": "Cosa posso bere durante il digiuno?",
-  "faq_drinksAnswer": "Puoi bere acqua, tè non zuccherato e caffè nero (senza zucchero né latte). Le bevande caloriche interrompono il digiuno.",
-  "faq_plan": "Quale piano di digiuno dovrei scegliere?",
-  "faq_planAnswer": "Se sei alle prime armi, inizia con 12:12 o 14:10. Se hai esperienza, prova 16:8 o 18:6. I piani 20:4 e OMAD sono indicati per chi è più esperto.",
-  "faq_exercise": "Posso allenarmi durante il digiuno?",
-  "faq_exerciseAnswer": "Sì, ma evita gli allenamenti intensi. Cardio leggero, camminata e yoga sono ideali. Se sollevi pesi, allenati vicino alla finestra alimentare.",
-  "faq_weight": "Il digiuno aiuta a perdere peso?",
   "faq_weightAnswer": "Per alcune persone, limitare l'orario dei pasti può ridurre l'apporto energetico totale. I risultati variano e gli effetti a lungo termine sono ancora oggetto di studio.",
   "plan_12_desc": "Livello principiante",
   "plan_12_detail": "Ideale per chi inizia. Digiuna per 12 ore, includendo le ore di sonno.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Dieta del guerriero",
   "plan_warrior_detail": "Mangia leggero durante il giorno (frutta e verdura) e consuma il pasto principale in una finestra serale di 4 ore.",
   "award_first_title": "Primo passo",
-  "award_first_desc": "Completa il tuo primo digiuno",
   "award_rhythm3_title": "Ritmo di 3 giorni",
   "award_rhythm3_desc": "Mantieni il ritmo per tre giorni",
   "award_hours24_title": "24 ore",
-  "award_hours24_desc": "Raggiungi 24 ore totali di digiuno",
   "award_week_title": "Ritmo di una settimana",
   "award_week_desc": "Costruisci una serie di sette giorni",
-  "award_fasts10_title": "10 digiuni",
-  "award_fasts10_desc": "Completa dieci digiuni",
   "award_hours100_title": "100 ore",
   "award_hours100_desc": "Raggiungi 100 ore totali",
   "award_rhythm30_title": "Ritmo di 30 giorni",
   "award_rhythm30_desc": "Costruisci una serie di trenta giorni",
-  "award_fasts50_title": "50 digiuni",
-  "award_fasts50_desc": "Completa cinquanta digiuni",
   "award_hours500_title": "500 ore",
   "award_hours500_desc": "Raggiungi 500 ore totali",
-  "award_fasts100_title": "100 digiuni",
-  "award_fasts100_desc": "Completa cento digiuni",
   "award_rhythm90_title": "Ritmo di 90 giorni",
   "award_rhythm90_desc": "Costruisci una serie di novanta giorni",
   "award_year_title": "Percorso di un anno",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Prossimo obiettivo",
   "awards_allYours": "Hai conquistato ogni traguardo",
   "awards_dayStreak": "giorni consecutivi",
-  "awards_fasts": "digiuni",
   "awards_total": "totale",
   "awards_stageStart": "Inizio",
   "awards_stageRhythm": "Ritmo",
   "awards_stageEndurance": "Resistenza",
   "awards_stageMastery": "Maestria",
   "awards_completed": "Completato",
-  "awards_fastsRemaining": "Mancano {count} digiuni",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "Mancano {count} giorni",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Ne ottieni uno ogni sette completamenti. Un giorno saltato non cancella mai i tuoi progressi.",
   "game_league": "Lega settimanale privata",
-  "game_leagueDesc": "Il tuo punteggio di ritmo si trova nel {percent}° percentile di un modello locale privato. Il peso e i digiuni estremi non entrano mai in classifica.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Livello {level}, {xp} punti esperienza",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Raggiungi metà dell'obiettivo di idratazione",
   "quest_steady": "Proteggi la tua serie",
   "badge_first_title": "Primo passo",
-  "badge_first_desc": "Registra il tuo primo digiuno",
   "badge_rhythm7_title": "Custode del ritmo",
   "badge_rhythm7_desc": "Raggiungi una serie di 7 giorni",
   "badge_rhythm3_title": "Ritmo di tre giorni",
   "badge_rhythm3_desc": "Raggiungi una serie di 3 giorni",
   "badge_target1_title": "Primo obiettivo",
-  "badge_target1_desc": "Completa il tuo primo digiuno obiettivo",
   "badge_target3_title": "Tre passi",
   "badge_target3_desc": "Completa 3 obiettivi",
   "badge_water_title": "In equilibrio",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Venti obiettivi",
   "badge_target20_desc": "Completa 20 obiettivi",
   "badge_fast16_title": "16 ore",
-  "badge_fast16_desc": "Raggiungi 16 ore in un singolo digiuno",
   "badge_hours50_title": "50 ore",
   "badge_hours50_desc": "Registra 50 ore totali",
   "badge_hours100_title": "Cento ore",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Non è stato trovato alcun acquisto precedente.",
   "paywall_restoreFailed": "Impossibile ripristinare gli acquisti.",
   "paywall_terms": "Termini di utilizzo",
-  "permission_notificationDesc": "Promemoria di digiuno, aggiornamenti delle fasi e notifiche di completamento",
   "profile_privacyChoices": "Scelte sulla privacy",
   "paywall_autoRenewInfo": "Gli abbonamenti si rinnovano automaticamente se non vengono annullati almeno 24 ore prima della fine del periodo. Puoi gestirli o annullarli in qualsiasi momento nelle impostazioni dell'App Store.",
   "paywall_perMonth": "{price} / mese",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "Impossibile analizzare questa foto. Provane un'altra.",
   "paywall_aiFoodScan": "Scansione alimentare con IA",
   "paywall_aiFoodScanDesc": "Fotografa un pasto e registra calorie e macronutrienti in pochi secondi",
-  "completion_earlyTitle": "Digiuno terminato",
   "completion_earlyMessage": "La durata di oggi è stata salvata. La serie e i progressi degli obiettivi non sono cambiati perché il traguardo non è stato completato.",
   "glp_continue": "Continua",
   "glp_weekdayMon": "Lun",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "La prossima dose di {medication} è prevista entro 12 ore.",
   "glp_onboardingStart": "Inizia il percorso",
   "glp_onboardingWelcomeTitle": "Il tuo diario GLP-1 privato",
-  "glp_onboardingWelcomeSubtitle": "Registra dosi settimanali, livelli stimati, sintomi e proteine giornaliere, 100% sul tuo dispositivo.",
+  "glp_onboardingWelcomeSubtitle": "Monitora iniezioni settimanali, livelli attivi stimati, effetti collaterali e proteine giornaliere. Nessun account.",
   "glp_onboardingFeatLevelsTitle": "Curva livello stimato",
   "glp_onboardingFeatLevelsDesc": "Visualizza picchi e cali durante il ciclo settimanale.",
   "glp_onboardingFeatProteinTitle": "Scanner IA Proteine & Fibre",
-  "glp_onboardingFeatProteinDesc": "Fotografa i pasti per proteggere i muscoli e la digestione.",
-  "glp_onboardingFeatPrivacyTitle": "100% locale e privato",
-  "glp_onboardingFeatPrivacyDesc": "Nessun account richiesto. I dati restano sul telefono.",
+  "glp_onboardingFeatProteinDesc": "Fotografa un pasto per stimarne proteine e fibre.",
+  "glp_onboardingFeatPrivacyTitle": "Privacy prima di tutto",
+  "glp_onboardingFeatPrivacyDesc": "Nessun account. Il tuo diario della salute è salvato sul telefono. Le foto dei pasti vengono inviate all'analisi IA solo quando ne scansioni una.",
   "glp_onboardingMedTitle": "Quale GLP-1 stai monitorando?",
   "glp_onboardingMedSubtitle": "Usato solo per personalizzare il calendario e la stima dell'emivita.",
   "glp_currentDoseLabel": "Dose attuale",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Copiato negli appunti",
   "glp_planSettingsTitle": "Farmaco e calendario",
   "glp_proCardSubtitle": "Sblocca curve 30/90g, scanner IA proteine e report medico",
-  "glp_privacyLocalTitle": "Privacy 100% sul dispositivo",
-  "glp_privacyLocalDesc": "Nessun account o cloud. Esporta un backup quando vuoi.",
+  "glp_privacyLocalTitle": "Diario salvato sul tuo telefono",
+  "glp_privacyLocalDesc": "Nessun account. Le foto dei pasti lasciano il telefono solo quando ne scansioni una. Esporta un backup quando vuoi.",
   "glp_exportBackupBtn": "Copia backup JSON locale",
   "glp_backupCopied": "Backup JSON copiato",
   "glp_restoreBackupTitle": "Ripristina backup JSON",

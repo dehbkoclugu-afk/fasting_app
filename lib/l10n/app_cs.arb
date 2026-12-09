@@ -10,16 +10,11 @@
   "tab_meals": "Jídla",
   "tab_achievements": "Ocenění",
   "tab_profile": "Účet",
-  "timer_fasting": "Doba půstu",
   "timer_remaining": "Zbývá",
   "timer_elapsed": "Uplynulo",
   "timer_start": "Spustit",
   "timer_stop": "Ukončit",
   "timer_completed": "Gratulujeme!",
-  "timer_completedMessage": "Úspěšně jste dokončili půst!",
-  "timer_selectPlan": "Vyberte plán půstu",
-  "timer_stopConfirm": "Opravdu chcete půst ukončit dříve?",
-  "timer_stopTitle": "Ukončit půst",
   "timer_cancel": "Zrušit",
   "timer_confirmStop": "Ano, ukončit",
   "phase_anabolic": "Anabolická fáze",
@@ -36,14 +31,11 @@
   "stats_week": "Týden",
   "stats_month": "Měsíc",
   "stats_year": "Rok",
-  "stats_totalFasts": "Celkem půstů",
   "stats_average": "Průměr",
-  "stats_fastDuration": "délka půstu",
   "stats_streak": "Série",
   "stats_daysConsecutive": "dnů v řadě",
   "stats_success": "Úspěšnost",
   "stats_completion": "dokončeno",
-  "stats_weeklyFasting": "Týdenní půst",
   "stats_monthlyView": "Měsíční přehled",
   "stats_weightChange": "Změna hmotnosti",
   "heatmap_none": "Žádná",
@@ -51,9 +43,7 @@
   "heatmap_good": "Dobrá",
   "heatmap_full": "Plná",
   "meals_title": "Plánovač jídel",
-  "meals_eatingWindow": "Jídelní okno",
   "meals_windowOpen": "Otevřené",
-  "meals_windowFasting": "Půst",
   "meals_calories": "Kalorie",
   "meals_protein": "Bílkoviny",
   "meals_carbs": "Sacharidy",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Zásady ochrany soukromí",
   "profile_version": "Verze",
   "onboarding_welcome": "Vítejte",
-  "onboarding_welcomeDesc": "Převezměte kontrolu nad svou cestou\ns přerušovaným půstem",
-  "onboarding_featureTimer": "Chytrý časovač půstu",
   "onboarding_featureStats": "Podrobné statistiky a grafy",
   "onboarding_featureMeals": "Plánovač jídel a tipy na recepty",
   "onboarding_getStarted": "Začít",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Disciplína",
   "onboarding_goalDisciplineDesc": "Rozvíjet sebekázeň",
   "onboarding_selectPlan": "Vyberte si plán",
-  "onboarding_selectPlanDesc": "Vyberte si plán půstu, který vám nejlépe vyhovuje",
   "onboarding_bodyInfo": "Zadejte své údaje",
   "onboarding_bodyInfoDesc": "Pro osobní doporučení",
   "onboarding_gender": "Pohlaví",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Přejít na Premium",
   "paywall_subtitle": "Odemkněte 30/90d grafy, AI skener a zprávu pro lékaře",
-  "paywall_allPlans": "Všechny plány půstu",
   "paywall_advancedStats": "Pokročilé statistiky",
   "paywall_mealPlanner": "Plánovač jídel",
   "paywall_themes": "Přizpůsobení motivu",
@@ -157,7 +143,6 @@
   "common_enable": "Povolit",
   "streakCard_currentStreak": "Aktuální série",
   "streakCard_longestStreak": "Nejdelší série",
-  "streakCard_totalSessions": "Celkem půstů",
   "meals_mealType": "Typ jídla",
   "meals_breakfast": "Snídaně",
   "meals_lunch": "Oběd",
@@ -241,14 +226,6 @@
   "month_oct": "Říjen",
   "month_nov": "Listopad",
   "month_dec": "Prosinec",
-  "meals_fastingWindow": "Půst ({hours} h)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Jídlo ({hours} h)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Avokádový toast",
   "recipe_yogurtBowl": "Jogurtová miska",
   "elapsed_time": "Uplynulý čas",
-  "fast_ends_on": "Váš půst končí v",
-  "end_fasting": "Ukončit půst",
-  "start_fasting": "Zahájit půst",
   "water_tracker": "Sledování vody",
   "weight_tracker": "Sledování hmotnosti",
   "drink": "Napít se",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Snižuje tlak spojený s ligou a sezónou",
   "profile_editName": "Upravit jméno",
   "profile_name": "Jméno",
-  "circle_title": "Půstový kruh",
   "circle_you": "Vy",
   "circle_tagline": "Společně, bez tlaku.",
   "circle_privacy": "Hmotnost a soukromé údaje zůstávají skryté. Viditelný je pouze pokrok a podpora.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Vypijte sklenici vody",
   "crisis_waterDesc": "Potom se třikrát pomalu nadechněte.",
   "crisis_delayTitle": "Odložte rozhodnutí o 10 minut",
-  "crisis_delayDesc": "Pokud se necítíte dobře, ukončení půstu není selhání.",
   "crisis_hunger": "Hlad",
   "crisis_habit": "Zvyk",
   "crisis_stress": "Stres",
   "crisis_tenMore": "Dejte tomu 10 minut",
-  "stats_storyEmpty": "Vaším prvním půstem začne váš osobní příběh.",
-  "stats_story": "V tomto období jste se postili {sessions}krát, udrželi rytmus po dobu {hours} hodin a dosáhli {rate}% úspěšnosti dokončení.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Příběh vašeho rytmu",
   "home_todayRhythm": "Dnešní rytmus",
   "home_finalHourSupport": "Podpora v poslední hodině",
@@ -357,25 +314,7 @@
   "weather_listen": "Ušli jste dlouhou cestu; naslouchejte svému tělu.",
   "weather_onPlan": "Dnešní tempo odpovídá vašemu plánu.",
   "weather_challenging": "Tato hodina pro vás dříve byla náročná; režim podpory je připraven.",
-  "replay_copied": "Rekapitulace půstu zkopírována",
   "replay_button": "Rekapitulace",
-  "replay_text": "Dokončil(a) jsem půst {plan} za {hours} h {minutes} min · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Metabolická cesta",
   "journey_now": "Nyní",
   "journey_next": "Do fáze {phase} zbývá {time}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Průvodce půstem",
-  "explore_guideDesc": "Vše, co potřebujete vědět o přerušovaném půstu",
   "explore_circleDesc": "Sdílejte tichou podporu se svou soukromou skupinou.",
   "explore_faq": "Časté dotazy",
   "explore_education": "Tento obsah slouží pouze k obecnému vzdělávání a nepředstavuje lékařskou diagnózu ani doporučení léčby.",
   "explore_safety": "Zdraví a bezpečnost",
-  "explore_safetyDesc": "Pokud máte zdravotní potíže, pravidelně užíváte léky, máte znepokojivé příznaky, jste těhotná nebo kojíte, poraďte se před půstem s kvalifikovaným zdravotníkem. Pokud se necítíte dobře, půst ukončete.",
   "explore_sources": "Zdroje",
   "explore_sourcesDesc": "Obsah je zjednodušen z níže uvedených veřejně dostupných zdravotnických zdrojů.",
   "explore_sourceError": "Zdroj se nepodařilo otevřít",
   "explore_rules": "Důležitá pravidla",
-  "explore_rule1": "Během půstu nekonzumujte kalorické potraviny",
   "explore_rule2": "Pijte dostatek vody a tekutin",
-  "explore_rule3": "Během jídelního okna jezte vyváženě",
   "explore_rule4": "Pokud se necítíte dobře, půst ukončete",
-  "explore_rule5": "Těhotné a kojící ženy by se neměly postit",
   "explore_rule6": "Pokud máte chronické onemocnění, poraďte se s lékařem",
   "tip_water": "Doplňujte tekutiny",
   "tip_waterDesc": "Když máte žízeň, pijte vodu a přijímejte tekutiny také s jídlem. Potřeba se může lišit podle zdravotního stavu, počasí a aktivity.",
   "tip_food": "Jezte správně",
-  "tip_foodDesc": "Během jídelních oken vybírejte potraviny bohaté na bílkoviny a vlákninu a zdravé tuky. Vyhýbejte se průmyslově zpracovaným potravinám.",
   "tip_sleep": "Dobře spěte",
-  "tip_sleepDesc": "Pravidelný a dostatečný spánek podporuje celkovou pohodu. Naplánujte půst tak, aby nenarušoval váš spánek.",
   "tip_exercise": "Lehký pohyb",
-  "tip_exerciseDesc": "Během půstu můžete lehce chodit nebo cvičit jógu. Vyhněte se náročnému cvičení, zejména v prvních týdnech, než se tělo přizpůsobí.",
   "tip_drinks": "Povolené nápoje",
-  "tip_drinksDesc": "Během půstu můžete pít vodu, čistý čaj a černou kávu (bez cukru a mléka). Tyto nápoje půst nepřeruší.",
-  "faq_drinks": "Co mohu během půstu pít?",
-  "faq_drinksAnswer": "Můžete pít vodu, čistý čaj a černou kávu (bez cukru a mléka). Kalorické nápoje půst přerušují.",
-  "faq_plan": "Který plán půstu si mám vybrat?",
-  "faq_planAnswer": "Pokud začínáte, zvolte 12:12 nebo 14:10. Máte-li zkušenosti, zkuste 16:8 nebo 18:6. Plány 20:4 a OMAD jsou pro pokročilé.",
-  "faq_exercise": "Mohu během půstu cvičit?",
-  "faq_exerciseAnswer": "Ano, ale vyhněte se intenzivnímu tréninku. Ideální je lehké kardio, chůze a jóga. Silový trénink naplánujte blízko jídelního okna.",
-  "faq_weight": "Pomáhá půst při hubnutí?",
   "faq_weightAnswer": "U některých lidí může omezení doby jídla snížit celkový příjem energie. Výsledky se liší a dlouhodobé účinky se stále zkoumají.",
   "plan_12_desc": "Pro začátečníky",
   "plan_12_detail": "Ideální pro začátečníky. Postěte se 12 hodin včetně doby spánku.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Válečnická dieta",
   "plan_warrior_detail": "Přes den jezte lehce (ovoce a zeleninu) a hlavní jídlo si dejte během čtyřhodinového večerního okna.",
   "award_first_title": "První krok",
-  "award_first_desc": "Dokončete svůj první půst",
   "award_rhythm3_title": "Třídenní rytmus",
   "award_rhythm3_desc": "Udržte rytmus po tři dny",
   "award_hours24_title": "24 hodin",
-  "award_hours24_desc": "Postěte se celkem 24 hodin",
   "award_week_title": "Týdenní rytmus",
   "award_week_desc": "Vytvořte sedmidenní sérii",
-  "award_fasts10_title": "10 půstů",
-  "award_fasts10_desc": "Dokončete deset půstů",
   "award_hours100_title": "100 hodin",
   "award_hours100_desc": "Dosáhněte celkem 100 hodin",
   "award_rhythm30_title": "30denní rytmus",
   "award_rhythm30_desc": "Vytvořte třicetidenní sérii",
-  "award_fasts50_title": "50 půstů",
-  "award_fasts50_desc": "Dokončete padesát půstů",
   "award_hours500_title": "500 hodin",
   "award_hours500_desc": "Dosáhněte celkem 500 hodin",
-  "award_fasts100_title": "100 půstů",
-  "award_fasts100_desc": "Dokončete sto půstů",
   "award_rhythm90_title": "90denní rytmus",
   "award_rhythm90_desc": "Vytvořte devadesátidenní sérii",
   "award_year_title": "Roční cesta",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Další cíl",
   "awards_allYours": "Všechny úspěchy jsou vaše",
   "awards_dayStreak": "dnů v řadě",
-  "awards_fasts": "půstů",
   "awards_total": "celkem",
   "awards_stageStart": "Začátek",
   "awards_stageRhythm": "Rytmus",
   "awards_stageEndurance": "Vytrvalost",
   "awards_stageMastery": "Mistrovství",
   "awards_completed": "Dokončeno",
-  "awards_fastsRemaining": "Zbývá {count} půstů",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "Zbývá {count} dnů",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Jeden získáte za každých sedm dokončení. Vynechaný den nikdy nesmaže váš pokrok.",
   "game_league": "Soukromá týdenní liga",
-  "game_leagueDesc": "Vaše skóre rytmu je na {percent}. percentilu soukromého místního modelu. Hmotnost ani extrémní půst se nikdy nehodnotí.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Úroveň {level}, {xp} zkušenostních bodů",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Dosáhněte poloviny cíle příjmu vody",
   "quest_steady": "Chraňte svou sérii",
   "badge_first_title": "První krok",
-  "badge_first_desc": "Zaznamenejte svůj první půst",
   "badge_rhythm7_title": "Strážce rytmu",
   "badge_rhythm7_desc": "Dosáhněte série 7 dnů",
   "badge_rhythm3_title": "Třídenní rytmus",
   "badge_rhythm3_desc": "Dosáhněte série 3 dnů",
   "badge_target1_title": "První cíl",
-  "badge_target1_desc": "Dokončete svůj první cílový půst",
   "badge_target3_title": "Tři kroky",
   "badge_target3_desc": "Dokončete 3 cíle",
   "badge_water_title": "V rovnováze",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Dvacet cílů",
   "badge_target20_desc": "Dokončete 20 cílů",
   "badge_fast16_title": "16 hodin",
-  "badge_fast16_desc": "Dosáhněte 16 hodin během jednoho půstu",
   "badge_hours50_title": "50 hodin",
   "badge_hours50_desc": "Zaznamenejte celkem 50 hodin",
   "badge_hours100_title": "Sto hodin",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Nebyl nalezen žádný předchozí nákup.",
   "paywall_restoreFailed": "Nákupy se nepodařilo obnovit.",
   "paywall_terms": "Podmínky použití",
-  "permission_notificationDesc": "Připomínky půstu, aktualizace fází a oznámení o dokončení",
   "profile_privacyChoices": "Nastavení soukromí",
   "paywall_autoRenewInfo": "Předplatné se automaticky obnoví, pokud je nezrušíte alespoň 24 hodin před koncem období. Kdykoli je můžete spravovat nebo zrušit v nastavení App Storu.",
   "paywall_perMonth": "{price} / měsíc",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "Tuto fotografii se nepodařilo analyzovat. Zkuste jinou.",
   "paywall_aiFoodScan": "AI sken jídla",
   "paywall_aiFoodScanDesc": "Vyfoťte jídlo a během několika sekund zaznamenejte jeho kalorie a makroživiny",
-  "completion_earlyTitle": "Půst ukončen",
   "completion_earlyMessage": "Dnešní doba byla uložena. Série ani postup v úspěších se nezměnily, protože cíl nebyl splněn.",
   "glp_continue": "Pokračovat",
   "glp_weekdayMon": "Po",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "Další dávka {medication} je plánována do 12 hodin.",
   "glp_onboardingStart": "Začít cestu",
   "glp_onboardingWelcomeTitle": "Váš soukromý GLP-1 deník",
-  "glp_onboardingWelcomeSubtitle": "Sledujte týdenní dávky, odhad hladiny, příznaky a bílkoviny, 100 % v zařízení.",
+  "glp_onboardingWelcomeSubtitle": "Sledujte týdenní injekce, odhadované aktivní hladiny, nežádoucí účinky a denní bílkoviny. Bez účtu.",
   "glp_onboardingFeatLevelsTitle": "Křivka odhadované hladiny",
   "glp_onboardingFeatLevelsDesc": "Sledujte vrcholy a poklesy v týdenním cyklu.",
   "glp_onboardingFeatProteinTitle": "AI skener bílkovin a vlákniny",
-  "glp_onboardingFeatProteinDesc": "Vyfoťte jídlo pro ochranu svalů a dobré trávení.",
-  "glp_onboardingFeatPrivacyTitle": "100 % lokální & soukromé",
-  "glp_onboardingFeatPrivacyDesc": "Bez účtu. Váš zdravotní deník zůstává v telefonu.",
+  "glp_onboardingFeatProteinDesc": "Vyfoťte jídlo a odhadněte jeho bílkoviny a vlákninu.",
+  "glp_onboardingFeatPrivacyTitle": "Soukromí na prvním místě",
+  "glp_onboardingFeatPrivacyDesc": "Bez účtu. Váš zdravotní deník je uložen v telefonu. Fotky jídel se odesílají k analýze AI jen při skenování.",
   "glp_onboardingMedTitle": "Jaký GLP-1 sledujete?",
   "glp_onboardingMedSubtitle": "Slouží pouze k nastavení plánu a odhadu poločasu.",
   "glp_currentDoseLabel": "Aktuální dávka",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Zkopírováno do schránky",
   "glp_planSettingsTitle": "Přípravek a rozvrh",
   "glp_proCardSubtitle": "Odemkněte 30/90d grafy, AI skener a zprávu pro lékaře",
-  "glp_privacyLocalTitle": "100 % soukromí v zařízení",
-  "glp_privacyLocalDesc": "Bez účtu a cloudu. Zálohujte kdykoli.",
+  "glp_privacyLocalTitle": "Deník uložený v telefonu",
+  "glp_privacyLocalDesc": "Bez účtu. Fotky jídel opouštějí telefon jen při skenování. Zálohu můžete kdykoli exportovat.",
   "glp_exportBackupBtn": "Kopírovat lokální JSON zálohu",
   "glp_backupCopied": "JSON záloha zkopírována",
   "glp_restoreBackupTitle": "Obnovit JSON zálohu",

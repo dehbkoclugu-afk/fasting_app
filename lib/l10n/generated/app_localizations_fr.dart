@@ -39,9 +39,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tab_profile => 'Compte';
 
   @override
-  String get timer_fasting => 'Temps de jeûne';
-
-  @override
   String get timer_remaining => 'Restant';
 
   @override
@@ -55,20 +52,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get timer_completed => 'Félicitations!';
-
-  @override
-  String get timer_completedMessage =>
-      'Vous avez terminé votre jeûne avec succès !';
-
-  @override
-  String get timer_selectPlan => 'Sélectionnez un plan de jeûne';
-
-  @override
-  String get timer_stopConfirm =>
-      'Etes-vous sûr de vouloir mettre fin au jeûne plus tôt ?';
-
-  @override
-  String get timer_stopTitle => 'Terminer rapidement';
 
   @override
   String get timer_cancel => 'Annuler';
@@ -119,13 +102,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stats_year => 'Année';
 
   @override
-  String get stats_totalFasts => 'Jeûnes totaux';
-
-  @override
   String get stats_average => 'Moyenne';
-
-  @override
-  String get stats_fastDuration => 'durée rapide';
 
   @override
   String get stats_streak => 'Traînée';
@@ -138,9 +115,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stats_completion => 'achèvement';
-
-  @override
-  String get stats_weeklyFasting => 'Jeûne hebdomadaire';
 
   @override
   String get stats_monthlyView => 'Vue mensuelle';
@@ -164,13 +138,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get meals_title => 'Planificateur de repas';
 
   @override
-  String get meals_eatingWindow => 'Fenêtre de restauration';
-
-  @override
   String get meals_windowOpen => 'Ouvrir';
-
-  @override
-  String get meals_windowFasting => 'Jeûne';
 
   @override
   String get meals_calories => 'Calories';
@@ -266,13 +234,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboarding_welcome => 'Accueillir';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Prenez le contrôle de votre\nvoyage de jeûne intermittent';
-
-  @override
-  String get onboarding_featureTimer => 'Minuterie de jeûne intelligente';
-
-  @override
   String get onboarding_featureStats => 'Statistiques et graphiques détaillés';
 
   @override
@@ -328,10 +289,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Choisissez votre forfait';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Sélectionnez le meilleur plan de jeûne pour vous';
 
   @override
   String get onboarding_bodyInfo => 'Entrez vos informations';
@@ -390,9 +347,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Courbes 30/90j, scanner IA protéines & résumé médecin';
-
-  @override
-  String get paywall_allPlans => 'Tous les plans de jeûne';
 
   @override
   String get paywall_advancedStats => 'Statistiques avancées';
@@ -472,9 +426,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'La plus longue séquence';
-
-  @override
-  String get streakCard_totalSessions => 'Jeûnes totaux';
 
   @override
   String get meals_mealType => 'Type de repas';
@@ -559,9 +510,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Dernière phase';
-
-  @override
-  String get completion_earlyTitle => 'Jeûne terminé';
 
   @override
   String get completion_earlyMessage =>
@@ -677,11 +625,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get month_dec => 'Décembre';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Jeûne (${hours}h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Manger (${hours}h)';
   }
@@ -697,15 +640,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Temps écoulé';
-
-  @override
-  String get fast_ends_on => 'Votre jeûne se termine à';
-
-  @override
-  String get end_fasting => 'Mettre fin au jeûne';
-
-  @override
-  String get start_fasting => 'Commencez à jeûner';
 
   @override
   String get water_tracker => 'Traqueur d\'eau';
@@ -792,9 +726,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profile_name => 'Nom';
 
   @override
-  String get circle_title => 'Cercle de jeûne';
-
-  @override
   String get circle_you => 'Toi';
 
   @override
@@ -832,10 +763,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get crisis_delayTitle => 'Retarder la décision de 10 minutes';
 
   @override
-  String get crisis_delayDesc =>
-      'Si vous ne vous sentez pas bien, mettre fin au jeûne n’est pas un échec.';
-
-  @override
   String get crisis_hunger => 'Faim';
 
   @override
@@ -846,15 +773,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Donnez-lui 10 minutes';
-
-  @override
-  String get stats_storyEmpty =>
-      'Votre premier jeûne commencera votre histoire personnelle.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Vous avez jeûné $sessions fois pendant cette période, gardé votre rythme pendant $hours heures et atteint un taux d\'achèvement de $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'L\'histoire de ton rythme';
@@ -900,15 +818,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette heure était un défi auparavant ; le mode support est prêt.';
 
   @override
-  String get replay_copied => 'Jeûne Replay copié';
-
-  @override
   String get replay_button => 'Rejouer';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'J\'ai terminé mon $plan rapidement en ${hours}h ${minutes}m · $phase';
-  }
 
   @override
   String get journey_label => 'Voyage métabolique';
@@ -1022,13 +932,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Guide du jeûne';
-
-  @override
-  String get explore_guideDesc =>
-      'Tout ce qu’il faut savoir sur le jeûne intermittent';
-
-  @override
   String get explore_circleDesc =>
       'Partagez un soutien discret avec votre groupe privé.';
 
@@ -1041,10 +944,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get explore_safety => 'Santé et sécurité';
-
-  @override
-  String get explore_safetyDesc =>
-      'Si vous souffrez d\'un problème de santé, prenez régulièrement des médicaments, présentez des symptômes inquiétants, êtes enceinte ou allaitez, consultez un professionnel de la santé qualifié avant de jeûner. Arrêtez-vous si vous ne vous sentez pas bien.';
 
   @override
   String get explore_sources => 'Sources';
@@ -1060,22 +959,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get explore_rules => 'Règles importantes';
 
   @override
-  String get explore_rule1 =>
-      'Ne consommez pas d’aliments caloriques pendant le jeûne';
-
-  @override
   String get explore_rule2 => 'Boire beaucoup d\'eau et de liquides';
-
-  @override
-  String get explore_rule3 => 'Mangez équilibré pendant votre fenêtre de repas';
 
   @override
   String get explore_rule4 =>
       'Arrêtez de jeûner si vous ne vous sentez pas bien';
-
-  @override
-  String get explore_rule5 =>
-      'Les femmes enceintes ou allaitantes ne devraient pas jeûner';
 
   @override
   String get explore_rule6 =>
@@ -1092,53 +980,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tip_food => 'Mangez bien';
 
   @override
-  String get tip_foodDesc =>
-      'Pendant les périodes de repas, choisissez des aliments riches en protéines, en fibres et en graisses saines. Évitez les aliments transformés.';
-
-  @override
   String get tip_sleep => 'Dors bien';
-
-  @override
-  String get tip_sleepDesc =>
-      'Un sommeil régulier et suffisant favorise le bien-être général. Planifiez le jeûne afin qu\'il ne perturbe pas votre sommeil.';
 
   @override
   String get tip_exercise => 'Exercice léger';
 
   @override
-  String get tip_exerciseDesc =>
-      'Vous pouvez faire de la marche légère ou du yoga tout en jeûnant. Évitez les exercices intenses, surtout pendant les premières semaines jusqu\'à ce que votre corps s\'adapte.';
-
-  @override
   String get tip_drinks => 'Boissons autorisées';
-
-  @override
-  String get tip_drinksDesc =>
-      'Pendant le jeûne, vous pouvez consommer de l’eau, du thé nature et du café noir (sans sucre, sans lait). Ces boissons ne rompront pas votre jeûne.';
-
-  @override
-  String get faq_drinks => 'Que puis-je boire pendant le jeûne ?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Vous pouvez boire de l\'eau, du thé nature et du café noir (sans sucre ni lait). Les boissons caloriques rompent le jeûne.';
-
-  @override
-  String get faq_plan => 'Quel programme de jeûne dois-je choisir ?';
-
-  @override
-  String get faq_planAnswer =>
-      'Si vous êtes nouveau, commencez par 12h12 ou 14h10. Si vous êtes expérimenté, essayez le 16:8 ou le 18:6. 20:4 et OMAD sont destinés aux jeûneurs avancés.';
-
-  @override
-  String get faq_exercise => 'Puis-je faire de l’exercice en jeûnant ?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Oui, mais évitez les entraînements intenses. Le cardio léger, la marche et le yoga sont idéaux. Si vous soulevez des poids, programmez-le près de votre fenêtre de repas.';
-
-  @override
-  String get faq_weight => 'Le jeûne aide-t-il à perdre du poids ?';
 
   @override
   String get faq_weightAnswer =>
@@ -1204,9 +1052,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get award_first_title => 'Premier pas';
 
   @override
-  String get award_first_desc => 'Terminez votre premier jeûne';
-
-  @override
   String get award_rhythm3_title => 'Rythme de 3 jours';
 
   @override
@@ -1216,19 +1061,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get award_hours24_title => '24 heures';
 
   @override
-  String get award_hours24_desc => 'Rapide pendant 24 heures au total';
-
-  @override
   String get award_week_title => 'Rythme d\'une semaine';
 
   @override
   String get award_week_desc => 'Construisez une séquence de sept jours';
-
-  @override
-  String get award_fasts10_title => '10 jeûnes';
-
-  @override
-  String get award_fasts10_desc => 'Effectuer dix jeûnes';
 
   @override
   String get award_hours100_title => '100 heures';
@@ -1243,22 +1079,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get award_rhythm30_desc => 'Construisez une séquence de trente jours';
 
   @override
-  String get award_fasts50_title => '50 jeûnes';
-
-  @override
-  String get award_fasts50_desc => 'Effectuer cinquante jeûnes';
-
-  @override
   String get award_hours500_title => '500 heures';
 
   @override
   String get award_hours500_desc => 'Atteindre 500 heures au total';
-
-  @override
-  String get award_fasts100_title => '100 jeûnes';
-
-  @override
-  String get award_fasts100_desc => 'Effectuer cent jeûnes';
 
   @override
   String get award_rhythm90_title => 'Rythme de 90 jours';
@@ -1289,9 +1113,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get awards_dayStreak => 'séquence d\'une journée';
 
   @override
-  String get awards_fasts => 'jeûnes';
-
-  @override
   String get awards_total => 'total';
 
   @override
@@ -1308,11 +1129,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get awards_completed => 'Complété';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count jeûne à emporter';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1359,11 +1175,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get game_league => 'Ligue hebdomadaire privée';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Votre score rythmique se situe dans le centile $percent d’un modèle local privé. Le poids et le jeûne extrême ne sont jamais classés.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Points d\'expérience de niveau $level, $xp';
   }
@@ -1393,9 +1204,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get badge_first_title => 'Premier pas';
 
   @override
-  String get badge_first_desc => 'Enregistrez votre premier jeûne';
-
-  @override
   String get badge_rhythm7_title => 'Gardien du rythme';
 
   @override
@@ -1409,10 +1217,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Première cible';
-
-  @override
-  String get badge_target1_desc =>
-      'Complétez rapidement votre premier objectif';
 
   @override
   String get badge_target3_title => 'Trois étapes';
@@ -1452,9 +1256,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 heures';
-
-  @override
-  String get badge_fast16_desc => 'Atteignez 16 heures en un seul jeûne';
 
   @override
   String get badge_hours50_title => '50 heures';
@@ -1521,10 +1322,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Conditions d’utilisation';
-
-  @override
-  String get permission_notificationDesc =>
-      'Rappels de jeûne, changements de phase et notifications de fin';
 
   @override
   String get profile_privacyChoices => 'Choix de confidentialité';
@@ -1760,7 +1557,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Suivez doses hebdomadaires, niveau estimé, symptômes et protéines, 100 % sur votre appareil.';
+      'Suivez vos injections hebdomadaires, niveaux actifs estimés, effets secondaires et protéines du jour. Aucun compte requis.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Courbe de niveau estimé';
@@ -1774,14 +1571,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Photographiez vos repas pour protéger votre masse musculaire.';
+      'Photographiez un repas pour estimer ses protéines et fibres.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100 % local et privé';
+  String get glp_onboardingFeatPrivacyTitle => 'Confidentialité d\'abord';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Aucun compte requis. Votre journal reste sur votre téléphone.';
+      'Aucun compte requis. Votre journal de santé est stocké sur votre téléphone. Les photos de repas sont envoyées à l\'analyse IA uniquement lors d\'un scan.';
 
   @override
   String get glp_onboardingMedTitle => 'Quel GLP-1 suivez-vous ?';
@@ -2149,11 +1946,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Courbes 30/90j, scanner IA protéines & résumé médecin';
 
   @override
-  String get glp_privacyLocalTitle => 'Confidentialité 100 % locale';
+  String get glp_privacyLocalTitle => 'Journal stocké sur votre téléphone';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Aucun compte ni cloud. Exportez une sauvegarde à tout moment.';
+      'Aucun compte requis. Les photos de repas ne quittent votre téléphone que lors d\'un scan. Exportez une sauvegarde à tout moment.';
 
   @override
   String get glp_exportBackupBtn => 'Copier la sauvegarde JSON';

@@ -39,9 +39,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tab_profile => 'Tili';
 
   @override
-  String get timer_fasting => 'Paastoaika';
-
-  @override
   String get timer_remaining => 'Jäljellä';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get timer_completed => 'Onneksi olkoon!';
-
-  @override
-  String get timer_completedMessage => 'Suoritit paastosi onnistuneesti!';
-
-  @override
-  String get timer_selectPlan => 'Valitse paasto-ohjelma';
-
-  @override
-  String get timer_stopConfirm =>
-      'Haluatko varmasti lopettaa paaston etuajassa?';
-
-  @override
-  String get timer_stopTitle => 'Lopeta paasto';
 
   @override
   String get timer_cancel => 'Peruuta';
@@ -118,13 +102,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get stats_year => 'Vuosi';
 
   @override
-  String get stats_totalFasts => 'Paastoja yhteensä';
-
-  @override
   String get stats_average => 'Keskiarvo';
-
-  @override
-  String get stats_fastDuration => 'paaston kesto';
 
   @override
   String get stats_streak => 'Putki';
@@ -137,9 +115,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get stats_completion => 'suoritettu';
-
-  @override
-  String get stats_weeklyFasting => 'Viikoittainen paasto';
 
   @override
   String get stats_monthlyView => 'Kuukausinäkymä';
@@ -163,13 +138,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get meals_title => 'Ateriasuunnittelija';
 
   @override
-  String get meals_eatingWindow => 'Syömisikkuna';
-
-  @override
   String get meals_windowOpen => 'Avoinna';
-
-  @override
-  String get meals_windowFasting => 'Paasto';
 
   @override
   String get meals_calories => 'Kalorit';
@@ -265,13 +234,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboarding_welcome => 'Tervetuloa';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Ota ajoittaisen paaston matkasi\nhaltuun';
-
-  @override
-  String get onboarding_featureTimer => 'Älykäs paastoajastin';
-
-  @override
   String get onboarding_featureStats => 'Yksityiskohtaiset tilastot ja kaaviot';
 
   @override
@@ -326,10 +288,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Valitse ohjelmasi';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Valitse sinulle parhaiten sopiva paasto-ohjelma';
 
   @override
   String get onboarding_bodyInfo => 'Anna tietosi';
@@ -387,9 +345,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Avaa 30/90pv käyrät, AI-skanneri & lääkäriraportti';
-
-  @override
-  String get paywall_allPlans => 'Kaikki paasto-ohjelmat';
 
   @override
   String get paywall_advancedStats => 'Edistyneet tilastot';
@@ -469,9 +424,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Pisin putki';
-
-  @override
-  String get streakCard_totalSessions => 'Paastoja yhteensä';
 
   @override
   String get meals_mealType => 'Ateriatyyppi';
@@ -556,9 +508,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Viimeinen vaihe';
-
-  @override
-  String get completion_earlyTitle => 'Paasto päättyi';
 
   @override
   String get completion_earlyMessage =>
@@ -674,11 +623,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get month_dec => 'Joulukuu';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Paasto ($hours t)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Syöminen ($hours t)';
   }
@@ -694,15 +638,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Kulunut aika';
-
-  @override
-  String get fast_ends_on => 'Paastosi päättyy klo';
-
-  @override
-  String get end_fasting => 'Lopeta paasto';
-
-  @override
-  String get start_fasting => 'Aloita paasto';
 
   @override
   String get water_tracker => 'Vesiseuranta';
@@ -789,9 +724,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get profile_name => 'Nimi';
 
   @override
-  String get circle_title => 'Paastopiiri';
-
-  @override
   String get circle_you => 'Sinä';
 
   @override
@@ -828,10 +760,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get crisis_delayTitle => 'Siirrä päätöstä 10 minuutilla';
 
   @override
-  String get crisis_delayDesc =>
-      'Jos voit huonosti, paaston lopettaminen ei ole epäonnistuminen.';
-
-  @override
   String get crisis_hunger => 'Nälkä';
 
   @override
@@ -842,15 +770,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Anna sille 10 minuuttia';
-
-  @override
-  String get stats_storyEmpty =>
-      'Ensimmäinen paastosi aloittaa henkilökohtaisen tarinasi.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Paastosit tällä ajanjaksolla $sessions kertaa, säilytit rytmisi $hours tunnin ajan ja saavutit $rate%:n suoritusasteen.';
-  }
 
   @override
   String get stats_storyTitle => 'Rytmisi tarina';
@@ -895,15 +814,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tämä tunti on ollut aiemmin haastava; tukitila on valmiina.';
 
   @override
-  String get replay_copied => 'Paastokooste kopioitu';
-
-  @override
   String get replay_button => 'Kooste';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Suoritin $plan-paastoni ajassa $hours t $minutes min · $phase';
-  }
 
   @override
   String get journey_label => 'Aineenvaihdunnan matka';
@@ -1015,13 +926,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Paasto-opas';
-
-  @override
-  String get explore_guideDesc =>
-      'Kaikki, mitä sinun tarvitsee tietää ajoittaisesta paastosta';
-
-  @override
   String get explore_circleDesc =>
       'Jaa rauhallista tukea yksityisen ryhmäsi kanssa.';
 
@@ -1034,10 +938,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get explore_safety => 'Terveys ja turvallisuus';
-
-  @override
-  String get explore_safetyDesc =>
-      'Jos sinulla on sairaus, käytät säännöllisesti lääkkeitä, sinulla on huolestuttavia oireita, olet raskaana tai imetät, keskustele pätevän terveydenhuollon ammattilaisen kanssa ennen paastoa. Lopeta, jos voit huonosti.';
 
   @override
   String get explore_sources => 'Lähteet';
@@ -1053,20 +953,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get explore_rules => 'Tärkeät säännöt';
 
   @override
-  String get explore_rule1 => 'Älä nauti kaloripitoisia ruokia paaston aikana';
-
-  @override
   String get explore_rule2 => 'Juo runsaasti vettä ja muita nesteitä';
 
   @override
-  String get explore_rule3 => 'Syö tasapainoisesti syömisikkunan aikana';
-
-  @override
   String get explore_rule4 => 'Lopeta paasto, jos voit huonosti';
-
-  @override
-  String get explore_rule5 =>
-      'Raskaana olevien tai imettävien ei tule paastota';
 
   @override
   String get explore_rule6 =>
@@ -1083,53 +973,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tip_food => 'Syö hyvin';
 
   @override
-  String get tip_foodDesc =>
-      'Valitse syömisikkunoiden aikana proteiini- ja kuitupitoisia ruokia sekä pehmeitä rasvoja. Vältä pitkälle jalostettuja ruokia.';
-
-  @override
   String get tip_sleep => 'Nuku hyvin';
-
-  @override
-  String get tip_sleepDesc =>
-      'Säännöllinen ja riittävä uni tukee yleistä hyvinvointia. Ajoita paasto niin, ettei se häiritse untasi.';
 
   @override
   String get tip_exercise => 'Kevyt liikunta';
 
   @override
-  String get tip_exerciseDesc =>
-      'Voit kävellä kevyesti tai harrastaa joogaa paaston aikana. Vältä raskasta liikuntaa etenkin ensimmäisinä viikkoina, kun kehosi totuttelee.';
-
-  @override
   String get tip_drinks => 'Sallitut juomat';
-
-  @override
-  String get tip_drinksDesc =>
-      'Paaston aikana voit juoda vettä, maustamatonta teetä ja mustaa kahvia ilman sokeria tai maitoa. Nämä juomat eivät katkaise paastoa.';
-
-  @override
-  String get faq_drinks => 'Mitä voin juoda paaston aikana?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Voit juoda vettä, maustamatonta teetä ja mustaa kahvia ilman sokeria tai maitoa. Kaloripitoiset juomat katkaisevat paaston.';
-
-  @override
-  String get faq_plan => 'Mikä paasto-ohjelma minun kannattaa valita?';
-
-  @override
-  String get faq_planAnswer =>
-      'Jos olet aloittelija, aloita 12:12- tai 14:10-ohjelmalla. Jos sinulla on kokemusta, kokeile 16:8- tai 18:6-ohjelmaa. 20:4 ja OMAD sopivat edistyneille.';
-
-  @override
-  String get faq_exercise => 'Voinko liikkua paaston aikana?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Kyllä, mutta vältä raskaita harjoituksia. Kevyt aerobinen liikunta, kävely ja jooga ovat ihanteellisia. Ajoita voimaharjoittelu lähelle syömisikkunaasi.';
-
-  @override
-  String get faq_weight => 'Auttaako paasto painonpudotuksessa?';
 
   @override
   String get faq_weightAnswer =>
@@ -1195,9 +1045,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get award_first_title => 'Ensimmäinen askel';
 
   @override
-  String get award_first_desc => 'Suorita ensimmäinen paastosi';
-
-  @override
   String get award_rhythm3_title => 'Kolmen päivän rytmi';
 
   @override
@@ -1207,19 +1054,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get award_hours24_title => '24 tuntia';
 
   @override
-  String get award_hours24_desc => 'Paastoa yhteensä 24 tuntia';
-
-  @override
   String get award_week_title => 'Viikon rytmi';
 
   @override
   String get award_week_desc => 'Luo seitsemän päivän putki';
-
-  @override
-  String get award_fasts10_title => '10 paastoa';
-
-  @override
-  String get award_fasts10_desc => 'Suorita kymmenen paastoa';
 
   @override
   String get award_hours100_title => '100 tuntia';
@@ -1234,22 +1072,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get award_rhythm30_desc => 'Luo kolmenkymmenen päivän putki';
 
   @override
-  String get award_fasts50_title => '50 paastoa';
-
-  @override
-  String get award_fasts50_desc => 'Suorita viisikymmentä paastoa';
-
-  @override
   String get award_hours500_title => '500 tuntia';
 
   @override
   String get award_hours500_desc => 'Saavuta yhteensä 500 tuntia';
-
-  @override
-  String get award_fasts100_title => '100 paastoa';
-
-  @override
-  String get award_fasts100_desc => 'Suorita sata paastoa';
 
   @override
   String get award_rhythm90_title => '90 päivän rytmi';
@@ -1279,9 +1105,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get awards_dayStreak => 'päivän putki';
 
   @override
-  String get awards_fasts => 'paastoa';
-
-  @override
   String get awards_total => 'yhteensä';
 
   @override
@@ -1298,11 +1121,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get awards_completed => 'Suoritettu';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count paastoa jäljellä';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1348,11 +1166,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get game_league => 'Yksityinen viikkoliiga';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Rytmipisteesi on yksityisen paikallisen mallin $percent. prosenttipisteessä. Painoa ja äärimmäistä paastoa ei koskaan aseteta paremmuusjärjestykseen.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Taso $level, $xp kokemuspistettä';
   }
@@ -1382,9 +1195,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get badge_first_title => 'Ensimmäinen askel';
 
   @override
-  String get badge_first_desc => 'Kirjaa ensimmäinen paastosi';
-
-  @override
   String get badge_rhythm7_title => 'Rytmin ylläpitäjä';
 
   @override
@@ -1398,9 +1208,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Ensimmäinen tavoite';
-
-  @override
-  String get badge_target1_desc => 'Suorita ensimmäinen tavoitepaastosi';
 
   @override
   String get badge_target3_title => 'Kolme askelta';
@@ -1440,9 +1247,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 tuntia';
-
-  @override
-  String get badge_fast16_desc => 'Saavuta 16 tuntia yhdessä paastossa';
 
   @override
   String get badge_hours50_title => '50 tuntia';
@@ -1508,10 +1312,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Käyttöehdot';
-
-  @override
-  String get permission_notificationDesc =>
-      'Paastomuistutukset, vaiheen päivitykset ja valmistumisilmoitukset';
 
   @override
   String get profile_privacyChoices => 'Tietosuojavalinnat';
@@ -1745,7 +1545,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Seuraa viikkoannoksia, arvioitua tasoa, oireita ja proteiinia, 100 % laitteellasi.';
+      'Seuraa viikoittaisia pistoksia, arvioituja aktiivisia tasoja, sivuvaikutuksia ja päivän proteiinia. Ei tiliä.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Arvioitu tasokäyrä';
@@ -1759,14 +1559,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Kuvaa ateriat lihasten ja vatsan hyvinvoinnin tueksi.';
+      'Kuvaa ateria ja arvioi sen proteiini ja kuitu.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100 % paikallinen & yksityinen';
+  String get glp_onboardingFeatPrivacyTitle => 'Yksityisyys ensin';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Ei tiliä tarvita. Tietosi pysyvät puhelimessasi.';
+      'Ei tiliä. Terveyspäiväkirjasi tallennetaan puhelimeesi. Ateriakuvat lähetetään tekoälyanalyysiin vain, kun skannaat sellaisen.';
 
   @override
   String get glp_onboardingMedTitle => 'Mitä GLP-1-valmistetta seuraat?';
@@ -2132,11 +1932,11 @@ class AppLocalizationsFi extends AppLocalizations {
       'Avaa 30/90pv käyrät, AI-skanneri & lääkäriraportti';
 
   @override
-  String get glp_privacyLocalTitle => '100 % paikallinen yksityisyys';
+  String get glp_privacyLocalTitle => 'Päiväkirja puhelimessasi';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Ei tiliä tai pilveä. Vie varmuuskopio milloin vain.';
+      'Ei tiliä. Ateriakuvat lähtevät puhelimesta vain, kun skannaat sellaisen. Vie varmuuskopio milloin tahansa.';
 
   @override
   String get glp_exportBackupBtn => 'Kopioi paikallinen JSON-varmuuskopio';

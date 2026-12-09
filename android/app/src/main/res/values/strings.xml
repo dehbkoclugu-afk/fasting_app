@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FastLife</string>
-    <string name="widget_description">Shows your current fasting status and remaining time.</string>
+    <string name="app_name">Lumi</string>
+    <string name="widget_description">Shows your next GLP-1 dose and estimated level.</string>
+    <string name="widget_status_active">Next dose</string>
+    <string name="widget_status_idle">No dose logged</string>
+    <string name="widget_tap_hint">Tap to log a dose</string>
     <string name="facebook_app_id">1845315353482279</string>
     <string name="facebook_client_token">b2f5cab796c8f52179b7524dcd023465</string>
 </resources>

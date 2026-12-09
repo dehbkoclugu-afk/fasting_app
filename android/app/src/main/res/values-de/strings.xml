@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Zeigt deine nächste GLP-1-Dosis und den geschätzten Spiegel.</string>
+    <string name="widget_status_active">Nächste Dosis</string>
+    <string name="widget_status_idle">Keine Dosis erfasst</string>
+    <string name="widget_tap_hint">Tippen, um eine Dosis zu erfassen</string>
+</resources>

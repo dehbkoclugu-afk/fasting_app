@@ -10,16 +10,11 @@
   "tab_meals": "Comidas",
   "tab_achievements": "Premios",
   "tab_profile": "Cuenta",
-  "timer_fasting": "Tiempo de ayuno",
   "timer_remaining": "Restante",
   "timer_elapsed": "Transcurrido",
   "timer_start": "Comenzar",
   "timer_stop": "Detener",
   "timer_completed": "¡Felicidades!",
-  "timer_completedMessage": "¡Completaste tu ayuno con éxito!",
-  "timer_selectPlan": "Seleccionar plan de ayuno",
-  "timer_stopConfirm": "¿Estás seguro de que quieres terminar el ayuno antes de tiempo?",
-  "timer_stopTitle": "Terminar rápido",
   "timer_cancel": "Cancelar",
   "timer_confirmStop": "Si, fin",
   "phase_anabolic": "Anabólico",
@@ -36,14 +31,11 @@
   "stats_week": "Semana",
   "stats_month": "Mes",
   "stats_year": "Año",
-  "stats_totalFasts": "Ayunos totales",
   "stats_average": "Promedio",
-  "stats_fastDuration": "duración rápida",
   "stats_streak": "Racha",
   "stats_daysConsecutive": "dias consecutivos",
   "stats_success": "Éxito",
   "stats_completion": "terminación",
-  "stats_weeklyFasting": "Ayuno Semanal",
   "stats_monthlyView": "Vista mensual",
   "stats_weightChange": "Cambio de peso",
   "heatmap_none": "Ninguno",
@@ -51,9 +43,7 @@
   "heatmap_good": "Bien",
   "heatmap_full": "Lleno",
   "meals_title": "Planificador de comidas",
-  "meals_eatingWindow": "ventana para comer",
   "meals_windowOpen": "Abierto",
-  "meals_windowFasting": "Ayuno",
   "meals_calories": "calorías",
   "meals_protein": "Proteína",
   "meals_carbs": "carbohidratos",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "política de privacidad",
   "profile_version": "Versión",
   "onboarding_welcome": "Bienvenido",
-  "onboarding_welcomeDesc": "Toma el control de tu\nviaje de ayuno intermitente",
-  "onboarding_featureTimer": "Temporizador de ayuno inteligente",
   "onboarding_featureStats": "Estadísticas y gráficos detallados",
   "onboarding_featureMeals": "Planificador de comidas y sugerencias de recetas.",
   "onboarding_getStarted": "Empezar",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Disciplina",
   "onboarding_goalDisciplineDesc": "Desarrollar la autodisciplina",
   "onboarding_selectPlan": "Elige tu plan",
-  "onboarding_selectPlanDesc": "Selecciona el mejor plan de ayuno para ti",
   "onboarding_bodyInfo": "Ingrese su información",
   "onboarding_bodyInfoDesc": "Para recomendaciones personalizadas",
   "onboarding_gender": "Género",
@@ -130,7 +117,6 @@
   "languageEnglish": "Inglés",
   "paywall_title": "Actualizar a Premium",
   "paywall_subtitle": "Desbloquea curvas 30/90d, escáner IA y resumen médico",
-  "paywall_allPlans": "Todos los planes de ayuno",
   "paywall_advancedStats": "Estadísticas avanzadas",
   "paywall_mealPlanner": "Planificador de comidas",
   "paywall_themes": "Personalización del tema",
@@ -157,7 +143,6 @@
   "common_enable": "Permitir",
   "streakCard_currentStreak": "Racha actual",
   "streakCard_longestStreak": "Racha más larga",
-  "streakCard_totalSessions": "Ayunos totales",
   "meals_mealType": "Tipo de comida",
   "meals_breakfast": "Desayuno",
   "meals_lunch": "Almuerzo",
@@ -241,14 +226,6 @@
   "month_oct": "Octubre",
   "month_nov": "Noviembre",
   "month_dec": "Diciembre",
-  "meals_fastingWindow": "Ayuno ({hours}h)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Comer ({hours}h)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Tostada De Aguacate",
   "recipe_yogurtBowl": "Tazón de yogur",
   "elapsed_time": "Tiempo transcurrido",
-  "fast_ends_on": "Tu ayuno termina en",
-  "end_fasting": "Terminar el ayuno",
-  "start_fasting": "Empezar a ayunar",
   "water_tracker": "Rastreador de agua",
   "weight_tracker": "Rastreador de peso",
   "drink": "Beber",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Reduce la presión de la liga y la temporada.",
   "profile_editName": "Edita tu nombre",
   "profile_name": "Nombre",
-  "circle_title": "Círculo de ayuno",
   "circle_you": "Tú",
   "circle_tagline": "Juntos, sin presiones.",
   "circle_privacy": "El peso y las métricas privadas permanecen ocultas. Sólo el progreso y el apoyo son visibles.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Bebe un vaso de agua",
   "crisis_waterDesc": "Luego haz tres respiraciones lentas.",
   "crisis_delayTitle": "Retrasar la decisión durante 10 minutos.",
-  "crisis_delayDesc": "Si no se siente bien, poner fin al ayuno no es un fracaso.",
   "crisis_hunger": "Hambre",
   "crisis_habit": "Hábito",
   "crisis_stress": "Estrés",
   "crisis_tenMore": "Dale 10 minutos",
-  "stats_storyEmpty": "Tu primer ayuno comenzará tu historia personal.",
-  "stats_story": "Ayunaste {sessions} veces durante este período, mantuviste tu ritmo durante {hours} horas y alcanzaste una tasa de finalización de {rate}%.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "La historia de tu ritmo.",
   "home_todayRhythm": "El ritmo de hoy",
   "home_finalHourSupport": "Soporte de última hora",
@@ -357,25 +314,7 @@
   "weather_listen": "Has llegado lejos; escucha tu cuerpo.",
   "weather_onPlan": "El ritmo de hoy coincide con su plan.",
   "weather_challenging": "Esta hora antes era desafiante; El modo de soporte está listo.",
-  "replay_copied": "Repetición del ayuno copiada",
   "replay_button": "Repetición",
-  "replay_text": "Completé mi {plan} rápido en {hours}h {minutes}m · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Viaje metabólico",
   "journey_now": "Ahora",
   "journey_next": "{time} hasta {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Guía de ayuno",
-  "explore_guideDesc": "Todo lo que necesitas saber sobre el ayuno intermitente",
   "explore_circleDesc": "Comparte apoyo silencioso con tu grupo privado.",
   "explore_faq": "Preguntas frecuentes",
   "explore_education": "Este contenido es solo para educación general y no es un diagnóstico médico ni un consejo de tratamiento.",
   "explore_safety": "Salud y seguridad",
-  "explore_safetyDesc": "Si tiene una condición médica, toma medicamentos regularmente, tiene síntomas preocupantes, está embarazada o amamantando, consulte a un profesional de la salud calificado antes de ayunar. Deténgase si no se siente bien.",
   "explore_sources": "Fuentes",
   "explore_sourcesDesc": "El contenido se simplifica a partir de las referencias de salud pública que aparecen a continuación.",
   "explore_sourceError": "No se pudo abrir la fuente.",
   "explore_rules": "Reglas importantes",
-  "explore_rule1": "No consumir alimentos calóricos durante el ayuno",
   "explore_rule2": "Beba mucha agua y líquidos.",
-  "explore_rule3": "Coma equilibrado durante su período de alimentación",
   "explore_rule4": "Deja de ayunar si no te sientes bien",
-  "explore_rule5": "Las mujeres embarazadas o en período de lactancia no deben ayunar",
   "explore_rule6": "Consulta a tu médico si tienes enfermedades crónicas.",
   "tip_water": "Mantente hidratado",
   "tip_waterDesc": "Beba agua cuando tenga sed e incluya líquidos con las comidas. Las necesidades pueden variar según la salud, el clima y la actividad.",
   "tip_food": "comer bien",
-  "tip_foodDesc": "Durante las ventanas para comer, elija alimentos ricos en proteínas, con fibra y grasas saludables. Evite los alimentos procesados.",
   "tip_sleep": "Dormir bien",
-  "tip_sleepDesc": "Dormir lo suficiente y con regularidad contribuye al bienestar general. Programe el ayuno para que no interrumpa su sueño.",
   "tip_exercise": "Ejercicio ligero",
-  "tip_exerciseDesc": "Puedes hacer caminatas ligeras o yoga en ayunas. Evite el ejercicio intenso, especialmente durante las primeras semanas hasta que su cuerpo se adapte.",
   "tip_drinks": "Bebidas permitidas",
-  "tip_drinksDesc": "Durante el ayuno, puedes consumir agua, té natural y café negro (sin azúcar ni leche). Estas bebidas no romperán tu ayuno.",
-  "faq_drinks": "¿Qué puedo beber durante el ayuno?",
-  "faq_drinksAnswer": "Puede beber agua, té simple y café negro (sin azúcar ni leche). Las bebidas calóricas rompen el ayuno.",
-  "faq_plan": "¿Qué plan de ayuno debo elegir?",
-  "faq_planAnswer": "Si eres nuevo, comienza con las 12:12 o 14:10. Si tiene experiencia, pruebe con 16:8 o 18:6. 20:4 y OMAD son para ayunadores avanzados.",
-  "faq_exercise": "¿Puedo hacer ejercicio en ayunas?",
-  "faq_exerciseAnswer": "Sí, pero evita los entrenamientos intensos. Lo ideal son ejercicios cardiovasculares ligeros, caminar y yoga. Si levanta pesas, programe un horario cerca de su ventana para comer.",
-  "faq_weight": "¿El ayuno ayuda a perder peso?",
   "faq_weightAnswer": "Para algunas personas, limitar el tiempo para comer puede reducir la ingesta total de energía. Los resultados varían y todavía se están estudiando los efectos a largo plazo.",
   "plan_12_desc": "Nivel principiante",
   "plan_12_detail": "Ideal para principiantes. Ayuno 12 horas incluyendo tu tiempo de sueño.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Dieta del guerrero",
   "plan_warrior_detail": "Coma ligero durante el día (frutas, verduras), tome su comida principal en un período de 4 horas por la noche.",
   "award_first_title": "Primer paso",
-  "award_first_desc": "Completa tu primer ayuno",
   "award_rhythm3_title": "Ritmo de 3 días",
   "award_rhythm3_desc": "Mantén tu ritmo durante tres días",
   "award_hours24_title": "24 Horas",
-  "award_hours24_desc": "Ayuno durante 24 horas en total.",
   "award_week_title": "Ritmo de una semana",
   "award_week_desc": "Crea una racha de siete días",
-  "award_fasts10_title": "10 ayunos",
-  "award_fasts10_desc": "Completa diez ayunos",
   "award_hours100_title": "100 horas",
   "award_hours100_desc": "Llegar a 100 horas totales",
   "award_rhythm30_title": "Ritmo de 30 días",
   "award_rhythm30_desc": "Construya una racha de treinta días",
-  "award_fasts50_title": "50 ayunos",
-  "award_fasts50_desc": "Completa cincuenta ayunos",
   "award_hours500_title": "500 horas",
   "award_hours500_desc": "Llegar a 500 horas totales",
-  "award_fasts100_title": "100 ayunos",
-  "award_fasts100_desc": "Completa cien ayunos",
   "award_rhythm90_title": "Ritmo de 90 días",
   "award_rhythm90_desc": "Construya una racha de noventa días",
   "award_year_title": "Viaje de un año",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Próximo objetivo",
   "awards_allYours": "Cada logro es tuyo",
   "awards_dayStreak": "racha de dias",
-  "awards_fasts": "ayunos",
   "awards_total": "total",
   "awards_stageStart": "Comenzar",
   "awards_stageRhythm": "Ritmo",
   "awards_stageEndurance": "Resistencia",
   "awards_stageMastery": "Maestría",
   "awards_completed": "Terminado",
-  "awards_fastsRemaining": "{count} ayuna para llevar",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "{count} quedan días",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Obtenido cada siete completaciones. Un día perdido nunca borra tu progreso.",
   "game_league": "Liga semanal privada",
-  "game_leagueDesc": "Su puntuación de ritmo está en el percentil {percent} de un modelo local privado. El peso y el ayuno extremo nunca se clasifican.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Nivel {level}, puntos de experiencia {xp}",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Alcanza la mitad de tu objetivo de agua",
   "quest_steady": "Protege tu racha",
   "badge_first_title": "Primer paso",
-  "badge_first_desc": "Registra tu primer ayuno",
   "badge_rhythm7_title": "Guardián del ritmo",
   "badge_rhythm7_desc": "Alcanza una racha de 7 días",
   "badge_rhythm3_title": "Ritmo de tres días",
   "badge_rhythm3_desc": "Alcanza una racha de 3 días",
   "badge_target1_title": "Primer objetivo",
-  "badge_target1_desc": "Completa tu primer objetivo rápidamente",
   "badge_target3_title": "Tres pasos",
   "badge_target3_desc": "Completa 3 objetivos",
   "badge_water_title": "Equilibrado",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Veinte objetivos",
   "badge_target20_desc": "Completa 20 objetivos",
   "badge_fast16_title": "16 horas",
-  "badge_fast16_desc": "Llega a las 16 horas en un ayuno",
   "badge_hours50_title": "50 horas",
   "badge_hours50_desc": "Registra 50 horas en total",
   "badge_hours100_title": "cien horas",
@@ -685,7 +579,6 @@
   "paywall_nothingToRestore": "No se encontró ninguna compra anterior.",
   "paywall_restoreFailed": "No se pudieron restaurar las compras.",
   "paywall_terms": "Términos de uso",
-  "permission_notificationDesc": "Recordatorios de ayuno, cambios de fase y avisos de finalización",
   "profile_privacyChoices": "Opciones de privacidad",
   "phase_hourMarker": "{hour}h",
   "@phase_hourMarker": {
@@ -745,7 +638,6 @@
   "foodScan_errorUnreadable": "No se pudo analizar esta foto. Prueba con otra.",
   "paywall_aiFoodScan": "Escáner de comida con IA",
   "paywall_aiFoodScanDesc": "Fotografía una comida y registra sus calorías y macros en segundos",
-  "completion_earlyTitle": "Ayuno finalizado",
   "completion_earlyMessage": "Se guardó el tiempo de hoy. La racha y el progreso de logros no cambiaron porque no se completó el objetivo.",
   "glp_continue": "Continuar",
   "glp_weekdayMon": "Lun",
@@ -761,13 +653,13 @@
   "glp_notifShotSoonBody": "Tu próxima dosis de {medication} es en menos de 12 horas.",
   "glp_onboardingStart": "Comenzar mi camino",
   "glp_onboardingWelcomeTitle": "Tu compañero privado de GLP-1",
-  "glp_onboardingWelcomeSubtitle": "Registra dosis semanales, niveles estimados, síntomas y proteína diaria, 100 % en tu dispositivo.",
+  "glp_onboardingWelcomeSubtitle": "Registra inyecciones semanales, niveles activos estimados, efectos secundarios y proteína diaria. Sin cuenta.",
   "glp_onboardingFeatLevelsTitle": "Curva de nivel estimado",
   "glp_onboardingFeatLevelsDesc": "Visualiza picos y valles a lo largo de tu ciclo semanal.",
   "glp_onboardingFeatProteinTitle": "Escáner IA de proteína y fibra",
-  "glp_onboardingFeatProteinDesc": "Fotografía tus platos para proteger tu músculo y digestión.",
-  "glp_onboardingFeatPrivacyTitle": "100 % local y privado",
-  "glp_onboardingFeatPrivacyDesc": "Sin cuenta obligatoria. Tu diario permanece en tu teléfono.",
+  "glp_onboardingFeatProteinDesc": "Fotografía una comida para estimar su proteína y fibra.",
+  "glp_onboardingFeatPrivacyTitle": "Privacidad primero",
+  "glp_onboardingFeatPrivacyDesc": "Sin cuenta. Tu diario de salud se guarda en tu teléfono. Las fotos de comidas se envían al análisis con IA solo cuando escaneas una.",
   "glp_onboardingMedTitle": "¿Qué GLP-1 registras?",
   "glp_onboardingMedSubtitle": "Solo para personalizar tu calendario y la estimación de vida media.",
   "glp_currentDoseLabel": "Dosis actual",
@@ -880,8 +772,8 @@
   "glp_copiedToClipboard": "Copiado al portapapeles",
   "glp_planSettingsTitle": "Medicación y horario",
   "glp_proCardSubtitle": "Desbloquea curvas 30/90d, escáner IA y resumen médico",
-  "glp_privacyLocalTitle": "Privacidad 100 % en el dispositivo",
-  "glp_privacyLocalDesc": "Sin cuenta ni nube. Exporta copia de seguridad cuando quieras.",
+  "glp_privacyLocalTitle": "Diario guardado en tu teléfono",
+  "glp_privacyLocalDesc": "Sin cuenta. Las fotos de comidas solo salen de tu teléfono cuando escaneas una. Exporta una copia cuando quieras.",
   "glp_exportBackupBtn": "Copiar respaldo JSON local",
   "glp_backupCopied": "Respaldo JSON copiado",
   "glp_restoreBackupTitle": "Restaurar respaldo JSON",

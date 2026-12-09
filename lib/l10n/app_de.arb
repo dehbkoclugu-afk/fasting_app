@@ -10,16 +10,11 @@
   "tab_meals": "Mahlzeiten",
   "tab_achievements": "Auszeichnungen",
   "tab_profile": "Konto",
-  "timer_fasting": "Fastenzeit",
   "timer_remaining": "Übrig",
   "timer_elapsed": "Vergangen",
   "timer_start": "Start",
   "timer_stop": "Stoppen",
   "timer_completed": "Glückwunsch!",
-  "timer_completedMessage": "Du hast dein Fasten erfolgreich abgeschlossen!",
-  "timer_selectPlan": "Wählen Sie Fastenplan",
-  "timer_stopConfirm": "Sind Sie sicher, dass Sie das Fasten vorzeitig beenden möchten?",
-  "timer_stopTitle": "Schluss schnell",
   "timer_cancel": "Stornieren",
   "timer_confirmStop": "Ja, Ende",
   "phase_anabolic": "Anabol",
@@ -36,14 +31,11 @@
   "stats_week": "Woche",
   "stats_month": "Monat",
   "stats_year": "Jahr",
-  "stats_totalFasts": "Gesamtfasten",
   "stats_average": "Durchschnitt",
-  "stats_fastDuration": "schnelle Dauer",
   "stats_streak": "Strähne",
   "stats_daysConsecutive": "aufeinanderfolgende Tage",
   "stats_success": "Erfolg",
   "stats_completion": "Fertigstellung",
-  "stats_weeklyFasting": "Wöchentliches Fasten",
   "stats_monthlyView": "Monatsansicht",
   "stats_weightChange": "Gewichtsveränderung",
   "heatmap_none": "Keiner",
@@ -51,9 +43,7 @@
   "heatmap_good": "Gut",
   "heatmap_full": "Voll",
   "meals_title": "Essensplaner",
-  "meals_eatingWindow": "Essfenster",
   "meals_windowOpen": "Offen",
-  "meals_windowFasting": "Fasten",
   "meals_calories": "Kalorien",
   "meals_protein": "Protein",
   "meals_carbs": "Kohlenhydrate",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Datenschutzrichtlinie",
   "profile_version": "Version",
   "onboarding_welcome": "Willkommen",
-  "onboarding_welcomeDesc": "Übernehmen Sie die Kontrolle über Ihr\nintermittierende Fastenreise",
-  "onboarding_featureTimer": "Intelligenter Fasten-Timer",
   "onboarding_featureStats": "Detaillierte Statistiken und Diagramme",
   "onboarding_featureMeals": "Speiseplaner und Rezeptvorschläge",
   "onboarding_getStarted": "Legen Sie los",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Disziplin",
   "onboarding_goalDisciplineDesc": "Bauen Sie Selbstdisziplin auf",
   "onboarding_selectPlan": "Wählen Sie Ihren Plan",
-  "onboarding_selectPlanDesc": "Wählen Sie den für Sie besten Fastenplan",
   "onboarding_bodyInfo": "Geben Sie Ihre Daten ein",
   "onboarding_bodyInfoDesc": "Für personalisierte Empfehlungen",
   "onboarding_gender": "Geschlecht",
@@ -130,7 +117,6 @@
   "languageEnglish": "Englisch",
   "paywall_title": "Upgrade auf Premium",
   "paywall_subtitle": "30/90T-Kurven, KI-Protein-Scanner & Arztbericht freischalten",
-  "paywall_allPlans": "Alle Fastenpläne",
   "paywall_advancedStats": "Erweiterte Statistiken",
   "paywall_mealPlanner": "Essensplaner",
   "paywall_themes": "Theme-Anpassung",
@@ -157,7 +143,6 @@
   "common_enable": "Aktivieren",
   "streakCard_currentStreak": "Aktueller Streak",
   "streakCard_longestStreak": "Längster Streak",
-  "streakCard_totalSessions": "Gesamtfasten",
   "meals_mealType": "Art der Mahlzeit",
   "meals_breakfast": "Frühstück",
   "meals_lunch": "Mittagessen",
@@ -241,14 +226,6 @@
   "month_oct": "Oktober",
   "month_nov": "November",
   "month_dec": "Dezember",
-  "meals_fastingWindow": "Fasten ({hours}h)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Essen ({hours}h)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Avocado-Toast",
   "recipe_yogurtBowl": "Joghurtschüssel",
   "elapsed_time": "Verstrichene Zeit",
-  "fast_ends_on": "Dein Fasten endet um",
-  "end_fasting": "Schluss mit dem Fasten",
-  "start_fasting": "Beginnen Sie mit dem Fasten",
   "water_tracker": "Wasser-Tracker",
   "weight_tracker": "Gewichtstracker",
   "drink": "Trinken",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Reduziert den Liga- und Saisondruck",
   "profile_editName": "Bearbeiten Sie Ihren Namen",
   "profile_name": "Name",
-  "circle_title": "Fastenkreis",
   "circle_you": "Du",
   "circle_tagline": "Gemeinsam, ohne Druck.",
   "circle_privacy": "Gewicht und private Messwerte bleiben verborgen. Nur Fortschritt und Unterstützung sind sichtbar.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Trinken Sie ein Glas Wasser",
   "crisis_waterDesc": "Dann machen Sie drei langsame Atemzüge.",
   "crisis_delayTitle": "Verzögern Sie die Entscheidung um 10 Minuten",
-  "crisis_delayDesc": "Wenn Sie sich unwohl fühlen, ist das Beenden des Fastens kein Misserfolg.",
   "crisis_hunger": "Hunger",
   "crisis_habit": "Gewohnheit",
   "crisis_stress": "Stress",
   "crisis_tenMore": "Geben Sie ihm 10 Minuten Zeit",
-  "stats_storyEmpty": "Mit Ihrem ersten Fasten beginnt Ihre persönliche Geschichte.",
-  "stats_story": "Sie haben in diesem Zeitraum {sessions}-mal gefastet, Ihren Rhythmus {hours} Stunden lang beibehalten und eine Erfolgsquote von {rate} % erreicht.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Die Geschichte deines Rhythmus",
   "home_todayRhythm": "Der heutige Rhythmus",
   "home_finalHourSupport": "Support in der letzten Stunde",
@@ -357,25 +314,7 @@
   "weather_listen": "Du bist weit gekommen; Hören Sie auf Ihren Körper.",
   "weather_onPlan": "Das heutige Tempo entspricht Ihrem Plan.",
   "weather_challenging": "Diese Stunde war vorher eine Herausforderung; Der Support-Modus ist bereit.",
-  "replay_copied": "Fasting Replay kopiert",
   "replay_button": "Wiederholung",
-  "replay_text": "Ich habe mein {plan} schnell in {hours}h {minutes}m · {phase} fertiggestellt",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Stoffwechselreise",
   "journey_now": "Jetzt",
   "journey_next": "{time} bis {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Fastenführer",
-  "explore_guideDesc": "Alles, was Sie über intermittierendes Fasten wissen müssen",
   "explore_circleDesc": "Teilen Sie stille Unterstützung mit Ihrer privaten Gruppe.",
   "explore_faq": "Häufig gestellte Fragen",
   "explore_education": "Dieser Inhalt dient nur der allgemeinen Aufklärung und stellt keine medizinische Diagnose oder Behandlungsberatung dar.",
   "explore_safety": "Gesundheit und Sicherheit",
-  "explore_safetyDesc": "Wenn Sie an einer Krankheit leiden, regelmäßig Medikamente einnehmen, besorgniserregende Symptome haben, schwanger sind oder stillen, konsultieren Sie vor dem Fasten einen qualifizierten Arzt. Hören Sie auf, wenn Sie sich unwohl fühlen.",
   "explore_sources": "Quellen",
   "explore_sourcesDesc": "Der Inhalt ist aus den unten aufgeführten Referenzen zum Thema öffentliche Gesundheit vereinfacht.",
   "explore_sourceError": "Die Quelle konnte nicht geöffnet werden",
   "explore_rules": "Wichtige Regeln",
-  "explore_rule1": "Nehmen Sie während des Fastens keine kalorienreichen Lebensmittel zu sich",
   "explore_rule2": "Trinken Sie viel Wasser und Flüssigkeit",
-  "explore_rule3": "Ernähren Sie sich während Ihres Essfensters ausgewogen",
   "explore_rule4": "Hören Sie auf zu fasten, wenn Sie sich unwohl fühlen",
-  "explore_rule5": "Schwangere und stillende Frauen sollten nicht fasten",
   "explore_rule6": "Konsultieren Sie Ihren Arzt, wenn Sie an chronischen Erkrankungen leiden",
   "tip_water": "Bleiben Sie hydriert",
   "tip_waterDesc": "Trinken Sie Wasser, wenn Sie durstig sind, und nehmen Sie Flüssigkeit zu den Mahlzeiten zu sich. Die Bedürfnisse können je nach Gesundheitszustand, Wetter und Aktivität variieren.",
   "tip_food": "Essen Sie richtig",
-  "tip_foodDesc": "Wählen Sie während der Essensfenster proteinreiche Lebensmittel mit Ballaststoffen und gesunden Fetten. Vermeiden Sie verarbeitete Lebensmittel.",
   "tip_sleep": "Schlaf gut",
-  "tip_sleepDesc": "Regelmäßiger, ausreichender Schlaf unterstützt das allgemeine Wohlbefinden. Planen Sie das Fasten so ein, dass es Ihren Schlaf nicht stört.",
   "tip_exercise": "Leichte Übung",
-  "tip_exerciseDesc": "Während des Fastens können Sie leichte Spaziergänge oder Yoga machen. Vermeiden Sie schwere körperliche Betätigung, insbesondere in den ersten Wochen, bis sich Ihr Körper daran gewöhnt hat.",
   "tip_drinks": "Erlaubte Getränke",
-  "tip_drinksDesc": "Während des Fastens können Sie Wasser, einfachen Tee und schwarzen Kaffee (kein Zucker, keine Milch) zu sich nehmen. Diese Getränke brechen Ihr Fasten nicht.",
-  "faq_drinks": "Was kann ich während des Fastens trinken?",
-  "faq_drinksAnswer": "Sie können Wasser, einfachen Tee und schwarzen Kaffee (ohne Zucker/Milch) trinken. Kalorienhaltige Getränke brechen das Fasten.",
-  "faq_plan": "Welchen Fastenplan soll ich wählen?",
-  "faq_planAnswer": "Wenn Sie neu sind, beginnen Sie mit 12:12 oder 14:10. Wenn Sie Erfahrung haben, versuchen Sie es mit 16:8 oder 18:6. 20:4 und OMAD sind für fortgeschrittene Schneller.",
-  "faq_exercise": "Kann ich während des Fastens Sport treiben?",
-  "faq_exerciseAnswer": "Ja, aber vermeiden Sie intensive Trainingseinheiten. Leichtes Cardiotraining, Walking und Yoga sind ideal. Wenn Sie Gewichte heben, planen Sie die Übungen in der Nähe Ihres Essensfensters ein.",
-  "faq_weight": "Hilft Fasten beim Abnehmen?",
   "faq_weightAnswer": "Bei manchen Menschen kann die Begrenzung der Essenszeit die Gesamtenergieaufnahme verringern. Die Ergebnisse variieren und die langfristigen Auswirkungen werden noch untersucht.",
   "plan_12_desc": "Anfängerniveau",
   "plan_12_detail": "Ideal für Anfänger. Schnelle 12 Stunden inklusive Ihrer Schlafzeit.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Kriegerdiät",
   "plan_warrior_detail": "Essen Sie tagsüber wenig (Obst, Gemüse) und nehmen Sie Ihre Hauptmahlzeit in einem 4-Stunden-Fenster am Abend ein.",
   "award_first_title": "Erster Schritt",
-  "award_first_desc": "Schließe dein erstes Fasten ab",
   "award_rhythm3_title": "3-Tage-Rhythmus",
   "award_rhythm3_desc": "Behalten Sie Ihren Rhythmus drei Tage lang bei",
   "award_hours24_title": "24 Stunden",
-  "award_hours24_desc": "Insgesamt 24 Stunden lang schnell",
   "award_week_title": "Einwöchiger Rhythmus",
   "award_week_desc": "Bauen Sie eine Sieben-Tage-Strecke auf",
-  "award_fasts10_title": "10 Fasten",
-  "award_fasts10_desc": "Schließe zehn Fasten ab",
   "award_hours100_title": "100 Stunden",
   "award_hours100_desc": "Erreiche insgesamt 100 Stunden",
   "award_rhythm30_title": "30-Tage-Rhythmus",
   "award_rhythm30_desc": "Bauen Sie eine 30-Tage-Strecke auf",
-  "award_fasts50_title": "50 Fasten",
-  "award_fasts50_desc": "Schließe fünfzig Fastenzeiten ab",
   "award_hours500_title": "500 Stunden",
   "award_hours500_desc": "Erreiche insgesamt 500 Stunden",
-  "award_fasts100_title": "100 Fasten",
-  "award_fasts100_desc": "Schließe einhundert Fasten ab",
   "award_rhythm90_title": "90-Tage-Rhythmus",
   "award_rhythm90_desc": "Bauen Sie eine 90-Tage-Serie auf",
   "award_year_title": "Einjährige Reise",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Nächstes Ziel",
   "awards_allYours": "Jeder Erfolg gehört dir",
   "awards_dayStreak": "Tagessträhne",
-  "awards_fasts": "fastet",
   "awards_total": "gesamt",
   "awards_stageStart": "Start",
   "awards_stageRhythm": "Rhythmus",
   "awards_stageEndurance": "Ausdauer",
   "awards_stageMastery": "Meisterschaft",
   "awards_completed": "Vollendet",
-  "awards_fastsRemaining": "{count} fastet zum Mitnehmen",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "{count} noch Tage",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Alle sieben Abschlüsse verdient. Ein verpasster Tag macht Ihren Fortschritt nie zunichte.",
   "game_league": "Private wöchentliche Liga",
-  "game_leagueDesc": "Ihr Rhythmus-Score liegt im {percent}-Perzentil eines privaten lokalen Modells. Gewicht und extremes Fasten werden nie gewertet.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Level {level}, {xp} Erfahrungspunkte",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Erreichen Sie die Hälfte Ihres Wasserziels",
   "quest_steady": "Schützen Sie Ihren Streak",
   "badge_first_title": "Erster Schritt",
-  "badge_first_desc": "Melden Sie Ihr erstes Fasten an",
   "badge_rhythm7_title": "Rhythmusbewahrer",
   "badge_rhythm7_desc": "Erreichen Sie eine 7-Tage-Strecke",
   "badge_rhythm3_title": "Drei-Tage-Rhythmus",
   "badge_rhythm3_desc": "Erreichen Sie eine 3-Tages-Serie",
   "badge_target1_title": "Erstes Ziel",
-  "badge_target1_desc": "Schließe dein erstes Ziel schnell ab",
   "badge_target3_title": "Drei Schritte",
   "badge_target3_desc": "Erfülle 3 Ziele",
   "badge_water_title": "Ausgewogen",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Zwanzig Ziele",
   "badge_target20_desc": "Erfülle 20 Ziele",
   "badge_fast16_title": "16 Stunden",
-  "badge_fast16_desc": "Erreichen Sie 16 Stunden in einem Schnelldurchlauf",
   "badge_hours50_title": "50 Stunden",
   "badge_hours50_desc": "Protokollieren Sie insgesamt 50 Stunden",
   "badge_hours100_title": "Hundert Stunden",
@@ -685,7 +579,6 @@
   "paywall_nothingToRestore": "Es wurde kein früherer Kauf gefunden.",
   "paywall_restoreFailed": "Käufe konnten nicht wiederhergestellt werden.",
   "paywall_terms": "Nutzungsbedingungen",
-  "permission_notificationDesc": "Fastenerinnerungen, Phasenaktualisierungen und Abschlussmeldungen",
   "profile_privacyChoices": "Datenschutzeinstellungen",
   "phase_hourMarker": "{hour}h",
   "@phase_hourMarker": {
@@ -745,7 +638,6 @@
   "foodScan_errorUnreadable": "Dieses Foto konnte nicht analysiert werden. Versuche ein anderes.",
   "paywall_aiFoodScan": "KI-Foto-Analyse",
   "paywall_aiFoodScanDesc": "Mahlzeit fotografieren und Kalorien und Makros in Sekunden erfassen",
-  "completion_earlyTitle": "Fasten beendet",
   "completion_earlyMessage": "Die heutige Zeit wurde gespeichert. Serie und Erfolgsfortschritt wurden nicht geändert, da das Ziel nicht erreicht wurde.",
   "glp_continue": "Weiter",
   "glp_weekdayMon": "Mo",
@@ -761,13 +653,13 @@
   "glp_notifShotSoonBody": "Deine nächste {medication}-Dosis steht in unter 12 Stunden an.",
   "glp_onboardingStart": "Meine Reise starten",
   "glp_onboardingWelcomeTitle": "Dein privater GLP-1 Begleiter",
-  "glp_onboardingWelcomeSubtitle": "Erfasse wöchentliche Dosen, geschätzte Wirkspiegel, Nebenwirkungen und tägliches Protein, 100 % lokal.",
+  "glp_onboardingWelcomeSubtitle": "Verfolge wöchentliche Injektionen, geschätzte Wirkspiegel, Nebenwirkungen und tägliches Protein. Kein Konto nötig.",
   "glp_onboardingFeatLevelsTitle": "Geschätzte Wirkspiegel-Kurve",
   "glp_onboardingFeatLevelsDesc": "Visualisiere Höhen und Tiefen in deinem Wochenzyklus.",
   "glp_onboardingFeatProteinTitle": "KI-Protein- & Ballaststoff-Scanner",
-  "glp_onboardingFeatProteinDesc": "Fotografiere Mahlzeiten zum Muskelschutz und für gute Verdauung.",
-  "glp_onboardingFeatPrivacyTitle": "100 % lokal & privat",
-  "glp_onboardingFeatPrivacyDesc": "Kein Konto nötig. Dein Gesundheitstagebuch bleibt auf deinem Gerät.",
+  "glp_onboardingFeatProteinDesc": "Fotografiere eine Mahlzeit und schätze Protein und Ballaststoffe.",
+  "glp_onboardingFeatPrivacyTitle": "Privatsphäre zuerst",
+  "glp_onboardingFeatPrivacyDesc": "Kein Konto nötig. Dein Gesundheitstagebuch wird auf deinem Handy gespeichert. Essensfotos werden nur beim Scannen zur KI-Analyse gesendet.",
   "glp_onboardingMedTitle": "Welches GLP-1 protokollierst du?",
   "glp_onboardingMedSubtitle": "Nur zur Anpassung deines persönlichen Plans und der Halbwertszeit-Schätzung.",
   "glp_currentDoseLabel": "Aktuelle Dosis",
@@ -880,8 +772,8 @@
   "glp_copiedToClipboard": "In Zwischenablage kopiert",
   "glp_planSettingsTitle": "Medikament & Zeitplan",
   "glp_proCardSubtitle": "30/90T-Kurven, KI-Protein-Scanner & Arztbericht freischalten",
-  "glp_privacyLocalTitle": "100 % lokale Privatsphäre",
-  "glp_privacyLocalDesc": "Kein Konto, keine Cloud. Backup jederzeit exportieren.",
+  "glp_privacyLocalTitle": "Tagebuch auf deinem Handy",
+  "glp_privacyLocalDesc": "Kein Konto nötig. Essensfotos verlassen dein Handy nur, wenn du scannst. Jederzeit Backup exportieren.",
   "glp_exportBackupBtn": "Lokales JSON-Backup kopieren",
   "glp_backupCopied": "JSON-Backup kopiert",
   "glp_restoreBackupTitle": "JSON-Backup wiederherstellen",

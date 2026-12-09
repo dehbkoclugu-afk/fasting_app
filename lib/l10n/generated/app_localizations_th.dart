@@ -39,9 +39,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tab_profile => 'บัญชี';
 
   @override
-  String get timer_fasting => 'เวลาการอดอาหาร';
-
-  @override
   String get timer_remaining => 'เหลือเวลา';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get timer_completed => 'ยินดีด้วย!';
-
-  @override
-  String get timer_completedMessage => 'คุณอดอาหารสำเร็จแล้ว!';
-
-  @override
-  String get timer_selectPlan => 'เลือกแผนอดอาหาร';
-
-  @override
-  String get timer_stopConfirm =>
-      'คุณแน่ใจหรือไม่ว่าต้องการจบการอดอาหารก่อนเวลา?';
-
-  @override
-  String get timer_stopTitle => 'จบการอดอาหาร';
 
   @override
   String get timer_cancel => 'ยกเลิก';
@@ -118,13 +102,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get stats_year => 'ปี';
 
   @override
-  String get stats_totalFasts => 'จำนวนการอดอาหารทั้งหมด';
-
-  @override
   String get stats_average => 'เฉลี่ย';
-
-  @override
-  String get stats_fastDuration => 'ระยะเวลาอดอาหาร';
 
   @override
   String get stats_streak => 'สถิติต่อเนื่อง';
@@ -137,9 +115,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get stats_completion => 'การทำสำเร็จ';
-
-  @override
-  String get stats_weeklyFasting => 'การอดอาหารรายสัปดาห์';
 
   @override
   String get stats_monthlyView => 'มุมมองรายเดือน';
@@ -163,13 +138,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get meals_title => 'วางแผนมื้ออาหาร';
 
   @override
-  String get meals_eatingWindow => 'ช่วงรับประทานอาหาร';
-
-  @override
   String get meals_windowOpen => 'เปิด';
-
-  @override
-  String get meals_windowFasting => 'กำลังอดอาหาร';
 
   @override
   String get meals_calories => 'แคลอรี';
@@ -265,13 +234,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get onboarding_welcome => 'ยินดีต้อนรับ';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'ควบคุมเส้นทาง\nการอดอาหารเป็นช่วงของคุณ';
-
-  @override
-  String get onboarding_featureTimer => 'ตัวจับเวลาอดอาหารอัจฉริยะ';
-
-  @override
   String get onboarding_featureStats => 'สถิติและกราฟโดยละเอียด';
 
   @override
@@ -324,9 +286,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'เลือกแผนของคุณ';
-
-  @override
-  String get onboarding_selectPlanDesc => 'เลือกแผนอดอาหารที่เหมาะกับคุณที่สุด';
 
   @override
   String get onboarding_bodyInfo => 'กรอกข้อมูลของคุณ';
@@ -383,9 +342,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get paywall_subtitle => 'ปลดล็อกกราฟ 30/90ว สแกน AI และสรุปพบแพทย์';
-
-  @override
-  String get paywall_allPlans => 'ทุกแผนอดอาหาร';
 
   @override
   String get paywall_advancedStats => 'สถิติขั้นสูง';
@@ -465,9 +421,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'สถิติต่อเนื่องยาวนานที่สุด';
-
-  @override
-  String get streakCard_totalSessions => 'จำนวนการอดอาหารทั้งหมด';
 
   @override
   String get meals_mealType => 'ประเภทมื้ออาหาร';
@@ -552,9 +505,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'ระยะสุดท้าย';
-
-  @override
-  String get completion_earlyTitle => 'สิ้นสุดการอดอาหารแล้ว';
 
   @override
   String get completion_earlyMessage =>
@@ -670,11 +620,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get month_dec => 'ธันวาคม';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'อดอาหาร ($hours ชม.)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'รับประทานอาหาร ($hours ชม.)';
   }
@@ -690,15 +635,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get elapsed_time => 'เวลาที่ผ่านไป';
-
-  @override
-  String get fast_ends_on => 'การอดอาหารสิ้นสุดเวลา';
-
-  @override
-  String get end_fasting => 'จบการอดอาหาร';
-
-  @override
-  String get start_fasting => 'เริ่มอดอาหาร';
 
   @override
   String get water_tracker => 'ติดตามการดื่มน้ำ';
@@ -784,9 +720,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get profile_name => 'ชื่อ';
 
   @override
-  String get circle_title => 'วงสนับสนุนการอดอาหาร';
-
-  @override
   String get circle_you => 'คุณ';
 
   @override
@@ -823,10 +756,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get crisis_delayTitle => 'เลื่อนการตัดสินใจออกไป 10 นาที';
 
   @override
-  String get crisis_delayDesc =>
-      'หากรู้สึกไม่สบาย การจบการอดอาหารไม่ใช่ความล้มเหลว';
-
-  @override
   String get crisis_hunger => 'ความหิว';
 
   @override
@@ -837,15 +766,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'ให้เวลาอีก 10 นาที';
-
-  @override
-  String get stats_storyEmpty =>
-      'การอดอาหารครั้งแรกจะเริ่มเรื่องราวส่วนตัวของคุณ';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'ช่วงนี้คุณอดอาหาร $sessions ครั้ง รักษาจังหวะได้ $hours ชั่วโมง และมีอัตราความสำเร็จ $rate%';
-  }
 
   @override
   String get stats_storyTitle => 'เรื่องราวของจังหวะคุณ';
@@ -890,15 +810,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'ชั่วโมงนี้เคยท้าทายมาก่อน โหมดสนับสนุนพร้อมแล้ว';
 
   @override
-  String get replay_copied => 'คัดลอกสรุปการอดอาหารแล้ว';
-
-  @override
   String get replay_button => 'ดูย้อนหลัง';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'ฉันทำการอดอาหาร $plan สำเร็จใน $hoursชม. $minutesนาที · $phase';
-  }
 
   @override
   String get journey_label => 'เส้นทางการเผาผลาญ';
@@ -1008,12 +920,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'คู่มือการอดอาหาร';
-
-  @override
-  String get explore_guideDesc => 'ทุกสิ่งที่ควรรู้เกี่ยวกับการอดอาหารเป็นช่วง';
-
-  @override
   String get explore_circleDesc =>
       'แบ่งปันกำลังใจอย่างสงบกับกลุ่มส่วนตัวของคุณ';
 
@@ -1026,10 +932,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get explore_safety => 'สุขภาพและความปลอดภัย';
-
-  @override
-  String get explore_safetyDesc =>
-      'หากคุณมีโรคประจำตัว ใช้ยาเป็นประจำ มีอาการน่ากังวล กำลังตั้งครรภ์หรือให้นมบุตร โปรดปรึกษาผู้เชี่ยวชาญด้านสุขภาพก่อนอดอาหาร และหยุดหากรู้สึกไม่สบาย';
 
   @override
   String get explore_sources => 'แหล่งข้อมูล';
@@ -1045,19 +947,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get explore_rules => 'กฎสำคัญ';
 
   @override
-  String get explore_rule1 => 'อย่ารับประทานอาหารที่มีแคลอรีระหว่างอดอาหาร';
-
-  @override
   String get explore_rule2 => 'ดื่มน้ำและของเหลวให้เพียงพอ';
 
   @override
-  String get explore_rule3 => 'รับประทานอาหารให้สมดุลในช่วงรับประทานอาหาร';
-
-  @override
   String get explore_rule4 => 'หยุดอดอาหารหากรู้สึกไม่สบาย';
-
-  @override
-  String get explore_rule5 => 'หญิงตั้งครรภ์หรือให้นมบุตรไม่ควรอดอาหาร';
 
   @override
   String get explore_rule6 => 'ปรึกษาแพทย์หากมีโรคเรื้อรัง';
@@ -1073,53 +966,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get tip_food => 'รับประทานให้เหมาะสม';
 
   @override
-  String get tip_foodDesc =>
-      'ช่วงรับประทานอาหารให้เลือกอาหารโปรตีนสูงที่มีใยอาหารและไขมันดี หลีกเลี่ยงอาหารแปรรูป';
-
-  @override
   String get tip_sleep => 'นอนหลับให้เพียงพอ';
-
-  @override
-  String get tip_sleepDesc =>
-      'การนอนอย่างสม่ำเสมอและเพียงพอช่วยสุขภาพโดยรวม จัดเวลาอดอาหารไม่ให้รบกวนการนอน';
 
   @override
   String get tip_exercise => 'ออกกำลังกายเบา ๆ';
 
   @override
-  String get tip_exerciseDesc =>
-      'คุณเดินเบา ๆ หรือเล่นโยคะระหว่างอดอาหารได้ หลีกเลี่ยงการออกกำลังหนัก โดยเฉพาะช่วงสัปดาห์แรกที่ร่างกายกำลังปรับตัว';
-
-  @override
   String get tip_drinks => 'เครื่องดื่มที่อนุญาต';
-
-  @override
-  String get tip_drinksDesc =>
-      'ระหว่างอดอาหาร คุณดื่มน้ำ ชาไม่ปรุงแต่ง และกาแฟดำได้ (ไม่ใส่น้ำตาลหรือนม) เครื่องดื่มเหล่านี้ไม่ทำให้การอดอาหารสิ้นสุด';
-
-  @override
-  String get faq_drinks => 'ดื่มอะไรได้บ้างระหว่างอดอาหาร?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'ดื่มน้ำ ชาไม่ปรุงแต่ง และกาแฟดำได้ (ไม่ใส่น้ำตาล/นม) เครื่องดื่มที่มีแคลอรีจะทำให้การอดอาหารสิ้นสุด';
-
-  @override
-  String get faq_plan => 'ควรเลือกแผนอดอาหารใด?';
-
-  @override
-  String get faq_planAnswer =>
-      'หากเพิ่งเริ่ม ให้เริ่มจาก 12:12 หรือ 14:10 หากมีประสบการณ์ ลอง 16:8 หรือ 18:6 ส่วน 20:4 และ OMAD เหมาะกับผู้มีประสบการณ์สูง';
-
-  @override
-  String get faq_exercise => 'ออกกำลังกายระหว่างอดอาหารได้หรือไม่?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'ได้ แต่ควรหลีกเลี่ยงการออกกำลังหนัก คาร์ดิโอเบา ๆ การเดิน และโยคะเหมาะที่สุด หากยกน้ำหนัก ให้จัดไว้ใกล้ช่วงรับประทานอาหาร';
-
-  @override
-  String get faq_weight => 'การอดอาหารช่วยลดน้ำหนักหรือไม่?';
 
   @override
   String get faq_weightAnswer =>
@@ -1185,9 +1038,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get award_first_title => 'ก้าวแรก';
 
   @override
-  String get award_first_desc => 'ทำการอดอาหารครั้งแรกให้สำเร็จ';
-
-  @override
   String get award_rhythm3_title => 'จังหวะ 3 วัน';
 
   @override
@@ -1197,19 +1047,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get award_hours24_title => '24 ชั่วโมง';
 
   @override
-  String get award_hours24_desc => 'อดอาหารรวม 24 ชั่วโมง';
-
-  @override
   String get award_week_title => 'จังหวะหนึ่งสัปดาห์';
 
   @override
   String get award_week_desc => 'สร้างสถิติต่อเนื่องเจ็ดวัน';
-
-  @override
-  String get award_fasts10_title => 'อดอาหาร 10 ครั้ง';
-
-  @override
-  String get award_fasts10_desc => 'ทำการอดอาหารสิบครั้งให้สำเร็จ';
 
   @override
   String get award_hours100_title => '100 ชั่วโมง';
@@ -1224,22 +1065,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get award_rhythm30_desc => 'สร้างสถิติต่อเนื่องสามสิบวัน';
 
   @override
-  String get award_fasts50_title => 'อดอาหาร 50 ครั้ง';
-
-  @override
-  String get award_fasts50_desc => 'ทำการอดอาหารห้าสิบครั้งให้สำเร็จ';
-
-  @override
   String get award_hours500_title => '500 ชั่วโมง';
 
   @override
   String get award_hours500_desc => 'ทำให้ถึงทั้งหมด 500 ชั่วโมง';
-
-  @override
-  String get award_fasts100_title => 'อดอาหาร 100 ครั้ง';
-
-  @override
-  String get award_fasts100_desc => 'ทำการอดอาหารหนึ่งร้อยครั้งให้สำเร็จ';
 
   @override
   String get award_rhythm90_title => 'จังหวะ 90 วัน';
@@ -1269,9 +1098,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get awards_dayStreak => 'วันต่อเนื่อง';
 
   @override
-  String get awards_fasts => 'ครั้งของการอดอาหาร';
-
-  @override
   String get awards_total => 'ทั้งหมด';
 
   @override
@@ -1288,11 +1114,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get awards_completed => 'สำเร็จแล้ว';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'เหลือการอดอาหาร $count ครั้ง';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1338,11 +1159,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get game_league => 'ลีกส่วนตัวรายสัปดาห์';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'คะแนนจังหวะของคุณอยู่ที่เปอร์เซ็นไทล์ $percent ของแบบจำลองส่วนตัวในเครื่อง น้ำหนักและการอดอาหารแบบสุดโต่งจะไม่ถูกจัดอันดับ';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'ระดับ $level, คะแนนประสบการณ์ $xp';
   }
@@ -1372,9 +1188,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get badge_first_title => 'ก้าวแรก';
 
   @override
-  String get badge_first_desc => 'บันทึกการอดอาหารครั้งแรก';
-
-  @override
   String get badge_rhythm7_title => 'ผู้รักษาจังหวะ';
 
   @override
@@ -1388,9 +1201,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'เป้าหมายแรก';
-
-  @override
-  String get badge_target1_desc => 'ทำการอดอาหารตามเป้าหมายครั้งแรกให้สำเร็จ';
 
   @override
   String get badge_target3_title => 'สามก้าว';
@@ -1430,9 +1240,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 ชั่วโมง';
-
-  @override
-  String get badge_fast16_desc => 'อดอาหารครั้งเดียวให้ถึง 16 ชั่วโมง';
 
   @override
   String get badge_hours50_title => '50 ชั่วโมง';
@@ -1498,10 +1305,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get paywall_terms => 'ข้อกำหนดการใช้งาน';
-
-  @override
-  String get permission_notificationDesc =>
-      'การเตือนอดอาหาร การอัปเดตระยะ และการแจ้งเตือนเมื่อเสร็จสิ้น';
 
   @override
   String get profile_privacyChoices => 'ตัวเลือกความเป็นส่วนตัว';
@@ -1731,7 +1534,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'ติดตามโดสรายสัปดาห์ ระดับประมาณการ อาการ และโปรตีนรายวัน, 100% บนเครื่องของคุณ';
+      'ติดตามการฉีดยารายสัปดาห์ ระดับยาโดยประมาณ ผลข้างเคียง และโปรตีนรายวัน ไม่ต้องมีบัญชี';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'กราฟระดับประมาณการ';
@@ -1745,14 +1548,14 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'ถ่ายภาพอาหารเพื่อดูแลกล้ามเนื้อและระบบย่อย';
+      'ถ่ายรูปอาหารเพื่อประมาณโปรตีนและใยอาหาร';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => 'เป็นส่วนตัว 100% บนอุปกรณ์';
+  String get glp_onboardingFeatPrivacyTitle => 'ความเป็นส่วนตัวมาก่อน';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'ไม่ต้องสร้างบัญชี ข้อมูลสุขภาพอยู่ในโทรศัพท์ของคุณ';
+      'ไม่ต้องมีบัญชี บันทึกสุขภาพของคุณเก็บไว้ในโทรศัพท์ รูปอาหารจะถูกส่งไปให้ AI วิเคราะห์เฉพาะเมื่อคุณสแกนเท่านั้น';
 
   @override
   String get glp_onboardingMedTitle => 'คุณติดตาม GLP-1 ชนิดใด?';
@@ -2114,11 +1917,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get glp_proCardSubtitle => 'ปลดล็อกกราฟ 30/90ว สแกน AI และสรุปพบแพทย์';
 
   @override
-  String get glp_privacyLocalTitle => 'ความเป็นส่วนตัวบนเครื่อง 100%';
+  String get glp_privacyLocalTitle => 'บันทึกเก็บไว้ในโทรศัพท์';
 
   @override
   String get glp_privacyLocalDesc =>
-      'ไม่ต้องใช้บัญชีหรือคลาวด์ สำรองข้อมูลได้ทุกเมื่อ';
+      'ไม่ต้องมีบัญชี รูปอาหารจะออกจากโทรศัพท์เฉพาะเมื่อคุณสแกนเท่านั้น ส่งออกข้อมูลสำรองได้ทุกเมื่อ';
 
   @override
   String get glp_exportBackupBtn => 'คัดลอกไฟล์สำรอง JSON';

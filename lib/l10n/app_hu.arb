@@ -10,16 +10,11 @@
   "tab_meals": "Étkezések",
   "tab_achievements": "Díjak",
   "tab_profile": "Fiók",
-  "timer_fasting": "Böjt ideje",
   "timer_remaining": "Hátralévő",
   "timer_elapsed": "Eltelt",
   "timer_start": "Indítás",
   "timer_stop": "Leállítás",
   "timer_completed": "Gratulálunk!",
-  "timer_completedMessage": "Sikeresen teljesítetted a böjtöt!",
-  "timer_selectPlan": "Böjtprogram kiválasztása",
-  "timer_stopConfirm": "Biztosan idő előtt befejezed a böjtöt?",
-  "timer_stopTitle": "Böjt befejezése",
   "timer_cancel": "Mégse",
   "timer_confirmStop": "Igen, befejezem",
   "phase_anabolic": "Anabolikus",
@@ -36,14 +31,11 @@
   "stats_week": "Hét",
   "stats_month": "Hónap",
   "stats_year": "Év",
-  "stats_totalFasts": "Összes böjt",
   "stats_average": "Átlag",
-  "stats_fastDuration": "böjt időtartama",
   "stats_streak": "Sorozat",
   "stats_daysConsecutive": "egymást követő nap",
   "stats_success": "Siker",
   "stats_completion": "teljesítés",
-  "stats_weeklyFasting": "Heti böjt",
   "stats_monthlyView": "Havi nézet",
   "stats_weightChange": "Súlyváltozás",
   "heatmap_none": "Nincs",
@@ -51,9 +43,7 @@
   "heatmap_good": "Jó",
   "heatmap_full": "Teljes",
   "meals_title": "Étkezéstervező",
-  "meals_eatingWindow": "Étkezési időablak",
   "meals_windowOpen": "Nyitva",
-  "meals_windowFasting": "Böjt",
   "meals_calories": "Kalória",
   "meals_protein": "Fehérje",
   "meals_carbs": "Szénhidrát",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Adatvédelmi szabályzat",
   "profile_version": "Verzió",
   "onboarding_welcome": "Üdvözlünk",
-  "onboarding_welcomeDesc": "Vedd kézbe az időszakos böjttel\nkapcsolatos utadat",
-  "onboarding_featureTimer": "Intelligens böjtidőzítő",
   "onboarding_featureStats": "Részletes statisztikák és diagramok",
   "onboarding_featureMeals": "Étkezéstervező és receptjavaslatok",
   "onboarding_getStarted": "Kezdés",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Fegyelem",
   "onboarding_goalDisciplineDesc": "Önfegyelem kialakítása",
   "onboarding_selectPlan": "Válassz programot",
-  "onboarding_selectPlanDesc": "Válaszd ki a számodra legjobb böjtprogramot",
   "onboarding_bodyInfo": "Add meg az adataidat",
   "onboarding_bodyInfoDesc": "Személyre szabott ajánlásokhoz",
   "onboarding_gender": "Nem",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Váltás Premiumra",
   "paywall_subtitle": "30/90n görbék, AI szkenner és orvosi jelentés",
-  "paywall_allPlans": "Minden böjtprogram",
   "paywall_advancedStats": "Haladó statisztikák",
   "paywall_mealPlanner": "Étkezéstervező",
   "paywall_themes": "Téma testreszabása",
@@ -157,7 +143,6 @@
   "common_enable": "Engedélyezés",
   "streakCard_currentStreak": "Jelenlegi sorozat",
   "streakCard_longestStreak": "Leghosszabb sorozat",
-  "streakCard_totalSessions": "Összes böjt",
   "meals_mealType": "Étkezés típusa",
   "meals_breakfast": "Reggeli",
   "meals_lunch": "Ebéd",
@@ -241,14 +226,6 @@
   "month_oct": "Október",
   "month_nov": "November",
   "month_dec": "December",
-  "meals_fastingWindow": "Böjt ({hours} ó)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Étkezés ({hours} ó)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Avokádós pirítós",
   "recipe_yogurtBowl": "Joghurtos tál",
   "elapsed_time": "Eltelt idő",
-  "fast_ends_on": "A böjtöd ekkor ér véget:",
-  "end_fasting": "Böjt befejezése",
-  "start_fasting": "Böjt indítása",
   "water_tracker": "Vízfogyasztás-követő",
   "weight_tracker": "Súlykövető",
   "drink": "Ivás",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Csökkenti a liga és az idény okozta nyomást",
   "profile_editName": "Név szerkesztése",
   "profile_name": "Név",
-  "circle_title": "Böjtkör",
   "circle_you": "Te",
   "circle_tagline": "Együtt, nyomás nélkül.",
   "circle_privacy": "A testsúly és a személyes adatok rejtve maradnak. Csak a haladás és a támogatás látható.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Igyál egy pohár vizet",
   "crisis_waterDesc": "Ezután vegyél három lassú lélegzetet.",
   "crisis_delayTitle": "Halaszd el a döntést 10 perccel",
-  "crisis_delayDesc": "Ha rosszul érzed magad, a böjt befejezése nem kudarc.",
   "crisis_hunger": "Éhség",
   "crisis_habit": "Szokás",
   "crisis_stress": "Stressz",
   "crisis_tenMore": "Adj neki 10 percet",
-  "stats_storyEmpty": "Az első böjtöddel elkezdődik a saját történeted.",
-  "stats_story": "Ebben az időszakban {sessions} alkalommal böjtöltél, {hours} órán át tartottad a ritmust, és {rate}%-os teljesítési arányt értél el.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "A ritmusod története",
   "home_todayRhythm": "Mai ritmus",
   "home_finalHourSupport": "Támogatás az utolsó órában",
@@ -357,25 +314,7 @@
   "weather_listen": "Messzire jutottál; hallgass a testedre.",
   "weather_onPlan": "A mai tempó megfelel a programodnak.",
   "weather_challenging": "Ez az óra korábban nehéz volt; a támogatási mód készen áll.",
-  "replay_copied": "Böjtösszefoglaló másolva",
   "replay_button": "Összefoglaló",
-  "replay_text": "A(z) {plan} böjtömet {hours} óra {minutes} perc alatt teljesítettem · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Anyagcsere-út",
   "journey_now": "Most",
   "journey_next": "{time} a(z) {phase} fázisig",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Böjtútmutató",
-  "explore_guideDesc": "Minden, amit az időszakos böjtről tudnod kell",
   "explore_circleDesc": "Ossz meg csendes támogatást a privát csoportoddal.",
   "explore_faq": "Gyakori kérdések",
   "explore_education": "Ez a tartalom kizárólag általános tájékoztatásra szolgál, és nem minősül orvosi diagnózisnak vagy kezelési tanácsnak.",
   "explore_safety": "Egészség és biztonság",
-  "explore_safetyDesc": "Ha egészségügyi problémád van, rendszeresen gyógyszert szedsz, aggasztó tüneteid vannak, terhes vagy szoptatsz, böjt előtt kérd ki képzett egészségügyi szakember tanácsát. Hagyd abba, ha rosszul érzed magad.",
   "explore_sources": "Források",
   "explore_sourcesDesc": "A tartalom az alábbi közegészségügyi források egyszerűsített változata.",
   "explore_sourceError": "A forrás nem nyitható meg",
   "explore_rules": "Fontos szabályok",
-  "explore_rule1": "Böjt alatt ne fogyassz kalóriatartalmú ételt",
   "explore_rule2": "Igyál sok vizet és folyadékot",
-  "explore_rule3": "Az étkezési időablakban táplálkozz kiegyensúlyozottan",
   "explore_rule4": "Hagyd abba a böjtöt, ha rosszul érzed magad",
-  "explore_rule5": "Terhes vagy szoptató nők ne böjtöljenek",
   "explore_rule6": "Krónikus betegség esetén konzultálj orvossal",
   "tip_water": "Maradj hidratált",
   "tip_waterDesc": "Igyál vizet, amikor szomjas vagy, és étkezésekhez is fogyassz folyadékot. Az igény az egészségi állapottól, időjárástól és aktivitástól függhet.",
   "tip_food": "Táplálkozz helyesen",
-  "tip_foodDesc": "Az étkezési időablakban válassz fehérjében és rostban gazdag ételeket, valamint egészséges zsírokat. Kerüld a feldolgozott élelmiszereket.",
   "tip_sleep": "Aludj jól",
-  "tip_sleepDesc": "A rendszeres, elegendő alvás támogatja az általános jóllétet. Úgy időzítsd a böjtöt, hogy ne zavarja az alvásodat.",
   "tip_exercise": "Könnyű testmozgás",
-  "tip_exerciseDesc": "Böjt alatt könnyű sétát vagy jógát végezhetsz. Kerüld a megerőltető edzést, különösen az első hetekben, amíg a tested alkalmazkodik.",
   "tip_drinks": "Engedélyezett italok",
-  "tip_drinksDesc": "Böjt alatt vizet, ízesítetlen teát és feketekávét ihatsz cukor és tej nélkül. Ezek nem törik meg a böjtöt.",
-  "faq_drinks": "Mit ihatok böjt alatt?",
-  "faq_drinksAnswer": "Vizet, ízesítetlen teát és feketekávét ihatsz cukor és tej nélkül. A kalóriatartalmú italok megtörik a böjtöt.",
-  "faq_plan": "Melyik böjtprogramot válasszam?",
-  "faq_planAnswer": "Ha kezdő vagy, kezdd a 12:12 vagy 14:10 programmal. Ha tapasztaltabb vagy, próbáld a 16:8 vagy 18:6 programot. A 20:4 és az OMAD haladóknak való.",
-  "faq_exercise": "Edzhetek böjt alatt?",
-  "faq_exerciseAnswer": "Igen, de kerüld az intenzív edzést. A könnyű kardió, séta és jóga ideális. Az erősítő edzést időzítsd az étkezési időablak közelébe.",
-  "faq_weight": "Segít a böjt a fogyásban?",
   "faq_weightAnswer": "Egyeseknél az étkezési idő korlátozása csökkentheti a teljes energiabevitelt. Az eredmények eltérnek, a hosszú távú hatásokat még vizsgálják.",
   "plan_12_desc": "Kezdő szint",
   "plan_12_detail": "Ideális kezdőknek. Böjtölj 12 órát, az alvásidőt is beleszámítva.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Harcos étrend",
   "plan_warrior_detail": "Napközben étkezz könnyedén, a főétkezést pedig egy négyórás esti időablakban fogyaszd el.",
   "award_first_title": "Első lépés",
-  "award_first_desc": "Teljesítsd az első böjtödet",
   "award_rhythm3_title": "Háromnapos ritmus",
   "award_rhythm3_desc": "Tartsd a ritmust három napon át",
   "award_hours24_title": "24 óra",
-  "award_hours24_desc": "Böjtölj összesen 24 órát",
   "award_week_title": "Egyhetes ritmus",
   "award_week_desc": "Építs fel egy hétnapos sorozatot",
-  "award_fasts10_title": "10 böjt",
-  "award_fasts10_desc": "Teljesíts tíz böjtöt",
   "award_hours100_title": "100 óra",
   "award_hours100_desc": "Érd el az összesen 100 órát",
   "award_rhythm30_title": "30 napos ritmus",
   "award_rhythm30_desc": "Építs fel egy harmincnapos sorozatot",
-  "award_fasts50_title": "50 böjt",
-  "award_fasts50_desc": "Teljesíts ötven böjtöt",
   "award_hours500_title": "500 óra",
   "award_hours500_desc": "Érd el az összesen 500 órát",
-  "award_fasts100_title": "100 böjt",
-  "award_fasts100_desc": "Teljesíts száz böjtöt",
   "award_rhythm90_title": "90 napos ritmus",
   "award_rhythm90_desc": "Építs fel egy kilencvennapos sorozatot",
   "award_year_title": "Egyéves utazás",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Következő cél",
   "awards_allYours": "Minden eredmény a tiéd",
   "awards_dayStreak": "napos sorozat",
-  "awards_fasts": "böjt",
   "awards_total": "összesen",
   "awards_stageStart": "Kezdet",
   "awards_stageRhythm": "Ritmus",
   "awards_stageEndurance": "Kitartás",
   "awards_stageMastery": "Mesterszint",
   "awards_completed": "Teljesítve",
-  "awards_fastsRemaining": "Még {count} böjt",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "Még {count} nap",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Minden hét teljesítés után kapsz egyet. Egy kihagyott nap soha nem törli a haladásodat.",
   "game_league": "Privát heti liga",
-  "game_leagueDesc": "A ritmuspontszámod egy privát helyi modell {percent}. percentilisébe esik. A testsúlyt és a szélsőséges böjtöt soha nem rangsoroljuk.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "{level}. szint, {xp} tapasztalati pont",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Érd el a vízcélod felét",
   "quest_steady": "Védd meg a sorozatodat",
   "badge_first_title": "Első lépés",
-  "badge_first_desc": "Rögzítsd az első böjtödet",
   "badge_rhythm7_title": "Ritmusőrző",
   "badge_rhythm7_desc": "Érj el 7 napos sorozatot",
   "badge_rhythm3_title": "Háromnapos ritmus",
   "badge_rhythm3_desc": "Érj el 3 napos sorozatot",
   "badge_target1_title": "Első cél",
-  "badge_target1_desc": "Teljesítsd az első célböjtödet",
   "badge_target3_title": "Három lépés",
   "badge_target3_desc": "Teljesíts 3 célt",
   "badge_water_title": "Egyensúlyban",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Húsz cél",
   "badge_target20_desc": "Teljesíts 20 célt",
   "badge_fast16_title": "16 óra",
-  "badge_fast16_desc": "Érj el 16 órát egy böjt során",
   "badge_hours50_title": "50 óra",
   "badge_hours50_desc": "Rögzíts összesen 50 órát",
   "badge_hours100_title": "Száz óra",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Nem található korábbi vásárlás.",
   "paywall_restoreFailed": "A vásárlásokat nem sikerült visszaállítani.",
   "paywall_terms": "Felhasználási feltételek",
-  "permission_notificationDesc": "Böjtemlékeztetők, fázisfrissítések és befejezési értesítések",
   "profile_privacyChoices": "Adatvédelmi beállítások",
   "paywall_autoRenewInfo": "Az előfizetések automatikusan megújulnak, ha legalább 24 órával az időszak vége előtt nem mondod le őket. Az App Store beállításaiban bármikor kezelheted vagy lemondhatod őket.",
   "paywall_perMonth": "{price} / hónap",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "A fényképet nem sikerült elemezni. Próbálj másikat.",
   "paywall_aiFoodScan": "MI-ételszkenner",
   "paywall_aiFoodScanDesc": "Fotózz le egy étkezést, és másodpercek alatt rögzítsd a kalóriákat és makrotápanyagokat",
-  "completion_earlyTitle": "A böjt véget ért",
   "completion_earlyMessage": "A mai időt elmentettük. A sorozat és az eredmények előrehaladása nem változott, mert a cél nem teljesült.",
   "glp_continue": "Tovább",
   "glp_weekdayMon": "H",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "A következő {medication} adagod 12 órán belül esedékes.",
   "glp_onboardingStart": "Indítás",
   "glp_onboardingWelcomeTitle": "Privát GLP-1 társad",
-  "glp_onboardingWelcomeSubtitle": "Kövesd a heti adagokat, becsült szintet, tüneteket és napi fehérjét, 100%-ban az eszközödön.",
+  "glp_onboardingWelcomeSubtitle": "Kövesd a heti injekciókat, a becsült aktív szinteket, a mellékhatásokat és a napi fehérjét. Fiók nélkül.",
   "glp_onboardingFeatLevelsTitle": "Becsült szintgörbe",
   "glp_onboardingFeatLevelsDesc": "Lásd a heti ciklus csúcsait és mélypontjait.",
   "glp_onboardingFeatProteinTitle": "AI Fehérje- és Rostszkenner",
-  "glp_onboardingFeatProteinDesc": "Fotózd le az ételed az izomvédelem és emésztés érdekében.",
-  "glp_onboardingFeatPrivacyTitle": "100% helyi és privát",
-  "glp_onboardingFeatPrivacyDesc": "Fiók nélkül. Az egészségnaplód a telefonodon marad.",
+  "glp_onboardingFeatProteinDesc": "Fotózd le az ételt, és becsüld meg a fehérje- és rosttartalmát.",
+  "glp_onboardingFeatPrivacyTitle": "Adatvédelem elsősorban",
+  "glp_onboardingFeatPrivacyDesc": "Fiók nélkül. Az egészségnaplód a telefonodon tárolódik. Az ételfotók csak beolvasáskor kerülnek MI-elemzésre.",
   "glp_onboardingMedTitle": "Melyik GLP-1-et követed?",
   "glp_onboardingMedSubtitle": "Csak az ütemterv és a felezési idő becsléséhez használjuk.",
   "glp_currentDoseLabel": "Jelenlegi adag",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Vágólapra másolva",
   "glp_planSettingsTitle": "Készítmény és ütemterv",
   "glp_proCardSubtitle": "30/90n görbék, AI szkenner és orvosi jelentés",
-  "glp_privacyLocalTitle": "100% helyi adatvédelem",
-  "glp_privacyLocalDesc": "Fiók és felhő nélkül. Bármikor készíthetsz mentést.",
+  "glp_privacyLocalTitle": "Napló a telefonodon",
+  "glp_privacyLocalDesc": "Fiók nélkül. Az ételfotók csak beolvasáskor hagyják el a telefont. Bármikor exportálhatsz biztonsági mentést.",
   "glp_exportBackupBtn": "Helyi JSON mentés másolása",
   "glp_backupCopied": "JSON mentés másolva",
   "glp_restoreBackupTitle": "JSON mentés visszaállítása",
