@@ -83,8 +83,8 @@ class GlpState {
     return map;
   }
 
-  double estimatedLevelNow([DateTime? now]) =>
-      GlpPharmacokinetics.estimateLevelAt(shotRecords, now ?? DateTime.now());
+  double levelPercentNow([DateTime? now]) =>
+      GlpPharmacokinetics.levelPercentAt(shotRecords, now ?? DateTime.now());
 
   /// Correlates symptom severity & food noise against day of shot cycle (Day 1..7).
   List<CycleDaySummary> cycleCorrelation(int intervalDays) {
@@ -352,7 +352,7 @@ class GlpNotifier extends StateNotifier<GlpState> {
     final remainingLabel = diff.isNegative
         ? '0d'
         : (diff.inDays >= 1 ? '${diff.inDays}d' : '${diff.inHours}h');
-    final levelMg = state.estimatedLevelNow(now);
+    final levelPercent = state.levelPercentNow(now);
     final totalHours = settings.shotIntervalDays.clamp(1, 30) * 24.0;
     final elapsedHours = state.latestShotRecord == null
         ? 0.0
@@ -365,7 +365,7 @@ class GlpNotifier extends StateNotifier<GlpState> {
           '${settings.medicationLabel} ${formatDoseMg(settings.currentDoseMg)} mg',
       remainingTime: remainingLabel,
       progress: progress,
-      phaseName: '${levelMg.toStringAsFixed(2)} mg',
+      phaseName: '${levelPercent.round()}%',
     );
   }
 

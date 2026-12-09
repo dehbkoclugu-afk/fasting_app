@@ -136,7 +136,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
       intervalDays: settings.shotIntervalDays,
       now: now,
     );
-    final levelMg = glp.estimatedLevelNow(now);
+    final levelPercent = glp.levelPercentNow(now);
     final nextSite = GlpPharmacokinetics.recommendNextSite(
       glp.shotRecords,
       isOral: med.isOral,
@@ -485,7 +485,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                                       ),
                                       const SizedBox(height: 3),
                                       Text(
-                                        '${levelMg.toStringAsFixed(2)} mg',
+                                        '${levelPercent.round()}%',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: theme.textTheme.titleMedium
@@ -1629,8 +1629,8 @@ class _MiniLevelChart extends StatelessWidget {
 
     for (final p in points) {
       final x = (p.time.millisecondsSinceEpoch - startMs) / spanMs * 7.0;
-      if (p.levelMg > maxY) maxY = p.levelMg;
-      final spot = FlSpot(x, p.levelMg);
+      if (p.percent > maxY) maxY = p.percent;
+      final spot = FlSpot(x, p.percent);
       if (x <= nowX) {
         pastSpots.add(spot);
         bridgeSpot = spot;
@@ -1720,7 +1720,7 @@ class _MiniLevelChart extends StatelessWidget {
             getTooltipItems: (items) => items
                 .map(
                   (spot) => LineTooltipItem(
-                    '${spot.y.toStringAsFixed(2)} mg',
+                    '${spot.y.round()}%',
                     TextStyle(
                       color: cs.onSurface,
                       fontWeight: FontWeight.w700,
