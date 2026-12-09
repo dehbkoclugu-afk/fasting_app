@@ -39,9 +39,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tab_profile => '계정';
 
   @override
-  String get timer_fasting => '단식 시간';
-
-  @override
   String get timer_remaining => '남은 시간';
 
   @override
@@ -55,18 +52,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get timer_completed => '축하합니다!';
-
-  @override
-  String get timer_completedMessage => '단식을 성공적으로 완료했습니다!';
-
-  @override
-  String get timer_selectPlan => '단식 계획 선택';
-
-  @override
-  String get timer_stopConfirm => '단식을 일찍 종료하시겠어요?';
-
-  @override
-  String get timer_stopTitle => '단식 종료';
 
   @override
   String get timer_cancel => '취소';
@@ -117,13 +102,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get stats_year => '년';
 
   @override
-  String get stats_totalFasts => '총 단식 횟수';
-
-  @override
   String get stats_average => '평균';
-
-  @override
-  String get stats_fastDuration => '단식 시간';
 
   @override
   String get stats_streak => '연속 기록';
@@ -136,9 +115,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get stats_completion => '완료율';
-
-  @override
-  String get stats_weeklyFasting => '주간 단식';
 
   @override
   String get stats_monthlyView => '월간 보기';
@@ -162,13 +138,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get meals_title => '식사 계획';
 
   @override
-  String get meals_eatingWindow => '식사 시간';
-
-  @override
   String get meals_windowOpen => '열림';
-
-  @override
-  String get meals_windowFasting => '단식 중';
 
   @override
   String get meals_calories => '칼로리';
@@ -263,12 +233,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboarding_welcome => '환영합니다';
 
   @override
-  String get onboarding_welcomeDesc => '간헐적 단식 여정을\n직접 관리하세요';
-
-  @override
-  String get onboarding_featureTimer => '스마트 단식 타이머';
-
-  @override
   String get onboarding_featureStats => '상세 통계와 차트';
 
   @override
@@ -323,9 +287,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboarding_selectPlan => '계획 선택';
 
   @override
-  String get onboarding_selectPlanDesc => '나에게 가장 적합한 단식 계획을 선택하세요';
-
-  @override
   String get onboarding_bodyInfo => '정보 입력';
 
   @override
@@ -378,9 +339,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywall_subtitle => '30/90일 곡선, AI 단백질 스캐너 및 진료 요약';
-
-  @override
-  String get paywall_allPlans => '모든 단식 계획';
 
   @override
   String get paywall_advancedStats => '고급 통계';
@@ -459,9 +417,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => '최장 연속 기록';
-
-  @override
-  String get streakCard_totalSessions => '총 단식 횟수';
 
   @override
   String get meals_mealType => '식사 유형';
@@ -546,9 +501,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get completion_lastPhase => '마지막 단계';
-
-  @override
-  String get completion_earlyTitle => '단식이 종료되었습니다';
 
   @override
   String get completion_earlyMessage =>
@@ -663,11 +615,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get month_dec => '12월';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return '단식($hours시간)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return '식사($hours시간)';
   }
@@ -683,15 +630,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get elapsed_time => '경과 시간';
-
-  @override
-  String get fast_ends_on => '단식 종료 시각';
-
-  @override
-  String get end_fasting => '단식 종료';
-
-  @override
-  String get start_fasting => '단식 시작';
 
   @override
   String get water_tracker => '물 섭취 추적';
@@ -777,9 +715,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profile_name => '이름';
 
   @override
-  String get circle_title => '단식 모임';
-
-  @override
   String get circle_you => '나';
 
   @override
@@ -815,9 +750,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get crisis_delayTitle => '결정을 10분 미루기';
 
   @override
-  String get crisis_delayDesc => '몸이 불편하다면 단식을 끝내도 실패가 아닙니다.';
-
-  @override
   String get crisis_hunger => '배고픔';
 
   @override
@@ -828,14 +760,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get crisis_tenMore => '10분만 더 기다리기';
-
-  @override
-  String get stats_storyEmpty => '첫 단식이 나만의 이야기를 시작합니다.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return '이 기간에 $sessions회 단식하고 $hours시간 동안 리듬을 지켰으며 $rate%의 완료율을 달성했습니다.';
-  }
 
   @override
   String get stats_storyTitle => '나의 리듬 이야기';
@@ -879,15 +803,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weather_challenging => '이 시간은 전에도 힘들었어요. 지원 모드가 준비되었습니다.';
 
   @override
-  String get replay_copied => '단식 리플레이가 복사되었습니다';
-
-  @override
   String get replay_button => '다시 보기';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return '$plan 단식을 $hours시간 $minutes분 만에 완료했습니다 · $phase';
-  }
 
   @override
   String get journey_label => '대사 여정';
@@ -994,12 +910,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => '단식 가이드';
-
-  @override
-  String get explore_guideDesc => '간헐적 단식에 관해 알아야 할 모든 것';
-
-  @override
   String get explore_circleDesc => '비공개 그룹과 조용히 응원을 나누세요.';
 
   @override
@@ -1010,10 +920,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get explore_safety => '건강과 안전';
-
-  @override
-  String get explore_safetyDesc =>
-      '질환이 있거나 정기적으로 약을 복용하거나 우려되는 증상이 있거나 임신 또는 수유 중이라면 단식 전 자격을 갖춘 의료 전문가와 상담하세요. 몸이 불편하면 중단하세요.';
 
   @override
   String get explore_sources => '출처';
@@ -1028,19 +934,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get explore_rules => '중요 규칙';
 
   @override
-  String get explore_rule1 => '단식 중 칼로리가 있는 음식을 섭취하지 마세요';
-
-  @override
   String get explore_rule2 => '물과 수분을 충분히 섭취하세요';
 
   @override
-  String get explore_rule3 => '식사 시간에는 균형 있게 드세요';
-
-  @override
   String get explore_rule4 => '몸이 불편하면 단식을 중단하세요';
-
-  @override
-  String get explore_rule5 => '임신 또는 수유 중인 여성은 단식하지 마세요';
 
   @override
   String get explore_rule6 => '만성 질환이 있다면 의사와 상담하세요';
@@ -1056,53 +953,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tip_food => '건강하게 먹기';
 
   @override
-  String get tip_foodDesc =>
-      '식사 시간에는 섬유질과 건강한 지방이 포함된 고단백 식품을 선택하고 가공식품은 피하세요.';
-
-  @override
   String get tip_sleep => '충분히 자기';
-
-  @override
-  String get tip_sleepDesc =>
-      '규칙적이고 충분한 수면은 전반적인 건강에 도움이 됩니다. 수면을 방해하지 않도록 단식 시간을 계획하세요.';
 
   @override
   String get tip_exercise => '가벼운 운동';
 
   @override
-  String get tip_exerciseDesc =>
-      '단식 중 가볍게 걷거나 요가를 할 수 있습니다. 몸이 적응하는 첫 몇 주에는 특히 격렬한 운동을 피하세요.';
-
-  @override
   String get tip_drinks => '허용되는 음료';
-
-  @override
-  String get tip_drinksDesc =>
-      '단식 중에는 물, 무가당 차, 블랙커피(설탕과 우유 제외)를 마실 수 있습니다. 이러한 음료는 단식을 깨지 않습니다.';
-
-  @override
-  String get faq_drinks => '단식 중 무엇을 마실 수 있나요?';
-
-  @override
-  String get faq_drinksAnswer =>
-      '물, 무가당 차, 블랙커피(설탕/우유 제외)를 마실 수 있습니다. 칼로리가 있는 음료는 단식을 깹니다.';
-
-  @override
-  String get faq_plan => '어떤 단식 계획을 선택해야 하나요?';
-
-  @override
-  String get faq_planAnswer =>
-      '초보자는 12:12 또는 14:10으로 시작하세요. 경험이 있다면 16:8 또는 18:6을 시도하세요. 20:4와 OMAD는 숙련자용입니다.';
-
-  @override
-  String get faq_exercise => '단식 중 운동해도 되나요?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      '네. 다만 격렬한 운동은 피하세요. 가벼운 유산소, 걷기, 요가가 좋습니다. 웨이트 트레이닝은 식사 시간과 가깝게 하세요.';
-
-  @override
-  String get faq_weight => '단식이 체중 감량에 도움이 되나요?';
 
   @override
   String get faq_weightAnswer =>
@@ -1161,9 +1018,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get award_first_title => '첫걸음';
 
   @override
-  String get award_first_desc => '첫 단식 완료';
-
-  @override
   String get award_rhythm3_title => '3일 리듬';
 
   @override
@@ -1173,19 +1027,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get award_hours24_title => '24시간';
 
   @override
-  String get award_hours24_desc => '총 24시간 단식';
-
-  @override
   String get award_week_title => '일주일 리듬';
 
   @override
   String get award_week_desc => '7일 연속 기록 만들기';
-
-  @override
-  String get award_fasts10_title => '단식 10회';
-
-  @override
-  String get award_fasts10_desc => '단식 10회 완료';
 
   @override
   String get award_hours100_title => '100시간';
@@ -1200,22 +1045,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get award_rhythm30_desc => '30일 연속 기록 만들기';
 
   @override
-  String get award_fasts50_title => '단식 50회';
-
-  @override
-  String get award_fasts50_desc => '단식 50회 완료';
-
-  @override
   String get award_hours500_title => '500시간';
 
   @override
   String get award_hours500_desc => '총 500시간 달성';
-
-  @override
-  String get award_fasts100_title => '단식 100회';
-
-  @override
-  String get award_fasts100_desc => '단식 100회 완료';
 
   @override
   String get award_rhythm90_title => '90일 리듬';
@@ -1245,9 +1078,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get awards_dayStreak => '일 연속';
 
   @override
-  String get awards_fasts => '회 단식';
-
-  @override
   String get awards_total => '총';
 
   @override
@@ -1264,11 +1094,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get awards_completed => '완료';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '단식 $count회 남음';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1313,11 +1138,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get game_league => '비공개 주간 리그';
 
   @override
-  String game_leagueDesc(int percent) {
-    return '리듬 점수는 비공개 로컬 모델에서 $percent백분위입니다. 체중과 극단적 단식은 절대 순위를 매기지 않습니다.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return '레벨 $level, 경험치 $xp';
   }
@@ -1347,9 +1167,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get badge_first_title => '첫걸음';
 
   @override
-  String get badge_first_desc => '첫 단식 기록';
-
-  @override
   String get badge_rhythm7_title => '리듬 지킴이';
 
   @override
@@ -1363,9 +1180,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get badge_target1_title => '첫 목표';
-
-  @override
-  String get badge_target1_desc => '첫 목표 단식 완료';
 
   @override
   String get badge_target3_title => '세 걸음';
@@ -1405,9 +1219,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16시간';
-
-  @override
-  String get badge_fast16_desc => '한 번의 단식에서 16시간 달성';
 
   @override
   String get badge_hours50_title => '50시간';
@@ -1472,9 +1283,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywall_terms => '이용 약관';
-
-  @override
-  String get permission_notificationDesc => '단식 알림, 단계 업데이트 및 완료 알림';
 
   @override
   String get profile_privacyChoices => '개인정보 선택';
@@ -1690,7 +1498,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      '주간 투여, 추정 활성 농도, 증상, 일일 단백질을 기기 안에서 100% 안전하게 기록하세요.';
+      '주간 주사, 예상 활성 수치, 부작용, 하루 단백질을 기록하세요. 계정이 필요 없습니다.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => '추정 농도 곡선';
@@ -1702,13 +1510,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get glp_onboardingFeatProteinTitle => 'AI 단백질·식이섬유 스캐너';
 
   @override
-  String get glp_onboardingFeatProteinDesc => '식사 사진으로 근손실 방지와 소화 건강을 챙기세요.';
+  String get glp_onboardingFeatProteinDesc => '식사를 찍어 단백질과 식이섬유를 추정하세요.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% 로컬 프라이버시';
+  String get glp_onboardingFeatPrivacyTitle => '개인정보 우선';
 
   @override
-  String get glp_onboardingFeatPrivacyDesc => '회원가입 불필요. 건강 기록은 휴대폰에만 저장됩니다.';
+  String get glp_onboardingFeatPrivacyDesc =>
+      '계정이 필요 없습니다. 건강 기록은 휴대폰에 저장됩니다. 식사 사진은 스캔할 때만 AI 분석을 위해 전송됩니다.';
 
   @override
   String get glp_onboardingMedTitle => '어떤 GLP-1을 기록하시나요?';
@@ -2060,10 +1869,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get glp_proCardSubtitle => '30/90일 곡선, AI 단백질 스캐너 및 진료 요약';
 
   @override
-  String get glp_privacyLocalTitle => '100% 기기 내 프라이버시';
+  String get glp_privacyLocalTitle => '기록은 휴대폰에 저장';
 
   @override
-  String get glp_privacyLocalDesc => '계정·클라우드 없음. 언제든 백업 가능.';
+  String get glp_privacyLocalDesc =>
+      '계정이 필요 없습니다. 식사 사진은 스캔할 때만 휴대폰 밖으로 전송됩니다. 언제든 백업을 내보낼 수 있습니다.';
 
   @override
   String get glp_exportBackupBtn => '로컬 JSON 백업 복사';

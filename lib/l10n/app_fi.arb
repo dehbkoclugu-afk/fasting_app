@@ -10,16 +10,11 @@
   "tab_meals": "Ateriat",
   "tab_achievements": "Palkinnot",
   "tab_profile": "Tili",
-  "timer_fasting": "Paastoaika",
   "timer_remaining": "Jäljellä",
   "timer_elapsed": "Kulunut",
   "timer_start": "Aloita",
   "timer_stop": "Lopeta",
   "timer_completed": "Onneksi olkoon!",
-  "timer_completedMessage": "Suoritit paastosi onnistuneesti!",
-  "timer_selectPlan": "Valitse paasto-ohjelma",
-  "timer_stopConfirm": "Haluatko varmasti lopettaa paaston etuajassa?",
-  "timer_stopTitle": "Lopeta paasto",
   "timer_cancel": "Peruuta",
   "timer_confirmStop": "Kyllä, lopeta",
   "phase_anabolic": "Anabolinen",
@@ -36,14 +31,11 @@
   "stats_week": "Viikko",
   "stats_month": "Kuukausi",
   "stats_year": "Vuosi",
-  "stats_totalFasts": "Paastoja yhteensä",
   "stats_average": "Keskiarvo",
-  "stats_fastDuration": "paaston kesto",
   "stats_streak": "Putki",
   "stats_daysConsecutive": "peräkkäistä päivää",
   "stats_success": "Onnistuminen",
   "stats_completion": "suoritettu",
-  "stats_weeklyFasting": "Viikoittainen paasto",
   "stats_monthlyView": "Kuukausinäkymä",
   "stats_weightChange": "Painonmuutos",
   "heatmap_none": "Ei lainkaan",
@@ -51,9 +43,7 @@
   "heatmap_good": "Hyvä",
   "heatmap_full": "Täysi",
   "meals_title": "Ateriasuunnittelija",
-  "meals_eatingWindow": "Syömisikkuna",
   "meals_windowOpen": "Avoinna",
-  "meals_windowFasting": "Paasto",
   "meals_calories": "Kalorit",
   "meals_protein": "Proteiini",
   "meals_carbs": "Hiilihydraatit",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Tietosuojakäytäntö",
   "profile_version": "Versio",
   "onboarding_welcome": "Tervetuloa",
-  "onboarding_welcomeDesc": "Ota ajoittaisen paaston matkasi\nhaltuun",
-  "onboarding_featureTimer": "Älykäs paastoajastin",
   "onboarding_featureStats": "Yksityiskohtaiset tilastot ja kaaviot",
   "onboarding_featureMeals": "Ateriasuunnittelija ja reseptiehdotukset",
   "onboarding_getStarted": "Aloita",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Itsekuri",
   "onboarding_goalDisciplineDesc": "Kehitä itsekuria",
   "onboarding_selectPlan": "Valitse ohjelmasi",
-  "onboarding_selectPlanDesc": "Valitse sinulle parhaiten sopiva paasto-ohjelma",
   "onboarding_bodyInfo": "Anna tietosi",
   "onboarding_bodyInfoDesc": "Henkilökohtaisia suosituksia varten",
   "onboarding_gender": "Sukupuoli",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Päivitä Premiumiin",
   "paywall_subtitle": "Avaa 30/90pv käyrät, AI-skanneri & lääkäriraportti",
-  "paywall_allPlans": "Kaikki paasto-ohjelmat",
   "paywall_advancedStats": "Edistyneet tilastot",
   "paywall_mealPlanner": "Ateriasuunnittelija",
   "paywall_themes": "Teeman mukautus",
@@ -157,7 +143,6 @@
   "common_enable": "Ota käyttöön",
   "streakCard_currentStreak": "Nykyinen putki",
   "streakCard_longestStreak": "Pisin putki",
-  "streakCard_totalSessions": "Paastoja yhteensä",
   "meals_mealType": "Ateriatyyppi",
   "meals_breakfast": "Aamiainen",
   "meals_lunch": "Lounas",
@@ -241,14 +226,6 @@
   "month_oct": "Lokakuu",
   "month_nov": "Marraskuu",
   "month_dec": "Joulukuu",
-  "meals_fastingWindow": "Paasto ({hours} t)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Syöminen ({hours} t)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Avokadoleipä",
   "recipe_yogurtBowl": "Jogurttikulho",
   "elapsed_time": "Kulunut aika",
-  "fast_ends_on": "Paastosi päättyy klo",
-  "end_fasting": "Lopeta paasto",
-  "start_fasting": "Aloita paasto",
   "water_tracker": "Vesiseuranta",
   "weight_tracker": "Painonseuranta",
   "drink": "Juo",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Vähentää liigan ja kauden aiheuttamaa painetta",
   "profile_editName": "Muokkaa nimeäsi",
   "profile_name": "Nimi",
-  "circle_title": "Paastopiiri",
   "circle_you": "Sinä",
   "circle_tagline": "Yhdessä, ilman paineita.",
   "circle_privacy": "Paino ja yksityiset mittarit pysyvät piilossa. Vain edistyminen ja tuki näkyvät.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Juo lasillinen vettä",
   "crisis_waterDesc": "Hengitä sitten kolmesti hitaasti.",
   "crisis_delayTitle": "Siirrä päätöstä 10 minuutilla",
-  "crisis_delayDesc": "Jos voit huonosti, paaston lopettaminen ei ole epäonnistuminen.",
   "crisis_hunger": "Nälkä",
   "crisis_habit": "Tapa",
   "crisis_stress": "Stressi",
   "crisis_tenMore": "Anna sille 10 minuuttia",
-  "stats_storyEmpty": "Ensimmäinen paastosi aloittaa henkilökohtaisen tarinasi.",
-  "stats_story": "Paastosit tällä ajanjaksolla {sessions} kertaa, säilytit rytmisi {hours} tunnin ajan ja saavutit {rate}%:n suoritusasteen.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Rytmisi tarina",
   "home_todayRhythm": "Tämän päivän rytmi",
   "home_finalHourSupport": "Tukea viimeiselle tunnille",
@@ -357,25 +314,7 @@
   "weather_listen": "Olet päässyt pitkälle; kuuntele kehoasi.",
   "weather_onPlan": "Tämän päivän tahti vastaa ohjelmaasi.",
   "weather_challenging": "Tämä tunti on ollut aiemmin haastava; tukitila on valmiina.",
-  "replay_copied": "Paastokooste kopioitu",
   "replay_button": "Kooste",
-  "replay_text": "Suoritin {plan}-paastoni ajassa {hours} t {minutes} min · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Aineenvaihdunnan matka",
   "journey_now": "Nyt",
   "journey_next": "{time} vaiheeseen {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Paasto-opas",
-  "explore_guideDesc": "Kaikki, mitä sinun tarvitsee tietää ajoittaisesta paastosta",
   "explore_circleDesc": "Jaa rauhallista tukea yksityisen ryhmäsi kanssa.",
   "explore_faq": "Usein kysytyt kysymykset",
   "explore_education": "Tämä sisältö on tarkoitettu vain yleiseksi tiedoksi, eikä se ole lääketieteellinen diagnoosi tai hoito-ohje.",
   "explore_safety": "Terveys ja turvallisuus",
-  "explore_safetyDesc": "Jos sinulla on sairaus, käytät säännöllisesti lääkkeitä, sinulla on huolestuttavia oireita, olet raskaana tai imetät, keskustele pätevän terveydenhuollon ammattilaisen kanssa ennen paastoa. Lopeta, jos voit huonosti.",
   "explore_sources": "Lähteet",
   "explore_sourcesDesc": "Sisältö on yksinkertaistettu alla mainituista julkisista terveyslähteistä.",
   "explore_sourceError": "Lähdettä ei voitu avata",
   "explore_rules": "Tärkeät säännöt",
-  "explore_rule1": "Älä nauti kaloripitoisia ruokia paaston aikana",
   "explore_rule2": "Juo runsaasti vettä ja muita nesteitä",
-  "explore_rule3": "Syö tasapainoisesti syömisikkunan aikana",
   "explore_rule4": "Lopeta paasto, jos voit huonosti",
-  "explore_rule5": "Raskaana olevien tai imettävien ei tule paastota",
   "explore_rule6": "Keskustele lääkärin kanssa, jos sinulla on pitkäaikaissairaus",
   "tip_water": "Huolehdi nesteytyksestä",
   "tip_waterDesc": "Juo vettä, kun janottaa, ja nauti nesteitä aterioiden yhteydessä. Tarve voi vaihdella terveyden, sään ja aktiivisuuden mukaan.",
   "tip_food": "Syö hyvin",
-  "tip_foodDesc": "Valitse syömisikkunoiden aikana proteiini- ja kuitupitoisia ruokia sekä pehmeitä rasvoja. Vältä pitkälle jalostettuja ruokia.",
   "tip_sleep": "Nuku hyvin",
-  "tip_sleepDesc": "Säännöllinen ja riittävä uni tukee yleistä hyvinvointia. Ajoita paasto niin, ettei se häiritse untasi.",
   "tip_exercise": "Kevyt liikunta",
-  "tip_exerciseDesc": "Voit kävellä kevyesti tai harrastaa joogaa paaston aikana. Vältä raskasta liikuntaa etenkin ensimmäisinä viikkoina, kun kehosi totuttelee.",
   "tip_drinks": "Sallitut juomat",
-  "tip_drinksDesc": "Paaston aikana voit juoda vettä, maustamatonta teetä ja mustaa kahvia ilman sokeria tai maitoa. Nämä juomat eivät katkaise paastoa.",
-  "faq_drinks": "Mitä voin juoda paaston aikana?",
-  "faq_drinksAnswer": "Voit juoda vettä, maustamatonta teetä ja mustaa kahvia ilman sokeria tai maitoa. Kaloripitoiset juomat katkaisevat paaston.",
-  "faq_plan": "Mikä paasto-ohjelma minun kannattaa valita?",
-  "faq_planAnswer": "Jos olet aloittelija, aloita 12:12- tai 14:10-ohjelmalla. Jos sinulla on kokemusta, kokeile 16:8- tai 18:6-ohjelmaa. 20:4 ja OMAD sopivat edistyneille.",
-  "faq_exercise": "Voinko liikkua paaston aikana?",
-  "faq_exerciseAnswer": "Kyllä, mutta vältä raskaita harjoituksia. Kevyt aerobinen liikunta, kävely ja jooga ovat ihanteellisia. Ajoita voimaharjoittelu lähelle syömisikkunaasi.",
-  "faq_weight": "Auttaako paasto painonpudotuksessa?",
   "faq_weightAnswer": "Joillakin ihmisillä syömisajan rajoittaminen voi vähentää energian kokonaissaantia. Tulokset vaihtelevat, ja pitkäaikaisvaikutuksia tutkitaan edelleen.",
   "plan_12_desc": "Aloittelijataso",
   "plan_12_detail": "Sopii aloittelijoille. Paastoa 12 tuntia, myös nukkumisaika mukaan lukien.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Soturidieetti",
   "plan_warrior_detail": "Syö päivällä kevyesti ja pääateria neljän tunnin iltaikkunan aikana.",
   "award_first_title": "Ensimmäinen askel",
-  "award_first_desc": "Suorita ensimmäinen paastosi",
   "award_rhythm3_title": "Kolmen päivän rytmi",
   "award_rhythm3_desc": "Säilytä rytmisi kolmen päivän ajan",
   "award_hours24_title": "24 tuntia",
-  "award_hours24_desc": "Paastoa yhteensä 24 tuntia",
   "award_week_title": "Viikon rytmi",
   "award_week_desc": "Luo seitsemän päivän putki",
-  "award_fasts10_title": "10 paastoa",
-  "award_fasts10_desc": "Suorita kymmenen paastoa",
   "award_hours100_title": "100 tuntia",
   "award_hours100_desc": "Saavuta yhteensä 100 tuntia",
   "award_rhythm30_title": "30 päivän rytmi",
   "award_rhythm30_desc": "Luo kolmenkymmenen päivän putki",
-  "award_fasts50_title": "50 paastoa",
-  "award_fasts50_desc": "Suorita viisikymmentä paastoa",
   "award_hours500_title": "500 tuntia",
   "award_hours500_desc": "Saavuta yhteensä 500 tuntia",
-  "award_fasts100_title": "100 paastoa",
-  "award_fasts100_desc": "Suorita sata paastoa",
   "award_rhythm90_title": "90 päivän rytmi",
   "award_rhythm90_desc": "Luo yhdeksänkymmenen päivän putki",
   "award_year_title": "Vuoden matka",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Seuraava tavoite",
   "awards_allYours": "Kaikki saavutukset ovat sinun",
   "awards_dayStreak": "päivän putki",
-  "awards_fasts": "paastoa",
   "awards_total": "yhteensä",
   "awards_stageStart": "Aloitus",
   "awards_stageRhythm": "Rytmi",
   "awards_stageEndurance": "Kestävyys",
   "awards_stageMastery": "Mestaruus",
   "awards_completed": "Suoritettu",
-  "awards_fastsRemaining": "{count} paastoa jäljellä",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "{count} päivää jäljellä",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Saat yhden joka seitsemännestä suorituksesta. Väliin jäänyt päivä ei koskaan pyyhi edistymistäsi.",
   "game_league": "Yksityinen viikkoliiga",
-  "game_leagueDesc": "Rytmipisteesi on yksityisen paikallisen mallin {percent}. prosenttipisteessä. Painoa ja äärimmäistä paastoa ei koskaan aseteta paremmuusjärjestykseen.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Taso {level}, {xp} kokemuspistettä",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Saavuta puolet vesitavoitteestasi",
   "quest_steady": "Suojaa putkeasi",
   "badge_first_title": "Ensimmäinen askel",
-  "badge_first_desc": "Kirjaa ensimmäinen paastosi",
   "badge_rhythm7_title": "Rytmin ylläpitäjä",
   "badge_rhythm7_desc": "Saavuta 7 päivän putki",
   "badge_rhythm3_title": "Kolmen päivän rytmi",
   "badge_rhythm3_desc": "Saavuta 3 päivän putki",
   "badge_target1_title": "Ensimmäinen tavoite",
-  "badge_target1_desc": "Suorita ensimmäinen tavoitepaastosi",
   "badge_target3_title": "Kolme askelta",
   "badge_target3_desc": "Suorita 3 tavoitetta",
   "badge_water_title": "Tasapainossa",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Kaksikymmentä tavoitetta",
   "badge_target20_desc": "Suorita 20 tavoitetta",
   "badge_fast16_title": "16 tuntia",
-  "badge_fast16_desc": "Saavuta 16 tuntia yhdessä paastossa",
   "badge_hours50_title": "50 tuntia",
   "badge_hours50_desc": "Kirjaa yhteensä 50 tuntia",
   "badge_hours100_title": "Sata tuntia",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Aiemmin tehtyä ostosta ei löytynyt.",
   "paywall_restoreFailed": "Ostoksia ei voitu palauttaa.",
   "paywall_terms": "Käyttöehdot",
-  "permission_notificationDesc": "Paastomuistutukset, vaiheen päivitykset ja valmistumisilmoitukset",
   "profile_privacyChoices": "Tietosuojavalinnat",
   "paywall_autoRenewInfo": "Tilaukset uusiutuvat automaattisesti, ellei niitä peruta vähintään 24 tuntia ennen jakson päättymistä. Hallitse tai peruuta milloin tahansa App Storen asetuksissa.",
   "paywall_perMonth": "{price} / kuukausi",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "Tätä kuvaa ei voitu analysoida. Kokeile toista kuvaa.",
   "paywall_aiFoodScan": "Tekoälyruokaskannaus",
   "paywall_aiFoodScanDesc": "Kuvaa ateria ja kirjaa sen kalorit ja makroravinteet sekunneissa",
-  "completion_earlyTitle": "Paasto päättyi",
   "completion_earlyMessage": "Tämän päivän aika tallennettiin. Putki ja saavutusten edistyminen eivät muuttuneet, koska tavoitetta ei saavutettu.",
   "glp_continue": "Jatka",
   "glp_weekdayMon": "Ma",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "Seuraava {medication}-annoksesi on 12 tunnin sisällä.",
   "glp_onboardingStart": "Aloita seuranta",
   "glp_onboardingWelcomeTitle": "Yksityinen GLP-1 kumppanisi",
-  "glp_onboardingWelcomeSubtitle": "Seuraa viikkoannoksia, arvioitua tasoa, oireita ja proteiinia, 100 % laitteellasi.",
+  "glp_onboardingWelcomeSubtitle": "Seuraa viikoittaisia pistoksia, arvioituja aktiivisia tasoja, sivuvaikutuksia ja päivän proteiinia. Ei tiliä.",
   "glp_onboardingFeatLevelsTitle": "Arvioitu tasokäyrä",
   "glp_onboardingFeatLevelsDesc": "Näe viikkosyklin huiput ja laskut selkeästi.",
   "glp_onboardingFeatProteinTitle": "AI Proteiini- & Kuituskanneri",
-  "glp_onboardingFeatProteinDesc": "Kuvaa ateriat lihasten ja vatsan hyvinvoinnin tueksi.",
-  "glp_onboardingFeatPrivacyTitle": "100 % paikallinen & yksityinen",
-  "glp_onboardingFeatPrivacyDesc": "Ei tiliä tarvita. Tietosi pysyvät puhelimessasi.",
+  "glp_onboardingFeatProteinDesc": "Kuvaa ateria ja arvioi sen proteiini ja kuitu.",
+  "glp_onboardingFeatPrivacyTitle": "Yksityisyys ensin",
+  "glp_onboardingFeatPrivacyDesc": "Ei tiliä. Terveyspäiväkirjasi tallennetaan puhelimeesi. Ateriakuvat lähetetään tekoälyanalyysiin vain, kun skannaat sellaisen.",
   "glp_onboardingMedTitle": "Mitä GLP-1-valmistetta seuraat?",
   "glp_onboardingMedSubtitle": "Käytetään vain aikataulun ja puoliintumisajan arvioon.",
   "glp_currentDoseLabel": "Nykyinen annos",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Kopioitu leikepöydälle",
   "glp_planSettingsTitle": "Valmiste & aikataulu",
   "glp_proCardSubtitle": "Avaa 30/90pv käyrät, AI-skanneri & lääkäriraportti",
-  "glp_privacyLocalTitle": "100 % paikallinen yksityisyys",
-  "glp_privacyLocalDesc": "Ei tiliä tai pilveä. Vie varmuuskopio milloin vain.",
+  "glp_privacyLocalTitle": "Päiväkirja puhelimessasi",
+  "glp_privacyLocalDesc": "Ei tiliä. Ateriakuvat lähtevät puhelimesta vain, kun skannaat sellaisen. Vie varmuuskopio milloin tahansa.",
   "glp_exportBackupBtn": "Kopioi paikallinen JSON-varmuuskopio",
   "glp_backupCopied": "JSON-varmuuskopio kopioitu",
   "glp_restoreBackupTitle": "Palauta JSON-varmuuskopio",

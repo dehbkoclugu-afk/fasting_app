@@ -39,9 +39,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get tab_profile => 'Účet';
 
   @override
-  String get timer_fasting => 'Čas pôstu';
-
-  @override
   String get timer_remaining => 'Zostáva';
 
   @override
@@ -55,18 +52,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get timer_completed => 'Gratulujeme!';
-
-  @override
-  String get timer_completedMessage => 'Úspešne ste dokončili pôst!';
-
-  @override
-  String get timer_selectPlan => 'Vyberte plán pôstu';
-
-  @override
-  String get timer_stopConfirm => 'Naozaj chcete pôst ukončiť skôr?';
-
-  @override
-  String get timer_stopTitle => 'Ukončiť pôst';
 
   @override
   String get timer_cancel => 'Zrušiť';
@@ -117,13 +102,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get stats_year => 'Rok';
 
   @override
-  String get stats_totalFasts => 'Pôsty spolu';
-
-  @override
   String get stats_average => 'Priemer';
-
-  @override
-  String get stats_fastDuration => 'dĺžka pôstu';
 
   @override
   String get stats_streak => 'Séria';
@@ -136,9 +115,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get stats_completion => 'dokončenie';
-
-  @override
-  String get stats_weeklyFasting => 'Týždenný pôst';
 
   @override
   String get stats_monthlyView => 'Mesačný prehľad';
@@ -162,13 +138,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get meals_title => 'Plánovač jedál';
 
   @override
-  String get meals_eatingWindow => 'Okno jedenia';
-
-  @override
   String get meals_windowOpen => 'Otvorené';
-
-  @override
-  String get meals_windowFasting => 'Pôst';
 
   @override
   String get meals_calories => 'Kalórie';
@@ -264,13 +234,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get onboarding_welcome => 'Vitajte';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Prevezmite kontrolu nad svojou cestou\ns prerušovaným pôstom';
-
-  @override
-  String get onboarding_featureTimer => 'Inteligentný časovač pôstu';
-
-  @override
   String get onboarding_featureStats => 'Podrobné štatistiky a grafy';
 
   @override
@@ -323,10 +286,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Vyberte si plán';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Vyberte si plán pôstu, ktorý vám najviac vyhovuje';
 
   @override
   String get onboarding_bodyInfo => 'Zadajte svoje údaje';
@@ -384,9 +343,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Odomknite 30/90d grafy, AI skener a správu pre lekára';
-
-  @override
-  String get paywall_allPlans => 'Všetky plány pôstu';
 
   @override
   String get paywall_advancedStats => 'Pokročilé štatistiky';
@@ -466,9 +422,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Najdlhšia séria';
-
-  @override
-  String get streakCard_totalSessions => 'Pôsty spolu';
 
   @override
   String get meals_mealType => 'Typ jedla';
@@ -553,9 +506,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Posledná fáza';
-
-  @override
-  String get completion_earlyTitle => 'Pôst ukončený';
 
   @override
   String get completion_earlyMessage =>
@@ -671,11 +621,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get month_dec => 'December';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Pôst ($hours h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Jedenie ($hours h)';
   }
@@ -691,15 +636,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Uplynulý čas';
-
-  @override
-  String get fast_ends_on => 'Váš pôst sa končí o';
-
-  @override
-  String get end_fasting => 'Ukončiť pôst';
-
-  @override
-  String get start_fasting => 'Začať pôst';
 
   @override
   String get water_tracker => 'Sledovanie vody';
@@ -785,9 +721,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get profile_name => 'Meno';
 
   @override
-  String get circle_title => 'Pôstny kruh';
-
-  @override
   String get circle_you => 'Vy';
 
   @override
@@ -824,10 +757,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get crisis_delayTitle => 'Odložte rozhodnutie o 10 minút';
 
   @override
-  String get crisis_delayDesc =>
-      'Ak sa necítite dobre, ukončenie pôstu nie je zlyhanie.';
-
-  @override
   String get crisis_hunger => 'Hlad';
 
   @override
@@ -838,15 +767,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Dajte tomu 10 minút';
-
-  @override
-  String get stats_storyEmpty =>
-      'Vaším prvým pôstom sa začne váš osobný príbeh.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'V tomto období ste sa postili $sessions-krát, udržali rytmus $hours hodín a dosiahli $rate% mieru dokončenia.';
-  }
 
   @override
   String get stats_storyTitle => 'Príbeh vášho rytmu';
@@ -891,15 +811,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Táto hodina bola predtým náročná; režim podpory je pripravený.';
 
   @override
-  String get replay_copied => 'Rekapitulácia pôstu skopírovaná';
-
-  @override
   String get replay_button => 'Rekapitulácia';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Dokončil(a) som pôst $plan za $hours h $minutes min · $phase';
-  }
 
   @override
   String get journey_label => 'Metabolická cesta';
@@ -1011,13 +923,6 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Sprievodca pôstom';
-
-  @override
-  String get explore_guideDesc =>
-      'Všetko, čo potrebujete vedieť o prerušovanom pôste';
-
-  @override
   String get explore_circleDesc =>
       'Zdieľajte tichú podporu so svojou súkromnou skupinou.';
 
@@ -1030,10 +935,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get explore_safety => 'Zdravie a bezpečnosť';
-
-  @override
-  String get explore_safetyDesc =>
-      'Ak máte zdravotné ťažkosti, pravidelne užívate lieky, máte znepokojujúce príznaky, ste tehotná alebo dojčíte, poraďte sa pred pôstom s kvalifikovaným zdravotníkom. Ak sa necítite dobre, pôst ukončite.';
 
   @override
   String get explore_sources => 'Zdroje';
@@ -1049,19 +950,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get explore_rules => 'Dôležité pravidlá';
 
   @override
-  String get explore_rule1 => 'Počas pôstu nekonzumujte kalorické potraviny';
-
-  @override
   String get explore_rule2 => 'Pite dostatok vody a tekutín';
 
   @override
-  String get explore_rule3 => 'Počas okna jedenia jedzte vyvážene';
-
-  @override
   String get explore_rule4 => 'Ak sa necítite dobre, pôst ukončite';
-
-  @override
-  String get explore_rule5 => 'Tehotné alebo dojčiace ženy by sa nemali postiť';
 
   @override
   String get explore_rule6 =>
@@ -1078,53 +970,13 @@ class AppLocalizationsSk extends AppLocalizations {
   String get tip_food => 'Jedzte správne';
 
   @override
-  String get tip_foodDesc =>
-      'Počas okien jedenia si vyberajte potraviny bohaté na bielkoviny a vlákninu a zdravé tuky. Vyhýbajte sa spracovaným potravinám.';
-
-  @override
   String get tip_sleep => 'Dobre spite';
-
-  @override
-  String get tip_sleepDesc =>
-      'Pravidelný a dostatočný spánok podporuje celkovú pohodu. Naplánujte pôst tak, aby nenarúšal váš spánok.';
 
   @override
   String get tip_exercise => 'Ľahký pohyb';
 
   @override
-  String get tip_exerciseDesc =>
-      'Počas pôstu môžete ľahko kráčať alebo cvičiť jogu. Vyhnite sa náročnému cvičeniu, najmä v prvých týždňoch, kým si telo zvykne.';
-
-  @override
   String get tip_drinks => 'Povolené nápoje';
-
-  @override
-  String get tip_drinksDesc =>
-      'Počas pôstu môžete piť vodu, čistý čaj a čiernu kávu bez cukru a mlieka. Tieto nápoje pôst neprerušia.';
-
-  @override
-  String get faq_drinks => 'Čo môžem počas pôstu piť?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Môžete piť vodu, čistý čaj a čiernu kávu bez cukru a mlieka. Kalorické nápoje pôst prerušujú.';
-
-  @override
-  String get faq_plan => 'Ktorý plán pôstu si mám vybrať?';
-
-  @override
-  String get faq_planAnswer =>
-      'Ak začínate, zvoľte 12:12 alebo 14:10. Ak máte skúsenosti, skúste 16:8 alebo 18:6. Plány 20:4 a OMAD sú pre pokročilých.';
-
-  @override
-  String get faq_exercise => 'Môžem počas pôstu cvičiť?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Áno, ale vyhnite sa intenzívnym tréningom. Ideálne sú ľahké kardio, chôdza a joga. Silový tréning naplánujte blízko okna jedenia.';
-
-  @override
-  String get faq_weight => 'Pomáha pôst pri chudnutí?';
 
   @override
   String get faq_weightAnswer =>
@@ -1190,9 +1042,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get award_first_title => 'Prvý krok';
 
   @override
-  String get award_first_desc => 'Dokončite svoj prvý pôst';
-
-  @override
   String get award_rhythm3_title => 'Trojdňový rytmus';
 
   @override
@@ -1202,19 +1051,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get award_hours24_title => '24 hodín';
 
   @override
-  String get award_hours24_desc => 'Postite sa spolu 24 hodín';
-
-  @override
   String get award_week_title => 'Týždenný rytmus';
 
   @override
   String get award_week_desc => 'Vytvorte sedemdňovú sériu';
-
-  @override
-  String get award_fasts10_title => '10 pôstov';
-
-  @override
-  String get award_fasts10_desc => 'Dokončite desať pôstov';
 
   @override
   String get award_hours100_title => '100 hodín';
@@ -1229,22 +1069,10 @@ class AppLocalizationsSk extends AppLocalizations {
   String get award_rhythm30_desc => 'Vytvorte tridsaťdňovú sériu';
 
   @override
-  String get award_fasts50_title => '50 pôstov';
-
-  @override
-  String get award_fasts50_desc => 'Dokončite päťdesiat pôstov';
-
-  @override
   String get award_hours500_title => '500 hodín';
 
   @override
   String get award_hours500_desc => 'Dosiahnite spolu 500 hodín';
-
-  @override
-  String get award_fasts100_title => '100 pôstov';
-
-  @override
-  String get award_fasts100_desc => 'Dokončite sto pôstov';
 
   @override
   String get award_rhythm90_title => '90-dňový rytmus';
@@ -1274,9 +1102,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get awards_dayStreak => 'dní za sebou';
 
   @override
-  String get awards_fasts => 'pôstov';
-
-  @override
   String get awards_total => 'spolu';
 
   @override
@@ -1293,11 +1118,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get awards_completed => 'Dokončené';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'Zostáva $count pôstov';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1344,11 +1164,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get game_league => 'Súkromná týždenná liga';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Vaše skóre rytmu je na $percent. percentile súkromného lokálneho modelu. Hmotnosť ani extrémny pôst sa nikdy nehodnotia.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Úroveň $level, $xp skúsenostných bodov';
   }
@@ -1378,9 +1193,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get badge_first_title => 'Prvý krok';
 
   @override
-  String get badge_first_desc => 'Zaznamenajte svoj prvý pôst';
-
-  @override
   String get badge_rhythm7_title => 'Strážca rytmu';
 
   @override
@@ -1394,9 +1206,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Prvý cieľ';
-
-  @override
-  String get badge_target1_desc => 'Dokončite svoj prvý cieľový pôst';
 
   @override
   String get badge_target3_title => 'Tri kroky';
@@ -1436,9 +1245,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 hodín';
-
-  @override
-  String get badge_fast16_desc => 'Dosiahnite 16 hodín v jednom pôste';
 
   @override
   String get badge_hours50_title => '50 hodín';
@@ -1505,10 +1311,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Podmienky používania';
-
-  @override
-  String get permission_notificationDesc =>
-      'Pripomienky pôstu, aktualizácie fáz a upozornenia na dokončenie';
 
   @override
   String get profile_privacyChoices => 'Nastavenia súkromia';
@@ -1743,7 +1545,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Sledujte týždenné dávky, odhad hladiny, príznaky a bielkoviny, 100 % v zariadení.';
+      'Sledujte týždenné injekcie, odhadované aktívne hladiny, vedľajšie účinky a denné bielkoviny. Bez účtu.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Krivka odhadovanej hladiny';
@@ -1757,14 +1559,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Odfoťte jedlo pre ochranu svalov a trávenie.';
+      'Odfoťte jedlo a odhadnite jeho bielkoviny a vlákninu.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100 % lokálne & súkromné';
+  String get glp_onboardingFeatPrivacyTitle => 'Súkromie na prvom mieste';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Bez účtu. Váš zdravotný denník zostáva v telefóne.';
+      'Bez účtu. Váš zdravotný denník je uložený v telefóne. Fotky jedál sa odosielajú na analýzu AI len pri skenovaní.';
 
   @override
   String get glp_onboardingMedTitle => 'Aký GLP-1 sledujete?';
@@ -2128,10 +1930,11 @@ class AppLocalizationsSk extends AppLocalizations {
       'Odomknite 30/90d grafy, AI skener a správu pre lekára';
 
   @override
-  String get glp_privacyLocalTitle => '100 % súkromie v zariadení';
+  String get glp_privacyLocalTitle => 'Denník uložený v telefóne';
 
   @override
-  String get glp_privacyLocalDesc => 'Bez účtu a cloudu. Zálohujte kedykoľvek.';
+  String get glp_privacyLocalDesc =>
+      'Bez účtu. Fotky jedál opúšťajú telefón len pri skenovaní. Zálohu môžete kedykoľvek exportovať.';
 
   @override
   String get glp_exportBackupBtn => 'Kopírovať lokálnu JSON zálohu';

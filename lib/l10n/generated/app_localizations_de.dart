@@ -39,9 +39,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tab_profile => 'Konto';
 
   @override
-  String get timer_fasting => 'Fastenzeit';
-
-  @override
   String get timer_remaining => 'Übrig';
 
   @override
@@ -55,20 +52,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get timer_completed => 'Glückwunsch!';
-
-  @override
-  String get timer_completedMessage =>
-      'Du hast dein Fasten erfolgreich abgeschlossen!';
-
-  @override
-  String get timer_selectPlan => 'Wählen Sie Fastenplan';
-
-  @override
-  String get timer_stopConfirm =>
-      'Sind Sie sicher, dass Sie das Fasten vorzeitig beenden möchten?';
-
-  @override
-  String get timer_stopTitle => 'Schluss schnell';
 
   @override
   String get timer_cancel => 'Stornieren';
@@ -119,13 +102,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stats_year => 'Jahr';
 
   @override
-  String get stats_totalFasts => 'Gesamtfasten';
-
-  @override
   String get stats_average => 'Durchschnitt';
-
-  @override
-  String get stats_fastDuration => 'schnelle Dauer';
 
   @override
   String get stats_streak => 'Strähne';
@@ -138,9 +115,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stats_completion => 'Fertigstellung';
-
-  @override
-  String get stats_weeklyFasting => 'Wöchentliches Fasten';
 
   @override
   String get stats_monthlyView => 'Monatsansicht';
@@ -164,13 +138,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meals_title => 'Essensplaner';
 
   @override
-  String get meals_eatingWindow => 'Essfenster';
-
-  @override
   String get meals_windowOpen => 'Offen';
-
-  @override
-  String get meals_windowFasting => 'Fasten';
 
   @override
   String get meals_calories => 'Kalorien';
@@ -266,13 +234,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboarding_welcome => 'Willkommen';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Übernehmen Sie die Kontrolle über Ihr\nintermittierende Fastenreise';
-
-  @override
-  String get onboarding_featureTimer => 'Intelligenter Fasten-Timer';
-
-  @override
   String get onboarding_featureStats =>
       'Detaillierte Statistiken und Diagramme';
 
@@ -326,10 +287,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Wählen Sie Ihren Plan';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Wählen Sie den für Sie besten Fastenplan';
 
   @override
   String get onboarding_bodyInfo => 'Geben Sie Ihre Daten ein';
@@ -387,9 +344,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       '30/90T-Kurven, KI-Protein-Scanner & Arztbericht freischalten';
-
-  @override
-  String get paywall_allPlans => 'Alle Fastenpläne';
 
   @override
   String get paywall_advancedStats => 'Erweiterte Statistiken';
@@ -469,9 +423,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Längster Streak';
-
-  @override
-  String get streakCard_totalSessions => 'Gesamtfasten';
 
   @override
   String get meals_mealType => 'Art der Mahlzeit';
@@ -556,9 +507,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Letzte Phase';
-
-  @override
-  String get completion_earlyTitle => 'Fasten beendet';
 
   @override
   String get completion_earlyMessage =>
@@ -674,11 +622,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get month_dec => 'Dezember';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Fasten (${hours}h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Essen (${hours}h)';
   }
@@ -694,15 +637,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Verstrichene Zeit';
-
-  @override
-  String get fast_ends_on => 'Dein Fasten endet um';
-
-  @override
-  String get end_fasting => 'Schluss mit dem Fasten';
-
-  @override
-  String get start_fasting => 'Beginnen Sie mit dem Fasten';
 
   @override
   String get water_tracker => 'Wasser-Tracker';
@@ -789,9 +723,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profile_name => 'Name';
 
   @override
-  String get circle_title => 'Fastenkreis';
-
-  @override
   String get circle_you => 'Du';
 
   @override
@@ -829,10 +760,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Verzögern Sie die Entscheidung um 10 Minuten';
 
   @override
-  String get crisis_delayDesc =>
-      'Wenn Sie sich unwohl fühlen, ist das Beenden des Fastens kein Misserfolg.';
-
-  @override
   String get crisis_hunger => 'Hunger';
 
   @override
@@ -843,15 +770,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Geben Sie ihm 10 Minuten Zeit';
-
-  @override
-  String get stats_storyEmpty =>
-      'Mit Ihrem ersten Fasten beginnt Ihre persönliche Geschichte.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Sie haben in diesem Zeitraum $sessions-mal gefastet, Ihren Rhythmus $hours Stunden lang beibehalten und eine Erfolgsquote von $rate % erreicht.';
-  }
 
   @override
   String get stats_storyTitle => 'Die Geschichte deines Rhythmus';
@@ -897,15 +815,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Stunde war vorher eine Herausforderung; Der Support-Modus ist bereit.';
 
   @override
-  String get replay_copied => 'Fasting Replay kopiert';
-
-  @override
   String get replay_button => 'Wiederholung';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Ich habe mein $plan schnell in ${hours}h ${minutes}m · $phase fertiggestellt';
-  }
 
   @override
   String get journey_label => 'Stoffwechselreise';
@@ -1019,13 +929,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Fastenführer';
-
-  @override
-  String get explore_guideDesc =>
-      'Alles, was Sie über intermittierendes Fasten wissen müssen';
-
-  @override
   String get explore_circleDesc =>
       'Teilen Sie stille Unterstützung mit Ihrer privaten Gruppe.';
 
@@ -1038,10 +941,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get explore_safety => 'Gesundheit und Sicherheit';
-
-  @override
-  String get explore_safetyDesc =>
-      'Wenn Sie an einer Krankheit leiden, regelmäßig Medikamente einnehmen, besorgniserregende Symptome haben, schwanger sind oder stillen, konsultieren Sie vor dem Fasten einen qualifizierten Arzt. Hören Sie auf, wenn Sie sich unwohl fühlen.';
 
   @override
   String get explore_sources => 'Quellen';
@@ -1057,23 +956,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get explore_rules => 'Wichtige Regeln';
 
   @override
-  String get explore_rule1 =>
-      'Nehmen Sie während des Fastens keine kalorienreichen Lebensmittel zu sich';
-
-  @override
   String get explore_rule2 => 'Trinken Sie viel Wasser und Flüssigkeit';
-
-  @override
-  String get explore_rule3 =>
-      'Ernähren Sie sich während Ihres Essfensters ausgewogen';
 
   @override
   String get explore_rule4 =>
       'Hören Sie auf zu fasten, wenn Sie sich unwohl fühlen';
-
-  @override
-  String get explore_rule5 =>
-      'Schwangere und stillende Frauen sollten nicht fasten';
 
   @override
   String get explore_rule6 =>
@@ -1090,53 +977,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tip_food => 'Essen Sie richtig';
 
   @override
-  String get tip_foodDesc =>
-      'Wählen Sie während der Essensfenster proteinreiche Lebensmittel mit Ballaststoffen und gesunden Fetten. Vermeiden Sie verarbeitete Lebensmittel.';
-
-  @override
   String get tip_sleep => 'Schlaf gut';
-
-  @override
-  String get tip_sleepDesc =>
-      'Regelmäßiger, ausreichender Schlaf unterstützt das allgemeine Wohlbefinden. Planen Sie das Fasten so ein, dass es Ihren Schlaf nicht stört.';
 
   @override
   String get tip_exercise => 'Leichte Übung';
 
   @override
-  String get tip_exerciseDesc =>
-      'Während des Fastens können Sie leichte Spaziergänge oder Yoga machen. Vermeiden Sie schwere körperliche Betätigung, insbesondere in den ersten Wochen, bis sich Ihr Körper daran gewöhnt hat.';
-
-  @override
   String get tip_drinks => 'Erlaubte Getränke';
-
-  @override
-  String get tip_drinksDesc =>
-      'Während des Fastens können Sie Wasser, einfachen Tee und schwarzen Kaffee (kein Zucker, keine Milch) zu sich nehmen. Diese Getränke brechen Ihr Fasten nicht.';
-
-  @override
-  String get faq_drinks => 'Was kann ich während des Fastens trinken?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Sie können Wasser, einfachen Tee und schwarzen Kaffee (ohne Zucker/Milch) trinken. Kalorienhaltige Getränke brechen das Fasten.';
-
-  @override
-  String get faq_plan => 'Welchen Fastenplan soll ich wählen?';
-
-  @override
-  String get faq_planAnswer =>
-      'Wenn Sie neu sind, beginnen Sie mit 12:12 oder 14:10. Wenn Sie Erfahrung haben, versuchen Sie es mit 16:8 oder 18:6. 20:4 und OMAD sind für fortgeschrittene Schneller.';
-
-  @override
-  String get faq_exercise => 'Kann ich während des Fastens Sport treiben?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Ja, aber vermeiden Sie intensive Trainingseinheiten. Leichtes Cardiotraining, Walking und Yoga sind ideal. Wenn Sie Gewichte heben, planen Sie die Übungen in der Nähe Ihres Essensfensters ein.';
-
-  @override
-  String get faq_weight => 'Hilft Fasten beim Abnehmen?';
 
   @override
   String get faq_weightAnswer =>
@@ -1202,9 +1049,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get award_first_title => 'Erster Schritt';
 
   @override
-  String get award_first_desc => 'Schließe dein erstes Fasten ab';
-
-  @override
   String get award_rhythm3_title => '3-Tage-Rhythmus';
 
   @override
@@ -1215,19 +1059,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get award_hours24_title => '24 Stunden';
 
   @override
-  String get award_hours24_desc => 'Insgesamt 24 Stunden lang schnell';
-
-  @override
   String get award_week_title => 'Einwöchiger Rhythmus';
 
   @override
   String get award_week_desc => 'Bauen Sie eine Sieben-Tage-Strecke auf';
-
-  @override
-  String get award_fasts10_title => '10 Fasten';
-
-  @override
-  String get award_fasts10_desc => 'Schließe zehn Fasten ab';
 
   @override
   String get award_hours100_title => '100 Stunden';
@@ -1242,22 +1077,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get award_rhythm30_desc => 'Bauen Sie eine 30-Tage-Strecke auf';
 
   @override
-  String get award_fasts50_title => '50 Fasten';
-
-  @override
-  String get award_fasts50_desc => 'Schließe fünfzig Fastenzeiten ab';
-
-  @override
   String get award_hours500_title => '500 Stunden';
 
   @override
   String get award_hours500_desc => 'Erreiche insgesamt 500 Stunden';
-
-  @override
-  String get award_fasts100_title => '100 Fasten';
-
-  @override
-  String get award_fasts100_desc => 'Schließe einhundert Fasten ab';
 
   @override
   String get award_rhythm90_title => '90-Tage-Rhythmus';
@@ -1287,9 +1110,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get awards_dayStreak => 'Tagessträhne';
 
   @override
-  String get awards_fasts => 'fastet';
-
-  @override
   String get awards_total => 'gesamt';
 
   @override
@@ -1306,11 +1126,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get awards_completed => 'Vollendet';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count fastet zum Mitnehmen';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1356,11 +1171,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get game_league => 'Private wöchentliche Liga';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Ihr Rhythmus-Score liegt im $percent-Perzentil eines privaten lokalen Modells. Gewicht und extremes Fasten werden nie gewertet.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Level $level, $xp Erfahrungspunkte';
   }
@@ -1390,9 +1200,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get badge_first_title => 'Erster Schritt';
 
   @override
-  String get badge_first_desc => 'Melden Sie Ihr erstes Fasten an';
-
-  @override
   String get badge_rhythm7_title => 'Rhythmusbewahrer';
 
   @override
@@ -1406,9 +1213,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Erstes Ziel';
-
-  @override
-  String get badge_target1_desc => 'Schließe dein erstes Ziel schnell ab';
 
   @override
   String get badge_target3_title => 'Drei Schritte';
@@ -1448,10 +1252,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 Stunden';
-
-  @override
-  String get badge_fast16_desc =>
-      'Erreichen Sie 16 Stunden in einem Schnelldurchlauf';
 
   @override
   String get badge_hours50_title => '50 Stunden';
@@ -1520,10 +1320,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Nutzungsbedingungen';
-
-  @override
-  String get permission_notificationDesc =>
-      'Fastenerinnerungen, Phasenaktualisierungen und Abschlussmeldungen';
 
   @override
   String get profile_privacyChoices => 'Datenschutzeinstellungen';
@@ -1758,7 +1554,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Erfasse wöchentliche Dosen, geschätzte Wirkspiegel, Nebenwirkungen und tägliches Protein, 100 % lokal.';
+      'Verfolge wöchentliche Injektionen, geschätzte Wirkspiegel, Nebenwirkungen und tägliches Protein. Kein Konto nötig.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Geschätzte Wirkspiegel-Kurve';
@@ -1773,14 +1569,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotografiere Mahlzeiten zum Muskelschutz und für gute Verdauung.';
+      'Fotografiere eine Mahlzeit und schätze Protein und Ballaststoffe.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100 % lokal & privat';
+  String get glp_onboardingFeatPrivacyTitle => 'Privatsphäre zuerst';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Kein Konto nötig. Dein Gesundheitstagebuch bleibt auf deinem Gerät.';
+      'Kein Konto nötig. Dein Gesundheitstagebuch wird auf deinem Handy gespeichert. Essensfotos werden nur beim Scannen zur KI-Analyse gesendet.';
 
   @override
   String get glp_onboardingMedTitle => 'Welches GLP-1 protokollierst du?';
@@ -2148,11 +1944,11 @@ class AppLocalizationsDe extends AppLocalizations {
       '30/90T-Kurven, KI-Protein-Scanner & Arztbericht freischalten';
 
   @override
-  String get glp_privacyLocalTitle => '100 % lokale Privatsphäre';
+  String get glp_privacyLocalTitle => 'Tagebuch auf deinem Handy';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Kein Konto, keine Cloud. Backup jederzeit exportieren.';
+      'Kein Konto nötig. Essensfotos verlassen dein Handy nur, wenn du scannst. Jederzeit Backup exportieren.';
 
   @override
   String get glp_exportBackupBtn => 'Lokales JSON-Backup kopieren';

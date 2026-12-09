@@ -214,12 +214,6 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get tab_profile;
 
-  /// No description provided for @timer_fasting.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting Time'**
-  String get timer_fasting;
-
   /// No description provided for @timer_remaining.
   ///
   /// In en, this message translates to:
@@ -249,30 +243,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Congratulations!'**
   String get timer_completed;
-
-  /// No description provided for @timer_completedMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'You completed your fast successfully!'**
-  String get timer_completedMessage;
-
-  /// No description provided for @timer_selectPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Fasting Plan'**
-  String get timer_selectPlan;
-
-  /// No description provided for @timer_stopConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to end the fast early?'**
-  String get timer_stopConfirm;
-
-  /// No description provided for @timer_stopTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'End Fast'**
-  String get timer_stopTitle;
 
   /// No description provided for @timer_cancel.
   ///
@@ -370,23 +340,11 @@ abstract class AppLocalizations {
   /// **'Year'**
   String get stats_year;
 
-  /// No description provided for @stats_totalFasts.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Fasts'**
-  String get stats_totalFasts;
-
   /// No description provided for @stats_average.
   ///
   /// In en, this message translates to:
   /// **'Average'**
   String get stats_average;
-
-  /// No description provided for @stats_fastDuration.
-  ///
-  /// In en, this message translates to:
-  /// **'fast duration'**
-  String get stats_fastDuration;
 
   /// No description provided for @stats_streak.
   ///
@@ -411,12 +369,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'completion'**
   String get stats_completion;
-
-  /// No description provided for @stats_weeklyFasting.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly Fasting'**
-  String get stats_weeklyFasting;
 
   /// No description provided for @stats_monthlyView.
   ///
@@ -460,23 +412,11 @@ abstract class AppLocalizations {
   /// **'Meals & Nutrition'**
   String get meals_title;
 
-  /// No description provided for @meals_eatingWindow.
-  ///
-  /// In en, this message translates to:
-  /// **'Eating Window'**
-  String get meals_eatingWindow;
-
   /// No description provided for @meals_windowOpen.
   ///
   /// In en, this message translates to:
   /// **'Open'**
   String get meals_windowOpen;
-
-  /// No description provided for @meals_windowFasting.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting'**
-  String get meals_windowFasting;
 
   /// No description provided for @meals_calories.
   ///
@@ -658,18 +598,6 @@ abstract class AppLocalizations {
   /// **'Welcome'**
   String get onboarding_welcome;
 
-  /// No description provided for @onboarding_welcomeDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Take control of your\nintermittent fasting journey'**
-  String get onboarding_welcomeDesc;
-
-  /// No description provided for @onboarding_featureTimer.
-  ///
-  /// In en, this message translates to:
-  /// **'Smart fasting timer'**
-  String get onboarding_featureTimer;
-
   /// No description provided for @onboarding_featureStats.
   ///
   /// In en, this message translates to:
@@ -778,12 +706,6 @@ abstract class AppLocalizations {
   /// **'Choose Your Plan'**
   String get onboarding_selectPlan;
 
-  /// No description provided for @onboarding_selectPlanDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Select the best fasting plan for you'**
-  String get onboarding_selectPlanDesc;
-
   /// No description provided for @onboarding_bodyInfo.
   ///
   /// In en, this message translates to:
@@ -891,12 +813,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlock 30/90d curves, AI protein scanner & doctor report'**
   String get paywall_subtitle;
-
-  /// No description provided for @paywall_allPlans.
-  ///
-  /// In en, this message translates to:
-  /// **'All fasting plans'**
-  String get paywall_allPlans;
 
   /// No description provided for @paywall_advancedStats.
   ///
@@ -1054,12 +970,6 @@ abstract class AppLocalizations {
   /// **'Longest Streak'**
   String get streakCard_longestStreak;
 
-  /// No description provided for @streakCard_totalSessions.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Fasts'**
-  String get streakCard_totalSessions;
-
   /// No description provided for @meals_mealType.
   ///
   /// In en, this message translates to:
@@ -1215,12 +1125,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last Phase'**
   String get completion_lastPhase;
-
-  /// No description provided for @completion_earlyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Fast ended'**
-  String get completion_earlyTitle;
 
   /// No description provided for @completion_earlyMessage.
   ///
@@ -1444,12 +1348,6 @@ abstract class AppLocalizations {
   /// **'December'**
   String get month_dec;
 
-  /// No description provided for @meals_fastingWindow.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting ({hours}h)'**
-  String meals_fastingWindow(String hours);
-
   /// No description provided for @meals_eatingWindowHours.
   ///
   /// In en, this message translates to:
@@ -1479,24 +1377,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Elapsed Time'**
   String get elapsed_time;
-
-  /// No description provided for @fast_ends_on.
-  ///
-  /// In en, this message translates to:
-  /// **'Your fast ends at'**
-  String get fast_ends_on;
-
-  /// No description provided for @end_fasting.
-  ///
-  /// In en, this message translates to:
-  /// **'End Fasting'**
-  String get end_fasting;
-
-  /// No description provided for @start_fasting.
-  ///
-  /// In en, this message translates to:
-  /// **'Start Fasting'**
-  String get start_fasting;
 
   /// No description provided for @water_tracker.
   ///
@@ -1660,12 +1540,6 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get profile_name;
 
-  /// No description provided for @circle_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting Circle'**
-  String get circle_title;
-
   /// No description provided for @circle_you.
   ///
   /// In en, this message translates to:
@@ -1732,12 +1606,6 @@ abstract class AppLocalizations {
   /// **'Delay the decision for 10 minutes'**
   String get crisis_delayTitle;
 
-  /// No description provided for @crisis_delayDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'If you feel unwell, ending the fast is not failure.'**
-  String get crisis_delayDesc;
-
   /// No description provided for @crisis_hunger.
   ///
   /// In en, this message translates to:
@@ -1761,18 +1629,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Give it 10 minutes'**
   String get crisis_tenMore;
-
-  /// No description provided for @stats_storyEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Your first fast will begin your personal story.'**
-  String get stats_storyEmpty;
-
-  /// No description provided for @stats_story.
-  ///
-  /// In en, this message translates to:
-  /// **'You fasted {sessions} times this period, kept your rhythm for {hours} hours, and reached a {rate}% completion rate.'**
-  String stats_story(int sessions, int hours, int rate);
 
   /// No description provided for @stats_storyTitle.
   ///
@@ -1852,23 +1708,11 @@ abstract class AppLocalizations {
   /// **'This hour was challenging before; support mode is ready.'**
   String get weather_challenging;
 
-  /// No description provided for @replay_copied.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting Replay copied'**
-  String get replay_copied;
-
   /// No description provided for @replay_button.
   ///
   /// In en, this message translates to:
   /// **'Replay'**
   String get replay_button;
-
-  /// No description provided for @replay_text.
-  ///
-  /// In en, this message translates to:
-  /// **'I completed my {plan} fast in {hours}h {minutes}m · {phase}'**
-  String replay_text(String plan, int hours, int minutes, String phase);
 
   /// No description provided for @journey_label.
   ///
@@ -2038,18 +1882,6 @@ abstract class AppLocalizations {
   /// **'{hours}h {minutes}m'**
   String notification_time(int hours, int minutes);
 
-  /// No description provided for @explore_guide.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting Guide'**
-  String get explore_guide;
-
-  /// No description provided for @explore_guideDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything you need to know about intermittent fasting'**
-  String get explore_guideDesc;
-
   /// No description provided for @explore_circleDesc.
   ///
   /// In en, this message translates to:
@@ -2073,12 +1905,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Health and safety'**
   String get explore_safety;
-
-  /// No description provided for @explore_safetyDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'If you have a medical condition, take regular medication, have concerning symptoms, are pregnant, or are breastfeeding, consult a qualified health professional before fasting. Stop if you feel unwell.'**
-  String get explore_safetyDesc;
 
   /// No description provided for @explore_sources.
   ///
@@ -2104,35 +1930,17 @@ abstract class AppLocalizations {
   /// **'Important Rules'**
   String get explore_rules;
 
-  /// No description provided for @explore_rule1.
-  ///
-  /// In en, this message translates to:
-  /// **'Don’t consume caloric foods during fasting'**
-  String get explore_rule1;
-
   /// No description provided for @explore_rule2.
   ///
   /// In en, this message translates to:
   /// **'Drink plenty of water and fluids'**
   String get explore_rule2;
 
-  /// No description provided for @explore_rule3.
-  ///
-  /// In en, this message translates to:
-  /// **'Eat balanced during your eating window'**
-  String get explore_rule3;
-
   /// No description provided for @explore_rule4.
   ///
   /// In en, this message translates to:
   /// **'Stop fasting if you feel unwell'**
   String get explore_rule4;
-
-  /// No description provided for @explore_rule5.
-  ///
-  /// In en, this message translates to:
-  /// **'Pregnant or breastfeeding women should not fast'**
-  String get explore_rule5;
 
   /// No description provided for @explore_rule6.
   ///
@@ -2158,23 +1966,11 @@ abstract class AppLocalizations {
   /// **'Eat Right'**
   String get tip_food;
 
-  /// No description provided for @tip_foodDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'During eating windows, choose protein-rich foods with fiber and healthy fats. Avoid processed foods.'**
-  String get tip_foodDesc;
-
   /// No description provided for @tip_sleep.
   ///
   /// In en, this message translates to:
   /// **'Sleep Well'**
   String get tip_sleep;
-
-  /// No description provided for @tip_sleepDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Regular, sufficient sleep supports general wellbeing. Schedule fasting so it does not disrupt your sleep.'**
-  String get tip_sleepDesc;
 
   /// No description provided for @tip_exercise.
   ///
@@ -2182,65 +1978,11 @@ abstract class AppLocalizations {
   /// **'Light Exercise'**
   String get tip_exercise;
 
-  /// No description provided for @tip_exerciseDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'You can do light walking or yoga while fasting. Avoid heavy exercise, especially during the first weeks until your body adapts.'**
-  String get tip_exerciseDesc;
-
   /// No description provided for @tip_drinks.
   ///
   /// In en, this message translates to:
   /// **'Allowed Drinks'**
   String get tip_drinks;
-
-  /// No description provided for @tip_drinksDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'During fasting, you can consume water, plain tea, and black coffee (no sugar, no milk). These drinks won’t break your fast.'**
-  String get tip_drinksDesc;
-
-  /// No description provided for @faq_drinks.
-  ///
-  /// In en, this message translates to:
-  /// **'What can I drink during fasting?'**
-  String get faq_drinks;
-
-  /// No description provided for @faq_drinksAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'You can drink water, plain tea, and black coffee (no sugar/milk). Caloric drinks break the fast.'**
-  String get faq_drinksAnswer;
-
-  /// No description provided for @faq_plan.
-  ///
-  /// In en, this message translates to:
-  /// **'Which fasting plan should I choose?'**
-  String get faq_plan;
-
-  /// No description provided for @faq_planAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'If you’re new, start with 12:12 or 14:10. If experienced, try 16:8 or 18:6. 20:4 and OMAD are for advanced fasters.'**
-  String get faq_planAnswer;
-
-  /// No description provided for @faq_exercise.
-  ///
-  /// In en, this message translates to:
-  /// **'Can I exercise while fasting?'**
-  String get faq_exercise;
-
-  /// No description provided for @faq_exerciseAnswer.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes, but avoid intense workouts. Light cardio, walking, and yoga are ideal. If lifting weights, schedule near your eating window.'**
-  String get faq_exerciseAnswer;
-
-  /// No description provided for @faq_weight.
-  ///
-  /// In en, this message translates to:
-  /// **'Does fasting help with weight loss?'**
-  String get faq_weight;
 
   /// No description provided for @faq_weightAnswer.
   ///
@@ -2350,12 +2092,6 @@ abstract class AppLocalizations {
   /// **'First Step'**
   String get award_first_title;
 
-  /// No description provided for @award_first_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete your first fast'**
-  String get award_first_desc;
-
   /// No description provided for @award_rhythm3_title.
   ///
   /// In en, this message translates to:
@@ -2374,12 +2110,6 @@ abstract class AppLocalizations {
   /// **'24 Hours'**
   String get award_hours24_title;
 
-  /// No description provided for @award_hours24_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Fast for 24 hours in total'**
-  String get award_hours24_desc;
-
   /// No description provided for @award_week_title.
   ///
   /// In en, this message translates to:
@@ -2391,18 +2121,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Build a seven-day streak'**
   String get award_week_desc;
-
-  /// No description provided for @award_fasts10_title.
-  ///
-  /// In en, this message translates to:
-  /// **'10 Fasts'**
-  String get award_fasts10_title;
-
-  /// No description provided for @award_fasts10_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete ten fasts'**
-  String get award_fasts10_desc;
 
   /// No description provided for @award_hours100_title.
   ///
@@ -2428,18 +2146,6 @@ abstract class AppLocalizations {
   /// **'Build a thirty-day streak'**
   String get award_rhythm30_desc;
 
-  /// No description provided for @award_fasts50_title.
-  ///
-  /// In en, this message translates to:
-  /// **'50 Fasts'**
-  String get award_fasts50_title;
-
-  /// No description provided for @award_fasts50_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete fifty fasts'**
-  String get award_fasts50_desc;
-
   /// No description provided for @award_hours500_title.
   ///
   /// In en, this message translates to:
@@ -2451,18 +2157,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reach 500 total hours'**
   String get award_hours500_desc;
-
-  /// No description provided for @award_fasts100_title.
-  ///
-  /// In en, this message translates to:
-  /// **'100 Fasts'**
-  String get award_fasts100_title;
-
-  /// No description provided for @award_fasts100_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete one hundred fasts'**
-  String get award_fasts100_desc;
 
   /// No description provided for @award_rhythm90_title.
   ///
@@ -2518,12 +2212,6 @@ abstract class AppLocalizations {
   /// **'day streak'**
   String get awards_dayStreak;
 
-  /// No description provided for @awards_fasts.
-  ///
-  /// In en, this message translates to:
-  /// **'fasts'**
-  String get awards_fasts;
-
   /// No description provided for @awards_total.
   ///
   /// In en, this message translates to:
@@ -2559,12 +2247,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Completed'**
   String get awards_completed;
-
-  /// No description provided for @awards_fastsRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} fasts to go'**
-  String awards_fastsRemaining(int count);
 
   /// No description provided for @awards_daysRemaining.
   ///
@@ -2638,12 +2320,6 @@ abstract class AppLocalizations {
   /// **'Private weekly league'**
   String get game_league;
 
-  /// No description provided for @game_leagueDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Your rhythm score is in the {percent}th percentile of a private local model. Weight and extreme fasting are never ranked.'**
-  String game_leagueDesc(int percent);
-
   /// No description provided for @game_levelSemantics.
   ///
   /// In en, this message translates to:
@@ -2698,12 +2374,6 @@ abstract class AppLocalizations {
   /// **'First Step'**
   String get badge_first_title;
 
-  /// No description provided for @badge_first_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Log your first fast'**
-  String get badge_first_desc;
-
   /// No description provided for @badge_rhythm7_title.
   ///
   /// In en, this message translates to:
@@ -2733,12 +2403,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First Target'**
   String get badge_target1_title;
-
-  /// No description provided for @badge_target1_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete your first target fast'**
-  String get badge_target1_desc;
 
   /// No description provided for @badge_target3_title.
   ///
@@ -2817,12 +2481,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'16 Hours'**
   String get badge_fast16_title;
-
-  /// No description provided for @badge_fast16_desc.
-  ///
-  /// In en, this message translates to:
-  /// **'Reach 16 hours in one fast'**
-  String get badge_fast16_desc;
 
   /// No description provided for @badge_hours50_title.
   ///
@@ -2943,12 +2601,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms of Use'**
   String get paywall_terms;
-
-  /// No description provided for @permission_notificationDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Fasting reminders, phase updates and completion notifications'**
-  String get permission_notificationDesc;
 
   /// No description provided for @profile_privacyChoices.
   ///
@@ -3343,7 +2995,7 @@ abstract class AppLocalizations {
   /// No description provided for @glp_onboardingWelcomeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Track weekly shots, estimated active levels, side effects, and daily protein, 100% on your device.'**
+  /// **'Track weekly shots, estimated active levels, side effects and daily protein. No account needed.'**
   String get glp_onboardingWelcomeSubtitle;
 
   /// No description provided for @glp_onboardingFeatLevelsTitle.
@@ -3367,19 +3019,19 @@ abstract class AppLocalizations {
   /// No description provided for @glp_onboardingFeatProteinDesc.
   ///
   /// In en, this message translates to:
-  /// **'Snap any local meal to protect lean muscle and support digestion.'**
+  /// **'Snap a meal to estimate its protein and fiber.'**
   String get glp_onboardingFeatProteinDesc;
 
   /// No description provided for @glp_onboardingFeatPrivacyTitle.
   ///
   /// In en, this message translates to:
-  /// **'100% Local & Private'**
+  /// **'Private by Design'**
   String get glp_onboardingFeatPrivacyTitle;
 
   /// No description provided for @glp_onboardingFeatPrivacyDesc.
   ///
   /// In en, this message translates to:
-  /// **'No account required. Your health journal stays on your phone.'**
+  /// **'No account needed. Your health journal is stored on your phone. Meal photos are sent for AI analysis only when you scan one.'**
   String get glp_onboardingFeatPrivacyDesc;
 
   /// No description provided for @glp_onboardingMedTitle.
@@ -4057,13 +3709,13 @@ abstract class AppLocalizations {
   /// No description provided for @glp_privacyLocalTitle.
   ///
   /// In en, this message translates to:
-  /// **'100% On-Device Privacy'**
+  /// **'Journal Stored on Your Phone'**
   String get glp_privacyLocalTitle;
 
   /// No description provided for @glp_privacyLocalDesc.
   ///
   /// In en, this message translates to:
-  /// **'No account or cloud tracking. Export a backup anytime.'**
+  /// **'No account needed. Meal photos leave your phone only when you scan one. Export a backup anytime.'**
   String get glp_privacyLocalDesc;
 
   /// No description provided for @glp_exportBackupBtn.

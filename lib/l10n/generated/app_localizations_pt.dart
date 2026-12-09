@@ -39,9 +39,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tab_profile => 'Conta';
 
   @override
-  String get timer_fasting => 'Tempo de jejum';
-
-  @override
   String get timer_remaining => 'Restante';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get timer_completed => 'Parabéns!';
-
-  @override
-  String get timer_completedMessage => 'Você completou seu jejum com sucesso!';
-
-  @override
-  String get timer_selectPlan => 'Selecione o plano de jejum';
-
-  @override
-  String get timer_stopConfirm =>
-      'Tem certeza de que deseja encerrar o jejum mais cedo?';
-
-  @override
-  String get timer_stopTitle => 'Fim rápido';
 
   @override
   String get timer_cancel => 'Cancelar';
@@ -118,13 +102,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get stats_year => 'Ano';
 
   @override
-  String get stats_totalFasts => 'Jejuns totais';
-
-  @override
   String get stats_average => 'Média';
-
-  @override
-  String get stats_fastDuration => 'duração rápida';
 
   @override
   String get stats_streak => 'Onda';
@@ -137,9 +115,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get stats_completion => 'conclusão';
-
-  @override
-  String get stats_weeklyFasting => 'Jejum Semanal';
 
   @override
   String get stats_monthlyView => 'Visualização Mensal';
@@ -163,13 +138,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get meals_title => 'Planejador de refeições';
 
   @override
-  String get meals_eatingWindow => 'Janela de comer';
-
-  @override
   String get meals_windowOpen => 'Abrir';
-
-  @override
-  String get meals_windowFasting => 'Jejum';
 
   @override
   String get meals_calories => 'Calorias';
@@ -265,13 +234,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onboarding_welcome => 'Bem-vindo';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Assuma o controle do seu\njornada de jejum intermitente';
-
-  @override
-  String get onboarding_featureTimer => 'Temporizador de jejum inteligente';
-
-  @override
   String get onboarding_featureStats => 'Estatísticas e gráficos detalhados';
 
   @override
@@ -326,10 +288,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Escolha o seu plano';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Selecione o melhor plano de jejum para você';
 
   @override
   String get onboarding_bodyInfo => 'Insira suas informações';
@@ -387,9 +345,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Desbloqueie curvas 30/90d, scanner IA e resumo médico';
-
-  @override
-  String get paywall_allPlans => 'Todos os planos de jejum';
 
   @override
   String get paywall_advancedStats => 'Estatísticas avançadas';
@@ -469,9 +424,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Sequência mais longa';
-
-  @override
-  String get streakCard_totalSessions => 'Jejuns totais';
 
   @override
   String get meals_mealType => 'Tipo de refeição';
@@ -556,9 +508,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Última Fase';
-
-  @override
-  String get completion_earlyTitle => 'Jejum terminado';
 
   @override
   String get completion_earlyMessage =>
@@ -674,11 +623,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get month_dec => 'dezembro';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Jejum (${hours}h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Comer (${hours}h)';
   }
@@ -694,15 +638,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Tempo decorrido';
-
-  @override
-  String get fast_ends_on => 'Seu jejum termina em';
-
-  @override
-  String get end_fasting => 'Fim do jejum';
-
-  @override
-  String get start_fasting => 'Comece a jejuar';
 
   @override
   String get water_tracker => 'Rastreador de água';
@@ -789,9 +724,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profile_name => 'Nome';
 
   @override
-  String get circle_title => 'Círculo de Jejum';
-
-  @override
   String get circle_you => 'Você';
 
   @override
@@ -828,10 +760,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get crisis_delayTitle => 'Adie a decisão por 10 minutos';
 
   @override
-  String get crisis_delayDesc =>
-      'Se você não se sentir bem, terminar o jejum não é um fracasso.';
-
-  @override
   String get crisis_hunger => 'Fome';
 
   @override
@@ -842,15 +770,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Dê 10 minutos';
-
-  @override
-  String get stats_storyEmpty =>
-      'Seu primeiro jejum dará início à sua história pessoal.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Você jejuou $sessions vezes neste período, manteve seu ritmo por $hours horas e atingiu uma taxa de conclusão de $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'A história do seu ritmo';
@@ -895,15 +814,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Esta hora foi desafiadora antes; o modo de suporte está pronto.';
 
   @override
-  String get replay_copied => 'Repetição de jejum copiada';
-
-  @override
   String get replay_button => 'Repetir';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Concluí meu $plan rápido em ${hours}h ${minutes}m · $phase';
-  }
 
   @override
   String get journey_label => 'Jornada metabólica';
@@ -1015,13 +926,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Guia de jejum';
-
-  @override
-  String get explore_guideDesc =>
-      'Tudo o que você precisa saber sobre jejum intermitente';
-
-  @override
   String get explore_circleDesc =>
       'Compartilhe suporte silencioso com seu grupo privado.';
 
@@ -1034,10 +938,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get explore_safety => 'Saúde e segurança';
-
-  @override
-  String get explore_safetyDesc =>
-      'Se você tem algum problema de saúde, toma medicamentos regularmente, apresenta sintomas preocupantes, está grávida ou amamentando, consulte um profissional de saúde qualificado antes de jejuar. Pare se você não se sentir bem.';
 
   @override
   String get explore_sources => 'Fontes';
@@ -1053,21 +953,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get explore_rules => 'Regras importantes';
 
   @override
-  String get explore_rule1 => 'Não consuma alimentos calóricos durante o jejum';
-
-  @override
   String get explore_rule2 => 'Beba bastante água e líquidos';
 
   @override
-  String get explore_rule3 =>
-      'Coma de forma equilibrada durante sua janela de alimentação';
-
-  @override
   String get explore_rule4 => 'Pare de jejuar se não se sentir bem';
-
-  @override
-  String get explore_rule5 =>
-      'Mulheres grávidas ou amamentando não devem jejuar';
 
   @override
   String get explore_rule6 =>
@@ -1084,53 +973,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tip_food => 'Coma bem';
 
   @override
-  String get tip_foodDesc =>
-      'Durante as janelas de alimentação, escolha alimentos ricos em proteínas, com fibras e gorduras saudáveis. Evite alimentos processados.';
-
-  @override
   String get tip_sleep => 'Durma bem';
-
-  @override
-  String get tip_sleepDesc =>
-      'O sono regular e suficiente apoia o bem-estar geral. Programe o jejum para não atrapalhar seu sono.';
 
   @override
   String get tip_exercise => 'Exercício leve';
 
   @override
-  String get tip_exerciseDesc =>
-      'Você pode fazer caminhadas leves ou ioga em jejum. Evite exercícios pesados, especialmente durante as primeiras semanas, até que seu corpo se adapte.';
-
-  @override
   String get tip_drinks => 'Bebidas permitidas';
-
-  @override
-  String get tip_drinksDesc =>
-      'Durante o jejum, você pode consumir água, chá puro e café preto (sem açúcar, sem leite). Essas bebidas não vão quebrar o seu jejum.';
-
-  @override
-  String get faq_drinks => 'O que posso beber durante o jejum?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Você pode beber água, chá puro e café preto (sem açúcar/leite). Bebidas calóricas quebram o jejum.';
-
-  @override
-  String get faq_plan => 'Qual plano de jejum devo escolher?';
-
-  @override
-  String get faq_planAnswer =>
-      'Se você é novo, comece com 12h12 ou 14h10. Se tiver experiência, tente 16:8 ou 18:6. 20:4 e OMAD são para jejuadores avançados.';
-
-  @override
-  String get faq_exercise => 'Posso fazer exercícios em jejum?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Sim, mas evite treinos intensos. Cardio leve, caminhada e ioga são ideais. Se estiver levantando pesos, agende próximo à janela de alimentação.';
-
-  @override
-  String get faq_weight => 'O jejum ajuda na perda de peso?';
 
   @override
   String get faq_weightAnswer =>
@@ -1196,9 +1045,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get award_first_title => 'Primeiro passo';
 
   @override
-  String get award_first_desc => 'Complete seu primeiro jejum';
-
-  @override
   String get award_rhythm3_title => 'Ritmo de 3 dias';
 
   @override
@@ -1208,19 +1054,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get award_hours24_title => '24 horas';
 
   @override
-  String get award_hours24_desc => 'Rápido por 24 horas no total';
-
-  @override
   String get award_week_title => 'Ritmo de uma semana';
 
   @override
   String get award_week_desc => 'Construa uma sequência de sete dias';
-
-  @override
-  String get award_fasts10_title => '10 jejuns';
-
-  @override
-  String get award_fasts10_desc => 'Complete dez jejuns';
 
   @override
   String get award_hours100_title => '100 horas';
@@ -1235,22 +1072,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get award_rhythm30_desc => 'Construa uma sequência de trinta dias';
 
   @override
-  String get award_fasts50_title => '50 jejuns';
-
-  @override
-  String get award_fasts50_desc => 'Complete cinquenta jejuns';
-
-  @override
   String get award_hours500_title => '500 horas';
 
   @override
   String get award_hours500_desc => 'Alcance 500 horas totais';
-
-  @override
-  String get award_fasts100_title => '100 jejuns';
-
-  @override
-  String get award_fasts100_desc => 'Complete cem jejuns';
 
   @override
   String get award_rhythm90_title => 'Ritmo de 90 dias';
@@ -1280,9 +1105,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get awards_dayStreak => 'sequência do dia';
 
   @override
-  String get awards_fasts => 'jejuns';
-
-  @override
   String get awards_total => 'total';
 
   @override
@@ -1299,11 +1121,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get awards_completed => 'Concluído';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count jejua para ir';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1349,11 +1166,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get game_league => 'Liga semanal privada';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Sua pontuação de ritmo está no percentil $percent de um modelo local privado. Peso e jejum extremo nunca são classificados.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Nível $level, pontos de experiência $xp';
   }
@@ -1384,9 +1196,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get badge_first_title => 'Primeiro passo';
 
   @override
-  String get badge_first_desc => 'Registre seu primeiro jejum';
-
-  @override
   String get badge_rhythm7_title => 'Guardião do Ritmo';
 
   @override
@@ -1400,9 +1209,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Primeiro alvo';
-
-  @override
-  String get badge_target1_desc => 'Complete seu primeiro alvo rapidamente';
 
   @override
   String get badge_target3_title => 'Três etapas';
@@ -1442,9 +1248,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 horas';
-
-  @override
-  String get badge_fast16_desc => 'Alcance 16 horas em um jejum';
 
   @override
   String get badge_hours50_title => '50 horas';
@@ -1511,10 +1314,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Termos de uso';
-
-  @override
-  String get permission_notificationDesc =>
-      'Lembretes de jejum, mudanças de fase e avisos de conclusão';
 
   @override
   String get profile_privacyChoices => 'Opções de privacidade';
@@ -1748,7 +1547,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Acompanhe doses semanais, nível estimado, sintomas e proteína diária, 100% no seu aparelho.';
+      'Registe injeções semanais, níveis ativos estimados, efeitos secundários e proteína diária. Sem conta.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nível estimado';
@@ -1762,14 +1561,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotografe suas refeições para preservar músculos e digestão.';
+      'Fotografe uma refeição para estimar a proteína e a fibra.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% local e privado';
+  String get glp_onboardingFeatPrivacyTitle => 'Privacidade primeiro';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Sem conta obrigatória. Seu diário fica no seu telefone.';
+      'Sem conta. O seu diário de saúde fica guardado no telemóvel. As fotos de refeições só são enviadas para análise por IA quando digitaliza uma.';
 
   @override
   String get glp_onboardingMedTitle => 'Qual GLP-1 você acompanha?';
@@ -2137,11 +1936,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Desbloqueie curvas 30/90d, scanner IA e resumo médico';
 
   @override
-  String get glp_privacyLocalTitle => 'Privacidade 100% no aparelho';
+  String get glp_privacyLocalTitle => 'Diário guardado no seu telemóvel';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Sem conta nem nuvem. Exporte backup quando quiser.';
+      'Sem conta. As fotos de refeições só saem do telemóvel quando digitaliza uma. Exporte uma cópia quando quiser.';
 
   @override
   String get glp_exportBackupBtn => 'Copiar backup JSON local';
@@ -2256,9 +2055,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get tab_profile => 'Conta';
 
   @override
-  String get timer_fasting => 'Tempo de jejum';
-
-  @override
   String get timer_remaining => 'Restante';
 
   @override
@@ -2272,19 +2068,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get timer_completed => 'Parabéns!';
-
-  @override
-  String get timer_completedMessage => 'Você completou seu jejum com sucesso!';
-
-  @override
-  String get timer_selectPlan => 'Selecione o plano de jejum';
-
-  @override
-  String get timer_stopConfirm =>
-      'Tem certeza de que deseja encerrar o jejum mais cedo?';
-
-  @override
-  String get timer_stopTitle => 'Fim rápido';
 
   @override
   String get timer_cancel => 'Cancelar';
@@ -2335,13 +2118,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get stats_year => 'Ano';
 
   @override
-  String get stats_totalFasts => 'Jejuns totais';
-
-  @override
   String get stats_average => 'Média';
-
-  @override
-  String get stats_fastDuration => 'duração rápida';
 
   @override
   String get stats_streak => 'Onda';
@@ -2354,9 +2131,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get stats_completion => 'conclusão';
-
-  @override
-  String get stats_weeklyFasting => 'Jejum Semanal';
 
   @override
   String get stats_monthlyView => 'Visualização Mensal';
@@ -2380,13 +2154,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get meals_title => 'Planejador de refeições';
 
   @override
-  String get meals_eatingWindow => 'Janela de comer';
-
-  @override
   String get meals_windowOpen => 'Abrir';
-
-  @override
-  String get meals_windowFasting => 'Jejum';
 
   @override
   String get meals_calories => 'Calorias';
@@ -2482,13 +2250,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get onboarding_welcome => 'Bem-vindo';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Assuma o controle do seu\njornada de jejum intermitente';
-
-  @override
-  String get onboarding_featureTimer => 'Temporizador de jejum inteligente';
-
-  @override
   String get onboarding_featureStats => 'Estatísticas e gráficos detalhados';
 
   @override
@@ -2543,10 +2304,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get onboarding_selectPlan => 'Escolha o seu plano';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Selecione o melhor plano de jejum para você';
 
   @override
   String get onboarding_bodyInfo => 'Insira suas informações';
@@ -2604,9 +2361,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get paywall_subtitle =>
       'Desbloqueie curvas 30/90d, scanner IA e resumo médico';
-
-  @override
-  String get paywall_allPlans => 'Todos os planos de jejum';
 
   @override
   String get paywall_advancedStats => 'Estatísticas avançadas';
@@ -2686,9 +2440,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get streakCard_longestStreak => 'Sequência mais longa';
-
-  @override
-  String get streakCard_totalSessions => 'Jejuns totais';
 
   @override
   String get meals_mealType => 'Tipo de refeição';
@@ -2773,9 +2524,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get completion_lastPhase => 'Última Fase';
-
-  @override
-  String get completion_earlyTitle => 'Jejum encerrado';
 
   @override
   String get completion_earlyMessage =>
@@ -2891,11 +2639,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get month_dec => 'dezembro';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Jejum (${hours}h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Comer (${hours}h)';
   }
@@ -2911,15 +2654,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get elapsed_time => 'Tempo decorrido';
-
-  @override
-  String get fast_ends_on => 'Seu jejum termina em';
-
-  @override
-  String get end_fasting => 'Fim do jejum';
-
-  @override
-  String get start_fasting => 'Comece a jejuar';
 
   @override
   String get water_tracker => 'Rastreador de água';
@@ -3006,9 +2740,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get profile_name => 'Nome';
 
   @override
-  String get circle_title => 'Círculo de Jejum';
-
-  @override
   String get circle_you => 'Você';
 
   @override
@@ -3045,10 +2776,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get crisis_delayTitle => 'Adie a decisão por 10 minutos';
 
   @override
-  String get crisis_delayDesc =>
-      'Se você não se sentir bem, terminar o jejum não é um fracasso.';
-
-  @override
   String get crisis_hunger => 'Fome';
 
   @override
@@ -3059,15 +2786,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get crisis_tenMore => 'Dê 10 minutos';
-
-  @override
-  String get stats_storyEmpty =>
-      'Seu primeiro jejum dará início à sua história pessoal.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Você jejuou $sessions vezes neste período, manteve seu ritmo por $hours horas e atingiu uma taxa de conclusão de $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'A história do seu ritmo';
@@ -3112,15 +2830,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Esta hora foi desafiadora antes; o modo de suporte está pronto.';
 
   @override
-  String get replay_copied => 'Repetição de jejum copiada';
-
-  @override
   String get replay_button => 'Repetir';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Concluí meu $plan rápido em ${hours}h ${minutes}m · $phase';
-  }
 
   @override
   String get journey_label => 'Jornada metabólica';
@@ -3232,13 +2942,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get explore_guide => 'Guia de jejum';
-
-  @override
-  String get explore_guideDesc =>
-      'Tudo o que você precisa saber sobre jejum intermitente';
-
-  @override
   String get explore_circleDesc =>
       'Compartilhe suporte silencioso com seu grupo privado.';
 
@@ -3251,10 +2954,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get explore_safety => 'Saúde e segurança';
-
-  @override
-  String get explore_safetyDesc =>
-      'Se você tem algum problema de saúde, toma medicamentos regularmente, apresenta sintomas preocupantes, está grávida ou amamentando, consulte um profissional de saúde qualificado antes de jejuar. Pare se você não se sentir bem.';
 
   @override
   String get explore_sources => 'Fontes';
@@ -3270,21 +2969,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get explore_rules => 'Regras importantes';
 
   @override
-  String get explore_rule1 => 'Não consuma alimentos calóricos durante o jejum';
-
-  @override
   String get explore_rule2 => 'Beba bastante água e líquidos';
 
   @override
-  String get explore_rule3 =>
-      'Coma de forma equilibrada durante sua janela de alimentação';
-
-  @override
   String get explore_rule4 => 'Pare de jejuar se não se sentir bem';
-
-  @override
-  String get explore_rule5 =>
-      'Mulheres grávidas ou amamentando não devem jejuar';
 
   @override
   String get explore_rule6 =>
@@ -3301,53 +2989,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get tip_food => 'Coma bem';
 
   @override
-  String get tip_foodDesc =>
-      'Durante as janelas de alimentação, escolha alimentos ricos em proteínas, com fibras e gorduras saudáveis. Evite alimentos processados.';
-
-  @override
   String get tip_sleep => 'Durma bem';
-
-  @override
-  String get tip_sleepDesc =>
-      'O sono regular e suficiente apoia o bem-estar geral. Programe o jejum para não atrapalhar seu sono.';
 
   @override
   String get tip_exercise => 'Exercício leve';
 
   @override
-  String get tip_exerciseDesc =>
-      'Você pode fazer caminhadas leves ou ioga em jejum. Evite exercícios pesados, especialmente durante as primeiras semanas, até que seu corpo se adapte.';
-
-  @override
   String get tip_drinks => 'Bebidas permitidas';
-
-  @override
-  String get tip_drinksDesc =>
-      'Durante o jejum, você pode consumir água, chá puro e café preto (sem açúcar, sem leite). Essas bebidas não vão quebrar o seu jejum.';
-
-  @override
-  String get faq_drinks => 'O que posso beber durante o jejum?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Você pode beber água, chá puro e café preto (sem açúcar/leite). Bebidas calóricas quebram o jejum.';
-
-  @override
-  String get faq_plan => 'Qual plano de jejum devo escolher?';
-
-  @override
-  String get faq_planAnswer =>
-      'Se você é novo, comece com 12h12 ou 14h10. Se tiver experiência, tente 16:8 ou 18:6. 20:4 e OMAD são para jejuadores avançados.';
-
-  @override
-  String get faq_exercise => 'Posso fazer exercícios em jejum?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Sim, mas evite treinos intensos. Cardio leve, caminhada e ioga são ideais. Se estiver levantando pesos, agende próximo à janela de alimentação.';
-
-  @override
-  String get faq_weight => 'O jejum ajuda na perda de peso?';
 
   @override
   String get faq_weightAnswer =>
@@ -3413,9 +3061,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get award_first_title => 'Primeiro passo';
 
   @override
-  String get award_first_desc => 'Complete seu primeiro jejum';
-
-  @override
   String get award_rhythm3_title => 'Ritmo de 3 dias';
 
   @override
@@ -3425,19 +3070,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get award_hours24_title => '24 horas';
 
   @override
-  String get award_hours24_desc => 'Rápido por 24 horas no total';
-
-  @override
   String get award_week_title => 'Ritmo de uma semana';
 
   @override
   String get award_week_desc => 'Construa uma sequência de sete dias';
-
-  @override
-  String get award_fasts10_title => '10 jejuns';
-
-  @override
-  String get award_fasts10_desc => 'Complete dez jejuns';
 
   @override
   String get award_hours100_title => '100 horas';
@@ -3452,22 +3088,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get award_rhythm30_desc => 'Construa uma sequência de trinta dias';
 
   @override
-  String get award_fasts50_title => '50 jejuns';
-
-  @override
-  String get award_fasts50_desc => 'Complete cinquenta jejuns';
-
-  @override
   String get award_hours500_title => '500 horas';
 
   @override
   String get award_hours500_desc => 'Alcance 500 horas totais';
-
-  @override
-  String get award_fasts100_title => '100 jejuns';
-
-  @override
-  String get award_fasts100_desc => 'Complete cem jejuns';
 
   @override
   String get award_rhythm90_title => 'Ritmo de 90 dias';
@@ -3497,9 +3121,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get awards_dayStreak => 'sequência do dia';
 
   @override
-  String get awards_fasts => 'jejuns';
-
-  @override
   String get awards_total => 'total';
 
   @override
@@ -3516,11 +3137,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get awards_completed => 'Concluído';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count jejua para ir';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -3566,11 +3182,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get game_league => 'Liga semanal privada';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Sua pontuação de ritmo está no percentil $percent de um modelo local privado. Peso e jejum extremo nunca são classificados.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Nível $level, pontos de experiência $xp';
   }
@@ -3601,9 +3212,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get badge_first_title => 'Primeiro passo';
 
   @override
-  String get badge_first_desc => 'Registre seu primeiro jejum';
-
-  @override
   String get badge_rhythm7_title => 'Guardião do Ritmo';
 
   @override
@@ -3617,9 +3225,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get badge_target1_title => 'Primeiro alvo';
-
-  @override
-  String get badge_target1_desc => 'Complete seu primeiro alvo rapidamente';
 
   @override
   String get badge_target3_title => 'Três etapas';
@@ -3659,9 +3264,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get badge_fast16_title => '16 horas';
-
-  @override
-  String get badge_fast16_desc => 'Alcance 16 horas em um jejum';
 
   @override
   String get badge_hours50_title => '50 horas';
@@ -3728,10 +3330,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get paywall_terms => 'Termos de uso';
-
-  @override
-  String get permission_notificationDesc =>
-      'Lembretes de jejum, mudanças de fase e avisos de conclusão';
 
   @override
   String get profile_privacyChoices => 'Opções de privacidade';
@@ -3965,7 +3563,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Acompanhe doses semanais, nível estimado, sintomas e proteína diária, 100% no seu aparelho.';
+      'Acompanhe aplicações semanais, níveis ativos estimados, efeitos colaterais e proteína diária. Sem conta.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva de nível estimado';
@@ -3979,14 +3577,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotografe suas refeições para preservar músculos e digestão.';
+      'Fotografe uma refeição para estimar proteína e fibra.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% local e privado';
+  String get glp_onboardingFeatPrivacyTitle => 'Privacidade em primeiro lugar';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Sem conta obrigatória. Seu diário fica no seu telefone.';
+      'Sem conta. Seu diário de saúde fica salvo no celular. As fotos de refeições só são enviadas para análise por IA quando você escaneia uma.';
 
   @override
   String get glp_onboardingMedTitle => 'Qual GLP-1 você acompanha?';
@@ -4354,11 +3952,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Desbloqueie curvas 30/90d, scanner IA e resumo médico';
 
   @override
-  String get glp_privacyLocalTitle => 'Privacidade 100% no aparelho';
+  String get glp_privacyLocalTitle => 'Diário salvo no seu celular';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Sem conta nem nuvem. Exporte backup quando quiser.';
+      'Sem conta. As fotos de refeições só saem do celular quando você escaneia uma. Exporte um backup quando quiser.';
 
   @override
   String get glp_exportBackupBtn => 'Copiar backup JSON local';

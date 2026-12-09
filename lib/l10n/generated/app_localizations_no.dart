@@ -39,9 +39,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get tab_profile => 'Konto';
 
   @override
-  String get timer_fasting => 'Fastetid';
-
-  @override
   String get timer_remaining => 'Gjenstår';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get timer_completed => 'Gratulerer!';
-
-  @override
-  String get timer_completedMessage => 'Du fullførte fasten!';
-
-  @override
-  String get timer_selectPlan => 'Velg fasteplan';
-
-  @override
-  String get timer_stopConfirm =>
-      'Er du sikker på at du vil avslutte fasten tidlig?';
-
-  @override
-  String get timer_stopTitle => 'Avslutt faste';
 
   @override
   String get timer_cancel => 'Avbryt';
@@ -118,13 +102,7 @@ class AppLocalizationsNo extends AppLocalizations {
   String get stats_year => 'År';
 
   @override
-  String get stats_totalFasts => 'Faster totalt';
-
-  @override
   String get stats_average => 'Gjennomsnitt';
-
-  @override
-  String get stats_fastDuration => 'fastens varighet';
 
   @override
   String get stats_streak => 'Rekke';
@@ -137,9 +115,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get stats_completion => 'fullført';
-
-  @override
-  String get stats_weeklyFasting => 'Ukentlig faste';
 
   @override
   String get stats_monthlyView => 'Månedsvisning';
@@ -163,13 +138,7 @@ class AppLocalizationsNo extends AppLocalizations {
   String get meals_title => 'Måltidsplanlegger';
 
   @override
-  String get meals_eatingWindow => 'Spisevindu';
-
-  @override
   String get meals_windowOpen => 'Åpent';
-
-  @override
-  String get meals_windowFasting => 'Faste';
 
   @override
   String get meals_calories => 'Kalorier';
@@ -265,13 +234,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get onboarding_welcome => 'Velkommen';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Ta kontroll over reisen din med\nperiodisk faste';
-
-  @override
-  String get onboarding_featureTimer => 'Smart fastetidtaker';
-
-  @override
   String get onboarding_featureStats => 'Detaljert statistikk og diagrammer';
 
   @override
@@ -325,10 +287,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Velg planen din';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Velg fasteplanen som passer best for deg';
 
   @override
   String get onboarding_bodyInfo => 'Oppgi informasjonen din';
@@ -386,9 +344,6 @@ class AppLocalizationsNo extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Lås opp 30/90d-kurver, AI-skanner & legerapport';
-
-  @override
-  String get paywall_allPlans => 'Alle fasteplaner';
 
   @override
   String get paywall_advancedStats => 'Avansert statistikk';
@@ -468,9 +423,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Lengste rekke';
-
-  @override
-  String get streakCard_totalSessions => 'Faster totalt';
 
   @override
   String get meals_mealType => 'Måltidstype';
@@ -555,9 +507,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Siste fase';
-
-  @override
-  String get completion_earlyTitle => 'Fasten er avsluttet';
 
   @override
   String get completion_earlyMessage =>
@@ -673,11 +622,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get month_dec => 'Desember';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Faste ($hours t)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Spising ($hours t)';
   }
@@ -693,15 +637,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Forløpt tid';
-
-  @override
-  String get fast_ends_on => 'Fasten din avsluttes kl.';
-
-  @override
-  String get end_fasting => 'Avslutt faste';
-
-  @override
-  String get start_fasting => 'Start faste';
 
   @override
   String get water_tracker => 'Vannmåler';
@@ -788,9 +723,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get profile_name => 'Navn';
 
   @override
-  String get circle_title => 'Fastekrets';
-
-  @override
   String get circle_you => 'Deg';
 
   @override
@@ -827,10 +759,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get crisis_delayTitle => 'Utsett avgjørelsen i 10 minutter';
 
   @override
-  String get crisis_delayDesc =>
-      'Hvis du føler deg uvel, er det ikke et nederlag å avslutte fasten.';
-
-  @override
   String get crisis_hunger => 'Sult';
 
   @override
@@ -841,15 +769,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Gi det 10 minutter';
-
-  @override
-  String get stats_storyEmpty =>
-      'Din første faste blir starten på din personlige historie.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Du fastet $sessions ganger i denne perioden, holdt rytmen i $hours timer og nådde en fullføringsgrad på $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'Historien om rytmen din';
@@ -894,15 +813,7 @@ class AppLocalizationsNo extends AppLocalizations {
       'Denne timen har vært krevende før; støttemodus er klar.';
 
   @override
-  String get replay_copied => 'Fasteoppsummering kopiert';
-
-  @override
   String get replay_button => 'Oppsummering';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Jeg fullførte $plan-fasten på $hours t $minutes min · $phase';
-  }
 
   @override
   String get journey_label => 'Metabolsk reise';
@@ -1015,12 +926,6 @@ class AppLocalizationsNo extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Fasteguide';
-
-  @override
-  String get explore_guideDesc => 'Alt du trenger å vite om periodisk faste';
-
-  @override
   String get explore_circleDesc =>
       'Del stille støtte med den private gruppen din.';
 
@@ -1033,10 +938,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get explore_safety => 'Helse og sikkerhet';
-
-  @override
-  String get explore_safetyDesc =>
-      'Hvis du har en sykdom, tar faste medisiner, har bekymringsfulle symptomer, er gravid eller ammer, bør du rådføre deg med kvalifisert helsepersonell før du faster. Stopp hvis du føler deg uvel.';
 
   @override
   String get explore_sources => 'Kilder';
@@ -1052,19 +953,10 @@ class AppLocalizationsNo extends AppLocalizations {
   String get explore_rules => 'Viktige regler';
 
   @override
-  String get explore_rule1 => 'Ikke innta kaloriholdig mat under fasten';
-
-  @override
   String get explore_rule2 => 'Drikk rikelig med vann og væske';
 
   @override
-  String get explore_rule3 => 'Spis balansert i spisevinduet';
-
-  @override
   String get explore_rule4 => 'Stopp fasten hvis du føler deg uvel';
-
-  @override
-  String get explore_rule5 => 'Gravide eller ammende bør ikke faste';
 
   @override
   String get explore_rule6 =>
@@ -1081,53 +973,13 @@ class AppLocalizationsNo extends AppLocalizations {
   String get tip_food => 'Spis riktig';
 
   @override
-  String get tip_foodDesc =>
-      'Velg proteinrike og fiberrike matvarer samt sunt fett i spisevinduene. Unngå bearbeidet mat.';
-
-  @override
   String get tip_sleep => 'Sov godt';
-
-  @override
-  String get tip_sleepDesc =>
-      'Regelmessig og tilstrekkelig søvn støtter generell velvære. Planlegg fasten slik at den ikke forstyrrer søvnen.';
 
   @override
   String get tip_exercise => 'Lett trening';
 
   @override
-  String get tip_exerciseDesc =>
-      'Du kan gå rolige turer eller gjøre yoga under fasten. Unngå hard trening, særlig de første ukene mens kroppen tilpasser seg.';
-
-  @override
   String get tip_drinks => 'Tillatte drikker';
-
-  @override
-  String get tip_drinksDesc =>
-      'Under fasten kan du drikke vann, ren te og svart kaffe uten sukker eller melk. Disse drikkene bryter ikke fasten.';
-
-  @override
-  String get faq_drinks => 'Hva kan jeg drikke under fasten?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Du kan drikke vann, ren te og svart kaffe uten sukker eller melk. Kaloriholdige drikker bryter fasten.';
-
-  @override
-  String get faq_plan => 'Hvilken fasteplan bør jeg velge?';
-
-  @override
-  String get faq_planAnswer =>
-      'Hvis du er ny, begynn med 12:12 eller 14:10. Har du erfaring, kan du prøve 16:8 eller 18:6. 20:4 og OMAD er for viderekomne.';
-
-  @override
-  String get faq_exercise => 'Kan jeg trene under fasten?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Ja, men unngå intensive økter. Lett kondisjonstrening, gåturer og yoga er ideelt. Legg styrketreningen nær spisevinduet.';
-
-  @override
-  String get faq_weight => 'Hjelper faste med vektnedgang?';
 
   @override
   String get faq_weightAnswer =>
@@ -1193,9 +1045,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get award_first_title => 'Første steg';
 
   @override
-  String get award_first_desc => 'Fullfør din første faste';
-
-  @override
   String get award_rhythm3_title => 'Tredagersrytme';
 
   @override
@@ -1205,19 +1054,10 @@ class AppLocalizationsNo extends AppLocalizations {
   String get award_hours24_title => '24 timer';
 
   @override
-  String get award_hours24_desc => 'Fast i totalt 24 timer';
-
-  @override
   String get award_week_title => 'En ukes rytme';
 
   @override
   String get award_week_desc => 'Bygg en rekke på sju dager';
-
-  @override
-  String get award_fasts10_title => '10 faster';
-
-  @override
-  String get award_fasts10_desc => 'Fullfør ti faster';
 
   @override
   String get award_hours100_title => '100 timer';
@@ -1232,22 +1072,10 @@ class AppLocalizationsNo extends AppLocalizations {
   String get award_rhythm30_desc => 'Bygg en rekke på tretti dager';
 
   @override
-  String get award_fasts50_title => '50 faster';
-
-  @override
-  String get award_fasts50_desc => 'Fullfør femti faster';
-
-  @override
   String get award_hours500_title => '500 timer';
 
   @override
   String get award_hours500_desc => 'Nå 500 timer totalt';
-
-  @override
-  String get award_fasts100_title => '100 faster';
-
-  @override
-  String get award_fasts100_desc => 'Fullfør hundre faster';
 
   @override
   String get award_rhythm90_title => '90-dagersrytme';
@@ -1277,9 +1105,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get awards_dayStreak => 'dager på rad';
 
   @override
-  String get awards_fasts => 'faster';
-
-  @override
   String get awards_total => 'totalt';
 
   @override
@@ -1296,11 +1121,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get awards_completed => 'Fullført';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count faster igjen';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1346,11 +1166,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get game_league => 'Privat ukesliga';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Rytmepoengsummen din er i $percent. persentil i en privat lokal modell. Vekt og ekstrem faste blir aldri rangert.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Nivå $level, $xp erfaringspoeng';
   }
@@ -1380,9 +1195,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get badge_first_title => 'Første steg';
 
   @override
-  String get badge_first_desc => 'Registrer din første faste';
-
-  @override
   String get badge_rhythm7_title => 'Rytmeholder';
 
   @override
@@ -1396,9 +1208,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Første mål';
-
-  @override
-  String get badge_target1_desc => 'Fullfør din første målfaste';
 
   @override
   String get badge_target3_title => 'Tre steg';
@@ -1438,9 +1247,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 timer';
-
-  @override
-  String get badge_fast16_desc => 'Nå 16 timer i én faste';
 
   @override
   String get badge_hours50_title => '50 timer';
@@ -1506,10 +1312,6 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Vilkår for bruk';
-
-  @override
-  String get permission_notificationDesc =>
-      'Fastepåminnelser, faseoppdateringer og fullføringsvarsler';
 
   @override
   String get profile_privacyChoices => 'Personvernvalg';
@@ -1742,7 +1544,7 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Spor ukentlige doser, estimert nivå, symptomer og daglig protein, 100 % på enheten din.';
+      'Følg ukentlige injeksjoner, anslåtte aktive nivåer, bivirkninger og daglig protein. Ingen konto nødvendig.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Estimert nivåkurve';
@@ -1756,14 +1558,14 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Ta bilde av måltider for muskler og fordøyelse.';
+      'Ta bilde av et måltid for å anslå protein og fiber.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100 % lokalt & privat';
+  String get glp_onboardingFeatPrivacyTitle => 'Personvern først';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Ingen konto nødvendig. Dagboken blir på mobilen.';
+      'Ingen konto nødvendig. Helsedagboken lagres på telefonen. Måltidsbilder sendes bare til AI-analyse når du skanner et.';
 
   @override
   String get glp_onboardingMedTitle => 'Hvilken GLP-1 sporer du?';
@@ -2128,11 +1930,11 @@ class AppLocalizationsNo extends AppLocalizations {
       'Lås opp 30/90d-kurver, AI-skanner & legerapport';
 
   @override
-  String get glp_privacyLocalTitle => '100 % lokalt personvern';
+  String get glp_privacyLocalTitle => 'Dagbok lagret på telefonen';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Ingen konto eller sky. Eksporter backup når som helst.';
+      'Ingen konto nødvendig. Måltidsbilder forlater telefonen bare når du skanner et. Eksporter en sikkerhetskopi når som helst.';
 
   @override
   String get glp_exportBackupBtn => 'Kopier lokal JSON-backup';

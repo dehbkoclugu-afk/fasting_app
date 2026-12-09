@@ -10,16 +10,11 @@
   "tab_meals": "Yemek",
   "tab_achievements": "Başarılar",
   "tab_profile": "Hesap",
-  "timer_fasting": "Oruç Süresi",
   "timer_remaining": "Kalan",
   "timer_elapsed": "Geçen",
   "timer_start": "Başlat",
   "timer_stop": "Durdur",
   "timer_completed": "Tebrikler!",
-  "timer_completedMessage": "Orucunu başarıyla tamamladın!",
-  "timer_selectPlan": "Oruç Planı Seç",
-  "timer_stopConfirm": "Orucu erken bitirmek istediğine emin misin?",
-  "timer_stopTitle": "Orucu Bitir",
   "timer_cancel": "İptal",
   "timer_confirmStop": "Evet, Bitir",
   "phase_anabolic": "Anabolik",
@@ -36,14 +31,11 @@
   "stats_week": "Hafta",
   "stats_month": "Ay",
   "stats_year": "Yıl",
-  "stats_totalFasts": "Toplam Oruç",
   "stats_average": "Ortalama",
-  "stats_fastDuration": "oruç süresi",
   "stats_streak": "Seri",
   "stats_daysConsecutive": "gün ardışık",
   "stats_success": "Başarı",
   "stats_completion": "tamamlama",
-  "stats_weeklyFasting": "Haftalık Oruç",
   "stats_monthlyView": "Aylık Görünüm",
   "stats_weightChange": "Kilo Değişimi",
   "heatmap_none": "Yok",
@@ -51,9 +43,7 @@
   "heatmap_good": "İyi",
   "heatmap_full": "Tam",
   "meals_title": "Beslenme ve Öğünler",
-  "meals_eatingWindow": "Yemek Penceresi",
   "meals_windowOpen": "Açık",
-  "meals_windowFasting": "Oruç",
   "meals_calories": "Kalori",
   "meals_protein": "Protein",
   "meals_carbs": "Karb",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Gizlilik Politikası",
   "profile_version": "Versiyon",
   "onboarding_welcome": "Hoş Geldin",
-  "onboarding_welcomeDesc": "Intermittent fasting yolculuğunu\nkontrol altına al",
-  "onboarding_featureTimer": "Akıllı oruç zamanlayıcı",
   "onboarding_featureStats": "Detaylı istatistikler ve grafikler",
   "onboarding_featureMeals": "Yemek planlayıcı ve tarif önerileri",
   "onboarding_getStarted": "Başla",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Disiplin",
   "onboarding_goalDisciplineDesc": "Öz disiplin geliştirme",
   "onboarding_selectPlan": "Planını Seç",
-  "onboarding_selectPlanDesc": "Sana en uygun oruç planını seç",
   "onboarding_bodyInfo": "Bilgilerini Gir",
   "onboarding_bodyInfoDesc": "Kişiselleştirilmiş öneriler için",
   "onboarding_gender": "Cinsiyet",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Premium'a Yükselt",
   "paywall_subtitle": "30/90 günlük eğriler, AI protein tarayıcı ve doktor özeti",
-  "paywall_allPlans": "Tüm oruç planları",
   "paywall_advancedStats": "Gelişmiş istatistikler",
   "paywall_mealPlanner": "Yemek planlayıcı",
   "paywall_themes": "Tema özelleştirme",
@@ -157,7 +143,6 @@
   "common_enable": "Aç",
   "streakCard_currentStreak": "Mevcut Seri",
   "streakCard_longestStreak": "En Uzun Seri",
-  "streakCard_totalSessions": "Toplam Oruç",
   "meals_mealType": "Öğün",
   "meals_breakfast": "Kahvaltı",
   "meals_lunch": "Öğle",
@@ -205,7 +190,6 @@
   "completion_duration": "Süre",
   "completion_plan": "Plan",
   "completion_lastPhase": "Son Faz",
-  "completion_earlyTitle": "Oruç sona erdi",
   "completion_earlyMessage": "Bugünkü süre kaydedildi. Hedef tamamlanmadığı için seri ve başarı ilerlemesi değişmedi.",
   "timer_remainingTime": "Kalan Süre",
   "timer_ready": "Başlamaya Hazır",
@@ -243,14 +227,6 @@
   "month_oct": "Ekim",
   "month_nov": "Kasım",
   "month_dec": "Aralık",
-  "meals_fastingWindow": "Oruç ({hours}s)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Yemek ({hours}s)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -263,9 +239,6 @@
   "recipe_avocadoToast": "Avokado Toast",
   "recipe_yogurtBowl": "Yoğurt Bowl",
   "elapsed_time": "Geçen Süre",
-  "fast_ends_on": "Orucun bitiş saati",
-  "end_fasting": "Orucu Bitir",
-  "start_fasting": "Oruç Başlat",
   "water_tracker": "Su Takibi",
   "weight_tracker": "Kilo Takibi",
   "drink": "İç",
@@ -300,7 +273,6 @@
   "profile_calmGamificationDesc": "Lig ve sezon baskısını azaltır",
   "profile_editName": "Adını düzenle",
   "profile_name": "Ad",
-  "circle_title": "Oruç Çemberi",
   "circle_you": "Sen",
   "circle_tagline": "Birlikte, baskı olmadan.",
   "circle_privacy": "Kilo ve özel ölçüler paylaşılmaz. Yalnızca ilerleme ve destek görünür.",
@@ -319,26 +291,10 @@
   "crisis_waterTitle": "Bir bardak su iç",
   "crisis_waterDesc": "Sonra üç yavaş nefes al.",
   "crisis_delayTitle": "Kararı 10 dakika ertele",
-  "crisis_delayDesc": "İyi hissetmiyorsan orucu bitirmek başarısızlık değildir.",
   "crisis_hunger": "Açlık",
   "crisis_habit": "Alışkanlık",
   "crisis_stress": "Stres",
   "crisis_tenMore": "10 dakika daha",
-  "stats_storyEmpty": "İlk orucun, kişisel hikâyenin başlangıcı olacak.",
-  "stats_story": "Bu dönemde {sessions} oruç tuttun. Toplam {hours} saat boyunca ritmini korudun ve %{rate} tamamlama oranına ulaştın.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Ritminin hikâyesi",
   "home_todayRhythm": "Bugünkü ritmin",
   "home_finalHourSupport": "Son saat desteği",
@@ -359,25 +315,7 @@
   "weather_listen": "Uzun bir yol aldın; bedenini dinle.",
   "weather_onPlan": "Bugünkü tempon planınla uyumlu.",
   "weather_challenging": "Bu saat daha önce zorlayıcı olmuştu; destek modu hazır.",
-  "replay_copied": "Fasting Replay kopyalandı",
   "replay_button": "Replay",
-  "replay_text": "{plan} orucumu {hours}sa {minutes}dk ile tamamladım · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Metabolik yolculuk",
   "journey_now": "Şimdi",
   "journey_next": "{time} sonra {phase}",
@@ -485,40 +423,23 @@
       }
     }
   },
-  "explore_guide": "Oruç Rehberi",
-  "explore_guideDesc": "Aralıklı oruç hakkında bilmeniz gerekenler.",
   "explore_circleDesc": "Özel grubunla sessizce destekleş.",
   "explore_faq": "Sık Sorulan Sorular",
   "explore_education": "Bu içerik yalnızca genel eğitim amaçlıdır; tıbbi tanı veya tedavi önerisi değildir.",
   "explore_safety": "Sağlık ve güvenlik",
-  "explore_safetyDesc": "Bir hastalığın, düzenli ilacın veya endişe veren belirtin varsa; hamileysen ya da emziriyorsan oruç planına başlamadan önce yetkin bir sağlık uzmanına danış. Kendini kötü hissedersen orucu sonlandır.",
   "explore_sources": "Kaynaklar",
   "explore_sourcesDesc": "İçerik, aşağıdaki kamu sağlığı kaynakları temel alınarak sadeleştirilmiştir.",
   "explore_sourceError": "Kaynak açılamadı",
   "explore_rules": "Önemli Kurallar",
-  "explore_rule1": "Oruç süresince kalorili gıda tüketmeyin",
   "explore_rule2": "Bol su ve sıvı tüketin",
-  "explore_rule3": "Yemek penceresinde dengeli beslenin",
   "explore_rule4": "Kendinizi kötü hissederseniz orucu bırakın",
-  "explore_rule5": "Hamile veya emziren kadınlar oruç tutmamalı",
   "explore_rule6": "Kronik hastalığınız varsa doktora danışın",
   "tip_water": "Bol Su İç",
   "tip_waterDesc": "Susadığınızda su için ve öğünlerle birlikte sıvı tüketin. İhtiyaç; sağlık durumu, hava ve aktiviteye göre değişebilir.",
   "tip_food": "Doğru Beslen",
-  "tip_foodDesc": "Yemek penceresinde protein ağırlıklı, lifli ve sağlıklı yağlar içeren besinler tercih edin. İşlenmiş gıdalardan kaçının.",
   "tip_sleep": "Yeterli Uyu",
-  "tip_sleepDesc": "Düzenli ve yeterli uyku genel iyilik hâlini destekler. Oruç planını uykunuzu bozmayacak saatlere yerleştirin.",
   "tip_exercise": "Hafif Egzersiz",
-  "tip_exerciseDesc": "Oruç sırasında hafif yürüyüş veya yoga yapabilirsiniz. Ağır egzersizlerden kaçının, özellikle ilk haftalarda vücudunuz adapte olana kadar.",
   "tip_drinks": "İzin Verilen İçecekler",
-  "tip_drinksDesc": "Oruç süresince su, sade çay, sade kahve (şekersiz, sütsüz) tüketebilirsiniz. Bu içecekler orucu bozmaz.",
-  "faq_drinks": "Oruç sırasında ne içebilirim?",
-  "faq_drinksAnswer": "Su, sade çay, sade kahve (şekersiz ve sütsüz) içebilirsiniz. Kalorili içecekler orucu bozar.",
-  "faq_plan": "Hangi oruç planını seçmeliyim?",
-  "faq_planAnswer": "Yeni başlıyorsanız 12:12 veya 14:10 ile başlayın. Deneyimliyseniz 16:8 veya 18:6 deneyin. 20:4 ve OMAD ileri seviye için uygundur.",
-  "faq_exercise": "Oruç tutarken spor yapabilir miyim?",
-  "faq_exerciseAnswer": "Evet, ancak yoğun egzersizlerden kaçının. Hafif kardiyo, yürüyüş ve yoga idealdir. Ağırlık çalışması yapacaksanız yemek penceresine yakın saatleri tercih edin.",
-  "faq_weight": "Oruç kilo verdirir mi?",
   "faq_weightAnswer": "Bazı kişilerde yemek süresini sınırlamak toplam enerji alımını azaltabilir. Sonuçlar kişiden kişiye değişir ve uzun dönem etkileri için araştırmalar sürmektedir.",
   "plan_12_desc": "Başlangıç seviyesi",
   "plan_12_detail": "Oruç tutmaya yeni başlayanlar için ideal. Gece uykusu ile birlikte 12 saat oruç tutarsın.",
@@ -537,25 +458,17 @@
   "plan_warrior_desc": "Savaşçı diyeti",
   "plan_warrior_detail": "Gün boyunca az ye (meyve, sebze), akşam 4 saatlik pencerede ana öğününü ye.",
   "award_first_title": "İlk Adım",
-  "award_first_desc": "İlk orucunu tamamla",
   "award_rhythm3_title": "3 Günlük Ritim",
   "award_rhythm3_desc": "Üç gün üst üste ritmini koru",
   "award_hours24_title": "24 Saat",
-  "award_hours24_desc": "Toplam 24 saat oruç tut",
   "award_week_title": "Bir Haftalık Ritim",
   "award_week_desc": "Yedi günlük seri oluştur",
-  "award_fasts10_title": "10 Oruç",
-  "award_fasts10_desc": "On orucu tamamla",
   "award_hours100_title": "100 Saat",
   "award_hours100_desc": "Toplam 100 saate ulaş",
   "award_rhythm30_title": "30 Günlük Ritim",
   "award_rhythm30_desc": "Otuz günlük seri oluştur",
-  "award_fasts50_title": "50 Oruç",
-  "award_fasts50_desc": "Elli orucu tamamla",
   "award_hours500_title": "500 Saat",
   "award_hours500_desc": "Toplam 500 saate ulaş",
-  "award_fasts100_title": "100 Oruç",
-  "award_fasts100_desc": "Yüz orucu tamamla",
   "award_rhythm90_title": "90 Günlük Ritim",
   "award_rhythm90_desc": "Doksan günlük seri oluştur",
   "award_year_title": "Bir Yıllık Yolculuk",
@@ -565,21 +478,12 @@
   "awards_nextGoal": "Sıradaki hedef",
   "awards_allYours": "Tüm başarımlar senin",
   "awards_dayStreak": "gün seri",
-  "awards_fasts": "oruç",
   "awards_total": "toplam",
   "awards_stageStart": "Başlangıç",
   "awards_stageRhythm": "Ritim",
   "awards_stageEndurance": "Dayanıklılık",
   "awards_stageMastery": "Ustalık",
   "awards_completed": "Tamamlandı",
-  "awards_fastsRemaining": "{count} oruç kaldı",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "{count} gün kaldı",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -613,14 +517,6 @@
   },
   "game_shieldsDesc": "Her yedi tamamlamada kazanılır. Kaçırılan bir gün ilerlemeni değersizleştirmez.",
   "game_league": "Özel haftalık lig",
-  "game_leagueDesc": "Ritim puanın anonim yerel modelin %{percent} diliminde. Kimseyle kilo veya açlık süresi yarıştırılmaz.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Seviye {level}, {xp} deneyim puanı",
   "@game_levelSemantics": {
     "placeholders": {
@@ -640,13 +536,11 @@
   "quest_hydrate": "Su hedefinin yarısına ulaş",
   "quest_steady": "Serini koru",
   "badge_first_title": "İlk Adım",
-  "badge_first_desc": "İlk orucunu kaydet",
   "badge_rhythm7_title": "Ritim Ustası",
   "badge_rhythm7_desc": "7 günlük seriye ulaş",
   "badge_rhythm3_title": "Üç Gün Ritim",
   "badge_rhythm3_desc": "3 günlük seriye ulaş",
   "badge_target1_title": "İlk Hedef",
-  "badge_target1_desc": "İlk hedef orucunu tamamla",
   "badge_target3_title": "Üçlü Adım",
   "badge_target3_desc": "3 hedef tamamla",
   "badge_water_title": "Denge",
@@ -660,7 +554,6 @@
   "badge_target20_title": "Yirmi Hedef",
   "badge_target20_desc": "20 hedef tamamla",
   "badge_fast16_title": "16 Saat",
-  "badge_fast16_desc": "Tek oruçta 16 saate ulaş",
   "badge_hours50_title": "50 Saat",
   "badge_hours50_desc": "Toplam 50 saat kaydet",
   "badge_hours100_title": "Yüz Saat",
@@ -695,7 +588,6 @@
   "paywall_nothingToRestore": "Geri yüklenecek önceki bir satın alma bulunamadı.",
   "paywall_restoreFailed": "Satın almalar geri yüklenemedi.",
   "paywall_terms": "Kullanım Şartları",
-  "permission_notificationDesc": "Oruç hatırlatmaları, faz güncellemeleri ve tamamlanma bildirimleri",
   "profile_privacyChoices": "Gizlilik tercihleri",
   "paywall_autoRenewInfo": "Abonelikler, dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir. App Store ayarlarından istediğin zaman yönetebilir veya iptal edebilirsin.",
   "paywall_perMonth": "{price} / ay",
@@ -761,13 +653,13 @@
   "glp_notifShotSoonBody": "Sıradaki {medication} dozun 12 saat içinde.",
   "glp_onboardingStart": "Yolculuğuma Başla",
   "glp_onboardingWelcomeTitle": "Özel GLP-1 Yol Arkadaşın",
-  "glp_onboardingWelcomeSubtitle": "Haftalık dozları, tahmini aktif seviyeyi, yan etkileri ve günlük proteini takip et, %100 cihazında.",
+  "glp_onboardingWelcomeSubtitle": "Haftalık dozları, tahmini aktif seviyeyi, yan etkileri ve günlük proteini takip et. Hesap gerekmez.",
   "glp_onboardingFeatLevelsTitle": "Tahmini İlaç Seviyesi Eğrisi",
   "glp_onboardingFeatLevelsDesc": "Haftalık döngüdeki tahmini yükseliş ve düşüşleri görselleştir.",
   "glp_onboardingFeatProteinTitle": "AI Protein ve Lif Tarayıcı",
-  "glp_onboardingFeatProteinDesc": "Kas kaybını önlemek ve sindirimi desteklemek için tabağını tara.",
-  "glp_onboardingFeatPrivacyTitle": "%100 Yerel ve Gizli",
-  "glp_onboardingFeatPrivacyDesc": "Hesap gerekmez. Sağlık günlüğün telefonundan çıkmaz.",
+  "glp_onboardingFeatProteinDesc": "Tabağını çek, protein ve lif miktarını tahmin et.",
+  "glp_onboardingFeatPrivacyTitle": "Gizlilik Öncelikli",
+  "glp_onboardingFeatPrivacyDesc": "Hesap gerekmez. Sağlık günlüğün telefonunda saklanır. Yemek fotoğrafı yalnızca tarama yaptığında yapay zekâ analizine gönderilir.",
   "glp_onboardingMedTitle": "Hangi GLP-1'i takip ediyorsun?",
   "glp_onboardingMedSubtitle": "Yalnızca kişisel takvimini ve yarılanma ömrü tahminini uyarlamak için kullanılır.",
   "glp_currentDoseLabel": "Mevcut Doz",
@@ -880,8 +772,8 @@
   "glp_copiedToClipboard": "Panoya kopyalandı",
   "glp_planSettingsTitle": "İlaç ve Takvim",
   "glp_proCardSubtitle": "30/90 günlük eğriler, AI protein tarayıcı ve doktor özeti",
-  "glp_privacyLocalTitle": "%100 Cihaz İçi Gizlilik",
-  "glp_privacyLocalDesc": "Hesap veya bulut takibi yok. İstediğin zaman yedek al.",
+  "glp_privacyLocalTitle": "Günlüğün Telefonunda Saklanır",
+  "glp_privacyLocalDesc": "Hesap gerekmez. Yemek fotoğrafı yalnızca tarama yaptığında telefonundan çıkar. İstediğin zaman yedek al.",
   "glp_exportBackupBtn": "Verilerimi Yedekle",
   "glp_backupCopied": "Yedek JSON panoya kopyalandı",
   "glp_restoreBackupTitle": "Yedekten Geri Yükle",

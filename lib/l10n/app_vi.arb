@@ -10,16 +10,11 @@
   "tab_meals": "Bữa ăn",
   "tab_achievements": "Phần thưởng",
   "tab_profile": "Tài khoản",
-  "timer_fasting": "Thời gian nhịn ăn",
   "timer_remaining": "Còn lại",
   "timer_elapsed": "Đã qua",
   "timer_start": "Bắt đầu",
   "timer_stop": "Dừng",
   "timer_completed": "Chúc mừng!",
-  "timer_completedMessage": "Bạn đã hoàn thành kỳ nhịn ăn!",
-  "timer_selectPlan": "Chọn kế hoạch nhịn ăn",
-  "timer_stopConfirm": "Bạn có chắc muốn kết thúc kỳ nhịn ăn sớm không?",
-  "timer_stopTitle": "Kết thúc nhịn ăn",
   "timer_cancel": "Hủy",
   "timer_confirmStop": "Có, kết thúc",
   "phase_anabolic": "Đồng hóa",
@@ -36,14 +31,11 @@
   "stats_week": "Tuần",
   "stats_month": "Tháng",
   "stats_year": "Năm",
-  "stats_totalFasts": "Tổng số lần nhịn ăn",
   "stats_average": "Trung bình",
-  "stats_fastDuration": "thời lượng nhịn ăn",
   "stats_streak": "Chuỗi",
   "stats_daysConsecutive": "ngày liên tiếp",
   "stats_success": "Thành công",
   "stats_completion": "hoàn thành",
-  "stats_weeklyFasting": "Nhịn ăn hằng tuần",
   "stats_monthlyView": "Xem theo tháng",
   "stats_weightChange": "Thay đổi cân nặng",
   "heatmap_none": "Không có",
@@ -51,9 +43,7 @@
   "heatmap_good": "Tốt",
   "heatmap_full": "Đầy đủ",
   "meals_title": "Lập kế hoạch bữa ăn",
-  "meals_eatingWindow": "Khung giờ ăn",
   "meals_windowOpen": "Đang mở",
-  "meals_windowFasting": "Nhịn ăn",
   "meals_calories": "Calo",
   "meals_protein": "Protein",
   "meals_carbs": "Carbohydrate",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Chính sách quyền riêng tư",
   "profile_version": "Phiên bản",
   "onboarding_welcome": "Chào mừng",
-  "onboarding_welcomeDesc": "Làm chủ hành trình\nnhịn ăn gián đoạn của bạn",
-  "onboarding_featureTimer": "Bộ hẹn giờ nhịn ăn thông minh",
   "onboarding_featureStats": "Thống kê và biểu đồ chi tiết",
   "onboarding_featureMeals": "Lập kế hoạch bữa ăn và gợi ý công thức",
   "onboarding_getStarted": "Bắt đầu",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Kỷ luật",
   "onboarding_goalDisciplineDesc": "Xây dựng tính tự giác",
   "onboarding_selectPlan": "Chọn kế hoạch của bạn",
-  "onboarding_selectPlanDesc": "Chọn kế hoạch nhịn ăn phù hợp nhất",
   "onboarding_bodyInfo": "Nhập thông tin của bạn",
   "onboarding_bodyInfoDesc": "Để nhận đề xuất cá nhân hóa",
   "onboarding_gender": "Giới tính",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Nâng cấp lên Premium",
   "paywall_subtitle": "Mở khóa biểu đồ 30/90n, quét AI & tóm tắt bác sĩ",
-  "paywall_allPlans": "Mọi kế hoạch nhịn ăn",
   "paywall_advancedStats": "Thống kê nâng cao",
   "paywall_mealPlanner": "Lập kế hoạch bữa ăn",
   "paywall_themes": "Tùy chỉnh giao diện",
@@ -157,7 +143,6 @@
   "common_enable": "Bật",
   "streakCard_currentStreak": "Chuỗi hiện tại",
   "streakCard_longestStreak": "Chuỗi dài nhất",
-  "streakCard_totalSessions": "Tổng số lần nhịn ăn",
   "meals_mealType": "Loại bữa ăn",
   "meals_breakfast": "Bữa sáng",
   "meals_lunch": "Bữa trưa",
@@ -241,14 +226,6 @@
   "month_oct": "Tháng 10",
   "month_nov": "Tháng 11",
   "month_dec": "Tháng 12",
-  "meals_fastingWindow": "Nhịn ăn ({hours} giờ)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Ăn ({hours} giờ)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Bánh mì nướng bơ",
   "recipe_yogurtBowl": "Bát sữa chua",
   "elapsed_time": "Thời gian đã qua",
-  "fast_ends_on": "Kỳ nhịn ăn kết thúc lúc",
-  "end_fasting": "Kết thúc nhịn ăn",
-  "start_fasting": "Bắt đầu nhịn ăn",
   "water_tracker": "Theo dõi nước",
   "weight_tracker": "Theo dõi cân nặng",
   "drink": "Uống",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Giảm áp lực từ giải đấu và mùa",
   "profile_editName": "Sửa tên của bạn",
   "profile_name": "Tên",
-  "circle_title": "Vòng tròn nhịn ăn",
   "circle_you": "Bạn",
   "circle_tagline": "Cùng nhau, không áp lực.",
   "circle_privacy": "Cân nặng và các chỉ số riêng tư luôn được ẩn. Chỉ tiến độ và sự hỗ trợ được hiển thị.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Uống một cốc nước",
   "crisis_waterDesc": "Sau đó hít thở chậm ba lần.",
   "crisis_delayTitle": "Trì hoãn quyết định trong 10 phút",
-  "crisis_delayDesc": "Nếu bạn thấy không khỏe, kết thúc nhịn ăn không phải là thất bại.",
   "crisis_hunger": "Đói",
   "crisis_habit": "Thói quen",
   "crisis_stress": "Căng thẳng",
   "crisis_tenMore": "Cho bản thân thêm 10 phút",
-  "stats_storyEmpty": "Lần nhịn ăn đầu tiên sẽ mở đầu câu chuyện của riêng bạn.",
-  "stats_story": "Bạn đã nhịn ăn {sessions} lần trong giai đoạn này, duy trì nhịp điệu trong {hours} giờ và đạt tỷ lệ hoàn thành {rate}%.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Câu chuyện về nhịp điệu của bạn",
   "home_todayRhythm": "Nhịp điệu hôm nay",
   "home_finalHourSupport": "Hỗ trợ giờ cuối",
@@ -357,25 +314,7 @@
   "weather_listen": "Bạn đã đi được một chặng dài; hãy lắng nghe cơ thể.",
   "weather_onPlan": "Nhịp độ hôm nay phù hợp với kế hoạch của bạn.",
   "weather_challenging": "Giờ này trước đây từng khó khăn; chế độ hỗ trợ đã sẵn sàng.",
-  "replay_copied": "Đã sao chép bản tóm tắt nhịn ăn",
   "replay_button": "Xem lại",
-  "replay_text": "Tôi đã hoàn thành kỳ nhịn ăn {plan} trong {hours}g {minutes}p · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Hành trình chuyển hóa",
   "journey_now": "Hiện tại",
   "journey_next": "Còn {time} đến {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Hướng dẫn nhịn ăn",
-  "explore_guideDesc": "Mọi điều bạn cần biết về nhịn ăn gián đoạn",
   "explore_circleDesc": "Chia sẻ sự động viên nhẹ nhàng với nhóm riêng tư của bạn.",
   "explore_faq": "Câu hỏi thường gặp",
   "explore_education": "Nội dung này chỉ nhằm giáo dục phổ thông, không phải chẩn đoán hay tư vấn điều trị y khoa.",
   "explore_safety": "Sức khỏe và an toàn",
-  "explore_safetyDesc": "Nếu bạn có bệnh lý, dùng thuốc thường xuyên, có triệu chứng đáng lo, đang mang thai hoặc cho con bú, hãy hỏi ý kiến chuyên gia y tế đủ chuyên môn trước khi nhịn ăn. Hãy dừng lại nếu thấy không khỏe.",
   "explore_sources": "Nguồn",
   "explore_sourcesDesc": "Nội dung được đơn giản hóa từ các tài liệu y tế công cộng bên dưới.",
   "explore_sourceError": "Không thể mở nguồn",
   "explore_rules": "Quy tắc quan trọng",
-  "explore_rule1": "Không dùng thực phẩm có calo trong thời gian nhịn ăn",
   "explore_rule2": "Uống nhiều nước và chất lỏng",
-  "explore_rule3": "Ăn cân bằng trong khung giờ ăn",
   "explore_rule4": "Dừng nhịn ăn nếu bạn thấy không khỏe",
-  "explore_rule5": "Phụ nữ mang thai hoặc cho con bú không nên nhịn ăn",
   "explore_rule6": "Tham khảo bác sĩ nếu bạn có bệnh mạn tính",
   "tip_water": "Giữ đủ nước",
   "tip_waterDesc": "Uống nước khi khát và bổ sung chất lỏng trong bữa ăn. Nhu cầu có thể thay đổi theo sức khỏe, thời tiết và mức vận động.",
   "tip_food": "Ăn đúng cách",
-  "tip_foodDesc": "Trong khung giờ ăn, hãy chọn thực phẩm giàu protein, chất xơ và chất béo lành mạnh. Tránh thực phẩm chế biến sẵn.",
   "tip_sleep": "Ngủ ngon",
-  "tip_sleepDesc": "Giấc ngủ đều đặn và đầy đủ hỗ trợ sức khỏe tổng thể. Hãy sắp xếp nhịn ăn để không làm gián đoạn giấc ngủ.",
   "tip_exercise": "Vận động nhẹ",
-  "tip_exerciseDesc": "Bạn có thể đi bộ nhẹ hoặc tập yoga khi nhịn ăn. Tránh vận động nặng, đặc biệt trong những tuần đầu khi cơ thể chưa thích nghi.",
   "tip_drinks": "Đồ uống được phép",
-  "tip_drinksDesc": "Trong thời gian nhịn ăn, bạn có thể uống nước, trà nguyên chất và cà phê đen (không đường, không sữa). Những đồ uống này không phá vỡ kỳ nhịn ăn.",
-  "faq_drinks": "Tôi có thể uống gì khi nhịn ăn?",
-  "faq_drinksAnswer": "Bạn có thể uống nước, trà nguyên chất và cà phê đen (không đường/sữa). Đồ uống có calo sẽ phá vỡ kỳ nhịn ăn.",
-  "faq_plan": "Tôi nên chọn kế hoạch nhịn ăn nào?",
-  "faq_planAnswer": "Nếu mới bắt đầu, hãy thử 12:12 hoặc 14:10. Nếu đã có kinh nghiệm, hãy thử 16:8 hoặc 18:6. 20:4 và OMAD dành cho người nhịn ăn nâng cao.",
-  "faq_exercise": "Tôi có thể tập thể dục khi nhịn ăn không?",
-  "faq_exerciseAnswer": "Có, nhưng hãy tránh tập cường độ cao. Cardio nhẹ, đi bộ và yoga là lựa chọn lý tưởng. Nếu tập tạ, hãy sắp xếp gần khung giờ ăn.",
-  "faq_weight": "Nhịn ăn có giúp giảm cân không?",
   "faq_weightAnswer": "Với một số người, giới hạn thời gian ăn có thể làm giảm tổng năng lượng nạp vào. Kết quả khác nhau và tác động dài hạn vẫn đang được nghiên cứu.",
   "plan_12_desc": "Mức người mới",
   "plan_12_detail": "Lý tưởng cho người mới. Nhịn ăn 12 giờ, bao gồm thời gian ngủ.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Chế độ ăn chiến binh",
   "plan_warrior_detail": "Ăn nhẹ ban ngày (trái cây, rau củ), dùng bữa chính trong khung 4 giờ vào buổi tối.",
   "award_first_title": "Bước đầu tiên",
-  "award_first_desc": "Hoàn thành lần nhịn ăn đầu tiên",
   "award_rhythm3_title": "Nhịp điệu 3 ngày",
   "award_rhythm3_desc": "Duy trì nhịp điệu trong ba ngày",
   "award_hours24_title": "24 giờ",
-  "award_hours24_desc": "Nhịn ăn tổng cộng 24 giờ",
   "award_week_title": "Nhịp điệu một tuần",
   "award_week_desc": "Tạo chuỗi bảy ngày",
-  "award_fasts10_title": "10 lần nhịn ăn",
-  "award_fasts10_desc": "Hoàn thành mười lần nhịn ăn",
   "award_hours100_title": "100 giờ",
   "award_hours100_desc": "Đạt tổng cộng 100 giờ",
   "award_rhythm30_title": "Nhịp điệu 30 ngày",
   "award_rhythm30_desc": "Tạo chuỗi ba mươi ngày",
-  "award_fasts50_title": "50 lần nhịn ăn",
-  "award_fasts50_desc": "Hoàn thành năm mươi lần nhịn ăn",
   "award_hours500_title": "500 giờ",
   "award_hours500_desc": "Đạt tổng cộng 500 giờ",
-  "award_fasts100_title": "100 lần nhịn ăn",
-  "award_fasts100_desc": "Hoàn thành một trăm lần nhịn ăn",
   "award_rhythm90_title": "Nhịp điệu 90 ngày",
   "award_rhythm90_desc": "Tạo chuỗi chín mươi ngày",
   "award_year_title": "Hành trình một năm",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Mục tiêu tiếp theo",
   "awards_allYours": "Mọi thành tích đều thuộc về bạn",
   "awards_dayStreak": "ngày liên tiếp",
-  "awards_fasts": "lần nhịn ăn",
   "awards_total": "tổng cộng",
   "awards_stageStart": "Khởi đầu",
   "awards_stageRhythm": "Nhịp điệu",
   "awards_stageEndurance": "Sức bền",
   "awards_stageMastery": "Tinh thông",
   "awards_completed": "Đã hoàn thành",
-  "awards_fastsRemaining": "Còn {count} lần nhịn ăn",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "Còn {count} ngày",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Nhận được sau mỗi bảy lần hoàn thành. Một ngày bỏ lỡ không bao giờ xóa tiến độ của bạn.",
   "game_league": "Giải đấu tuần riêng tư",
-  "game_leagueDesc": "Điểm nhịp điệu của bạn nằm ở phân vị {percent} trong mô hình cục bộ riêng tư. Cân nặng và nhịn ăn cực đoan không bao giờ được xếp hạng.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Cấp {level}, {xp} điểm kinh nghiệm",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Đạt một nửa mục tiêu nước",
   "quest_steady": "Bảo vệ chuỗi của bạn",
   "badge_first_title": "Bước đầu tiên",
-  "badge_first_desc": "Ghi lại lần nhịn ăn đầu tiên",
   "badge_rhythm7_title": "Người giữ nhịp",
   "badge_rhythm7_desc": "Đạt chuỗi 7 ngày",
   "badge_rhythm3_title": "Nhịp điệu ba ngày",
   "badge_rhythm3_desc": "Đạt chuỗi 3 ngày",
   "badge_target1_title": "Mục tiêu đầu tiên",
-  "badge_target1_desc": "Hoàn thành kỳ nhịn ăn mục tiêu đầu tiên",
   "badge_target3_title": "Ba bước",
   "badge_target3_desc": "Hoàn thành 3 mục tiêu",
   "badge_water_title": "Cân bằng",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Hai mươi mục tiêu",
   "badge_target20_desc": "Hoàn thành 20 mục tiêu",
   "badge_fast16_title": "16 giờ",
-  "badge_fast16_desc": "Đạt 16 giờ trong một lần nhịn ăn",
   "badge_hours50_title": "50 giờ",
   "badge_hours50_desc": "Ghi lại tổng cộng 50 giờ",
   "badge_hours100_title": "Một trăm giờ",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Không tìm thấy giao dịch mua trước đó.",
   "paywall_restoreFailed": "Không thể khôi phục giao dịch mua.",
   "paywall_terms": "Điều khoản sử dụng",
-  "permission_notificationDesc": "Nhắc nhở nhịn ăn, cập nhật giai đoạn và thông báo hoàn thành",
   "profile_privacyChoices": "Lựa chọn quyền riêng tư",
   "paywall_autoRenewInfo": "Gói đăng ký tự động gia hạn trừ khi bị hủy ít nhất 24 giờ trước khi kết thúc kỳ hạn. Quản lý hoặc hủy bất cứ lúc nào trong cài đặt App Store.",
   "paywall_perMonth": "{price} / tháng",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "Không thể phân tích ảnh này. Hãy thử ảnh khác.",
   "paywall_aiFoodScan": "Quét món ăn bằng AI",
   "paywall_aiFoodScanDesc": "Chụp bữa ăn và ghi lại calo cùng chất dinh dưỡng đa lượng trong vài giây",
-  "completion_earlyTitle": "Đã kết thúc nhịn ăn",
   "completion_earlyMessage": "Thời gian hôm nay đã được lưu. Chuỗi ngày và tiến độ thành tích không thay đổi vì mục tiêu chưa hoàn thành.",
   "glp_continue": "Tiếp tục",
   "glp_weekdayMon": "T2",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "Liều {medication} tiếp theo dự kiến trong vòng 12 giờ.",
   "glp_onboardingStart": "Bắt đầu hành trình",
   "glp_onboardingWelcomeTitle": "Người bạn đồng hành GLP-1 riêng tư",
-  "glp_onboardingWelcomeSubtitle": "Theo dõi liều hàng tuần, mức ước tính, triệu chứng và đạm hàng ngày, 100% trên thiết bị.",
+  "glp_onboardingWelcomeSubtitle": "Theo dõi mũi tiêm hằng tuần, mức hoạt tính ước tính, tác dụng phụ và đạm mỗi ngày. Không cần tài khoản.",
   "glp_onboardingFeatLevelsTitle": "Biểu đồ mức ước tính",
   "glp_onboardingFeatLevelsDesc": "Xem đỉnh và đáy theo chu kỳ hàng tuần.",
   "glp_onboardingFeatProteinTitle": "Quét AI Đạm & Chất xơ",
-  "glp_onboardingFeatProteinDesc": "Chụp ảnh món ăn để bảo vệ cơ bắp và tiêu hóa.",
-  "glp_onboardingFeatPrivacyTitle": "100% cục bộ & riêng tư",
-  "glp_onboardingFeatPrivacyDesc": "Không cần tài khoản. Dữ liệu luôn ở trên điện thoại.",
+  "glp_onboardingFeatProteinDesc": "Chụp bữa ăn để ước tính lượng đạm và chất xơ.",
+  "glp_onboardingFeatPrivacyTitle": "Quyền riêng tư là trên hết",
+  "glp_onboardingFeatPrivacyDesc": "Không cần tài khoản. Nhật ký sức khỏe được lưu trên điện thoại. Ảnh bữa ăn chỉ được gửi để AI phân tích khi bạn quét.",
   "glp_onboardingMedTitle": "Bạn đang theo dõi GLP-1 nào?",
   "glp_onboardingMedSubtitle": "Chỉ dùng để tùy chỉnh lịch và mô hình bán thải.",
   "glp_currentDoseLabel": "Liều hiện tại",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Đã sao chép",
   "glp_planSettingsTitle": "Thuốc & lịch trình",
   "glp_proCardSubtitle": "Mở khóa biểu đồ 30/90n, quét AI & tóm tắt bác sĩ",
-  "glp_privacyLocalTitle": "Riêng tư 100% trên máy",
-  "glp_privacyLocalDesc": "Không tài khoản, không đám mây. Sao lưu bất cứ lúc nào.",
+  "glp_privacyLocalTitle": "Nhật ký lưu trên điện thoại",
+  "glp_privacyLocalDesc": "Không cần tài khoản. Ảnh bữa ăn chỉ rời điện thoại khi bạn quét. Xuất bản sao lưu bất cứ lúc nào.",
   "glp_exportBackupBtn": "Sao chép bản sao lưu JSON",
   "glp_backupCopied": "Đã sao chép JSON",
   "glp_restoreBackupTitle": "Khôi phục bản sao lưu JSON",

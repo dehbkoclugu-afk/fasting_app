@@ -39,9 +39,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get tab_profile => 'חשבון';
 
   @override
-  String get timer_fasting => 'זמן הצום';
-
-  @override
   String get timer_remaining => 'נותר';
 
   @override
@@ -55,18 +52,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get timer_completed => 'כל הכבוד!';
-
-  @override
-  String get timer_completedMessage => 'השלמת את הצום בהצלחה!';
-
-  @override
-  String get timer_selectPlan => 'בחירת תוכנית צום';
-
-  @override
-  String get timer_stopConfirm => 'האם לסיים את הצום מוקדם?';
-
-  @override
-  String get timer_stopTitle => 'סיום הצום';
 
   @override
   String get timer_cancel => 'ביטול';
@@ -117,13 +102,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get stats_year => 'שנה';
 
   @override
-  String get stats_totalFasts => 'סך הצומות';
-
-  @override
   String get stats_average => 'ממוצע';
-
-  @override
-  String get stats_fastDuration => 'משך הצום';
 
   @override
   String get stats_streak => 'רצף';
@@ -136,9 +115,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get stats_completion => 'השלמה';
-
-  @override
-  String get stats_weeklyFasting => 'צום שבועי';
 
   @override
   String get stats_monthlyView => 'תצוגה חודשית';
@@ -162,13 +138,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get meals_title => 'מתכנן ארוחות';
 
   @override
-  String get meals_eatingWindow => 'חלון אכילה';
-
-  @override
   String get meals_windowOpen => 'פתוח';
-
-  @override
-  String get meals_windowFasting => 'בצום';
 
   @override
   String get meals_calories => 'קלוריות';
@@ -263,12 +233,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get onboarding_welcome => 'ברוכים הבאים';
 
   @override
-  String get onboarding_welcomeDesc => 'קחו שליטה על מסע\nהצום לסירוגין שלכם';
-
-  @override
-  String get onboarding_featureTimer => 'טיימר צום חכם';
-
-  @override
   String get onboarding_featureStats => 'סטטיסטיקות ותרשימים מפורטים';
 
   @override
@@ -321,9 +285,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'בחירת התוכנית';
-
-  @override
-  String get onboarding_selectPlanDesc => 'בחרו את תוכנית הצום המתאימה ביותר';
 
   @override
   String get onboarding_bodyInfo => 'הזנת פרטים';
@@ -379,9 +340,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get paywall_subtitle => 'פתח גרפי 30/90 יום, סורק AI וסיכום לרופא';
-
-  @override
-  String get paywall_allPlans => 'כל תוכניות הצום';
 
   @override
   String get paywall_advancedStats => 'סטטיסטיקות מתקדמות';
@@ -461,9 +419,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'הרצף הארוך ביותר';
-
-  @override
-  String get streakCard_totalSessions => 'סך הצומות';
 
   @override
   String get meals_mealType => 'סוג הארוחה';
@@ -548,9 +503,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'שלב אחרון';
-
-  @override
-  String get completion_earlyTitle => 'הצום הסתיים';
 
   @override
   String get completion_earlyMessage =>
@@ -666,11 +618,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get month_dec => 'דצמבר';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'צום ($hours ש׳)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'אכילה ($hours ש׳)';
   }
@@ -686,15 +633,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get elapsed_time => 'זמן שחלף';
-
-  @override
-  String get fast_ends_on => 'הצום מסתיים בשעה';
-
-  @override
-  String get end_fasting => 'סיום הצום';
-
-  @override
-  String get start_fasting => 'התחלת צום';
 
   @override
   String get water_tracker => 'מעקב מים';
@@ -780,9 +718,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get profile_name => 'שם';
 
   @override
-  String get circle_title => 'מעגל הצום';
-
-  @override
   String get circle_you => 'אתם';
 
   @override
@@ -819,9 +754,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get crisis_delayTitle => 'דחו את ההחלטה ב-10 דקות';
 
   @override
-  String get crisis_delayDesc => 'אם אינכם מרגישים טוב, סיום הצום אינו כישלון.';
-
-  @override
   String get crisis_hunger => 'רעב';
 
   @override
@@ -832,14 +764,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'תנו לזה 10 דקות';
-
-  @override
-  String get stats_storyEmpty => 'הצום הראשון יתחיל את הסיפור האישי שלכם.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'צמתם $sessions פעמים בתקופה זו, שמרתם על הקצב במשך $hours שעות והגעתם לשיעור השלמה של $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'סיפור הקצב שלכם';
@@ -884,15 +808,7 @@ class AppLocalizationsHe extends AppLocalizations {
       'השעה הזאת הייתה מאתגרת בעבר; מצב התמיכה מוכן.';
 
   @override
-  String get replay_copied => 'סיכום הצום הועתק';
-
-  @override
   String get replay_button => 'הצגה חוזרת';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'השלמתי צום $plan בתוך $hoursש׳ $minutesדק׳ · $phase';
-  }
 
   @override
   String get journey_label => 'המסע המטבולי';
@@ -1003,12 +919,6 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'מדריך הצום';
-
-  @override
-  String get explore_guideDesc => 'כל מה שצריך לדעת על צום לסירוגין';
-
-  @override
   String get explore_circleDesc => 'שתפו תמיכה שקטה עם הקבוצה הפרטית שלכם.';
 
   @override
@@ -1020,10 +930,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get explore_safety => 'בריאות ובטיחות';
-
-  @override
-  String get explore_safetyDesc =>
-      'אם יש לכם מצב רפואי, אתם נוטלים תרופות בקביעות, יש תסמינים מדאיגים, או שאתן בהיריון או מניקות, התייעצו עם איש מקצוע רפואי מוסמך לפני הצום. הפסיקו אם אינכם מרגישים טוב.';
 
   @override
   String get explore_sources => 'מקורות';
@@ -1039,19 +945,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get explore_rules => 'כללים חשובים';
 
   @override
-  String get explore_rule1 => 'אין לצרוך מזון עם קלוריות בזמן הצום';
-
-  @override
   String get explore_rule2 => 'שתו הרבה מים ונוזלים';
 
   @override
-  String get explore_rule3 => 'אכלו באופן מאוזן בחלון האכילה';
-
-  @override
   String get explore_rule4 => 'הפסיקו לצום אם אינכם מרגישים טוב';
-
-  @override
-  String get explore_rule5 => 'נשים בהיריון או מניקות לא צריכות לצום';
 
   @override
   String get explore_rule6 => 'התייעצו עם רופא אם יש לכם מחלה כרונית';
@@ -1067,53 +964,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get tip_food => 'אכלו נכון';
 
   @override
-  String get tip_foodDesc =>
-      'בחלונות האכילה בחרו מזונות עשירים בחלבון עם סיבים ושומנים בריאים. הימנעו ממזון מעובד.';
-
-  @override
   String get tip_sleep => 'שנו היטב';
-
-  @override
-  String get tip_sleepDesc =>
-      'שינה סדירה ומספקת תומכת בבריאות הכללית. תזמנו את הצום כך שלא יפגע בשינה.';
 
   @override
   String get tip_exercise => 'פעילות קלה';
 
   @override
-  String get tip_exerciseDesc =>
-      'אפשר לצאת להליכה קלה או לעשות יוגה בזמן הצום. הימנעו מפעילות מאומצת, במיוחד בשבועות הראשונים עד שהגוף מסתגל.';
-
-  @override
   String get tip_drinks => 'משקאות מותרים';
-
-  @override
-  String get tip_drinksDesc =>
-      'בזמן הצום אפשר לשתות מים, תה ללא תוספות וקפה שחור (ללא סוכר או חלב). משקאות אלה לא ישברו את הצום.';
-
-  @override
-  String get faq_drinks => 'מה אפשר לשתות בזמן הצום?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'אפשר לשתות מים, תה ללא תוספות וקפה שחור (ללא סוכר/חלב). משקאות עם קלוריות שוברים את הצום.';
-
-  @override
-  String get faq_plan => 'באיזו תוכנית צום כדאי לבחור?';
-
-  @override
-  String get faq_planAnswer =>
-      'אם אתם מתחילים, התחילו ב-12:12 או 14:10. אם יש לכם ניסיון, נסו 16:8 או 18:6. תוכניות 20:4 ו-OMAD מיועדות למתקדמים.';
-
-  @override
-  String get faq_exercise => 'אפשר להתאמן בזמן הצום?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'כן, אך הימנעו מאימונים עצימים. פעילות אירובית קלה, הליכה ויוגה מתאימות. תזמנו אימוני כוח סמוך לחלון האכילה.';
-
-  @override
-  String get faq_weight => 'האם צום מסייע בירידה במשקל?';
 
   @override
   String get faq_weightAnswer =>
@@ -1178,9 +1035,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get award_first_title => 'צעד ראשון';
 
   @override
-  String get award_first_desc => 'השלמת הצום הראשון';
-
-  @override
   String get award_rhythm3_title => 'קצב של 3 ימים';
 
   @override
@@ -1190,19 +1044,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get award_hours24_title => '24 שעות';
 
   @override
-  String get award_hours24_desc => 'צום של 24 שעות בסך הכול';
-
-  @override
   String get award_week_title => 'קצב של שבוע';
 
   @override
   String get award_week_desc => 'בניית רצף של שבעה ימים';
-
-  @override
-  String get award_fasts10_title => '10 צומות';
-
-  @override
-  String get award_fasts10_desc => 'השלמת עשרה צומות';
 
   @override
   String get award_hours100_title => '100 שעות';
@@ -1217,22 +1062,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get award_rhythm30_desc => 'בניית רצף של שלושים יום';
 
   @override
-  String get award_fasts50_title => '50 צומות';
-
-  @override
-  String get award_fasts50_desc => 'השלמת חמישים צומות';
-
-  @override
   String get award_hours500_title => '500 שעות';
 
   @override
   String get award_hours500_desc => 'הגעה ל-500 שעות בסך הכול';
-
-  @override
-  String get award_fasts100_title => '100 צומות';
-
-  @override
-  String get award_fasts100_desc => 'השלמת מאה צומות';
 
   @override
   String get award_rhythm90_title => 'קצב של 90 יום';
@@ -1262,9 +1095,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get awards_dayStreak => 'ימי רצף';
 
   @override
-  String get awards_fasts => 'צומות';
-
-  @override
   String get awards_total => 'סך הכול';
 
   @override
@@ -1281,11 +1111,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get awards_completed => 'הושלם';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'נותרו $count צומות';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1331,11 +1156,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get game_league => 'ליגה שבועית פרטית';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'ציון הקצב שלכם נמצא באחוזון $percent של מודל מקומי פרטי. משקל וצום קיצוני לעולם אינם מדורגים.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'רמה $level, ‏$xp נקודות ניסיון';
   }
@@ -1365,9 +1185,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get badge_first_title => 'צעד ראשון';
 
   @override
-  String get badge_first_desc => 'רישום הצום הראשון';
-
-  @override
   String get badge_rhythm7_title => 'שומר הקצב';
 
   @override
@@ -1381,9 +1198,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'יעד ראשון';
-
-  @override
-  String get badge_target1_desc => 'השלמת צום היעד הראשון';
 
   @override
   String get badge_target3_title => 'שלושה צעדים';
@@ -1423,9 +1237,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 שעות';
-
-  @override
-  String get badge_fast16_desc => 'הגעה ל-16 שעות בצום אחד';
 
   @override
   String get badge_hours50_title => '50 שעות';
@@ -1491,10 +1302,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get paywall_terms => 'תנאי שימוש';
-
-  @override
-  String get permission_notificationDesc =>
-      'תזכורות צום, עדכוני שלבים והתראות השלמה';
 
   @override
   String get profile_privacyChoices => 'אפשרויות פרטיות';
@@ -1721,7 +1528,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'עקוב אחר מנות שבועיות, רמה משוערת, תסמינים וחלבון יומי, 100% במכשיר שלך.';
+      'עקבו אחר זריקות שבועיות, רמות פעילות משוערות, תופעות לוואי וחלבון יומי. ללא חשבון.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'עקומת רמה משוערת';
@@ -1735,14 +1542,14 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'צלם כל ארוחה לשמירה על השריר והעיכול.';
+      'צלמו ארוחה כדי להעריך חלבון וסיבים.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% מקומי ופרטי';
+  String get glp_onboardingFeatPrivacyTitle => 'פרטיות קודם כול';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'ללא צורך בחשבון. היומן נשאר בטלפון שלך.';
+      'ללא חשבון. יומן הבריאות שלכם נשמר בטלפון. תמונות ארוחות נשלחות לניתוח AI רק כשאתם סורקים אחת.';
 
   @override
   String get glp_onboardingMedTitle => 'איזה GLP-1 אתה מתעד?';
@@ -2104,10 +1911,11 @@ class AppLocalizationsHe extends AppLocalizations {
   String get glp_proCardSubtitle => 'פתח גרפי 30/90 יום, סורק AI וסיכום לרופא';
 
   @override
-  String get glp_privacyLocalTitle => 'פרטיות 100% במכשיר';
+  String get glp_privacyLocalTitle => 'היומן נשמר בטלפון';
 
   @override
-  String get glp_privacyLocalDesc => 'ללא חשבון או ענן. ייצא גיבוי בכל עת.';
+  String get glp_privacyLocalDesc =>
+      'ללא חשבון. תמונות ארוחות יוצאות מהטלפון רק כשאתם סורקים אחת. ייצאו גיבוי בכל עת.';
 
   @override
   String get glp_exportBackupBtn => 'העתק גיבוי JSON מקומי';

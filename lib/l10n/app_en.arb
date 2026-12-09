@@ -10,16 +10,11 @@
   "tab_meals": "Meals",
   "tab_achievements": "Awards",
   "tab_profile": "Account",
-  "timer_fasting": "Fasting Time",
   "timer_remaining": "Remaining",
   "timer_elapsed": "Elapsed",
   "timer_start": "Start",
   "timer_stop": "Stop",
   "timer_completed": "Congratulations!",
-  "timer_completedMessage": "You completed your fast successfully!",
-  "timer_selectPlan": "Select Fasting Plan",
-  "timer_stopConfirm": "Are you sure you want to end the fast early?",
-  "timer_stopTitle": "End Fast",
   "timer_cancel": "Cancel",
   "timer_confirmStop": "Yes, End",
   "phase_anabolic": "Anabolic",
@@ -36,14 +31,11 @@
   "stats_week": "Week",
   "stats_month": "Month",
   "stats_year": "Year",
-  "stats_totalFasts": "Total Fasts",
   "stats_average": "Average",
-  "stats_fastDuration": "fast duration",
   "stats_streak": "Streak",
   "stats_daysConsecutive": "consecutive days",
   "stats_success": "Success",
   "stats_completion": "completion",
-  "stats_weeklyFasting": "Weekly Fasting",
   "stats_monthlyView": "Monthly View",
   "stats_weightChange": "Weight Change",
   "heatmap_none": "None",
@@ -51,9 +43,7 @@
   "heatmap_good": "Good",
   "heatmap_full": "Full",
   "meals_title": "Meals & Nutrition",
-  "meals_eatingWindow": "Eating Window",
   "meals_windowOpen": "Open",
-  "meals_windowFasting": "Fasting",
   "meals_calories": "Calories",
   "meals_protein": "Protein",
   "meals_carbs": "Carbs",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Privacy Policy",
   "profile_version": "Version",
   "onboarding_welcome": "Welcome",
-  "onboarding_welcomeDesc": "Take control of your\nintermittent fasting journey",
-  "onboarding_featureTimer": "Smart fasting timer",
   "onboarding_featureStats": "Detailed statistics and charts",
   "onboarding_featureMeals": "Meal planner and recipe suggestions",
   "onboarding_getStarted": "Get Started",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Discipline",
   "onboarding_goalDisciplineDesc": "Build self-discipline",
   "onboarding_selectPlan": "Choose Your Plan",
-  "onboarding_selectPlanDesc": "Select the best fasting plan for you",
   "onboarding_bodyInfo": "Enter Your Info",
   "onboarding_bodyInfoDesc": "For personalized recommendations",
   "onboarding_gender": "Gender",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Upgrade to Premium",
   "paywall_subtitle": "Unlock 30/90d curves, AI protein scanner & doctor report",
-  "paywall_allPlans": "All fasting plans",
   "paywall_advancedStats": "Advanced statistics",
   "paywall_mealPlanner": "Meal planner",
   "paywall_themes": "Theme customization",
@@ -157,7 +143,6 @@
   "common_enable": "Enable",
   "streakCard_currentStreak": "Current Streak",
   "streakCard_longestStreak": "Longest Streak",
-  "streakCard_totalSessions": "Total Fasts",
   "meals_mealType": "Meal Type",
   "meals_breakfast": "Breakfast",
   "meals_lunch": "Lunch",
@@ -205,7 +190,6 @@
   "completion_duration": "Duration",
   "completion_plan": "Plan",
   "completion_lastPhase": "Last Phase",
-  "completion_earlyTitle": "Fast ended",
   "completion_earlyMessage": "Today's time was saved. Streak and achievement progress did not change because the target was not completed.",
   "timer_remainingTime": "Remaining Time",
   "timer_ready": "Ready to Start",
@@ -243,14 +227,6 @@
   "month_oct": "October",
   "month_nov": "November",
   "month_dec": "December",
-  "meals_fastingWindow": "Fasting ({hours}h)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Eating ({hours}h)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -263,9 +239,6 @@
   "recipe_avocadoToast": "Avocado Toast",
   "recipe_yogurtBowl": "Yogurt Bowl",
   "elapsed_time": "Elapsed Time",
-  "fast_ends_on": "Your fast ends at",
-  "end_fasting": "End Fasting",
-  "start_fasting": "Start Fasting",
   "water_tracker": "Water Tracker",
   "weight_tracker": "Weight Tracker",
   "drink": "Drink",
@@ -300,7 +273,6 @@
   "profile_calmGamificationDesc": "Reduces league and season pressure",
   "profile_editName": "Edit your name",
   "profile_name": "Name",
-  "circle_title": "Fasting Circle",
   "circle_you": "You",
   "circle_tagline": "Together, without pressure.",
   "circle_privacy": "Weight and private metrics stay hidden. Only progress and support are visible.",
@@ -319,26 +291,10 @@
   "crisis_waterTitle": "Drink a glass of water",
   "crisis_waterDesc": "Then take three slow breaths.",
   "crisis_delayTitle": "Delay the decision for 10 minutes",
-  "crisis_delayDesc": "If you feel unwell, ending the fast is not failure.",
   "crisis_hunger": "Hunger",
   "crisis_habit": "Habit",
   "crisis_stress": "Stress",
   "crisis_tenMore": "Give it 10 minutes",
-  "stats_storyEmpty": "Your first fast will begin your personal story.",
-  "stats_story": "You fasted {sessions} times this period, kept your rhythm for {hours} hours, and reached a {rate}% completion rate.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "The story of your rhythm",
   "home_todayRhythm": "Today’s rhythm",
   "home_finalHourSupport": "Final-hour support",
@@ -359,25 +315,7 @@
   "weather_listen": "You have come far; listen to your body.",
   "weather_onPlan": "Today’s pace matches your plan.",
   "weather_challenging": "This hour was challenging before; support mode is ready.",
-  "replay_copied": "Fasting Replay copied",
   "replay_button": "Replay",
-  "replay_text": "I completed my {plan} fast in {hours}h {minutes}m · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Metabolic journey",
   "journey_now": "Now",
   "journey_next": "{time} until {phase}",
@@ -485,40 +423,23 @@
       }
     }
   },
-  "explore_guide": "Fasting Guide",
-  "explore_guideDesc": "Everything you need to know about intermittent fasting",
   "explore_circleDesc": "Share quiet support with your private group.",
   "explore_faq": "Frequently Asked Questions",
   "explore_education": "This content is for general education only and is not medical diagnosis or treatment advice.",
   "explore_safety": "Health and safety",
-  "explore_safetyDesc": "If you have a medical condition, take regular medication, have concerning symptoms, are pregnant, or are breastfeeding, consult a qualified health professional before fasting. Stop if you feel unwell.",
   "explore_sources": "Sources",
   "explore_sourcesDesc": "Content is simplified from the public-health references below.",
   "explore_sourceError": "The source could not be opened",
   "explore_rules": "Important Rules",
-  "explore_rule1": "Don’t consume caloric foods during fasting",
   "explore_rule2": "Drink plenty of water and fluids",
-  "explore_rule3": "Eat balanced during your eating window",
   "explore_rule4": "Stop fasting if you feel unwell",
-  "explore_rule5": "Pregnant or breastfeeding women should not fast",
   "explore_rule6": "Consult your doctor if you have chronic conditions",
   "tip_water": "Stay Hydrated",
   "tip_waterDesc": "Drink water when thirsty and include fluids with meals. Needs can vary with health, weather, and activity.",
   "tip_food": "Eat Right",
-  "tip_foodDesc": "During eating windows, choose protein-rich foods with fiber and healthy fats. Avoid processed foods.",
   "tip_sleep": "Sleep Well",
-  "tip_sleepDesc": "Regular, sufficient sleep supports general wellbeing. Schedule fasting so it does not disrupt your sleep.",
   "tip_exercise": "Light Exercise",
-  "tip_exerciseDesc": "You can do light walking or yoga while fasting. Avoid heavy exercise, especially during the first weeks until your body adapts.",
   "tip_drinks": "Allowed Drinks",
-  "tip_drinksDesc": "During fasting, you can consume water, plain tea, and black coffee (no sugar, no milk). These drinks won’t break your fast.",
-  "faq_drinks": "What can I drink during fasting?",
-  "faq_drinksAnswer": "You can drink water, plain tea, and black coffee (no sugar/milk). Caloric drinks break the fast.",
-  "faq_plan": "Which fasting plan should I choose?",
-  "faq_planAnswer": "If you’re new, start with 12:12 or 14:10. If experienced, try 16:8 or 18:6. 20:4 and OMAD are for advanced fasters.",
-  "faq_exercise": "Can I exercise while fasting?",
-  "faq_exerciseAnswer": "Yes, but avoid intense workouts. Light cardio, walking, and yoga are ideal. If lifting weights, schedule near your eating window.",
-  "faq_weight": "Does fasting help with weight loss?",
   "faq_weightAnswer": "For some people, limiting eating time may reduce total energy intake. Results vary, and long-term effects are still being studied.",
   "plan_12_desc": "Beginner level",
   "plan_12_detail": "Ideal for beginners. Fast 12 hours including your sleep time.",
@@ -537,25 +458,17 @@
   "plan_warrior_desc": "Warrior diet",
   "plan_warrior_detail": "Eat light during the day (fruits, veggies), have your main meal in a 4-hour evening window.",
   "award_first_title": "First Step",
-  "award_first_desc": "Complete your first fast",
   "award_rhythm3_title": "3-Day Rhythm",
   "award_rhythm3_desc": "Keep your rhythm for three days",
   "award_hours24_title": "24 Hours",
-  "award_hours24_desc": "Fast for 24 hours in total",
   "award_week_title": "One-Week Rhythm",
   "award_week_desc": "Build a seven-day streak",
-  "award_fasts10_title": "10 Fasts",
-  "award_fasts10_desc": "Complete ten fasts",
   "award_hours100_title": "100 Hours",
   "award_hours100_desc": "Reach 100 total hours",
   "award_rhythm30_title": "30-Day Rhythm",
   "award_rhythm30_desc": "Build a thirty-day streak",
-  "award_fasts50_title": "50 Fasts",
-  "award_fasts50_desc": "Complete fifty fasts",
   "award_hours500_title": "500 Hours",
   "award_hours500_desc": "Reach 500 total hours",
-  "award_fasts100_title": "100 Fasts",
-  "award_fasts100_desc": "Complete one hundred fasts",
   "award_rhythm90_title": "90-Day Rhythm",
   "award_rhythm90_desc": "Build a ninety-day streak",
   "award_year_title": "One-Year Journey",
@@ -565,21 +478,12 @@
   "awards_nextGoal": "Next goal",
   "awards_allYours": "Every achievement is yours",
   "awards_dayStreak": "day streak",
-  "awards_fasts": "fasts",
   "awards_total": "total",
   "awards_stageStart": "Start",
   "awards_stageRhythm": "Rhythm",
   "awards_stageEndurance": "Endurance",
   "awards_stageMastery": "Mastery",
   "awards_completed": "Completed",
-  "awards_fastsRemaining": "{count} fasts to go",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "{count} days to go",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -613,14 +517,6 @@
   },
   "game_shieldsDesc": "Earned every seven completions. A missed day never erases your progress.",
   "game_league": "Private weekly league",
-  "game_leagueDesc": "Your rhythm score is in the {percent}th percentile of a private local model. Weight and extreme fasting are never ranked.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Level {level}, {xp} experience points",
   "@game_levelSemantics": {
     "placeholders": {
@@ -640,13 +536,11 @@
   "quest_hydrate": "Reach half your water goal",
   "quest_steady": "Protect your streak",
   "badge_first_title": "First Step",
-  "badge_first_desc": "Log your first fast",
   "badge_rhythm7_title": "Rhythm Keeper",
   "badge_rhythm7_desc": "Reach a 7-day streak",
   "badge_rhythm3_title": "Three-Day Rhythm",
   "badge_rhythm3_desc": "Reach a 3-day streak",
   "badge_target1_title": "First Target",
-  "badge_target1_desc": "Complete your first target fast",
   "badge_target3_title": "Three Steps",
   "badge_target3_desc": "Complete 3 targets",
   "badge_water_title": "Balanced",
@@ -660,7 +554,6 @@
   "badge_target20_title": "Twenty Targets",
   "badge_target20_desc": "Complete 20 targets",
   "badge_fast16_title": "16 Hours",
-  "badge_fast16_desc": "Reach 16 hours in one fast",
   "badge_hours50_title": "50 Hours",
   "badge_hours50_desc": "Log 50 total hours",
   "badge_hours100_title": "Hundred Hours",
@@ -695,7 +588,6 @@
   "paywall_nothingToRestore": "No previous purchase was found.",
   "paywall_restoreFailed": "Purchases could not be restored.",
   "paywall_terms": "Terms of Use",
-  "permission_notificationDesc": "Fasting reminders, phase updates and completion notifications",
   "profile_privacyChoices": "Privacy choices",
   "paywall_autoRenewInfo": "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel anytime in your App Store settings.",
   "paywall_perMonth": "{price} / month",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "Your next {medication} dose is scheduled within 12 hours.",
   "glp_onboardingStart": "Start My Journey",
   "glp_onboardingWelcomeTitle": "Your Private GLP-1 Companion",
-  "glp_onboardingWelcomeSubtitle": "Track weekly shots, estimated active levels, side effects, and daily protein, 100% on your device.",
+  "glp_onboardingWelcomeSubtitle": "Track weekly shots, estimated active levels, side effects and daily protein. No account needed.",
   "glp_onboardingFeatLevelsTitle": "Estimated Level Curve",
   "glp_onboardingFeatLevelsDesc": "Visualize medication peaks and valleys across your weekly cycle.",
   "glp_onboardingFeatProteinTitle": "AI Protein & Fiber Scanner",
-  "glp_onboardingFeatProteinDesc": "Snap any local meal to protect lean muscle and support digestion.",
-  "glp_onboardingFeatPrivacyTitle": "100% Local & Private",
-  "glp_onboardingFeatPrivacyDesc": "No account required. Your health journal stays on your phone.",
+  "glp_onboardingFeatProteinDesc": "Snap a meal to estimate its protein and fiber.",
+  "glp_onboardingFeatPrivacyTitle": "Private by Design",
+  "glp_onboardingFeatPrivacyDesc": "No account needed. Your health journal is stored on your phone. Meal photos are sent for AI analysis only when you scan one.",
   "glp_onboardingMedTitle": "Which GLP-1 do you track?",
   "glp_onboardingMedSubtitle": "Used only to customize your personal schedule and half-life estimate.",
   "glp_currentDoseLabel": "Current Dose",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Copied to clipboard",
   "glp_planSettingsTitle": "Medication & Schedule",
   "glp_proCardSubtitle": "Unlock 30/90d curves, AI protein scanner & doctor report",
-  "glp_privacyLocalTitle": "100% On-Device Privacy",
-  "glp_privacyLocalDesc": "No account or cloud tracking. Export a backup anytime.",
+  "glp_privacyLocalTitle": "Journal Stored on Your Phone",
+  "glp_privacyLocalDesc": "No account needed. Meal photos leave your phone only when you scan one. Export a backup anytime.",
   "glp_exportBackupBtn": "Export Local Backup",
   "glp_backupCopied": "Backup JSON copied to clipboard",
   "glp_restoreBackupTitle": "Restore Backup",

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Mostra a sua próxima dose de GLP-1 e o nível estimado.</string>
+    <string name="widget_status_active">Próxima dose</string>
+    <string name="widget_status_idle">Sem doses registadas</string>
+    <string name="widget_tap_hint">Toque para registar uma dose</string>
+</resources>

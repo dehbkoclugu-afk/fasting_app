@@ -10,16 +10,11 @@
   "tab_meals": "الوجبات",
   "tab_achievements": "الإنجازات",
   "tab_profile": "الحساب",
-  "timer_fasting": "مدة الصيام",
   "timer_remaining": "المتبقي",
   "timer_elapsed": "المنقضي",
   "timer_start": "بدء",
   "timer_stop": "إيقاف",
   "timer_completed": "تهانينا!",
-  "timer_completedMessage": "أتممت صيامك بنجاح!",
-  "timer_selectPlan": "اختر خطة الصيام",
-  "timer_stopConfirm": "هل أنت متأكد من رغبتك في إنهاء الصيام مبكرًا؟",
-  "timer_stopTitle": "إنهاء الصيام",
   "timer_cancel": "إلغاء",
   "timer_confirmStop": "نعم، إنهاء",
   "phase_anabolic": "مرحلة البناء",
@@ -36,14 +31,11 @@
   "stats_week": "أسبوع",
   "stats_month": "شهر",
   "stats_year": "سنة",
-  "stats_totalFasts": "إجمالي مرات الصيام",
   "stats_average": "المتوسط",
-  "stats_fastDuration": "مدة الصيام",
   "stats_streak": "السلسلة",
   "stats_daysConsecutive": "أيام متتالية",
   "stats_success": "النجاح",
   "stats_completion": "الإكمال",
-  "stats_weeklyFasting": "الصيام الأسبوعي",
   "stats_monthlyView": "العرض الشهري",
   "stats_weightChange": "تغير الوزن",
   "heatmap_none": "لا شيء",
@@ -51,9 +43,7 @@
   "heatmap_good": "جيد",
   "heatmap_full": "كامل",
   "meals_title": "مخطط الوجبات",
-  "meals_eatingWindow": "نافذة الأكل",
   "meals_windowOpen": "مفتوحة",
-  "meals_windowFasting": "صيام",
   "meals_calories": "السعرات الحرارية",
   "meals_protein": "البروتين",
   "meals_carbs": "الكربوهيدرات",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "سياسة الخصوصية",
   "profile_version": "الإصدار",
   "onboarding_welcome": "مرحبًا",
-  "onboarding_welcomeDesc": "تحكم في رحلة\nالصيام المتقطع الخاصة بك",
-  "onboarding_featureTimer": "مؤقت صيام ذكي",
   "onboarding_featureStats": "إحصاءات ورسوم بيانية مفصلة",
   "onboarding_featureMeals": "مخطط وجبات واقتراحات وصفات",
   "onboarding_getStarted": "ابدأ",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "الانضباط",
   "onboarding_goalDisciplineDesc": "بناء الانضباط الذاتي",
   "onboarding_selectPlan": "اختر خطتك",
-  "onboarding_selectPlanDesc": "اختر خطة الصيام الأنسب لك",
   "onboarding_bodyInfo": "أدخل معلوماتك",
   "onboarding_bodyInfoDesc": "للحصول على توصيات مخصصة",
   "onboarding_gender": "الجنس",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "الترقية إلى Premium",
   "paywall_subtitle": "افتح منحنيات 30/90 يومًا وماسح البروتين وملخص الطبيب",
-  "paywall_allPlans": "جميع خطط الصيام",
   "paywall_advancedStats": "إحصاءات متقدمة",
   "paywall_mealPlanner": "مخطط الوجبات",
   "paywall_themes": "تخصيص المظهر",
@@ -157,7 +143,6 @@
   "common_enable": "تفعيل",
   "streakCard_currentStreak": "السلسلة الحالية",
   "streakCard_longestStreak": "أطول سلسلة",
-  "streakCard_totalSessions": "إجمالي مرات الصيام",
   "meals_mealType": "نوع الوجبة",
   "meals_breakfast": "الإفطار",
   "meals_lunch": "الغداء",
@@ -205,7 +190,6 @@
   "completion_duration": "المدة",
   "completion_plan": "الخطة",
   "completion_lastPhase": "المرحلة الأخيرة",
-  "completion_earlyTitle": "انتهى الصيام",
   "completion_earlyMessage": "تم حفظ مدة اليوم. لم تتغير السلسلة أو الإنجازات لأن الهدف لم يكتمل.",
   "timer_remainingTime": "الوقت المتبقي",
   "timer_ready": "جاهز للبدء",
@@ -243,14 +227,6 @@
   "month_oct": "أكتوبر",
   "month_nov": "نوفمبر",
   "month_dec": "ديسمبر",
-  "meals_fastingWindow": "الصيام ({hours} س)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "الأكل ({hours} س)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -263,9 +239,6 @@
   "recipe_avocadoToast": "خبز محمص بالأفوكادو",
   "recipe_yogurtBowl": "وعاء الزبادي",
   "elapsed_time": "الوقت المنقضي",
-  "fast_ends_on": "ينتهي صيامك عند",
-  "end_fasting": "إنهاء الصيام",
-  "start_fasting": "بدء الصيام",
   "water_tracker": "متتبع الماء",
   "weight_tracker": "متتبع الوزن",
   "drink": "اشرب",
@@ -300,7 +273,6 @@
   "profile_calmGamificationDesc": "يقلل ضغط الدوري والموسم",
   "profile_editName": "تعديل اسمك",
   "profile_name": "الاسم",
-  "circle_title": "دائرة الصيام",
   "circle_you": "أنت",
   "circle_tagline": "معًا، بلا ضغط.",
   "circle_privacy": "يظل الوزن والقياسات الخاصة مخفية. يظهر التقدم والدعم فقط.",
@@ -319,26 +291,10 @@
   "crisis_waterTitle": "اشرب كوبًا من الماء",
   "crisis_waterDesc": "ثم خذ ثلاثة أنفاس بطيئة.",
   "crisis_delayTitle": "أجّل القرار 10 دقائق",
-  "crisis_delayDesc": "إذا شعرت بتوعك، فإن إنهاء الصيام ليس فشلًا.",
   "crisis_hunger": "الجوع",
   "crisis_habit": "العادة",
   "crisis_stress": "التوتر",
   "crisis_tenMore": "امنحه 10 دقائق",
-  "stats_storyEmpty": "سيبدأ صيامك الأول قصتك الشخصية.",
-  "stats_story": "صمت {sessions} مرات في هذه الفترة، وحافظت على إيقاعك {hours} ساعة، وبلغ معدل إكمالك {rate}%.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "قصة إيقاعك",
   "home_todayRhythm": "إيقاع اليوم",
   "home_finalHourSupport": "دعم الساعة الأخيرة",
@@ -359,25 +315,7 @@
   "weather_listen": "لقد قطعت شوطًا طويلًا؛ استمع إلى جسدك.",
   "weather_onPlan": "وتيرة اليوم توافق خطتك.",
   "weather_challenging": "كانت هذه الساعة صعبة سابقًا؛ وضع الدعم جاهز.",
-  "replay_copied": "تم نسخ ملخص الصيام",
   "replay_button": "إعادة العرض",
-  "replay_text": "أكملت صيام {plan} خلال {hours}س {minutes}د · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "رحلة الأيض",
   "journey_now": "الآن",
   "journey_next": "{time} حتى {phase}",
@@ -485,40 +423,23 @@
       }
     }
   },
-  "explore_guide": "دليل الصيام",
-  "explore_guideDesc": "كل ما تحتاج معرفته عن الصيام المتقطع",
   "explore_circleDesc": "شارك دعمًا هادئًا مع مجموعتك الخاصة.",
   "explore_faq": "الأسئلة الشائعة",
   "explore_education": "هذا المحتوى للتثقيف العام فقط وليس تشخيصًا طبيًا أو نصيحة علاجية.",
   "explore_safety": "الصحة والسلامة",
-  "explore_safetyDesc": "إذا كنت تعاني حالة طبية أو تتناول دواءً بانتظام أو لديك أعراض مقلقة أو كنتِ حاملًا أو مرضعة، فاستشر مختصًا صحيًا مؤهلًا قبل الصيام. توقف إذا شعرت بتوعك.",
   "explore_sources": "المصادر",
   "explore_sourcesDesc": "المحتوى مبسط من مراجع الصحة العامة أدناه.",
   "explore_sourceError": "تعذر فتح المصدر",
   "explore_rules": "قواعد مهمة",
-  "explore_rule1": "لا تتناول أطعمة تحتوي سعرات أثناء الصيام",
   "explore_rule2": "اشرب الكثير من الماء والسوائل",
-  "explore_rule3": "تناول طعامًا متوازنًا في نافذة الأكل",
   "explore_rule4": "توقف عن الصيام إذا شعرت بتوعك",
-  "explore_rule5": "ينبغي ألا تصوم الحوامل أو المرضعات",
   "explore_rule6": "استشر طبيبك إذا كانت لديك حالات مزمنة",
   "tip_water": "حافظ على الترطيب",
   "tip_waterDesc": "اشرب الماء عند العطش وتناول السوائل مع الوجبات. تختلف الحاجة حسب الصحة والطقس والنشاط.",
   "tip_food": "تناول طعامًا صحيًا",
-  "tip_foodDesc": "اختر في نوافذ الأكل أطعمة غنية بالبروتين والألياف والدهون الصحية. تجنب الأطعمة المصنعة.",
   "tip_sleep": "نم جيدًا",
-  "tip_sleepDesc": "يدعم النوم المنتظم والكافي الصحة العامة. نظّم الصيام بحيث لا يعطل نومك.",
   "tip_exercise": "تمارين خفيفة",
-  "tip_exerciseDesc": "يمكنك المشي الخفيف أو ممارسة اليوغا أثناء الصيام. تجنب التمارين الشديدة، خصوصًا في الأسابيع الأولى حتى يتكيف جسمك.",
   "tip_drinks": "المشروبات المسموحة",
-  "tip_drinksDesc": "أثناء الصيام يمكنك شرب الماء والشاي السادة والقهوة السوداء (من دون سكر أو حليب). لن تقطع هذه المشروبات صيامك.",
-  "faq_drinks": "ماذا يمكنني أن أشرب أثناء الصيام؟",
-  "faq_drinksAnswer": "يمكنك شرب الماء والشاي السادة والقهوة السوداء (من دون سكر أو حليب). المشروبات ذات السعرات تقطع الصيام.",
-  "faq_plan": "أي خطة صيام أختار؟",
-  "faq_planAnswer": "إن كنت مبتدئًا فابدأ بـ12:12 أو 14:10. وإن كنت متمرسًا فجرب 16:8 أو 18:6. خطتا 20:4 وOMAD للمتقدمين.",
-  "faq_exercise": "هل يمكنني ممارسة الرياضة أثناء الصيام؟",
-  "faq_exerciseAnswer": "نعم، لكن تجنب التمارين الشديدة. المشي والكارديو الخفيف واليوغا مناسبة. اجعل تمارين الأوزان قرب نافذة الأكل.",
-  "faq_weight": "هل يساعد الصيام على خسارة الوزن؟",
   "faq_weightAnswer": "قد يقلل تقييد وقت الأكل إجمالي الطاقة المتناولة لدى بعض الأشخاص. تختلف النتائج وما زالت الآثار طويلة المدى قيد الدراسة.",
   "plan_12_desc": "مستوى مبتدئ",
   "plan_12_detail": "مثالي للمبتدئين. صم 12 ساعة تشمل وقت نومك.",
@@ -537,25 +458,17 @@
   "plan_warrior_desc": "حمية المحارب",
   "plan_warrior_detail": "تناول طعامًا خفيفًا نهارًا (فواكه وخضار)، واجعل وجبتك الرئيسية ضمن نافذة مسائية مدتها 4 ساعات.",
   "award_first_title": "الخطوة الأولى",
-  "award_first_desc": "أكمل صيامك الأول",
   "award_rhythm3_title": "إيقاع 3 أيام",
   "award_rhythm3_desc": "حافظ على إيقاعك ثلاثة أيام",
   "award_hours24_title": "24 ساعة",
-  "award_hours24_desc": "صم 24 ساعة إجمالًا",
   "award_week_title": "إيقاع أسبوع",
   "award_week_desc": "أنشئ سلسلة سبعة أيام",
-  "award_fasts10_title": "10 مرات صيام",
-  "award_fasts10_desc": "أكمل عشر مرات صيام",
   "award_hours100_title": "100 ساعة",
   "award_hours100_desc": "بلغ 100 ساعة إجمالًا",
   "award_rhythm30_title": "إيقاع 30 يومًا",
   "award_rhythm30_desc": "أنشئ سلسلة ثلاثين يومًا",
-  "award_fasts50_title": "50 مرة صيام",
-  "award_fasts50_desc": "أكمل خمسين مرة صيام",
   "award_hours500_title": "500 ساعة",
   "award_hours500_desc": "بلغ 500 ساعة إجمالًا",
-  "award_fasts100_title": "100 مرة صيام",
-  "award_fasts100_desc": "أكمل مئة مرة صيام",
   "award_rhythm90_title": "إيقاع 90 يومًا",
   "award_rhythm90_desc": "أنشئ سلسلة تسعين يومًا",
   "award_year_title": "رحلة عام",
@@ -565,21 +478,12 @@
   "awards_nextGoal": "الهدف التالي",
   "awards_allYours": "كل الإنجازات لك",
   "awards_dayStreak": "أيام متتالية",
-  "awards_fasts": "مرات صيام",
   "awards_total": "الإجمالي",
   "awards_stageStart": "البداية",
   "awards_stageRhythm": "الإيقاع",
   "awards_stageEndurance": "التحمل",
   "awards_stageMastery": "الإتقان",
   "awards_completed": "مكتمل",
-  "awards_fastsRemaining": "تبقى {count} من مرات الصيام",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "تبقى {count} أيام",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -613,14 +517,6 @@
   },
   "game_shieldsDesc": "تُكتسب كل سبع عمليات إكمال. لا يمحو يوم فائت تقدمك أبدًا.",
   "game_league": "دوري أسبوعي خاص",
-  "game_leagueDesc": "درجة إيقاعك في المئين {percent} ضمن نموذج محلي خاص. لا يُصنف الوزن أو الصيام المفرط أبدًا.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "المستوى {level}، {xp} نقطة خبرة",
   "@game_levelSemantics": {
     "placeholders": {
@@ -640,13 +536,11 @@
   "quest_hydrate": "بلغ نصف هدف الماء",
   "quest_steady": "احمِ سلسلتك",
   "badge_first_title": "الخطوة الأولى",
-  "badge_first_desc": "سجّل صيامك الأول",
   "badge_rhythm7_title": "حارس الإيقاع",
   "badge_rhythm7_desc": "بلغ سلسلة 7 أيام",
   "badge_rhythm3_title": "إيقاع ثلاثة أيام",
   "badge_rhythm3_desc": "بلغ سلسلة 3 أيام",
   "badge_target1_title": "الهدف الأول",
-  "badge_target1_desc": "أكمل صيامك المستهدف الأول",
   "badge_target3_title": "ثلاث خطوات",
   "badge_target3_desc": "أكمل 3 أهداف",
   "badge_water_title": "متوازن",
@@ -660,7 +554,6 @@
   "badge_target20_title": "عشرون هدفًا",
   "badge_target20_desc": "أكمل 20 هدفًا",
   "badge_fast16_title": "16 ساعة",
-  "badge_fast16_desc": "بلغ 16 ساعة في صيام واحد",
   "badge_hours50_title": "50 ساعة",
   "badge_hours50_desc": "سجّل 50 ساعة إجمالًا",
   "badge_hours100_title": "مئة ساعة",
@@ -695,7 +588,6 @@
   "paywall_nothingToRestore": "لم يُعثر على شراء سابق.",
   "paywall_restoreFailed": "تعذرت استعادة المشتريات.",
   "paywall_terms": "شروط الاستخدام",
-  "permission_notificationDesc": "تذكيرات الصيام وتحديثات المراحل وإشعارات الإكمال",
   "profile_privacyChoices": "خيارات الخصوصية",
   "paywall_autoRenewInfo": "تتجدد الاشتراكات تلقائيًا ما لم تُلغَ قبل نهاية الفترة بـ24 ساعة على الأقل. يمكنك إدارتها أو إلغاؤها في إعدادات App Store.",
   "paywall_perMonth": "{price} / شهر",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "جرعتك التالية من {medication} مجدولة خلال 12 ساعة.",
   "glp_onboardingStart": "ابدأ رحلتي",
   "glp_onboardingWelcomeTitle": "رفيقك الخاص لـ GLP-1",
-  "glp_onboardingWelcomeSubtitle": "تابع الجرعات الأسبوعية والمستوى التقديري والأعراض والبروتين اليومي, 100% على جهازك.",
+  "glp_onboardingWelcomeSubtitle": "تابع الحقن الأسبوعية والمستويات النشطة التقديرية والآثار الجانبية والبروتين اليومي. بدون حساب.",
   "glp_onboardingFeatLevelsTitle": "منحنى المستوى التقديري",
   "glp_onboardingFeatLevelsDesc": "شاهد الذروة والانخفاض التقريبي خلال دورتك الأسبوعية.",
   "glp_onboardingFeatProteinTitle": "ماسح البروتين والألياف بالذكاء الاصطناعي",
-  "glp_onboardingFeatProteinDesc": "صوّر أي وجبة محلية لحماية الكتلة العضلية ودعم الهضم.",
-  "glp_onboardingFeatPrivacyTitle": "خصوصية محلية 100%",
-  "glp_onboardingFeatPrivacyDesc": "لا يتطلب حسابًا. سجلك الصحي يبقى على هاتفك.",
+  "glp_onboardingFeatProteinDesc": "صوّر وجبتك لتقدير البروتين والألياف فيها.",
+  "glp_onboardingFeatPrivacyTitle": "الخصوصية أولاً",
+  "glp_onboardingFeatPrivacyDesc": "بدون حساب. يُحفظ سجلك الصحي على هاتفك. تُرسل صور الوجبات لتحليل الذكاء الاصطناعي فقط عند مسحها.",
   "glp_onboardingMedTitle": "أي دواء GLP-1 تتابع؟",
   "glp_onboardingMedSubtitle": "يُستخدم فقط لتخصيص جدولك الشخصي وتقدير عمر النصف.",
   "glp_currentDoseLabel": "الجرعة الحالية",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "تم النسخ إلى الحافظة",
   "glp_planSettingsTitle": "الدواء والجدول",
   "glp_proCardSubtitle": "افتح منحنيات 30/90 يومًا وماسح البروتين وملخص الطبيب",
-  "glp_privacyLocalTitle": "خصوصية 100% على الجهاز",
-  "glp_privacyLocalDesc": "بدون حساب أو تتبع سحابي. انسخ بياناتك احتياطيًا في أي وقت.",
+  "glp_privacyLocalTitle": "سجلك محفوظ على هاتفك",
+  "glp_privacyLocalDesc": "بدون حساب. لا تغادر صور الوجبات هاتفك إلا عند مسحها. صدّر نسخة احتياطية في أي وقت.",
   "glp_exportBackupBtn": "نسخ النسخة الاحتياطية JSON",
   "glp_backupCopied": "تم نسخ JSON الاحتياطي",
   "glp_restoreBackupTitle": "استعادة نسخة JSON الاحتياطية",

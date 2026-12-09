@@ -39,9 +39,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tab_profile => 'Account';
 
   @override
-  String get timer_fasting => 'Tempo di digiuno';
-
-  @override
   String get timer_remaining => 'Rimanente';
 
   @override
@@ -55,20 +52,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get timer_completed => 'Congratulazioni!';
-
-  @override
-  String get timer_completedMessage =>
-      'Hai completato il digiuno con successo!';
-
-  @override
-  String get timer_selectPlan => 'Seleziona il piano di digiuno';
-
-  @override
-  String get timer_stopConfirm =>
-      'Vuoi davvero terminare il digiuno in anticipo?';
-
-  @override
-  String get timer_stopTitle => 'Termina il digiuno';
 
   @override
   String get timer_cancel => 'Annulla';
@@ -119,13 +102,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stats_year => 'Anno';
 
   @override
-  String get stats_totalFasts => 'Digiuni totali';
-
-  @override
   String get stats_average => 'Media';
-
-  @override
-  String get stats_fastDuration => 'durata del digiuno';
 
   @override
   String get stats_streak => 'Serie';
@@ -138,9 +115,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stats_completion => 'completamento';
-
-  @override
-  String get stats_weeklyFasting => 'Digiuno settimanale';
 
   @override
   String get stats_monthlyView => 'Vista mensile';
@@ -164,13 +138,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get meals_title => 'Pianificatore dei pasti';
 
   @override
-  String get meals_eatingWindow => 'Finestra alimentare';
-
-  @override
   String get meals_windowOpen => 'Aperta';
-
-  @override
-  String get meals_windowFasting => 'Digiuno';
 
   @override
   String get meals_calories => 'Calorie';
@@ -266,13 +234,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboarding_welcome => 'Benvenuto';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Prendi il controllo del tuo\npercorso di digiuno intermittente';
-
-  @override
-  String get onboarding_featureTimer => 'Timer di digiuno intelligente';
-
-  @override
   String get onboarding_featureStats => 'Statistiche e grafici dettagliati';
 
   @override
@@ -330,10 +291,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onboarding_selectPlan => 'Scegli il tuo piano';
 
   @override
-  String get onboarding_selectPlanDesc =>
-      'Seleziona il piano di digiuno più adatto a te';
-
-  @override
   String get onboarding_bodyInfo => 'Inserisci i tuoi dati';
 
   @override
@@ -389,9 +346,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Sblocca curve 30/90g, scanner IA proteine e report medico';
-
-  @override
-  String get paywall_allPlans => 'Tutti i piani di digiuno';
 
   @override
   String get paywall_advancedStats => 'Statistiche avanzate';
@@ -471,9 +425,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Serie più lunga';
-
-  @override
-  String get streakCard_totalSessions => 'Digiuni totali';
 
   @override
   String get meals_mealType => 'Tipo di pasto';
@@ -558,9 +509,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Ultima fase';
-
-  @override
-  String get completion_earlyTitle => 'Digiuno terminato';
 
   @override
   String get completion_earlyMessage =>
@@ -676,11 +624,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get month_dec => 'Dicembre';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Digiuno ($hours h)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Alimentazione ($hours h)';
   }
@@ -696,15 +639,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Tempo trascorso';
-
-  @override
-  String get fast_ends_on => 'Il digiuno termina alle';
-
-  @override
-  String get end_fasting => 'Termina il digiuno';
-
-  @override
-  String get start_fasting => 'Inizia il digiuno';
 
   @override
   String get water_tracker => 'Monitoraggio dell\'acqua';
@@ -791,9 +725,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profile_name => 'Nome';
 
   @override
-  String get circle_title => 'Cerchia del digiuno';
-
-  @override
   String get circle_you => 'Tu';
 
   @override
@@ -830,10 +761,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get crisis_delayTitle => 'Rimanda la decisione di 10 minuti';
 
   @override
-  String get crisis_delayDesc =>
-      'Se non ti senti bene, interrompere il digiuno non è un fallimento.';
-
-  @override
   String get crisis_hunger => 'Fame';
 
   @override
@@ -844,15 +771,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Aspetta 10 minuti';
-
-  @override
-  String get stats_storyEmpty =>
-      'Il tuo primo digiuno darà inizio alla tua storia personale.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'In questo periodo hai digiunato $sessions volte, hai mantenuto il ritmo per $hours ore e hai raggiunto un tasso di completamento del $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'La storia del tuo ritmo';
@@ -897,15 +815,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quest\'ora è già stata difficile in passato; la modalità supporto è pronta.';
 
   @override
-  String get replay_copied => 'Riepilogo del digiuno copiato';
-
-  @override
   String get replay_button => 'Riepilogo';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Ho completato il digiuno $plan in $hours h $minutes min · $phase';
-  }
 
   @override
   String get journey_label => 'Percorso metabolico';
@@ -1020,13 +930,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Guida al digiuno';
-
-  @override
-  String get explore_guideDesc =>
-      'Tutto ciò che devi sapere sul digiuno intermittente';
-
-  @override
   String get explore_circleDesc =>
       'Condividi un sostegno discreto con il tuo gruppo privato.';
 
@@ -1039,10 +942,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get explore_safety => 'Salute e sicurezza';
-
-  @override
-  String get explore_safetyDesc =>
-      'Se hai una patologia, assumi farmaci regolarmente, presenti sintomi preoccupanti, sei in gravidanza o stai allattando, consulta un professionista sanitario qualificato prima di digiunare. Interrompi il digiuno se non ti senti bene.';
 
   @override
   String get explore_sources => 'Fonti';
@@ -1058,22 +957,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get explore_rules => 'Regole importanti';
 
   @override
-  String get explore_rule1 =>
-      'Non consumare alimenti calorici durante il digiuno';
-
-  @override
   String get explore_rule2 => 'Bevi molta acqua e altri liquidi';
 
   @override
-  String get explore_rule3 =>
-      'Segui un\'alimentazione equilibrata durante la finestra alimentare';
-
-  @override
   String get explore_rule4 => 'Interrompi il digiuno se non ti senti bene';
-
-  @override
-  String get explore_rule5 =>
-      'Le donne in gravidanza o che allattano non dovrebbero digiunare';
 
   @override
   String get explore_rule6 => 'Consulta il medico se hai patologie croniche';
@@ -1089,53 +976,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tip_food => 'Mangia bene';
 
   @override
-  String get tip_foodDesc =>
-      'Durante le finestre alimentari, scegli alimenti ricchi di proteine, fibre e grassi sani. Evita gli alimenti trasformati.';
-
-  @override
   String get tip_sleep => 'Dormi bene';
-
-  @override
-  String get tip_sleepDesc =>
-      'Un sonno regolare e sufficiente favorisce il benessere generale. Organizza il digiuno in modo che non disturbi il sonno.';
 
   @override
   String get tip_exercise => 'Attività fisica leggera';
 
   @override
-  String get tip_exerciseDesc =>
-      'Durante il digiuno puoi camminare o fare yoga leggero. Evita l\'attività intensa, soprattutto nelle prime settimane, finché il corpo non si adatta.';
-
-  @override
   String get tip_drinks => 'Bevande consentite';
-
-  @override
-  String get tip_drinksDesc =>
-      'Durante il digiuno puoi bere acqua, tè non zuccherato e caffè nero (senza zucchero né latte). Queste bevande non interrompono il digiuno.';
-
-  @override
-  String get faq_drinks => 'Cosa posso bere durante il digiuno?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Puoi bere acqua, tè non zuccherato e caffè nero (senza zucchero né latte). Le bevande caloriche interrompono il digiuno.';
-
-  @override
-  String get faq_plan => 'Quale piano di digiuno dovrei scegliere?';
-
-  @override
-  String get faq_planAnswer =>
-      'Se sei alle prime armi, inizia con 12:12 o 14:10. Se hai esperienza, prova 16:8 o 18:6. I piani 20:4 e OMAD sono indicati per chi è più esperto.';
-
-  @override
-  String get faq_exercise => 'Posso allenarmi durante il digiuno?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Sì, ma evita gli allenamenti intensi. Cardio leggero, camminata e yoga sono ideali. Se sollevi pesi, allenati vicino alla finestra alimentare.';
-
-  @override
-  String get faq_weight => 'Il digiuno aiuta a perdere peso?';
 
   @override
   String get faq_weightAnswer =>
@@ -1201,9 +1048,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get award_first_title => 'Primo passo';
 
   @override
-  String get award_first_desc => 'Completa il tuo primo digiuno';
-
-  @override
   String get award_rhythm3_title => 'Ritmo di 3 giorni';
 
   @override
@@ -1213,19 +1057,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get award_hours24_title => '24 ore';
 
   @override
-  String get award_hours24_desc => 'Raggiungi 24 ore totali di digiuno';
-
-  @override
   String get award_week_title => 'Ritmo di una settimana';
 
   @override
   String get award_week_desc => 'Costruisci una serie di sette giorni';
-
-  @override
-  String get award_fasts10_title => '10 digiuni';
-
-  @override
-  String get award_fasts10_desc => 'Completa dieci digiuni';
 
   @override
   String get award_hours100_title => '100 ore';
@@ -1240,22 +1075,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get award_rhythm30_desc => 'Costruisci una serie di trenta giorni';
 
   @override
-  String get award_fasts50_title => '50 digiuni';
-
-  @override
-  String get award_fasts50_desc => 'Completa cinquanta digiuni';
-
-  @override
   String get award_hours500_title => '500 ore';
 
   @override
   String get award_hours500_desc => 'Raggiungi 500 ore totali';
-
-  @override
-  String get award_fasts100_title => '100 digiuni';
-
-  @override
-  String get award_fasts100_desc => 'Completa cento digiuni';
 
   @override
   String get award_rhythm90_title => 'Ritmo di 90 giorni';
@@ -1285,9 +1108,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get awards_dayStreak => 'giorni consecutivi';
 
   @override
-  String get awards_fasts => 'digiuni';
-
-  @override
   String get awards_total => 'totale';
 
   @override
@@ -1304,11 +1124,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get awards_completed => 'Completato';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'Mancano $count digiuni';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1354,11 +1169,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get game_league => 'Lega settimanale privata';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Il tuo punteggio di ritmo si trova nel $percent° percentile di un modello locale privato. Il peso e i digiuni estremi non entrano mai in classifica.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Livello $level, $xp punti esperienza';
   }
@@ -1388,9 +1198,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get badge_first_title => 'Primo passo';
 
   @override
-  String get badge_first_desc => 'Registra il tuo primo digiuno';
-
-  @override
   String get badge_rhythm7_title => 'Custode del ritmo';
 
   @override
@@ -1404,9 +1211,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Primo obiettivo';
-
-  @override
-  String get badge_target1_desc => 'Completa il tuo primo digiuno obiettivo';
 
   @override
   String get badge_target3_title => 'Tre passi';
@@ -1447,9 +1251,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 ore';
-
-  @override
-  String get badge_fast16_desc => 'Raggiungi 16 ore in un singolo digiuno';
 
   @override
   String get badge_hours50_title => '50 ore';
@@ -1516,10 +1317,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Termini di utilizzo';
-
-  @override
-  String get permission_notificationDesc =>
-      'Promemoria di digiuno, aggiornamenti delle fasi e notifiche di completamento';
 
   @override
   String get profile_privacyChoices => 'Scelte sulla privacy';
@@ -1754,7 +1551,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Registra dosi settimanali, livelli stimati, sintomi e proteine giornaliere, 100% sul tuo dispositivo.';
+      'Monitora iniezioni settimanali, livelli attivi stimati, effetti collaterali e proteine giornaliere. Nessun account.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Curva livello stimato';
@@ -1768,14 +1565,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotografa i pasti per proteggere i muscoli e la digestione.';
+      'Fotografa un pasto per stimarne proteine e fibre.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% locale e privato';
+  String get glp_onboardingFeatPrivacyTitle => 'Privacy prima di tutto';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Nessun account richiesto. I dati restano sul telefono.';
+      'Nessun account. Il tuo diario della salute è salvato sul telefono. Le foto dei pasti vengono inviate all\'analisi IA solo quando ne scansioni una.';
 
   @override
   String get glp_onboardingMedTitle => 'Quale GLP-1 stai monitorando?';
@@ -2141,11 +1938,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sblocca curve 30/90g, scanner IA proteine e report medico';
 
   @override
-  String get glp_privacyLocalTitle => 'Privacy 100% sul dispositivo';
+  String get glp_privacyLocalTitle => 'Diario salvato sul tuo telefono';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Nessun account o cloud. Esporta un backup quando vuoi.';
+      'Nessun account. Le foto dei pasti lasciano il telefono solo quando ne scansioni una. Esporta un backup quando vuoi.';
 
   @override
   String get glp_exportBackupBtn => 'Copia backup JSON locale';

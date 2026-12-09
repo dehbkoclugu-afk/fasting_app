@@ -10,16 +10,11 @@
   "tab_meals": "Refeições",
   "tab_achievements": "Prêmios",
   "tab_profile": "Conta",
-  "timer_fasting": "Tempo de jejum",
   "timer_remaining": "Restante",
   "timer_elapsed": "Decorrido",
   "timer_start": "Começar",
   "timer_stop": "Parar",
   "timer_completed": "Parabéns!",
-  "timer_completedMessage": "Você completou seu jejum com sucesso!",
-  "timer_selectPlan": "Selecione o plano de jejum",
-  "timer_stopConfirm": "Tem certeza de que deseja encerrar o jejum mais cedo?",
-  "timer_stopTitle": "Fim rápido",
   "timer_cancel": "Cancelar",
   "timer_confirmStop": "Sim, fim",
   "phase_anabolic": "Anabólico",
@@ -36,14 +31,11 @@
   "stats_week": "Semana",
   "stats_month": "Mês",
   "stats_year": "Ano",
-  "stats_totalFasts": "Jejuns totais",
   "stats_average": "Média",
-  "stats_fastDuration": "duração rápida",
   "stats_streak": "Onda",
   "stats_daysConsecutive": "dias consecutivos",
   "stats_success": "Sucesso",
   "stats_completion": "conclusão",
-  "stats_weeklyFasting": "Jejum Semanal",
   "stats_monthlyView": "Visualização Mensal",
   "stats_weightChange": "Mudança de peso",
   "heatmap_none": "Nenhum",
@@ -51,9 +43,7 @@
   "heatmap_good": "Bom",
   "heatmap_full": "Completo",
   "meals_title": "Planejador de refeições",
-  "meals_eatingWindow": "Janela de comer",
   "meals_windowOpen": "Abrir",
-  "meals_windowFasting": "Jejum",
   "meals_calories": "Calorias",
   "meals_protein": "Proteína",
   "meals_carbs": "Carboidratos",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "política de Privacidade",
   "profile_version": "Versão",
   "onboarding_welcome": "Bem-vindo",
-  "onboarding_welcomeDesc": "Assuma o controle do seu\njornada de jejum intermitente",
-  "onboarding_featureTimer": "Temporizador de jejum inteligente",
   "onboarding_featureStats": "Estatísticas e gráficos detalhados",
   "onboarding_featureMeals": "Planejador de refeições e sugestões de receitas",
   "onboarding_getStarted": "Comece",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Disciplina",
   "onboarding_goalDisciplineDesc": "Desenvolva autodisciplina",
   "onboarding_selectPlan": "Escolha o seu plano",
-  "onboarding_selectPlanDesc": "Selecione o melhor plano de jejum para você",
   "onboarding_bodyInfo": "Insira suas informações",
   "onboarding_bodyInfoDesc": "Para recomendações personalizadas",
   "onboarding_gender": "Gênero",
@@ -130,7 +117,6 @@
   "languageEnglish": "Inglês",
   "paywall_title": "Atualizar para Premium",
   "paywall_subtitle": "Desbloqueie curvas 30/90d, scanner IA e resumo médico",
-  "paywall_allPlans": "Todos os planos de jejum",
   "paywall_advancedStats": "Estatísticas avançadas",
   "paywall_mealPlanner": "Planejador de refeições",
   "paywall_themes": "Personalização do tema",
@@ -157,7 +143,6 @@
   "common_enable": "Habilitar",
   "streakCard_currentStreak": "Sequência Atual",
   "streakCard_longestStreak": "Sequência mais longa",
-  "streakCard_totalSessions": "Jejuns totais",
   "meals_mealType": "Tipo de refeição",
   "meals_breakfast": "Café da manhã",
   "meals_lunch": "Almoço",
@@ -241,14 +226,6 @@
   "month_oct": "outubro",
   "month_nov": "novembro",
   "month_dec": "dezembro",
-  "meals_fastingWindow": "Jejum ({hours}h)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Comer ({hours}h)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Torrada de Abacate",
   "recipe_yogurtBowl": "Tigela de iogurte",
   "elapsed_time": "Tempo decorrido",
-  "fast_ends_on": "Seu jejum termina em",
-  "end_fasting": "Fim do jejum",
-  "start_fasting": "Comece a jejuar",
   "water_tracker": "Rastreador de água",
   "weight_tracker": "Rastreador de peso",
   "drink": "Bebida",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Reduz a pressão da liga e da temporada",
   "profile_editName": "Edite seu nome",
   "profile_name": "Nome",
-  "circle_title": "Círculo de Jejum",
   "circle_you": "Você",
   "circle_tagline": "Juntos, sem pressão.",
   "circle_privacy": "O peso e as métricas privadas permanecem ocultas. Apenas o progresso e o apoio são visíveis.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Beba um copo de água",
   "crisis_waterDesc": "Em seguida, faça três respirações lentas.",
   "crisis_delayTitle": "Adie a decisão por 10 minutos",
-  "crisis_delayDesc": "Se você não se sentir bem, terminar o jejum não é um fracasso.",
   "crisis_hunger": "Fome",
   "crisis_habit": "Hábito",
   "crisis_stress": "Estresse",
   "crisis_tenMore": "Dê 10 minutos",
-  "stats_storyEmpty": "Seu primeiro jejum dará início à sua história pessoal.",
-  "stats_story": "Você jejuou {sessions} vezes neste período, manteve seu ritmo por {hours} horas e atingiu uma taxa de conclusão de {rate}%.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "A história do seu ritmo",
   "home_todayRhythm": "O ritmo de hoje",
   "home_finalHourSupport": "Suporte de última hora",
@@ -357,25 +314,7 @@
   "weather_listen": "Você chegou longe; ouça seu corpo.",
   "weather_onPlan": "O ritmo de hoje corresponde ao seu plano.",
   "weather_challenging": "Esta hora foi desafiadora antes; o modo de suporte está pronto.",
-  "replay_copied": "Repetição de jejum copiada",
   "replay_button": "Repetir",
-  "replay_text": "Concluí meu {plan} rápido em {hours}h {minutes}m · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Jornada metabólica",
   "journey_now": "Agora",
   "journey_next": "{time} até {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Guia de jejum",
-  "explore_guideDesc": "Tudo o que você precisa saber sobre jejum intermitente",
   "explore_circleDesc": "Compartilhe suporte silencioso com seu grupo privado.",
   "explore_faq": "Perguntas frequentes",
   "explore_education": "Este conteúdo é apenas para educação geral e não constitui diagnóstico médico ou conselho de tratamento.",
   "explore_safety": "Saúde e segurança",
-  "explore_safetyDesc": "Se você tem algum problema de saúde, toma medicamentos regularmente, apresenta sintomas preocupantes, está grávida ou amamentando, consulte um profissional de saúde qualificado antes de jejuar. Pare se você não se sentir bem.",
   "explore_sources": "Fontes",
   "explore_sourcesDesc": "O conteúdo é simplificado a partir das referências de saúde pública abaixo.",
   "explore_sourceError": "A fonte não pôde ser aberta",
   "explore_rules": "Regras importantes",
-  "explore_rule1": "Não consuma alimentos calóricos durante o jejum",
   "explore_rule2": "Beba bastante água e líquidos",
-  "explore_rule3": "Coma de forma equilibrada durante sua janela de alimentação",
   "explore_rule4": "Pare de jejuar se não se sentir bem",
-  "explore_rule5": "Mulheres grávidas ou amamentando não devem jejuar",
   "explore_rule6": "Consulte seu médico se você tiver doenças crônicas",
   "tip_water": "Mantenha-se hidratado",
   "tip_waterDesc": "Beba água quando estiver com sede e inclua líquidos nas refeições. As necessidades podem variar de acordo com a saúde, o clima e a atividade.",
   "tip_food": "Coma bem",
-  "tip_foodDesc": "Durante as janelas de alimentação, escolha alimentos ricos em proteínas, com fibras e gorduras saudáveis. Evite alimentos processados.",
   "tip_sleep": "Durma bem",
-  "tip_sleepDesc": "O sono regular e suficiente apoia o bem-estar geral. Programe o jejum para não atrapalhar seu sono.",
   "tip_exercise": "Exercício leve",
-  "tip_exerciseDesc": "Você pode fazer caminhadas leves ou ioga em jejum. Evite exercícios pesados, especialmente durante as primeiras semanas, até que seu corpo se adapte.",
   "tip_drinks": "Bebidas permitidas",
-  "tip_drinksDesc": "Durante o jejum, você pode consumir água, chá puro e café preto (sem açúcar, sem leite). Essas bebidas não vão quebrar o seu jejum.",
-  "faq_drinks": "O que posso beber durante o jejum?",
-  "faq_drinksAnswer": "Você pode beber água, chá puro e café preto (sem açúcar/leite). Bebidas calóricas quebram o jejum.",
-  "faq_plan": "Qual plano de jejum devo escolher?",
-  "faq_planAnswer": "Se você é novo, comece com 12h12 ou 14h10. Se tiver experiência, tente 16:8 ou 18:6. 20:4 e OMAD são para jejuadores avançados.",
-  "faq_exercise": "Posso fazer exercícios em jejum?",
-  "faq_exerciseAnswer": "Sim, mas evite treinos intensos. Cardio leve, caminhada e ioga são ideais. Se estiver levantando pesos, agende próximo à janela de alimentação.",
-  "faq_weight": "O jejum ajuda na perda de peso?",
   "faq_weightAnswer": "Para algumas pessoas, limitar o tempo de alimentação pode reduzir a ingestão total de energia. Os resultados variam e os efeitos a longo prazo ainda estão sendo estudados.",
   "plan_12_desc": "Nível iniciante",
   "plan_12_detail": "Ideal para iniciantes. Jejue 12 horas incluindo o tempo de sono.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Dieta do guerreiro",
   "plan_warrior_detail": "Coma alimentos leves durante o dia (frutas, vegetais), faça sua refeição principal em uma janela noturna de 4 horas.",
   "award_first_title": "Primeiro passo",
-  "award_first_desc": "Complete seu primeiro jejum",
   "award_rhythm3_title": "Ritmo de 3 dias",
   "award_rhythm3_desc": "Mantenha seu ritmo por três dias",
   "award_hours24_title": "24 horas",
-  "award_hours24_desc": "Rápido por 24 horas no total",
   "award_week_title": "Ritmo de uma semana",
   "award_week_desc": "Construa uma sequência de sete dias",
-  "award_fasts10_title": "10 jejuns",
-  "award_fasts10_desc": "Complete dez jejuns",
   "award_hours100_title": "100 horas",
   "award_hours100_desc": "Alcance 100 horas totais",
   "award_rhythm30_title": "Ritmo de 30 dias",
   "award_rhythm30_desc": "Construa uma sequência de trinta dias",
-  "award_fasts50_title": "50 jejuns",
-  "award_fasts50_desc": "Complete cinquenta jejuns",
   "award_hours500_title": "500 horas",
   "award_hours500_desc": "Alcance 500 horas totais",
-  "award_fasts100_title": "100 jejuns",
-  "award_fasts100_desc": "Complete cem jejuns",
   "award_rhythm90_title": "Ritmo de 90 dias",
   "award_rhythm90_desc": "Construa uma sequência de noventa dias",
   "award_year_title": "Jornada de um ano",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Próximo objetivo",
   "awards_allYours": "Cada conquista é sua",
   "awards_dayStreak": "sequência do dia",
-  "awards_fasts": "jejuns",
   "awards_total": "total",
   "awards_stageStart": "Começar",
   "awards_stageRhythm": "Ritmo",
   "awards_stageEndurance": "Resistência",
   "awards_stageMastery": "Domínio",
   "awards_completed": "Concluído",
-  "awards_fastsRemaining": "{count} jejua para ir",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "Faltam {count} dias",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Ganhou a cada sete conclusões. Um dia perdido nunca apaga seu progresso.",
   "game_league": "Liga semanal privada",
-  "game_leagueDesc": "Sua pontuação de ritmo está no percentil {percent} de um modelo local privado. Peso e jejum extremo nunca são classificados.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Nível {level}, pontos de experiência {xp}",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Alcance metade do seu objetivo de consumo de água",
   "quest_steady": "Proteja sua sequência",
   "badge_first_title": "Primeiro passo",
-  "badge_first_desc": "Registre seu primeiro jejum",
   "badge_rhythm7_title": "Guardião do Ritmo",
   "badge_rhythm7_desc": "Alcance uma sequência de 7 dias",
   "badge_rhythm3_title": "Ritmo de três dias",
   "badge_rhythm3_desc": "Alcance uma sequência de 3 dias",
   "badge_target1_title": "Primeiro alvo",
-  "badge_target1_desc": "Complete seu primeiro alvo rapidamente",
   "badge_target3_title": "Três etapas",
   "badge_target3_desc": "Complete 3 alvos",
   "badge_water_title": "Equilibrado",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Vinte alvos",
   "badge_target20_desc": "Complete 20 alvos",
   "badge_fast16_title": "16 horas",
-  "badge_fast16_desc": "Alcance 16 horas em um jejum",
   "badge_hours50_title": "50 horas",
   "badge_hours50_desc": "Registrar 50 horas no total",
   "badge_hours100_title": "Cem Horas",
@@ -685,7 +579,6 @@
   "paywall_nothingToRestore": "Nenhuma compra anterior foi encontrada.",
   "paywall_restoreFailed": "Não foi possível restaurar as compras.",
   "paywall_terms": "Termos de uso",
-  "permission_notificationDesc": "Lembretes de jejum, mudanças de fase e avisos de conclusão",
   "profile_privacyChoices": "Opções de privacidade",
   "phase_hourMarker": "{hour}h",
   "@phase_hourMarker": {
@@ -745,7 +638,6 @@
   "foodScan_errorUnreadable": "Não foi possível analisar esta foto. Tente outra.",
   "paywall_aiFoodScan": "Escaneamento de comida com IA",
   "paywall_aiFoodScanDesc": "Fotografe uma refeição e registre calorias e macros em segundos",
-  "completion_earlyTitle": "Jejum encerrado",
   "completion_earlyMessage": "O tempo de hoje foi salvo. A sequência e o progresso das conquistas não mudaram porque a meta não foi concluída.",
   "glp_continue": "Continuar",
   "glp_weekdayMon": "Seg",
@@ -761,13 +653,13 @@
   "glp_notifShotSoonBody": "Sua próxima dose de {medication} está prevista em até 12 horas.",
   "glp_onboardingStart": "Iniciar minha jornada",
   "glp_onboardingWelcomeTitle": "Seu companheiro GLP-1 privado",
-  "glp_onboardingWelcomeSubtitle": "Acompanhe doses semanais, nível estimado, sintomas e proteína diária, 100% no seu aparelho.",
+  "glp_onboardingWelcomeSubtitle": "Acompanhe aplicações semanais, níveis ativos estimados, efeitos colaterais e proteína diária. Sem conta.",
   "glp_onboardingFeatLevelsTitle": "Curva de nível estimado",
   "glp_onboardingFeatLevelsDesc": "Visualize picos e quedas ao longo do ciclo semanal.",
   "glp_onboardingFeatProteinTitle": "Scanner IA de Proteína e Fibra",
-  "glp_onboardingFeatProteinDesc": "Fotografe suas refeições para preservar músculos e digestão.",
-  "glp_onboardingFeatPrivacyTitle": "100% local e privado",
-  "glp_onboardingFeatPrivacyDesc": "Sem conta obrigatória. Seu diário fica no seu telefone.",
+  "glp_onboardingFeatProteinDesc": "Fotografe uma refeição para estimar proteína e fibra.",
+  "glp_onboardingFeatPrivacyTitle": "Privacidade em primeiro lugar",
+  "glp_onboardingFeatPrivacyDesc": "Sem conta. Seu diário de saúde fica salvo no celular. As fotos de refeições só são enviadas para análise por IA quando você escaneia uma.",
   "glp_onboardingMedTitle": "Qual GLP-1 você acompanha?",
   "glp_onboardingMedSubtitle": "Usado apenas para personalizar sua agenda e estimativa de meia-vida.",
   "glp_currentDoseLabel": "Dose atual",
@@ -880,8 +772,8 @@
   "glp_copiedToClipboard": "Copiado para a área de transferência",
   "glp_planSettingsTitle": "Medicação e agenda",
   "glp_proCardSubtitle": "Desbloqueie curvas 30/90d, scanner IA e resumo médico",
-  "glp_privacyLocalTitle": "Privacidade 100% no aparelho",
-  "glp_privacyLocalDesc": "Sem conta nem nuvem. Exporte backup quando quiser.",
+  "glp_privacyLocalTitle": "Diário salvo no seu celular",
+  "glp_privacyLocalDesc": "Sem conta. As fotos de refeições só saem do celular quando você escaneia uma. Exporte um backup quando quiser.",
   "glp_exportBackupBtn": "Copiar backup JSON local",
   "glp_backupCopied": "Backup JSON copiado",
   "glp_restoreBackupTitle": "Restaurar backup JSON",

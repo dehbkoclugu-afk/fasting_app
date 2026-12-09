@@ -39,9 +39,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tab_profile => 'Account';
 
   @override
-  String get timer_fasting => 'Vastentijd';
-
-  @override
   String get timer_remaining => 'Resterend';
 
   @override
@@ -55,19 +52,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get timer_completed => 'Gefeliciteerd!';
-
-  @override
-  String get timer_completedMessage => 'Je hebt je vasten succesvol voltooid!';
-
-  @override
-  String get timer_selectPlan => 'Kies een vastenplan';
-
-  @override
-  String get timer_stopConfirm =>
-      'Weet je zeker dat je het vasten voortijdig wilt beëindigen?';
-
-  @override
-  String get timer_stopTitle => 'Vasten beëindigen';
 
   @override
   String get timer_cancel => 'Annuleren';
@@ -118,13 +102,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get stats_year => 'Jaar';
 
   @override
-  String get stats_totalFasts => 'Totaal aantal vastenperiodes';
-
-  @override
   String get stats_average => 'Gemiddelde';
-
-  @override
-  String get stats_fastDuration => 'vastenduur';
 
   @override
   String get stats_streak => 'Reeks';
@@ -137,9 +115,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get stats_completion => 'voltooiing';
-
-  @override
-  String get stats_weeklyFasting => 'Wekelijks vasten';
 
   @override
   String get stats_monthlyView => 'Maandoverzicht';
@@ -163,13 +138,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get meals_title => 'Maaltijdplanner';
 
   @override
-  String get meals_eatingWindow => 'Eetvenster';
-
-  @override
   String get meals_windowOpen => 'Open';
-
-  @override
-  String get meals_windowFasting => 'Vasten';
 
   @override
   String get meals_calories => 'Calorieën';
@@ -265,13 +234,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onboarding_welcome => 'Welkom';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Neem de regie over je\nreis met periodiek vasten';
-
-  @override
-  String get onboarding_featureTimer => 'Slimme vastentimer';
-
-  @override
   String get onboarding_featureStats =>
       'Gedetailleerde statistieken en grafieken';
 
@@ -326,10 +288,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Kies je plan';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Kies het vastenplan dat het beste bij je past';
 
   @override
   String get onboarding_bodyInfo => 'Vul je gegevens in';
@@ -387,9 +345,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Ontgrendel 30/90d-curven, AI-scanner & artsrapport';
-
-  @override
-  String get paywall_allPlans => 'Alle vastenplannen';
 
   @override
   String get paywall_advancedStats => 'Geavanceerde statistieken';
@@ -469,9 +424,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Langste reeks';
-
-  @override
-  String get streakCard_totalSessions => 'Totaal aantal vastenperiodes';
 
   @override
   String get meals_mealType => 'Maaltijdtype';
@@ -556,9 +508,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Laatste fase';
-
-  @override
-  String get completion_earlyTitle => 'Vasten beëindigd';
 
   @override
   String get completion_earlyMessage =>
@@ -674,11 +623,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get month_dec => 'December';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Vasten ($hours u)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Eten ($hours u)';
   }
@@ -694,15 +638,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Verstreken tijd';
-
-  @override
-  String get fast_ends_on => 'Je vasten eindigt om';
-
-  @override
-  String get end_fasting => 'Vasten beëindigen';
-
-  @override
-  String get start_fasting => 'Vasten starten';
 
   @override
   String get water_tracker => 'Watertracker';
@@ -789,9 +724,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get profile_name => 'Naam';
 
   @override
-  String get circle_title => 'Vastenkring';
-
-  @override
   String get circle_you => 'Jij';
 
   @override
@@ -828,10 +760,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get crisis_delayTitle => 'Stel de beslissing 10 minuten uit';
 
   @override
-  String get crisis_delayDesc =>
-      'Als je je niet goed voelt, is stoppen met vasten geen mislukking.';
-
-  @override
   String get crisis_hunger => 'Honger';
 
   @override
@@ -842,15 +770,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Geef het 10 minuten';
-
-  @override
-  String get stats_storyEmpty =>
-      'Je eerste vastenperiode begint jouw persoonlijke verhaal.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Je hebt in deze periode $sessions keer gevast, je ritme $hours uur volgehouden en een voltooiingspercentage van $rate% bereikt.';
-  }
 
   @override
   String get stats_storyTitle => 'Het verhaal van jouw ritme';
@@ -896,15 +815,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Dit uur was eerder lastig; de ondersteuningsmodus staat klaar.';
 
   @override
-  String get replay_copied => 'Vastenoverzicht gekopieerd';
-
-  @override
   String get replay_button => 'Overzicht';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Ik voltooide mijn vasten volgens $plan in $hours u $minutes min · $phase';
-  }
 
   @override
   String get journey_label => 'Metabole reis';
@@ -1015,13 +926,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Vastengids';
-
-  @override
-  String get explore_guideDesc =>
-      'Alles wat je moet weten over periodiek vasten';
-
-  @override
   String get explore_circleDesc => 'Deel rustige steun met je privégroep.';
 
   @override
@@ -1033,10 +937,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get explore_safety => 'Gezondheid en veiligheid';
-
-  @override
-  String get explore_safetyDesc =>
-      'Heb je een medische aandoening, gebruik je regelmatig medicijnen, heb je zorgwekkende klachten, ben je zwanger of geef je borstvoeding? Raadpleeg dan vóór het vasten een bevoegde zorgverlener. Stop als je je niet goed voelt.';
 
   @override
   String get explore_sources => 'Bronnen';
@@ -1052,21 +952,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get explore_rules => 'Belangrijke regels';
 
   @override
-  String get explore_rule1 =>
-      'Gebruik tijdens het vasten geen calorierijk eten';
-
-  @override
   String get explore_rule2 => 'Drink voldoende water en andere vloeistoffen';
 
   @override
-  String get explore_rule3 => 'Eet evenwichtig tijdens je eetvenster';
-
-  @override
   String get explore_rule4 => 'Stop met vasten als je je niet goed voelt';
-
-  @override
-  String get explore_rule5 =>
-      'Zwangere vrouwen en vrouwen die borstvoeding geven, moeten niet vasten';
 
   @override
   String get explore_rule6 =>
@@ -1083,53 +972,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get tip_food => 'Eet gezond';
 
   @override
-  String get tip_foodDesc =>
-      'Kies tijdens eetvensters voor eiwitrijke voeding met vezels en gezonde vetten. Vermijd sterk bewerkte voeding.';
-
-  @override
   String get tip_sleep => 'Slaap goed';
-
-  @override
-  String get tip_sleepDesc =>
-      'Regelmatige en voldoende slaap ondersteunt je algemene welzijn. Plan het vasten zo dat het je slaap niet verstoort.';
 
   @override
   String get tip_exercise => 'Lichte beweging';
 
   @override
-  String get tip_exerciseDesc =>
-      'Tijdens het vasten kun je rustig wandelen of yoga doen. Vermijd zware inspanning, vooral in de eerste weken terwijl je lichaam zich aanpast.';
-
-  @override
   String get tip_drinks => 'Toegestane dranken';
-
-  @override
-  String get tip_drinksDesc =>
-      'Tijdens het vasten kun je water, thee zonder toevoegingen en zwarte koffie drinken (zonder suiker of melk). Deze dranken verbreken het vasten niet.';
-
-  @override
-  String get faq_drinks => 'Wat kan ik drinken tijdens het vasten?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Je kunt water, thee zonder toevoegingen en zwarte koffie drinken (zonder suiker of melk). Calorierijke dranken verbreken het vasten.';
-
-  @override
-  String get faq_plan => 'Welk vastenplan moet ik kiezen?';
-
-  @override
-  String get faq_planAnswer =>
-      'Begin als nieuwkomer met 12:12 of 14:10. Heb je ervaring, probeer dan 16:8 of 18:6. 20:4 en OMAD zijn bedoeld voor gevorderden.';
-
-  @override
-  String get faq_exercise => 'Kan ik sporten tijdens het vasten?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Ja, maar vermijd intensieve trainingen. Lichte cardio, wandelen en yoga zijn ideaal. Plan krachttraining dicht bij je eetvenster.';
-
-  @override
-  String get faq_weight => 'Helpt vasten bij gewichtsverlies?';
 
   @override
   String get faq_weightAnswer =>
@@ -1195,9 +1044,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get award_first_title => 'Eerste stap';
 
   @override
-  String get award_first_desc => 'Voltooi je eerste vastenperiode';
-
-  @override
   String get award_rhythm3_title => 'Driedaags ritme';
 
   @override
@@ -1207,19 +1053,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get award_hours24_title => '24 uur';
 
   @override
-  String get award_hours24_desc => 'Vast in totaal 24 uur';
-
-  @override
   String get award_week_title => 'Een week ritme';
 
   @override
   String get award_week_desc => 'Bouw een reeks van zeven dagen op';
-
-  @override
-  String get award_fasts10_title => '10 vastenperiodes';
-
-  @override
-  String get award_fasts10_desc => 'Voltooi tien vastenperiodes';
 
   @override
   String get award_hours100_title => '100 uur';
@@ -1234,22 +1071,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get award_rhythm30_desc => 'Bouw een reeks van dertig dagen op';
 
   @override
-  String get award_fasts50_title => '50 vastenperiodes';
-
-  @override
-  String get award_fasts50_desc => 'Voltooi vijftig vastenperiodes';
-
-  @override
   String get award_hours500_title => '500 uur';
 
   @override
   String get award_hours500_desc => 'Bereik in totaal 500 uur';
-
-  @override
-  String get award_fasts100_title => '100 vastenperiodes';
-
-  @override
-  String get award_fasts100_desc => 'Voltooi honderd vastenperiodes';
 
   @override
   String get award_rhythm90_title => '90-daags ritme';
@@ -1279,9 +1104,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get awards_dayStreak => 'dagen op rij';
 
   @override
-  String get awards_fasts => 'vastenperiodes';
-
-  @override
   String get awards_total => 'totaal';
 
   @override
@@ -1298,11 +1120,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get awards_completed => 'Voltooid';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'Nog $count vastenperiodes te gaan';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1349,11 +1166,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get game_league => 'Privé-weekcompetitie';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Je ritmescore valt binnen het ${percent}e percentiel van een privé lokaal model. Gewicht en extreem vasten worden nooit gerangschikt.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Niveau $level, $xp ervaringspunten';
   }
@@ -1383,9 +1195,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get badge_first_title => 'Eerste stap';
 
   @override
-  String get badge_first_desc => 'Registreer je eerste vastenperiode';
-
-  @override
   String get badge_rhythm7_title => 'Ritmebewaker';
 
   @override
@@ -1399,9 +1208,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Eerste doel';
-
-  @override
-  String get badge_target1_desc => 'Voltooi je eerste vastendoel';
 
   @override
   String get badge_target3_title => 'Drie stappen';
@@ -1441,9 +1247,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 uur';
-
-  @override
-  String get badge_fast16_desc => 'Bereik 16 uur in één vastenperiode';
 
   @override
   String get badge_hours50_title => '50 uur';
@@ -1509,10 +1312,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Gebruiksvoorwaarden';
-
-  @override
-  String get permission_notificationDesc =>
-      'Herinneringen voor vasten, fase-updates en meldingen bij voltooiing';
 
   @override
   String get profile_privacyChoices => 'Privacykeuzes';
@@ -1748,7 +1547,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Volg wekelijkse doses, geschatte niveaus, bijwerkingen en dagelijkse eiwitten, 100% op je apparaat.';
+      'Volg wekelijkse injecties, geschatte actieve niveaus, bijwerkingen en dagelijkse eiwitten. Geen account nodig.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Geschatte niveaucurve';
@@ -1762,14 +1561,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Fotografeer maaltijden voor spierbehoud en spijsvertering.';
+      'Fotografeer een maaltijd om eiwitten en vezels te schatten.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% lokaal & privé';
+  String get glp_onboardingFeatPrivacyTitle => 'Privacy voorop';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Geen account nodig. Je gegevens blijven op je telefoon.';
+      'Geen account nodig. Je gezondheidsdagboek wordt op je telefoon bewaard. Maaltijdfoto\'s worden alleen voor AI-analyse verstuurd als je er een scant.';
 
   @override
   String get glp_onboardingMedTitle => 'Welke GLP-1 volg je?';
@@ -2135,11 +1934,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Ontgrendel 30/90d-curven, AI-scanner & artsrapport';
 
   @override
-  String get glp_privacyLocalTitle => '100% lokale privacy';
+  String get glp_privacyLocalTitle => 'Dagboek op je telefoon';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Geen account of cloud. Exporteer altijd een back-up.';
+      'Geen account nodig. Maaltijdfoto\'s verlaten je telefoon alleen als je er een scant. Exporteer altijd een back-up.';
 
   @override
   String get glp_exportBackupBtn => 'Kopieer lokale JSON back-up';

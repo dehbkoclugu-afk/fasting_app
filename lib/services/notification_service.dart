@@ -356,6 +356,13 @@ class NotificationService {
     await _cancelScheduledFastingNotifications();
   }
 
+  /// v1.x fasting streak reminder; nothing schedules it any more.
+  Future<void> cancelLegacyStreakNotification() async {
+    await initialize();
+    if (!_initialized) return;
+    await _plugin.cancel(streakId);
+  }
+
   Future<void> cancelAll() async {
     await initialize();
     if (!_initialized) return;

@@ -39,9 +39,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get tab_profile => 'Akun';
 
   @override
-  String get timer_fasting => 'Waktu Puasa';
-
-  @override
   String get timer_remaining => 'Tersisa';
 
   @override
@@ -55,18 +52,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get timer_completed => 'Selamat!';
-
-  @override
-  String get timer_completedMessage => 'Anda berhasil menyelesaikan puasa!';
-
-  @override
-  String get timer_selectPlan => 'Pilih Program Puasa';
-
-  @override
-  String get timer_stopConfirm => 'Yakin ingin mengakhiri puasa lebih awal?';
-
-  @override
-  String get timer_stopTitle => 'Akhiri Puasa';
 
   @override
   String get timer_cancel => 'Batal';
@@ -117,13 +102,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get stats_year => 'Tahun';
 
   @override
-  String get stats_totalFasts => 'Total Puasa';
-
-  @override
   String get stats_average => 'Rata-rata';
-
-  @override
-  String get stats_fastDuration => 'durasi puasa';
 
   @override
   String get stats_streak => 'Rentetan';
@@ -136,9 +115,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get stats_completion => 'penyelesaian';
-
-  @override
-  String get stats_weeklyFasting => 'Puasa Mingguan';
 
   @override
   String get stats_monthlyView => 'Tampilan Bulanan';
@@ -162,13 +138,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get meals_title => 'Perencana Makanan';
 
   @override
-  String get meals_eatingWindow => 'Jendela Makan';
-
-  @override
   String get meals_windowOpen => 'Terbuka';
-
-  @override
-  String get meals_windowFasting => 'Puasa';
 
   @override
   String get meals_calories => 'Kalori';
@@ -264,13 +234,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get onboarding_welcome => 'Selamat Datang';
 
   @override
-  String get onboarding_welcomeDesc =>
-      'Kendalikan perjalanan puasa\nintermiten Anda';
-
-  @override
-  String get onboarding_featureTimer => 'Pengatur waktu puasa pintar';
-
-  @override
   String get onboarding_featureStats => 'Statistik dan grafik terperinci';
 
   @override
@@ -323,10 +286,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboarding_selectPlan => 'Pilih Program Anda';
-
-  @override
-  String get onboarding_selectPlanDesc =>
-      'Pilih program puasa terbaik untuk Anda';
 
   @override
   String get onboarding_bodyInfo => 'Masukkan Data Anda';
@@ -384,9 +343,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get paywall_subtitle =>
       'Buka kurva 30/90h, pemindai AI & laporan dokter';
-
-  @override
-  String get paywall_allPlans => 'Semua program puasa';
 
   @override
   String get paywall_advancedStats => 'Statistik lanjutan';
@@ -466,9 +422,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => 'Rentetan Terpanjang';
-
-  @override
-  String get streakCard_totalSessions => 'Total Puasa';
 
   @override
   String get meals_mealType => 'Jenis Makanan';
@@ -553,9 +506,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get completion_lastPhase => 'Fase Terakhir';
-
-  @override
-  String get completion_earlyTitle => 'Puasa berakhir';
 
   @override
   String get completion_earlyMessage =>
@@ -671,11 +621,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get month_dec => 'Desember';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return 'Puasa (${hours}j)';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return 'Makan (${hours}j)';
   }
@@ -691,15 +636,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get elapsed_time => 'Waktu Berlalu';
-
-  @override
-  String get fast_ends_on => 'Puasa Anda berakhir pukul';
-
-  @override
-  String get end_fasting => 'Akhiri Puasa';
-
-  @override
-  String get start_fasting => 'Mulai Puasa';
 
   @override
   String get water_tracker => 'Pelacak Air';
@@ -786,9 +722,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get profile_name => 'Nama';
 
   @override
-  String get circle_title => 'Lingkaran Puasa';
-
-  @override
   String get circle_you => 'Anda';
 
   @override
@@ -825,10 +758,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get crisis_delayTitle => 'Tunda keputusan selama 10 menit';
 
   @override
-  String get crisis_delayDesc =>
-      'Jika Anda merasa tidak sehat, mengakhiri puasa bukanlah kegagalan.';
-
-  @override
   String get crisis_hunger => 'Lapar';
 
   @override
@@ -839,15 +768,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'Beri waktu 10 menit';
-
-  @override
-  String get stats_storyEmpty =>
-      'Puasa pertama akan memulai kisah pribadi Anda.';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'Anda berpuasa $sessions kali dalam periode ini, menjaga ritme selama $hours jam, dan mencapai tingkat penyelesaian $rate%.';
-  }
 
   @override
   String get stats_storyTitle => 'Kisah ritme Anda';
@@ -893,15 +813,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Jam ini pernah terasa sulit; mode dukungan siap digunakan.';
 
   @override
-  String get replay_copied => 'Kilasan Puasa disalin';
-
-  @override
   String get replay_button => 'Kilasan';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return 'Saya menyelesaikan puasa $plan dalam ${hours}j ${minutes}m · $phase';
-  }
 
   @override
   String get journey_label => 'Perjalanan metabolisme';
@@ -1012,13 +924,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => 'Panduan Puasa';
-
-  @override
-  String get explore_guideDesc =>
-      'Semua yang perlu Anda ketahui tentang puasa intermiten';
-
-  @override
   String get explore_circleDesc =>
       'Bagikan dukungan tenang dengan grup pribadi Anda.';
 
@@ -1031,10 +936,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get explore_safety => 'Kesehatan dan keselamatan';
-
-  @override
-  String get explore_safetyDesc =>
-      'Jika Anda memiliki kondisi medis, rutin minum obat, mengalami gejala yang mengkhawatirkan, sedang hamil, atau menyusui, konsultasikan dengan tenaga kesehatan sebelum berpuasa. Berhentilah jika merasa tidak sehat.';
 
   @override
   String get explore_sources => 'Sumber';
@@ -1050,21 +951,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get explore_rules => 'Aturan Penting';
 
   @override
-  String get explore_rule1 =>
-      'Jangan konsumsi makanan berkalori selama berpuasa';
-
-  @override
   String get explore_rule2 => 'Minum banyak air dan cairan';
 
   @override
-  String get explore_rule3 => 'Makan makanan seimbang selama jendela makan';
-
-  @override
   String get explore_rule4 => 'Hentikan puasa jika merasa tidak sehat';
-
-  @override
-  String get explore_rule5 =>
-      'Ibu hamil atau menyusui sebaiknya tidak berpuasa';
 
   @override
   String get explore_rule6 =>
@@ -1081,53 +971,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get tip_food => 'Makan dengan Baik';
 
   @override
-  String get tip_foodDesc =>
-      'Selama jendela makan, pilih makanan kaya protein dan serat serta lemak sehat. Hindari makanan olahan.';
-
-  @override
   String get tip_sleep => 'Tidur Cukup';
-
-  @override
-  String get tip_sleepDesc =>
-      'Tidur teratur dan cukup mendukung kesehatan umum. Atur puasa agar tidak mengganggu tidur.';
 
   @override
   String get tip_exercise => 'Olahraga Ringan';
 
   @override
-  String get tip_exerciseDesc =>
-      'Anda dapat berjalan santai atau yoga saat berpuasa. Hindari olahraga berat, terutama selama minggu-minggu pertama hingga tubuh beradaptasi.';
-
-  @override
   String get tip_drinks => 'Minuman yang Diizinkan';
-
-  @override
-  String get tip_drinksDesc =>
-      'Saat berpuasa, Anda dapat minum air, teh tawar, dan kopi hitam tanpa gula atau susu. Minuman ini tidak membatalkan puasa.';
-
-  @override
-  String get faq_drinks => 'Apa yang boleh saya minum saat berpuasa?';
-
-  @override
-  String get faq_drinksAnswer =>
-      'Anda dapat minum air, teh tawar, dan kopi hitam tanpa gula atau susu. Minuman berkalori membatalkan puasa.';
-
-  @override
-  String get faq_plan => 'Program puasa mana yang harus saya pilih?';
-
-  @override
-  String get faq_planAnswer =>
-      'Jika baru mulai, pilih 12:12 atau 14:10. Jika berpengalaman, coba 16:8 atau 18:6. 20:4 dan OMAD untuk pelaku puasa tingkat lanjut.';
-
-  @override
-  String get faq_exercise => 'Bolehkah saya berolahraga saat berpuasa?';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'Ya, tetapi hindari latihan intensif. Kardio ringan, berjalan, dan yoga ideal. Jadwalkan latihan beban dekat jendela makan.';
-
-  @override
-  String get faq_weight => 'Apakah puasa membantu menurunkan berat badan?';
 
   @override
   String get faq_weightAnswer =>
@@ -1193,9 +1043,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get award_first_title => 'Langkah Pertama';
 
   @override
-  String get award_first_desc => 'Selesaikan puasa pertama Anda';
-
-  @override
   String get award_rhythm3_title => 'Ritme 3 Hari';
 
   @override
@@ -1205,19 +1052,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get award_hours24_title => '24 Jam';
 
   @override
-  String get award_hours24_desc => 'Berpuasa total 24 jam';
-
-  @override
   String get award_week_title => 'Ritme Satu Minggu';
 
   @override
   String get award_week_desc => 'Bangun rentetan tujuh hari';
-
-  @override
-  String get award_fasts10_title => '10 Puasa';
-
-  @override
-  String get award_fasts10_desc => 'Selesaikan sepuluh puasa';
 
   @override
   String get award_hours100_title => '100 Jam';
@@ -1232,22 +1070,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get award_rhythm30_desc => 'Bangun rentetan tiga puluh hari';
 
   @override
-  String get award_fasts50_title => '50 Puasa';
-
-  @override
-  String get award_fasts50_desc => 'Selesaikan lima puluh puasa';
-
-  @override
   String get award_hours500_title => '500 Jam';
 
   @override
   String get award_hours500_desc => 'Capai total 500 jam';
-
-  @override
-  String get award_fasts100_title => '100 Puasa';
-
-  @override
-  String get award_fasts100_desc => 'Selesaikan seratus puasa';
 
   @override
   String get award_rhythm90_title => 'Ritme 90 Hari';
@@ -1277,9 +1103,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get awards_dayStreak => 'hari berturut-turut';
 
   @override
-  String get awards_fasts => 'puasa';
-
-  @override
   String get awards_total => 'total';
 
   @override
@@ -1296,11 +1119,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get awards_completed => 'Selesai';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return '$count puasa lagi';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1346,11 +1164,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get game_league => 'Liga mingguan pribadi';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'Skor ritme Anda berada di persentil ke-$percent dalam model lokal pribadi. Berat badan dan puasa ekstrem tidak pernah diperingkat.';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'Level $level, $xp poin pengalaman';
   }
@@ -1380,9 +1193,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get badge_first_title => 'Langkah Pertama';
 
   @override
-  String get badge_first_desc => 'Catat puasa pertama Anda';
-
-  @override
   String get badge_rhythm7_title => 'Penjaga Ritme';
 
   @override
@@ -1396,9 +1206,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get badge_target1_title => 'Target Pertama';
-
-  @override
-  String get badge_target1_desc => 'Selesaikan target puasa pertama';
 
   @override
   String get badge_target3_title => 'Tiga Langkah';
@@ -1438,9 +1245,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16 Jam';
-
-  @override
-  String get badge_fast16_desc => 'Capai 16 jam dalam satu puasa';
 
   @override
   String get badge_hours50_title => '50 Jam';
@@ -1507,10 +1311,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywall_terms => 'Ketentuan Penggunaan';
-
-  @override
-  String get permission_notificationDesc =>
-      'Pengingat puasa, pembaruan fase, dan notifikasi penyelesaian';
 
   @override
   String get profile_privacyChoices => 'Pilihan privasi';
@@ -1745,7 +1545,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      'Catat dosis mingguan, estimasi kadar, gejala, dan protein harian, 100% di perangkat Anda.';
+      'Lacak suntikan mingguan, perkiraan kadar aktif, efek samping, dan protein harian. Tanpa akun.';
 
   @override
   String get glp_onboardingFeatLevelsTitle => 'Kurva Estimasi Kadar';
@@ -1759,14 +1559,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get glp_onboardingFeatProteinDesc =>
-      'Foto makanan lokal untuk menjaga otot dan pencernaan.';
+      'Foto makananmu untuk memperkirakan protein dan seratnya.';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100% Lokal & Privat';
+  String get glp_onboardingFeatPrivacyTitle => 'Privasi Utama';
 
   @override
   String get glp_onboardingFeatPrivacyDesc =>
-      'Tanpa akun. Jurnal kesehatan tetap di ponsel Anda.';
+      'Tanpa akun. Jurnal kesehatanmu disimpan di ponsel. Foto makanan dikirim untuk analisis AI hanya saat kamu memindainya.';
 
   @override
   String get glp_onboardingMedTitle => 'GLP-1 apa yang Anda catat?';
@@ -2131,11 +1931,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Buka kurva 30/90h, pemindai AI & laporan dokter';
 
   @override
-  String get glp_privacyLocalTitle => 'Privasi 100% di Perangkat';
+  String get glp_privacyLocalTitle => 'Jurnal Tersimpan di Ponsel';
 
   @override
   String get glp_privacyLocalDesc =>
-      'Tanpa akun atau cloud. Ekspor cadangan kapan saja.';
+      'Tanpa akun. Foto makanan hanya keluar dari ponsel saat kamu memindainya. Ekspor cadangan kapan saja.';
 
   @override
   String get glp_exportBackupBtn => 'Salin Cadangan JSON Lokal';

@@ -10,16 +10,11 @@
   "tab_meals": "ארוחות",
   "tab_achievements": "הישגים",
   "tab_profile": "חשבון",
-  "timer_fasting": "זמן הצום",
   "timer_remaining": "נותר",
   "timer_elapsed": "חלף",
   "timer_start": "התחלה",
   "timer_stop": "עצירה",
   "timer_completed": "כל הכבוד!",
-  "timer_completedMessage": "השלמת את הצום בהצלחה!",
-  "timer_selectPlan": "בחירת תוכנית צום",
-  "timer_stopConfirm": "האם לסיים את הצום מוקדם?",
-  "timer_stopTitle": "סיום הצום",
   "timer_cancel": "ביטול",
   "timer_confirmStop": "כן, לסיים",
   "phase_anabolic": "שלב אנבולי",
@@ -36,14 +31,11 @@
   "stats_week": "שבוע",
   "stats_month": "חודש",
   "stats_year": "שנה",
-  "stats_totalFasts": "סך הצומות",
   "stats_average": "ממוצע",
-  "stats_fastDuration": "משך הצום",
   "stats_streak": "רצף",
   "stats_daysConsecutive": "ימים רצופים",
   "stats_success": "הצלחה",
   "stats_completion": "השלמה",
-  "stats_weeklyFasting": "צום שבועי",
   "stats_monthlyView": "תצוגה חודשית",
   "stats_weightChange": "שינוי במשקל",
   "heatmap_none": "ללא",
@@ -51,9 +43,7 @@
   "heatmap_good": "טוב",
   "heatmap_full": "מלא",
   "meals_title": "מתכנן ארוחות",
-  "meals_eatingWindow": "חלון אכילה",
   "meals_windowOpen": "פתוח",
-  "meals_windowFasting": "בצום",
   "meals_calories": "קלוריות",
   "meals_protein": "חלבון",
   "meals_carbs": "פחמימות",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "מדיניות פרטיות",
   "profile_version": "גרסה",
   "onboarding_welcome": "ברוכים הבאים",
-  "onboarding_welcomeDesc": "קחו שליטה על מסע\nהצום לסירוגין שלכם",
-  "onboarding_featureTimer": "טיימר צום חכם",
   "onboarding_featureStats": "סטטיסטיקות ותרשימים מפורטים",
   "onboarding_featureMeals": "מתכנן ארוחות והצעות למתכונים",
   "onboarding_getStarted": "מתחילים",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "משמעת",
   "onboarding_goalDisciplineDesc": "פיתוח משמעת עצמית",
   "onboarding_selectPlan": "בחירת התוכנית",
-  "onboarding_selectPlanDesc": "בחרו את תוכנית הצום המתאימה ביותר",
   "onboarding_bodyInfo": "הזנת פרטים",
   "onboarding_bodyInfoDesc": "לקבלת המלצות אישיות",
   "onboarding_gender": "מגדר",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "שדרוג ל-Premium",
   "paywall_subtitle": "פתח גרפי 30/90 יום, סורק AI וסיכום לרופא",
-  "paywall_allPlans": "כל תוכניות הצום",
   "paywall_advancedStats": "סטטיסטיקות מתקדמות",
   "paywall_mealPlanner": "מתכנן ארוחות",
   "paywall_themes": "התאמת ערכת נושא",
@@ -157,7 +143,6 @@
   "common_enable": "הפעלה",
   "streakCard_currentStreak": "הרצף הנוכחי",
   "streakCard_longestStreak": "הרצף הארוך ביותר",
-  "streakCard_totalSessions": "סך הצומות",
   "meals_mealType": "סוג הארוחה",
   "meals_breakfast": "ארוחת בוקר",
   "meals_lunch": "ארוחת צהריים",
@@ -241,14 +226,6 @@
   "month_oct": "אוקטובר",
   "month_nov": "נובמבר",
   "month_dec": "דצמבר",
-  "meals_fastingWindow": "צום ({hours} ש׳)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "אכילה ({hours} ש׳)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "טוסט אבוקדו",
   "recipe_yogurtBowl": "קערת יוגורט",
   "elapsed_time": "זמן שחלף",
-  "fast_ends_on": "הצום מסתיים בשעה",
-  "end_fasting": "סיום הצום",
-  "start_fasting": "התחלת צום",
   "water_tracker": "מעקב מים",
   "weight_tracker": "מעקב משקל",
   "drink": "שתייה",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "מפחית לחץ מליגות ועונות",
   "profile_editName": "עריכת השם",
   "profile_name": "שם",
-  "circle_title": "מעגל הצום",
   "circle_you": "אתם",
   "circle_tagline": "ביחד, בלי לחץ.",
   "circle_privacy": "המשקל והמדדים הפרטיים נשארים מוסתרים. רק ההתקדמות והתמיכה גלויות.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "שתו כוס מים",
   "crisis_waterDesc": "ואז קחו שלוש נשימות איטיות.",
   "crisis_delayTitle": "דחו את ההחלטה ב-10 דקות",
-  "crisis_delayDesc": "אם אינכם מרגישים טוב, סיום הצום אינו כישלון.",
   "crisis_hunger": "רעב",
   "crisis_habit": "הרגל",
   "crisis_stress": "לחץ",
   "crisis_tenMore": "תנו לזה 10 דקות",
-  "stats_storyEmpty": "הצום הראשון יתחיל את הסיפור האישי שלכם.",
-  "stats_story": "צמתם {sessions} פעמים בתקופה זו, שמרתם על הקצב במשך {hours} שעות והגעתם לשיעור השלמה של {rate}%.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "סיפור הקצב שלכם",
   "home_todayRhythm": "הקצב של היום",
   "home_finalHourSupport": "תמיכה לשעה האחרונה",
@@ -357,25 +314,7 @@
   "weather_listen": "הגעתם רחוק; הקשיבו לגוף.",
   "weather_onPlan": "הקצב היום תואם לתוכנית.",
   "weather_challenging": "השעה הזאת הייתה מאתגרת בעבר; מצב התמיכה מוכן.",
-  "replay_copied": "סיכום הצום הועתק",
   "replay_button": "הצגה חוזרת",
-  "replay_text": "השלמתי צום {plan} בתוך {hours}ש׳ {minutes}דק׳ · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "המסע המטבולי",
   "journey_now": "עכשיו",
   "journey_next": "{time} עד {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "מדריך הצום",
-  "explore_guideDesc": "כל מה שצריך לדעת על צום לסירוגין",
   "explore_circleDesc": "שתפו תמיכה שקטה עם הקבוצה הפרטית שלכם.",
   "explore_faq": "שאלות נפוצות",
   "explore_education": "תוכן זה מיועד להשכלה כללית בלבד ואינו אבחון רפואי או ייעוץ טיפולי.",
   "explore_safety": "בריאות ובטיחות",
-  "explore_safetyDesc": "אם יש לכם מצב רפואי, אתם נוטלים תרופות בקביעות, יש תסמינים מדאיגים, או שאתן בהיריון או מניקות, התייעצו עם איש מקצוע רפואי מוסמך לפני הצום. הפסיקו אם אינכם מרגישים טוב.",
   "explore_sources": "מקורות",
   "explore_sourcesDesc": "התוכן פושט מתוך מקורות בריאות הציבור שלהלן.",
   "explore_sourceError": "לא ניתן לפתוח את המקור",
   "explore_rules": "כללים חשובים",
-  "explore_rule1": "אין לצרוך מזון עם קלוריות בזמן הצום",
   "explore_rule2": "שתו הרבה מים ונוזלים",
-  "explore_rule3": "אכלו באופן מאוזן בחלון האכילה",
   "explore_rule4": "הפסיקו לצום אם אינכם מרגישים טוב",
-  "explore_rule5": "נשים בהיריון או מניקות לא צריכות לצום",
   "explore_rule6": "התייעצו עם רופא אם יש לכם מחלה כרונית",
   "tip_water": "שמרו על נוזלים",
   "tip_waterDesc": "שתו מים כשאתם צמאים ושלבו נוזלים בארוחות. הצורך משתנה לפי הבריאות, מזג האוויר והפעילות.",
   "tip_food": "אכלו נכון",
-  "tip_foodDesc": "בחלונות האכילה בחרו מזונות עשירים בחלבון עם סיבים ושומנים בריאים. הימנעו ממזון מעובד.",
   "tip_sleep": "שנו היטב",
-  "tip_sleepDesc": "שינה סדירה ומספקת תומכת בבריאות הכללית. תזמנו את הצום כך שלא יפגע בשינה.",
   "tip_exercise": "פעילות קלה",
-  "tip_exerciseDesc": "אפשר לצאת להליכה קלה או לעשות יוגה בזמן הצום. הימנעו מפעילות מאומצת, במיוחד בשבועות הראשונים עד שהגוף מסתגל.",
   "tip_drinks": "משקאות מותרים",
-  "tip_drinksDesc": "בזמן הצום אפשר לשתות מים, תה ללא תוספות וקפה שחור (ללא סוכר או חלב). משקאות אלה לא ישברו את הצום.",
-  "faq_drinks": "מה אפשר לשתות בזמן הצום?",
-  "faq_drinksAnswer": "אפשר לשתות מים, תה ללא תוספות וקפה שחור (ללא סוכר/חלב). משקאות עם קלוריות שוברים את הצום.",
-  "faq_plan": "באיזו תוכנית צום כדאי לבחור?",
-  "faq_planAnswer": "אם אתם מתחילים, התחילו ב-12:12 או 14:10. אם יש לכם ניסיון, נסו 16:8 או 18:6. תוכניות 20:4 ו-OMAD מיועדות למתקדמים.",
-  "faq_exercise": "אפשר להתאמן בזמן הצום?",
-  "faq_exerciseAnswer": "כן, אך הימנעו מאימונים עצימים. פעילות אירובית קלה, הליכה ויוגה מתאימות. תזמנו אימוני כוח סמוך לחלון האכילה.",
-  "faq_weight": "האם צום מסייע בירידה במשקל?",
   "faq_weightAnswer": "אצל חלק מהאנשים, הגבלת שעות האכילה עשויה להפחית את צריכת האנרגיה הכוללת. התוצאות משתנות וההשפעות לטווח ארוך עדיין נחקרות.",
   "plan_12_desc": "רמת מתחילים",
   "plan_12_detail": "מתאים למתחילים. צמים 12 שעות, כולל זמן השינה.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "דיאטת הלוחם",
   "plan_warrior_detail": "אוכלים קל במהלך היום (פירות וירקות) ואת הארוחה העיקרית בחלון ערב של 4 שעות.",
   "award_first_title": "צעד ראשון",
-  "award_first_desc": "השלמת הצום הראשון",
   "award_rhythm3_title": "קצב של 3 ימים",
   "award_rhythm3_desc": "שמירה על הקצב במשך שלושה ימים",
   "award_hours24_title": "24 שעות",
-  "award_hours24_desc": "צום של 24 שעות בסך הכול",
   "award_week_title": "קצב של שבוע",
   "award_week_desc": "בניית רצף של שבעה ימים",
-  "award_fasts10_title": "10 צומות",
-  "award_fasts10_desc": "השלמת עשרה צומות",
   "award_hours100_title": "100 שעות",
   "award_hours100_desc": "הגעה ל-100 שעות בסך הכול",
   "award_rhythm30_title": "קצב של 30 יום",
   "award_rhythm30_desc": "בניית רצף של שלושים יום",
-  "award_fasts50_title": "50 צומות",
-  "award_fasts50_desc": "השלמת חמישים צומות",
   "award_hours500_title": "500 שעות",
   "award_hours500_desc": "הגעה ל-500 שעות בסך הכול",
-  "award_fasts100_title": "100 צומות",
-  "award_fasts100_desc": "השלמת מאה צומות",
   "award_rhythm90_title": "קצב של 90 יום",
   "award_rhythm90_desc": "בניית רצף של תשעים יום",
   "award_year_title": "מסע של שנה",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "היעד הבא",
   "awards_allYours": "כל ההישגים שלכם",
   "awards_dayStreak": "ימי רצף",
-  "awards_fasts": "צומות",
   "awards_total": "סך הכול",
   "awards_stageStart": "התחלה",
   "awards_stageRhythm": "קצב",
   "awards_stageEndurance": "סיבולת",
   "awards_stageMastery": "שליטה",
   "awards_completed": "הושלם",
-  "awards_fastsRemaining": "נותרו {count} צומות",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "נותרו {count} ימים",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "מתקבלים בכל שבע השלמות. יום שהוחמץ לעולם לא מוחק את ההתקדמות.",
   "game_league": "ליגה שבועית פרטית",
-  "game_leagueDesc": "ציון הקצב שלכם נמצא באחוזון {percent} של מודל מקומי פרטי. משקל וצום קיצוני לעולם אינם מדורגים.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "רמה {level}, ‏{xp} נקודות ניסיון",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "הגעה למחצית מיעד המים",
   "quest_steady": "שמירה על הרצף",
   "badge_first_title": "צעד ראשון",
-  "badge_first_desc": "רישום הצום הראשון",
   "badge_rhythm7_title": "שומר הקצב",
   "badge_rhythm7_desc": "הגעה לרצף של 7 ימים",
   "badge_rhythm3_title": "קצב של שלושה ימים",
   "badge_rhythm3_desc": "הגעה לרצף של 3 ימים",
   "badge_target1_title": "יעד ראשון",
-  "badge_target1_desc": "השלמת צום היעד הראשון",
   "badge_target3_title": "שלושה צעדים",
   "badge_target3_desc": "השלמת 3 יעדים",
   "badge_water_title": "מאוזן",
@@ -658,7 +553,6 @@
   "badge_target20_title": "עשרים יעדים",
   "badge_target20_desc": "השלמת 20 יעדים",
   "badge_fast16_title": "16 שעות",
-  "badge_fast16_desc": "הגעה ל-16 שעות בצום אחד",
   "badge_hours50_title": "50 שעות",
   "badge_hours50_desc": "רישום 50 שעות בסך הכול",
   "badge_hours100_title": "מאה שעות",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "לא נמצאה רכישה קודמת.",
   "paywall_restoreFailed": "לא ניתן לשחזר את הרכישות.",
   "paywall_terms": "תנאי שימוש",
-  "permission_notificationDesc": "תזכורות צום, עדכוני שלבים והתראות השלמה",
   "profile_privacyChoices": "אפשרויות פרטיות",
   "paywall_autoRenewInfo": "המינויים מתחדשים אוטומטית אלא אם מבטלים לפחות 24 שעות לפני תום התקופה. אפשר לנהל או לבטל בכל עת בהגדרות ה-App Store.",
   "paywall_perMonth": "{price} / חודש",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "לא ניתן לנתח את התמונה. נסו תמונה אחרת.",
   "paywall_aiFoodScan": "סריקת מזון ב-AI",
   "paywall_aiFoodScanDesc": "צלמו ארוחה ורשמו קלוריות ומאקרו בתוך שניות",
-  "completion_earlyTitle": "הצום הסתיים",
   "completion_earlyMessage": "משך הזמן של היום נשמר. הרצף וההתקדמות בהישגים לא השתנו מכיוון שהיעד לא הושלם.",
   "glp_continue": "המשך",
   "glp_weekdayMon": "ב'",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "המנה הבאה של {medication} מתוכננת בתוך 12 שעות.",
   "glp_onboardingStart": "התחל מעקב",
   "glp_onboardingWelcomeTitle": "המלווה הפרטי שלך ל-GLP-1",
-  "glp_onboardingWelcomeSubtitle": "עקוב אחר מנות שבועיות, רמה משוערת, תסמינים וחלבון יומי, 100% במכשיר שלך.",
+  "glp_onboardingWelcomeSubtitle": "עקבו אחר זריקות שבועיות, רמות פעילות משוערות, תופעות לוואי וחלבון יומי. ללא חשבון.",
   "glp_onboardingFeatLevelsTitle": "עקומת רמה משוערת",
   "glp_onboardingFeatLevelsDesc": "צפה בשיאים ובירידות לאורך המחזור השבועי.",
   "glp_onboardingFeatProteinTitle": "סורק AI לחלבון וסיבים",
-  "glp_onboardingFeatProteinDesc": "צלם כל ארוחה לשמירה על השריר והעיכול.",
-  "glp_onboardingFeatPrivacyTitle": "100% מקומי ופרטי",
-  "glp_onboardingFeatPrivacyDesc": "ללא צורך בחשבון. היומן נשאר בטלפון שלך.",
+  "glp_onboardingFeatProteinDesc": "צלמו ארוחה כדי להעריך חלבון וסיבים.",
+  "glp_onboardingFeatPrivacyTitle": "פרטיות קודם כול",
+  "glp_onboardingFeatPrivacyDesc": "ללא חשבון. יומן הבריאות שלכם נשמר בטלפון. תמונות ארוחות נשלחות לניתוח AI רק כשאתם סורקים אחת.",
   "glp_onboardingMedTitle": "איזה GLP-1 אתה מתעד?",
   "glp_onboardingMedSubtitle": "משמש רק להתאמת הלו\"ז והערכת זמן מחצית החיים.",
   "glp_currentDoseLabel": "מינון נוכחי",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "הועתק ללוח",
   "glp_planSettingsTitle": "תרופה ולוח זמנים",
   "glp_proCardSubtitle": "פתח גרפי 30/90 יום, סורק AI וסיכום לרופא",
-  "glp_privacyLocalTitle": "פרטיות 100% במכשיר",
-  "glp_privacyLocalDesc": "ללא חשבון או ענן. ייצא גיבוי בכל עת.",
+  "glp_privacyLocalTitle": "היומן נשמר בטלפון",
+  "glp_privacyLocalDesc": "ללא חשבון. תמונות ארוחות יוצאות מהטלפון רק כשאתם סורקים אחת. ייצאו גיבוי בכל עת.",
   "glp_exportBackupBtn": "העתק גיבוי JSON מקומי",
   "glp_backupCopied": "גיבוי JSON הועתק",
   "glp_restoreBackupTitle": "שחזר גיבוי JSON",

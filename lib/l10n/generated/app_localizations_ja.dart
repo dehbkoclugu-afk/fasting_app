@@ -39,9 +39,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tab_profile => 'アカウント';
 
   @override
-  String get timer_fasting => '断食時間';
-
-  @override
   String get timer_remaining => '残り時間';
 
   @override
@@ -55,18 +52,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get timer_completed => 'おめでとうございます！';
-
-  @override
-  String get timer_completedMessage => '断食を無事に完了しました！';
-
-  @override
-  String get timer_selectPlan => '断食プランを選択';
-
-  @override
-  String get timer_stopConfirm => '断食を早めに終了してもよろしいですか？';
-
-  @override
-  String get timer_stopTitle => '断食を終了';
 
   @override
   String get timer_cancel => 'キャンセル';
@@ -117,13 +102,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stats_year => '年';
 
   @override
-  String get stats_totalFasts => '断食の合計';
-
-  @override
   String get stats_average => '平均';
-
-  @override
-  String get stats_fastDuration => '断食時間';
 
   @override
   String get stats_streak => '連続記録';
@@ -136,9 +115,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stats_completion => '完了率';
-
-  @override
-  String get stats_weeklyFasting => '週間断食';
 
   @override
   String get stats_monthlyView => '月間表示';
@@ -162,13 +138,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get meals_title => '食事プランナー';
 
   @override
-  String get meals_eatingWindow => '食事時間';
-
-  @override
   String get meals_windowOpen => '食事可能';
-
-  @override
-  String get meals_windowFasting => '断食中';
 
   @override
   String get meals_calories => 'カロリー';
@@ -263,12 +233,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboarding_welcome => 'ようこそ';
 
   @override
-  String get onboarding_welcomeDesc => '間欠的断食の旅を\n自分の手で管理しましょう';
-
-  @override
-  String get onboarding_featureTimer => 'スマート断食タイマー';
-
-  @override
   String get onboarding_featureStats => '詳細な統計とグラフ';
 
   @override
@@ -323,9 +287,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboarding_selectPlan => 'プランを選択';
 
   @override
-  String get onboarding_selectPlanDesc => 'あなたに最適な断食プランを選びましょう';
-
-  @override
   String get onboarding_bodyInfo => '情報を入力';
 
   @override
@@ -378,9 +339,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paywall_subtitle => '30/90日曲線・AIスキャン・医師用サマリーを解放';
-
-  @override
-  String get paywall_allPlans => 'すべての断食プラン';
 
   @override
   String get paywall_advancedStats => '高度な統計';
@@ -459,9 +417,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get streakCard_longestStreak => '最長連続記録';
-
-  @override
-  String get streakCard_totalSessions => '断食の合計';
 
   @override
   String get meals_mealType => '食事の種類';
@@ -546,9 +501,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get completion_lastPhase => '最終フェーズ';
-
-  @override
-  String get completion_earlyTitle => '断食を終了しました';
 
   @override
   String get completion_earlyMessage =>
@@ -663,11 +615,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get month_dec => '12月';
 
   @override
-  String meals_fastingWindow(String hours) {
-    return '断食（$hours時間）';
-  }
-
-  @override
   String meals_eatingWindowHours(String hours) {
     return '食事（$hours時間）';
   }
@@ -683,15 +630,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get elapsed_time => '経過時間';
-
-  @override
-  String get fast_ends_on => '断食終了時刻';
-
-  @override
-  String get end_fasting => '断食を終了';
-
-  @override
-  String get start_fasting => '断食を開始';
 
   @override
   String get water_tracker => '水分トラッカー';
@@ -777,9 +715,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profile_name => '名前';
 
   @override
-  String get circle_title => '断食サークル';
-
-  @override
   String get circle_you => 'あなた';
 
   @override
@@ -815,9 +750,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get crisis_delayTitle => '決断を10分先延ばしにする';
 
   @override
-  String get crisis_delayDesc => '気分が悪いときに断食を終えることは失敗ではありません。';
-
-  @override
   String get crisis_hunger => '空腹';
 
   @override
@@ -828,14 +760,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get crisis_tenMore => 'あと10分待つ';
-
-  @override
-  String get stats_storyEmpty => '最初の断食から、あなた自身の物語が始まります。';
-
-  @override
-  String stats_story(int sessions, int hours, int rate) {
-    return 'この期間に$sessions回断食し、$hours時間リズムを保ち、完了率$rate%を達成しました。';
-  }
 
   @override
   String get stats_storyTitle => 'あなたのリズムの物語';
@@ -879,15 +803,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weather_challenging => '以前はこの時間が難所でした。サポートモードを利用できます。';
 
   @override
-  String get replay_copied => '断食リプレイをコピーしました';
-
-  @override
   String get replay_button => 'リプレイ';
-
-  @override
-  String replay_text(String plan, int hours, int minutes, String phase) {
-    return '$plan断食を$hours時間$minutes分で完了しました · $phase';
-  }
 
   @override
   String get journey_label => '代謝の旅';
@@ -994,12 +910,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get explore_guide => '断食ガイド';
-
-  @override
-  String get explore_guideDesc => '間欠的断食について知っておきたいすべてのこと';
-
-  @override
   String get explore_circleDesc => '非公開グループで穏やかに応援し合いましょう。';
 
   @override
@@ -1010,10 +920,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get explore_safety => '健康と安全';
-
-  @override
-  String get explore_safetyDesc =>
-      '持病がある、常用薬を服用している、気になる症状がある、妊娠中または授乳中の場合は、断食を始める前に資格を持つ医療専門家に相談してください。気分が悪くなったら中止してください。';
 
   @override
   String get explore_sources => '出典';
@@ -1028,19 +934,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get explore_rules => '重要なルール';
 
   @override
-  String get explore_rule1 => '断食中はカロリーのある食品を摂らない';
-
-  @override
   String get explore_rule2 => '水や水分を十分に摂る';
 
   @override
-  String get explore_rule3 => '食事時間にはバランスよく食べる';
-
-  @override
   String get explore_rule4 => '気分が悪くなったら断食を中止する';
-
-  @override
-  String get explore_rule5 => '妊娠中または授乳中の方は断食しない';
 
   @override
   String get explore_rule6 => '慢性疾患がある場合は医師に相談する';
@@ -1056,51 +953,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tip_food => '正しく食べる';
 
   @override
-  String get tip_foodDesc => '食事時間には、食物繊維と良質な脂質を含む高たんぱく食品を選び、加工食品を避けましょう。';
-
-  @override
   String get tip_sleep => 'よく眠る';
-
-  @override
-  String get tip_sleepDesc => '規則正しく十分な睡眠は健康全般を支えます。睡眠を妨げないよう断食時間を調整してください。';
 
   @override
   String get tip_exercise => '軽い運動';
 
   @override
-  String get tip_exerciseDesc =>
-      '断食中も軽い散歩やヨガはできます。特に身体が慣れるまでの最初の数週間は激しい運動を避けてください。';
-
-  @override
   String get tip_drinks => '飲めるもの';
-
-  @override
-  String get tip_drinksDesc =>
-      '断食中は水、無糖のお茶、ブラックコーヒー（砂糖・ミルクなし）を飲めます。これらは断食を中断しません。';
-
-  @override
-  String get faq_drinks => '断食中に何を飲めますか？';
-
-  @override
-  String get faq_drinksAnswer =>
-      '水、無糖のお茶、ブラックコーヒー（砂糖・ミルクなし）を飲めます。カロリーのある飲み物は断食を中断します。';
-
-  @override
-  String get faq_plan => 'どの断食プランを選べばよいですか？';
-
-  @override
-  String get faq_planAnswer =>
-      '初心者は12:12または14:10から始めましょう。経験者は16:8または18:6を試せます。20:4とOMADは上級者向けです。';
-
-  @override
-  String get faq_exercise => '断食中に運動できますか？';
-
-  @override
-  String get faq_exerciseAnswer =>
-      'はい。ただし激しい運動は避けてください。軽い有酸素運動、散歩、ヨガが適しています。筋力トレーニングは食事時間の近くに行いましょう。';
-
-  @override
-  String get faq_weight => '断食は減量に役立ちますか？';
 
   @override
   String get faq_weightAnswer =>
@@ -1158,9 +1017,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get award_first_title => '最初の一歩';
 
   @override
-  String get award_first_desc => '最初の断食を完了する';
-
-  @override
   String get award_rhythm3_title => '3日間のリズム';
 
   @override
@@ -1170,19 +1026,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get award_hours24_title => '24時間';
 
   @override
-  String get award_hours24_desc => '合計24時間断食する';
-
-  @override
   String get award_week_title => '1週間のリズム';
 
   @override
   String get award_week_desc => '7日間の連続記録を作る';
-
-  @override
-  String get award_fasts10_title => '断食10回';
-
-  @override
-  String get award_fasts10_desc => '断食を10回完了する';
 
   @override
   String get award_hours100_title => '100時間';
@@ -1197,22 +1044,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get award_rhythm30_desc => '30日間の連続記録を作る';
 
   @override
-  String get award_fasts50_title => '断食50回';
-
-  @override
-  String get award_fasts50_desc => '断食を50回完了する';
-
-  @override
   String get award_hours500_title => '500時間';
 
   @override
   String get award_hours500_desc => '合計500時間に達する';
-
-  @override
-  String get award_fasts100_title => '断食100回';
-
-  @override
-  String get award_fasts100_desc => '断食を100回完了する';
 
   @override
   String get award_rhythm90_title => '90日間のリズム';
@@ -1242,9 +1077,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get awards_dayStreak => '日連続';
 
   @override
-  String get awards_fasts => '回の断食';
-
-  @override
   String get awards_total => '合計';
 
   @override
@@ -1261,11 +1093,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get awards_completed => '完了';
-
-  @override
-  String awards_fastsRemaining(int count) {
-    return 'あと$count回の断食';
-  }
 
   @override
   String awards_daysRemaining(int count) {
@@ -1310,11 +1137,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get game_league => '非公開の週間リーグ';
 
   @override
-  String game_leagueDesc(int percent) {
-    return 'あなたのリズムスコアは非公開のローカルモデルで$percentパーセンタイルです。体重や極端な断食を順位付けすることはありません。';
-  }
-
-  @override
   String game_levelSemantics(int level, int xp) {
     return 'レベル$level、経験値$xp';
   }
@@ -1344,9 +1166,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get badge_first_title => '最初の一歩';
 
   @override
-  String get badge_first_desc => '最初の断食を記録する';
-
-  @override
   String get badge_rhythm7_title => 'リズムキーパー';
 
   @override
@@ -1360,9 +1179,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get badge_target1_title => '最初の目標';
-
-  @override
-  String get badge_target1_desc => '最初の目標断食を完了する';
 
   @override
   String get badge_target3_title => '3つのステップ';
@@ -1402,9 +1218,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get badge_fast16_title => '16時間';
-
-  @override
-  String get badge_fast16_desc => '1回の断食で16時間に達する';
 
   @override
   String get badge_hours50_title => '50時間';
@@ -1469,9 +1282,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paywall_terms => '利用規約';
-
-  @override
-  String get permission_notificationDesc => '断食リマインダー、フェーズ更新、完了通知';
 
   @override
   String get profile_privacyChoices => 'プライバシーの選択';
@@ -1686,7 +1496,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get glp_onboardingWelcomeSubtitle =>
-      '週次投与、推定レベル、体調、毎日のタンパク質を端末内で安全に管理。';
+      '週1回の注射、推定有効レベル、副作用、毎日のたんぱく質を記録。アカウント不要。';
 
   @override
   String get glp_onboardingFeatLevelsTitle => '推定レベル曲線';
@@ -1698,13 +1508,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get glp_onboardingFeatProteinTitle => 'AIタンパク質・食物繊維スキャナー';
 
   @override
-  String get glp_onboardingFeatProteinDesc => '食事を撮影して筋肉維持と腸内ケアをサポート。';
+  String get glp_onboardingFeatProteinDesc => '食事を撮影して、たんぱく質と食物繊維を推定。';
 
   @override
-  String get glp_onboardingFeatPrivacyTitle => '100%ローカル＆プライバシー保護';
+  String get glp_onboardingFeatPrivacyTitle => 'プライバシー重視';
 
   @override
-  String get glp_onboardingFeatPrivacyDesc => 'アカウント不要。記録はすべてスマホ内に保存されます。';
+  String get glp_onboardingFeatPrivacyDesc =>
+      'アカウント不要。健康記録はスマホに保存されます。食事の写真はスキャンしたときだけAI解析に送信されます。';
 
   @override
   String get glp_onboardingMedTitle => '記録するGLP-1を選択';
@@ -2057,10 +1868,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get glp_proCardSubtitle => '30/90日曲線・AIスキャン・医師用サマリーを解放';
 
   @override
-  String get glp_privacyLocalTitle => '100%端末内プライバシー';
+  String get glp_privacyLocalTitle => '記録はスマホに保存';
 
   @override
-  String get glp_privacyLocalDesc => 'アカウント・クラウド不要。いつでもバックアップ可能。';
+  String get glp_privacyLocalDesc =>
+      'アカウント不要。食事の写真はスキャンしたときだけスマホの外に送られます。いつでもバックアップを書き出せます。';
 
   @override
   String get glp_exportBackupBtn => 'JSONバックアップをコピー';

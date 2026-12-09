@@ -10,16 +10,11 @@
   "tab_meals": "Måltider",
   "tab_achievements": "Utmärkelser",
   "tab_profile": "Konto",
-  "timer_fasting": "Fastetid",
   "timer_remaining": "Återstår",
   "timer_elapsed": "Förfluten",
   "timer_start": "Starta",
   "timer_stop": "Stoppa",
   "timer_completed": "Grattis!",
-  "timer_completedMessage": "Du har slutfört fastan!",
-  "timer_selectPlan": "Välj fasteplan",
-  "timer_stopConfirm": "Är du säker på att du vill avsluta fastan i förtid?",
-  "timer_stopTitle": "Avsluta fastan",
   "timer_cancel": "Avbryt",
   "timer_confirmStop": "Ja, avsluta",
   "phase_anabolic": "Anabol",
@@ -36,14 +31,11 @@
   "stats_week": "Vecka",
   "stats_month": "Månad",
   "stats_year": "År",
-  "stats_totalFasts": "Totalt antal fastor",
   "stats_average": "Genomsnitt",
-  "stats_fastDuration": "fastans längd",
   "stats_streak": "Svit",
   "stats_daysConsecutive": "dagar i följd",
   "stats_success": "Framgång",
   "stats_completion": "slutfört",
-  "stats_weeklyFasting": "Veckofasta",
   "stats_monthlyView": "Månadsvy",
   "stats_weightChange": "Viktförändring",
   "heatmap_none": "Ingen",
@@ -51,9 +43,7 @@
   "heatmap_good": "Bra",
   "heatmap_full": "Full",
   "meals_title": "Måltidsplanerare",
-  "meals_eatingWindow": "Ätfönster",
   "meals_windowOpen": "Öppet",
-  "meals_windowFasting": "Fasta",
   "meals_calories": "Kalorier",
   "meals_protein": "Protein",
   "meals_carbs": "Kolhydrater",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Integritetspolicy",
   "profile_version": "Version",
   "onboarding_welcome": "Välkommen",
-  "onboarding_welcomeDesc": "Ta kontroll över din resa med\nperiodisk fasta",
-  "onboarding_featureTimer": "Smart fastetimer",
   "onboarding_featureStats": "Detaljerad statistik och diagram",
   "onboarding_featureMeals": "Måltidsplanerare och receptförslag",
   "onboarding_getStarted": "Kom igång",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Disciplin",
   "onboarding_goalDisciplineDesc": "Bygg upp självdisciplin",
   "onboarding_selectPlan": "Välj din plan",
-  "onboarding_selectPlanDesc": "Välj den fasteplan som passar dig bäst",
   "onboarding_bodyInfo": "Ange dina uppgifter",
   "onboarding_bodyInfoDesc": "För personliga rekommendationer",
   "onboarding_gender": "Kön",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Uppgradera till Premium",
   "paywall_subtitle": "Lås upp 30/90d-kurvor, AI-skanner & läkarrapport",
-  "paywall_allPlans": "Alla fasteplaner",
   "paywall_advancedStats": "Avancerad statistik",
   "paywall_mealPlanner": "Måltidsplanerare",
   "paywall_themes": "Anpassa tema",
@@ -157,7 +143,6 @@
   "common_enable": "Aktivera",
   "streakCard_currentStreak": "Nuvarande svit",
   "streakCard_longestStreak": "Längsta svit",
-  "streakCard_totalSessions": "Totalt antal fastor",
   "meals_mealType": "Måltidstyp",
   "meals_breakfast": "Frukost",
   "meals_lunch": "Lunch",
@@ -241,14 +226,6 @@
   "month_oct": "Oktober",
   "month_nov": "November",
   "month_dec": "December",
-  "meals_fastingWindow": "Fasta ({hours} t)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Äta ({hours} t)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Avokadotoast",
   "recipe_yogurtBowl": "Yoghurtskål",
   "elapsed_time": "Förfluten tid",
-  "fast_ends_on": "Din fasta slutar kl.",
-  "end_fasting": "Avsluta fastan",
-  "start_fasting": "Starta fastan",
   "water_tracker": "Vattenspårare",
   "weight_tracker": "Viktspårare",
   "drink": "Drick",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Minskar pressen från liga och säsong",
   "profile_editName": "Redigera ditt namn",
   "profile_name": "Namn",
-  "circle_title": "Fastecirkel",
   "circle_you": "Du",
   "circle_tagline": "Tillsammans, utan press.",
   "circle_privacy": "Vikt och privata mått förblir dolda. Endast framsteg och stöd visas.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Drick ett glas vatten",
   "crisis_waterDesc": "Ta sedan tre långsamma andetag.",
   "crisis_delayTitle": "Skjut upp beslutet i 10 minuter",
-  "crisis_delayDesc": "Om du mår dåligt är det inte ett misslyckande att avsluta fastan.",
   "crisis_hunger": "Hunger",
   "crisis_habit": "Vana",
   "crisis_stress": "Stress",
   "crisis_tenMore": "Ge det 10 minuter",
-  "stats_storyEmpty": "Din första fasta inleder din personliga berättelse.",
-  "stats_story": "Du fastade {sessions} gånger under perioden, höll rytmen i {hours} timmar och nådde en slutförandegrad på {rate}%.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Berättelsen om din rytm",
   "home_todayRhythm": "Dagens rytm",
   "home_finalHourSupport": "Stöd under sista timmen",
@@ -357,25 +314,7 @@
   "weather_listen": "Du har kommit långt; lyssna på kroppen.",
   "weather_onPlan": "Dagens tempo passar din plan.",
   "weather_challenging": "Den här timmen har varit svår förut; stödläget är redo.",
-  "replay_copied": "Fasteöversikt kopierad",
   "replay_button": "Översikt",
-  "replay_text": "Jag slutförde min {plan}-fasta på {hours} t {minutes} min · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Metabolisk resa",
   "journey_now": "Nu",
   "journey_next": "{time} till {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Fasteguide",
-  "explore_guideDesc": "Allt du behöver veta om periodisk fasta",
   "explore_circleDesc": "Dela stillsamt stöd med din privata grupp.",
   "explore_faq": "Vanliga frågor",
   "explore_education": "Innehållet är endast avsett som allmän information och utgör inte medicinsk diagnos eller behandlingsråd.",
   "explore_safety": "Hälsa och säkerhet",
-  "explore_safetyDesc": "Om du har ett medicinskt tillstånd, tar läkemedel regelbundet, har oroande symtom, är gravid eller ammar bör du rådfråga kvalificerad vårdpersonal innan du fastar. Avsluta om du mår dåligt.",
   "explore_sources": "Källor",
   "explore_sourcesDesc": "Innehållet har förenklats från nedanstående offentliga hälsokällor.",
   "explore_sourceError": "Källan kunde inte öppnas",
   "explore_rules": "Viktiga regler",
-  "explore_rule1": "Ät inte kaloririk mat under fastan",
   "explore_rule2": "Drick mycket vatten och vätska",
-  "explore_rule3": "Ät balanserat under ätfönstret",
   "explore_rule4": "Avsluta fastan om du mår dåligt",
-  "explore_rule5": "Gravida eller ammande bör inte fasta",
   "explore_rule6": "Rådfråga läkare om du har en kronisk sjukdom",
   "tip_water": "Håll vätskebalansen",
   "tip_waterDesc": "Drick vatten när du är törstig och få i dig vätska till måltiderna. Behovet kan variera med hälsa, väder och aktivitet.",
   "tip_food": "Ät rätt",
-  "tip_foodDesc": "Välj protein- och fiberrika livsmedel samt nyttiga fetter under ätfönstret. Undvik processad mat.",
   "tip_sleep": "Sov gott",
-  "tip_sleepDesc": "Regelbunden och tillräcklig sömn stödjer det allmänna välbefinnandet. Planera fastan så att den inte stör sömnen.",
   "tip_exercise": "Lätt träning",
-  "tip_exerciseDesc": "Du kan promenera lugnt eller göra yoga under fastan. Undvik hård träning, särskilt de första veckorna medan kroppen anpassar sig.",
   "tip_drinks": "Tillåtna drycker",
-  "tip_drinksDesc": "Under fastan kan du dricka vatten, rent te och svart kaffe utan socker eller mjölk. Dessa drycker bryter inte fastan.",
-  "faq_drinks": "Vad kan jag dricka under fastan?",
-  "faq_drinksAnswer": "Du kan dricka vatten, rent te och svart kaffe utan socker eller mjölk. Kaloririka drycker bryter fastan.",
-  "faq_plan": "Vilken fasteplan ska jag välja?",
-  "faq_planAnswer": "Om du är ny kan du börja med 12:12 eller 14:10. Om du har erfarenhet kan du prova 16:8 eller 18:6. 20:4 och OMAD är för erfarna.",
-  "faq_exercise": "Kan jag träna under fastan?",
-  "faq_exerciseAnswer": "Ja, men undvik intensiva träningspass. Lätt konditionsträning, promenader och yoga är idealiskt. Lägg styrketräningen nära ätfönstret.",
-  "faq_weight": "Hjälper fasta vid viktnedgång?",
   "faq_weightAnswer": "För vissa kan ett begränsat ätfönster minska det totala energiintaget. Resultaten varierar och långtidseffekterna undersöks fortfarande.",
   "plan_12_desc": "Nybörjarnivå",
   "plan_12_detail": "Perfekt för nybörjare. Fasta i 12 timmar, inklusive sovtiden.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Krigardieten",
   "plan_warrior_detail": "Ät lätt under dagen och huvudmålet inom ett fyra timmar långt ätfönster på kvällen.",
   "award_first_title": "Första steget",
-  "award_first_desc": "Slutför din första fasta",
   "award_rhythm3_title": "Tredagarsrytm",
   "award_rhythm3_desc": "Håll rytmen i tre dagar",
   "award_hours24_title": "24 timmar",
-  "award_hours24_desc": "Fasta i totalt 24 timmar",
   "award_week_title": "En veckas rytm",
   "award_week_desc": "Bygg en sju dagar lång svit",
-  "award_fasts10_title": "10 fastor",
-  "award_fasts10_desc": "Slutför tio fastor",
   "award_hours100_title": "100 timmar",
   "award_hours100_desc": "Nå totalt 100 timmar",
   "award_rhythm30_title": "30-dagarsrytm",
   "award_rhythm30_desc": "Bygg en trettio dagar lång svit",
-  "award_fasts50_title": "50 fastor",
-  "award_fasts50_desc": "Slutför femtio fastor",
   "award_hours500_title": "500 timmar",
   "award_hours500_desc": "Nå totalt 500 timmar",
-  "award_fasts100_title": "100 fastor",
-  "award_fasts100_desc": "Slutför hundra fastor",
   "award_rhythm90_title": "90-dagarsrytm",
   "award_rhythm90_desc": "Bygg en nittio dagar lång svit",
   "award_year_title": "Ett års resa",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Nästa mål",
   "awards_allYours": "Alla prestationer är dina",
   "awards_dayStreak": "dagar i följd",
-  "awards_fasts": "fastor",
   "awards_total": "totalt",
   "awards_stageStart": "Start",
   "awards_stageRhythm": "Rytm",
   "awards_stageEndurance": "Uthållighet",
   "awards_stageMastery": "Bemästring",
   "awards_completed": "Slutförd",
-  "awards_fastsRemaining": "{count} fastor kvar",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "{count} dagar kvar",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Du får en för var sjunde slutförande. En missad dag raderar aldrig dina framsteg.",
   "game_league": "Privat veckoliga",
-  "game_leagueDesc": "Din rytmpoäng ligger i den {percent}:e percentilen i en privat lokal modell. Vikt och extrem fasta rangordnas aldrig.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Nivå {level}, {xp} erfarenhetspoäng",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Nå halva ditt vattenmål",
   "quest_steady": "Skydda din svit",
   "badge_first_title": "Första steget",
-  "badge_first_desc": "Registrera din första fasta",
   "badge_rhythm7_title": "Rytmhållare",
   "badge_rhythm7_desc": "Nå en svit på 7 dagar",
   "badge_rhythm3_title": "Tredagarsrytm",
   "badge_rhythm3_desc": "Nå en svit på 3 dagar",
   "badge_target1_title": "Första målet",
-  "badge_target1_desc": "Slutför din första målfasta",
   "badge_target3_title": "Tre steg",
   "badge_target3_desc": "Slutför 3 mål",
   "badge_water_title": "I balans",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Tjugo mål",
   "badge_target20_desc": "Slutför 20 mål",
   "badge_fast16_title": "16 timmar",
-  "badge_fast16_desc": "Nå 16 timmar under en fasta",
   "badge_hours50_title": "50 timmar",
   "badge_hours50_desc": "Registrera totalt 50 timmar",
   "badge_hours100_title": "Hundra timmar",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Inget tidigare köp hittades.",
   "paywall_restoreFailed": "Köpen kunde inte återställas.",
   "paywall_terms": "Användarvillkor",
-  "permission_notificationDesc": "Fastepåminnelser, fasuppdateringar och slutaviseringar",
   "profile_privacyChoices": "Integritetsval",
   "paywall_autoRenewInfo": "Prenumerationer förnyas automatiskt om de inte sägs upp minst 24 timmar innan perioden löper ut. Hantera eller säg upp när som helst i App Store-inställningarna.",
   "paywall_perMonth": "{price} / månad",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "Bilden kunde inte analyseras. Prova en annan.",
   "paywall_aiFoodScan": "AI-matskanning",
   "paywall_aiFoodScanDesc": "Fotografera en måltid och registrera kalorier och makronäringsämnen på några sekunder",
-  "completion_earlyTitle": "Fastan är avslutad",
   "completion_earlyMessage": "Dagens tid sparades. Din serie och dina framsteg ändrades inte eftersom målet inte slutfördes.",
   "glp_continue": "Fortsätt",
   "glp_weekdayMon": "Mån",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "Din nästa dos av {medication} är planerad inom 12 timmar.",
   "glp_onboardingStart": "Starta min resa",
   "glp_onboardingWelcomeTitle": "Din privata GLP-1 följeslagare",
-  "glp_onboardingWelcomeSubtitle": "Följ veckodoser, uppskattad nivå, symtom och dagligt protein, 100 % på din enhet.",
+  "glp_onboardingWelcomeSubtitle": "Följ veckoinjektioner, uppskattade aktiva nivåer, biverkningar och dagligt protein. Inget konto behövs.",
   "glp_onboardingFeatLevelsTitle": "Uppskattad nivåkurva",
   "glp_onboardingFeatLevelsDesc": "Se toppar och dalar under din veckocykel.",
   "glp_onboardingFeatProteinTitle": "AI Protein- & Fiberskanner",
-  "glp_onboardingFeatProteinDesc": "Fota måltider för att bevara muskler och mage.",
-  "glp_onboardingFeatPrivacyTitle": "100 % lokal & privat",
-  "glp_onboardingFeatPrivacyDesc": "Inget konto krävs. Din journal stannar på mobilen.",
+  "glp_onboardingFeatProteinDesc": "Fota en måltid för att uppskatta protein och fiber.",
+  "glp_onboardingFeatPrivacyTitle": "Integritet först",
+  "glp_onboardingFeatPrivacyDesc": "Inget konto behövs. Din hälsodagbok sparas på telefonen. Måltidsfoton skickas till AI-analys bara när du skannar ett.",
   "glp_onboardingMedTitle": "Vilken GLP-1 följer du?",
   "glp_onboardingMedSubtitle": "Används bara för ditt schema och halveringstidsmodell.",
   "glp_currentDoseLabel": "Nuvarande dos",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Kopierat till urklipp",
   "glp_planSettingsTitle": "Läkemedel & schema",
   "glp_proCardSubtitle": "Lås upp 30/90d-kurvor, AI-skanner & läkarrapport",
-  "glp_privacyLocalTitle": "100 % lokal integritet",
-  "glp_privacyLocalDesc": "Inget konto eller moln. Exportera backup när som helst.",
+  "glp_privacyLocalTitle": "Dagbok sparad på telefonen",
+  "glp_privacyLocalDesc": "Inget konto behövs. Måltidsfoton lämnar telefonen bara när du skannar ett. Exportera en säkerhetskopia när du vill.",
   "glp_exportBackupBtn": "Kopiera lokal JSON-backup",
   "glp_backupCopied": "JSON-backup kopierad",
   "glp_restoreBackupTitle": "Återställ JSON-backup",

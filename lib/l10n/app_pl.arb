@@ -10,16 +10,11 @@
   "tab_meals": "Posiłki",
   "tab_achievements": "Nagrody",
   "tab_profile": "Konto",
-  "timer_fasting": "Czas postu",
   "timer_remaining": "Pozostało",
   "timer_elapsed": "Minęło",
   "timer_start": "Rozpocznij",
   "timer_stop": "Zatrzymaj",
   "timer_completed": "Gratulacje!",
-  "timer_completedMessage": "Udało Ci się ukończyć post!",
-  "timer_selectPlan": "Wybierz plan postu",
-  "timer_stopConfirm": "Czy na pewno chcesz zakończyć post wcześniej?",
-  "timer_stopTitle": "Zakończ post",
   "timer_cancel": "Anuluj",
   "timer_confirmStop": "Tak, zakończ",
   "phase_anabolic": "Anaboliczna",
@@ -36,14 +31,11 @@
   "stats_week": "Tydzień",
   "stats_month": "Miesiąc",
   "stats_year": "Rok",
-  "stats_totalFasts": "Łączna liczba postów",
   "stats_average": "Średnia",
-  "stats_fastDuration": "czas trwania postu",
   "stats_streak": "Seria",
   "stats_daysConsecutive": "dni z rzędu",
   "stats_success": "Sukces",
   "stats_completion": "ukończenie",
-  "stats_weeklyFasting": "Post tygodniowy",
   "stats_monthlyView": "Widok miesiąca",
   "stats_weightChange": "Zmiana masy ciała",
   "heatmap_none": "Brak",
@@ -51,9 +43,7 @@
   "heatmap_good": "Dobra",
   "heatmap_full": "Pełna",
   "meals_title": "Planer posiłków",
-  "meals_eatingWindow": "Okno żywieniowe",
   "meals_windowOpen": "Otwarte",
-  "meals_windowFasting": "Post",
   "meals_calories": "Kalorie",
   "meals_protein": "Białko",
   "meals_carbs": "Węglowodany",
@@ -91,8 +81,6 @@
   "profile_privacyPolicy": "Polityka prywatności",
   "profile_version": "Wersja",
   "onboarding_welcome": "Witaj",
-  "onboarding_welcomeDesc": "Przejmij kontrolę nad swoją drogą\nz postem przerywanym",
-  "onboarding_featureTimer": "Inteligentny minutnik postu",
   "onboarding_featureStats": "Szczegółowe statystyki i wykresy",
   "onboarding_featureMeals": "Planer posiłków i propozycje przepisów",
   "onboarding_getStarted": "Zaczynamy",
@@ -111,7 +99,6 @@
   "onboarding_goalDiscipline": "Dyscyplina",
   "onboarding_goalDisciplineDesc": "Buduj samodyscyplinę",
   "onboarding_selectPlan": "Wybierz swój plan",
-  "onboarding_selectPlanDesc": "Wybierz najlepszy dla siebie plan postu",
   "onboarding_bodyInfo": "Wprowadź swoje dane",
   "onboarding_bodyInfoDesc": "Aby otrzymywać spersonalizowane zalecenia",
   "onboarding_gender": "Płeć",
@@ -130,7 +117,6 @@
   "languageEnglish": "English",
   "paywall_title": "Przejdź na Premium",
   "paywall_subtitle": "Odblokuj wykresy 30/90d, skaner AI i raport dla lekarza",
-  "paywall_allPlans": "Wszystkie plany postu",
   "paywall_advancedStats": "Zaawansowane statystyki",
   "paywall_mealPlanner": "Planer posiłków",
   "paywall_themes": "Dostosowanie motywu",
@@ -157,7 +143,6 @@
   "common_enable": "Włącz",
   "streakCard_currentStreak": "Obecna seria",
   "streakCard_longestStreak": "Najdłuższa seria",
-  "streakCard_totalSessions": "Łączna liczba postów",
   "meals_mealType": "Rodzaj posiłku",
   "meals_breakfast": "Śniadanie",
   "meals_lunch": "Obiad",
@@ -241,14 +226,6 @@
   "month_oct": "Październik",
   "month_nov": "Listopad",
   "month_dec": "Grudzień",
-  "meals_fastingWindow": "Post ({hours} godz.)",
-  "@meals_fastingWindow": {
-    "placeholders": {
-      "hours": {
-        "type": "String"
-      }
-    }
-  },
   "meals_eatingWindowHours": "Jedzenie ({hours} godz.)",
   "@meals_eatingWindowHours": {
     "placeholders": {
@@ -261,9 +238,6 @@
   "recipe_avocadoToast": "Tost z awokado",
   "recipe_yogurtBowl": "Miska jogurtu",
   "elapsed_time": "Czas, który upłynął",
-  "fast_ends_on": "Twój post kończy się o",
-  "end_fasting": "Zakończ post",
-  "start_fasting": "Rozpocznij post",
   "water_tracker": "Monitor wody",
   "weight_tracker": "Monitor masy ciała",
   "drink": "Pij",
@@ -298,7 +272,6 @@
   "profile_calmGamificationDesc": "Zmniejsza presję ligi i sezonu",
   "profile_editName": "Edytuj swoje imię",
   "profile_name": "Imię",
-  "circle_title": "Krąg postu",
   "circle_you": "Ty",
   "circle_tagline": "Razem, bez presji.",
   "circle_privacy": "Masa ciała i prywatne pomiary pozostają ukryte. Widoczne są tylko postępy i wsparcie.",
@@ -317,26 +290,10 @@
   "crisis_waterTitle": "Wypij szklankę wody",
   "crisis_waterDesc": "Następnie weź trzy powolne oddechy.",
   "crisis_delayTitle": "Odłóż decyzję o 10 minut",
-  "crisis_delayDesc": "Jeśli źle się czujesz, zakończenie postu nie jest porażką.",
   "crisis_hunger": "Głód",
   "crisis_habit": "Nawyk",
   "crisis_stress": "Stres",
   "crisis_tenMore": "Daj sobie 10 minut",
-  "stats_storyEmpty": "Twój pierwszy post rozpocznie Twoją osobistą historię.",
-  "stats_story": "W tym okresie pościłeś(-aś) {sessions} razy, utrzymałeś(-aś) rytm przez {hours} godzin i osiągnąłeś(-aś) {rate}% ukończenia.",
-  "@stats_story": {
-    "placeholders": {
-      "sessions": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "rate": {
-        "type": "int"
-      }
-    }
-  },
   "stats_storyTitle": "Historia Twojego rytmu",
   "home_todayRhythm": "Dzisiejszy rytm",
   "home_finalHourSupport": "Wsparcie w ostatniej godzinie",
@@ -357,25 +314,7 @@
   "weather_listen": "Daleko zaszedłeś(-aś); słuchaj swojego ciała.",
   "weather_onPlan": "Dzisiejsze tempo odpowiada Twojemu planowi.",
   "weather_challenging": "Ta godzina była wcześniej trudna; tryb wsparcia jest gotowy.",
-  "replay_copied": "Podsumowanie postu skopiowane",
   "replay_button": "Podsumowanie",
-  "replay_text": "Ukończyłem(-am) post {plan} w {hours} godz. {minutes} min · {phase}",
-  "@replay_text": {
-    "placeholders": {
-      "plan": {
-        "type": "String"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "phase": {
-        "type": "String"
-      }
-    }
-  },
   "journey_label": "Podróż metaboliczna",
   "journey_now": "Teraz",
   "journey_next": "{time} do fazy {phase}",
@@ -483,40 +422,23 @@
       }
     }
   },
-  "explore_guide": "Przewodnik po poście",
-  "explore_guideDesc": "Wszystko, co musisz wiedzieć o poście przerywanym",
   "explore_circleDesc": "Dziel się spokojnym wsparciem ze swoją prywatną grupą.",
   "explore_faq": "Często zadawane pytania",
   "explore_education": "Te treści służą wyłącznie ogólnej edukacji i nie stanowią diagnozy medycznej ani porady dotyczącej leczenia.",
   "explore_safety": "Zdrowie i bezpieczeństwo",
-  "explore_safetyDesc": "Jeśli masz chorobę, regularnie przyjmujesz leki, masz niepokojące objawy, jesteś w ciąży lub karmisz piersią, skonsultuj się z wykwalifikowanym pracownikiem ochrony zdrowia przed rozpoczęciem postu. Przerwij, jeśli źle się czujesz.",
   "explore_sources": "Źródła",
   "explore_sourcesDesc": "Treść została uproszczona na podstawie poniższych publicznych źródeł zdrowotnych.",
   "explore_sourceError": "Nie udało się otworzyć źródła",
   "explore_rules": "Ważne zasady",
-  "explore_rule1": "Nie spożywaj kalorycznych produktów podczas postu",
   "explore_rule2": "Pij dużo wody i płynów",
-  "explore_rule3": "Jedz zbilansowane posiłki w oknie żywieniowym",
   "explore_rule4": "Przerwij post, jeśli źle się czujesz",
-  "explore_rule5": "Kobiety w ciąży lub karmiące piersią nie powinny pościć",
   "explore_rule6": "Skonsultuj się z lekarzem, jeśli masz chorobę przewlekłą",
   "tip_water": "Dbaj o nawodnienie",
   "tip_waterDesc": "Pij wodę, gdy odczuwasz pragnienie, i przyjmuj płyny z posiłkami. Zapotrzebowanie może zależeć od zdrowia, pogody i aktywności.",
   "tip_food": "Odżywiaj się zdrowo",
-  "tip_foodDesc": "W oknie żywieniowym wybieraj produkty bogate w białko i błonnik oraz zdrowe tłuszcze. Unikaj żywności przetworzonej.",
   "tip_sleep": "Wysypiaj się",
-  "tip_sleepDesc": "Regularny i wystarczający sen wspiera ogólne samopoczucie. Zaplanuj post tak, aby nie zakłócał snu.",
   "tip_exercise": "Lekka aktywność",
-  "tip_exerciseDesc": "Podczas postu możesz spacerować lub ćwiczyć jogę. Unikaj ciężkich treningów, zwłaszcza w pierwszych tygodniach, zanim organizm się przystosuje.",
   "tip_drinks": "Dozwolone napoje",
-  "tip_drinksDesc": "Podczas postu możesz pić wodę, czystą herbatę i czarną kawę bez cukru i mleka. Te napoje nie przerywają postu.",
-  "faq_drinks": "Co mogę pić podczas postu?",
-  "faq_drinksAnswer": "Możesz pić wodę, czystą herbatę i czarną kawę bez cukru i mleka. Kaloryczne napoje przerywają post.",
-  "faq_plan": "Który plan postu wybrać?",
-  "faq_planAnswer": "Jeśli zaczynasz, wybierz 12:12 lub 14:10. Jeśli masz doświadczenie, spróbuj 16:8 lub 18:6. 20:4 i OMAD są dla zaawansowanych.",
-  "faq_exercise": "Czy mogę ćwiczyć podczas postu?",
-  "faq_exerciseAnswer": "Tak, ale unikaj intensywnych treningów. Lekkie kardio, spacery i joga są idealne. Trening siłowy zaplanuj blisko okna żywieniowego.",
-  "faq_weight": "Czy post pomaga schudnąć?",
   "faq_weightAnswer": "U niektórych osób ograniczenie czasu jedzenia może zmniejszyć całkowite spożycie energii. Wyniki są różne, a długofalowe skutki nadal są badane.",
   "plan_12_desc": "Poziom początkujący",
   "plan_12_detail": "Idealny dla początkujących. Pość przez 12 godzin, wliczając sen.",
@@ -535,25 +457,17 @@
   "plan_warrior_desc": "Dieta wojownika",
   "plan_warrior_detail": "W ciągu dnia jedz lekko, a główny posiłek zjedz w czterogodzinnym oknie wieczorem.",
   "award_first_title": "Pierwszy krok",
-  "award_first_desc": "Ukończ swój pierwszy post",
   "award_rhythm3_title": "Trzydniowy rytm",
   "award_rhythm3_desc": "Utrzymaj rytm przez trzy dni",
   "award_hours24_title": "24 godziny",
-  "award_hours24_desc": "Pość łącznie przez 24 godziny",
   "award_week_title": "Tygodniowy rytm",
   "award_week_desc": "Zbuduj serię siedmiu dni",
-  "award_fasts10_title": "10 postów",
-  "award_fasts10_desc": "Ukończ dziesięć postów",
   "award_hours100_title": "100 godzin",
   "award_hours100_desc": "Osiągnij łącznie 100 godzin",
   "award_rhythm30_title": "30-dniowy rytm",
   "award_rhythm30_desc": "Zbuduj serię trzydziestu dni",
-  "award_fasts50_title": "50 postów",
-  "award_fasts50_desc": "Ukończ pięćdziesiąt postów",
   "award_hours500_title": "500 godzin",
   "award_hours500_desc": "Osiągnij łącznie 500 godzin",
-  "award_fasts100_title": "100 postów",
-  "award_fasts100_desc": "Ukończ sto postów",
   "award_rhythm90_title": "90-dniowy rytm",
   "award_rhythm90_desc": "Zbuduj serię dziewięćdziesięciu dni",
   "award_year_title": "Roczna podróż",
@@ -563,21 +477,12 @@
   "awards_nextGoal": "Następny cel",
   "awards_allYours": "Wszystkie osiągnięcia należą do Ciebie",
   "awards_dayStreak": "dni z rzędu",
-  "awards_fasts": "postów",
   "awards_total": "łącznie",
   "awards_stageStart": "Początek",
   "awards_stageRhythm": "Rytm",
   "awards_stageEndurance": "Wytrzymałość",
   "awards_stageMastery": "Mistrzostwo",
   "awards_completed": "Ukończono",
-  "awards_fastsRemaining": "Pozostało {count} postów",
-  "@awards_fastsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "awards_daysRemaining": "Pozostało {count} dni",
   "@awards_daysRemaining": {
     "placeholders": {
@@ -611,14 +516,6 @@
   },
   "game_shieldsDesc": "Otrzymujesz jedną za każde siedem ukończeń. Pominięty dzień nigdy nie usuwa postępów.",
   "game_league": "Prywatna liga tygodniowa",
-  "game_leagueDesc": "Twój wynik rytmu znajduje się w {percent}. percentylu prywatnego modelu lokalnego. Masa ciała i skrajny post nigdy nie są klasyfikowane.",
-  "@game_leagueDesc": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
   "game_levelSemantics": "Poziom {level}, {xp} punktów doświadczenia",
   "@game_levelSemantics": {
     "placeholders": {
@@ -638,13 +535,11 @@
   "quest_hydrate": "Osiągnij połowę celu nawodnienia",
   "quest_steady": "Chroń swoją serię",
   "badge_first_title": "Pierwszy krok",
-  "badge_first_desc": "Zapisz swój pierwszy post",
   "badge_rhythm7_title": "Strażnik rytmu",
   "badge_rhythm7_desc": "Osiągnij serię 7 dni",
   "badge_rhythm3_title": "Trzydniowy rytm",
   "badge_rhythm3_desc": "Osiągnij serię 3 dni",
   "badge_target1_title": "Pierwszy cel",
-  "badge_target1_desc": "Ukończ pierwszy post docelowy",
   "badge_target3_title": "Trzy kroki",
   "badge_target3_desc": "Ukończ 3 cele",
   "badge_water_title": "Równowaga",
@@ -658,7 +553,6 @@
   "badge_target20_title": "Dwadzieścia celów",
   "badge_target20_desc": "Ukończ 20 celów",
   "badge_fast16_title": "16 godzin",
-  "badge_fast16_desc": "Osiągnij 16 godzin w jednym poście",
   "badge_hours50_title": "50 godzin",
   "badge_hours50_desc": "Zapisz łącznie 50 godzin",
   "badge_hours100_title": "Sto godzin",
@@ -693,7 +587,6 @@
   "paywall_nothingToRestore": "Nie znaleziono wcześniejszego zakupu.",
   "paywall_restoreFailed": "Nie udało się przywrócić zakupów.",
   "paywall_terms": "Warunki użytkowania",
-  "permission_notificationDesc": "Przypomnienia o poście, aktualizacje faz i powiadomienia o ukończeniu",
   "profile_privacyChoices": "Opcje prywatności",
   "paywall_autoRenewInfo": "Subskrypcje odnawiają się automatycznie, chyba że anulujesz je co najmniej 24 godziny przed końcem okresu. Możesz nimi zarządzać lub anulować je w ustawieniach App Store.",
   "paywall_perMonth": "{price} / miesiąc",
@@ -773,7 +666,6 @@
   "foodScan_errorUnreadable": "Nie udało się przeanalizować tego zdjęcia. Spróbuj innego.",
   "paywall_aiFoodScan": "Skanowanie jedzenia przez AI",
   "paywall_aiFoodScanDesc": "Zrób zdjęcie posiłku i zapisz kalorie oraz makroskładniki w kilka sekund",
-  "completion_earlyTitle": "Post zakończony",
   "completion_earlyMessage": "Dzisiejszy czas został zapisany. Seria i postęp osiągnięć nie zmieniły się, ponieważ cel nie został ukończony.",
   "glp_continue": "Dalej",
   "glp_weekdayMon": "Pn",
@@ -789,13 +681,13 @@
   "glp_notifShotSoonBody": "Następna dawka {medication} wypada w ciągu 12 godzin.",
   "glp_onboardingStart": "Rozpocznij",
   "glp_onboardingWelcomeTitle": "Twój prywatny dziennik GLP-1",
-  "glp_onboardingWelcomeSubtitle": "Śledź dawki, szacowany poziom leku, objawy i dzienne białko, w 100% lokalnie.",
+  "glp_onboardingWelcomeSubtitle": "Śledź cotygodniowe zastrzyki, szacowane poziomy aktywne, skutki uboczne i dzienne białko. Bez konta.",
   "glp_onboardingFeatLevelsTitle": "Krzywa szacowanego poziomu",
   "glp_onboardingFeatLevelsDesc": "Zobacz szczyty i spadki w tygodniowym cyklu.",
   "glp_onboardingFeatProteinTitle": "Skaner AI białka i błonnika",
-  "glp_onboardingFeatProteinDesc": "Zrób zdjęcie posiłku, by chronić mięśnie i trawienie.",
-  "glp_onboardingFeatPrivacyTitle": "100% prywatności na urządzeniu",
-  "glp_onboardingFeatPrivacyDesc": "Bez konta. Twój dziennik zdrowia zostaje w telefonie.",
+  "glp_onboardingFeatProteinDesc": "Zrób zdjęcie posiłku, aby oszacować białko i błonnik.",
+  "glp_onboardingFeatPrivacyTitle": "Prywatność przede wszystkim",
+  "glp_onboardingFeatPrivacyDesc": "Bez konta. Twój dziennik zdrowia jest zapisany w telefonie. Zdjęcia posiłków są wysyłane do analizy AI tylko podczas skanowania.",
   "glp_onboardingMedTitle": "Jaki GLP-1 śledzisz?",
   "glp_onboardingMedSubtitle": "Służy wyłącznie do personalizacji harmonogramu i okresu półtrwania.",
   "glp_currentDoseLabel": "Aktualna dawka",
@@ -908,8 +800,8 @@
   "glp_copiedToClipboard": "Skopiowano do schowka",
   "glp_planSettingsTitle": "Lek i harmonogram",
   "glp_proCardSubtitle": "Odblokuj wykresy 30/90d, skaner AI i raport dla lekarza",
-  "glp_privacyLocalTitle": "100% prywatności lokalnej",
-  "glp_privacyLocalDesc": "Bez konta i chmury. Eksportuj kopię w dowolnej chwili.",
+  "glp_privacyLocalTitle": "Dziennik zapisany w telefonie",
+  "glp_privacyLocalDesc": "Bez konta. Zdjęcia posiłków opuszczają telefon tylko podczas skanowania. Eksportuj kopię zapasową w każdej chwili.",
   "glp_exportBackupBtn": "Kopiuj kopię JSON",
   "glp_backupCopied": "Kopia JSON skopiowana",
   "glp_restoreBackupTitle": "Przywróć kopię JSON",
