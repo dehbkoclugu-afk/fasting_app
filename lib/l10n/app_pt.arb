@@ -721,7 +721,7 @@
   "foodScan_quotaReached": "Você usou os escaneamentos de hoje. Tente amanhã.",
   "foodScan_privacyNote": "A foto é enviada à API Gemini do Google para análise e não é armazenada nos nossos servidores.",
   "foodScan_consentTitle": "Enviar fotos ao Google Gemini?",
-  "foodScan_consentBody": "Para estimar calorias e macronutrientes, cada foto de refeição que você tirar ou escolher é enviada ao serviço de IA Gemini do Google. A foto é usada apenas para esta análise e não é armazenada em nossos servidores.",
+  "foodScan_consentBody": "Para estimar calorias e macros, cada foto de refeição que você tira ou escolhe é enviada ao serviço de IA Gemini do Google. O Google pode usar as fotos para melhorar seus produtos e revisores humanos podem vê-las, então deixe pessoas, documentos e outros dados pessoais fora do enquadramento. Não armazenamos as fotos em nossos servidores.",
   "foodScan_consentAgree": "Aceitar e continuar",
   "foodScan_analyzing": "Analisando sua refeição…",
   "foodScan_analyzingHint": "Isso costuma levar alguns segundos",
@@ -830,6 +830,8 @@
   "glp_sevMild": "Leve",
   "glp_sevModerate": "Mod",
   "glp_sevSevere": "Alto",
+  "glp_redFlagTitle": "Fale com o seu médico",
+  "glp_redFlagBody": "Indicou um efeito secundário como alto. Fale sobre isso com o seu médico ou farmacêutico. Procure ajuda médica urgente se tiver dor de estômago intensa que não passa (pode estender-se às costas), vómitos que o impedem de reter líquidos, inchaço da cara ou da garganta, ou dificuldade em respirar.",
   "glp_logFirstShot": "Registrar 1ª dose",
   "glp_shotDueNow": "Dia da dose!",
   "glp_daysHoursShort": "{days}d {hours}h",
@@ -897,5 +899,9 @@
   "glp_shotDayChecklistTitle": "Lista do dia de dose",
   "glp_checklistHydrate": "Beba 500 ml de água com eletrólitos",
   "glp_checklistProtein": "Faça uma refeição leve rica em proteína",
-  "glp_checklistSite": "Prepare e alterne o local de injeção"
+  "glp_checklistSite": "Prepare e alterne o local de injeção",
+  "paywall_trialThen": "{days} dias de teste grátis, depois {price} ({plan})",
+  "profile_deleteData": "Excluir todos os meus dados",
+  "profile_deleteDataAction": "Excluir tudo",
+  "glp_deleteDataConfirm": "Isso apaga permanentemente suas aplicações, sintomas, peso, refeições, água e configurações deste aparelho. Não dá para desfazer. Assinaturas são gerenciadas na sua conta da loja."
 }

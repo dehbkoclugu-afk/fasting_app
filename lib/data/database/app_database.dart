@@ -1,9 +1,10 @@
 import 'dart:io';
 
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
+
+import 'database_encryption.dart';
 
 import 'tables/fasting_sessions.dart';
 import 'tables/body_metrics.dart';
@@ -50,8 +51,9 @@ class AppDatabase extends _$AppDatabase {
   // --- GLP-1 Injections ---
 
   Future<List<GlpInjection>> getAllInjections() {
-    return (select(glpInjections)
-      ..orderBy([(i) => OrderingTerm.desc(i.injectedAt)])).get();
+    return (select(
+      glpInjections,
+    )..orderBy([(i) => OrderingTerm.desc(i.injectedAt)])).get();
   }
 
   Future<GlpInjection?> getLatestInjection() {
@@ -76,8 +78,9 @@ class AppDatabase extends _$AppDatabase {
   // --- Side Effects & Food Noise Logs ---
 
   Future<List<SymptomLog>> getAllSymptomLogs() {
-    return (select(symptomLogs)
-      ..orderBy([(s) => OrderingTerm.desc(s.loggedAt)])).get();
+    return (select(
+      symptomLogs,
+    )..orderBy([(s) => OrderingTerm.desc(s.loggedAt)])).get();
   }
 
   Future<List<SymptomLog>> getSymptomLogsForDate(DateTime date) {
@@ -135,8 +138,9 @@ class AppDatabase extends _$AppDatabase {
       final active = await getActiveSession();
       if (active != null) return active;
       final id = await into(fastingSessions).insert(session);
-      return (select(fastingSessions)
-        ..where((s) => s.id.equals(id))).getSingle();
+      return (select(
+        fastingSessions,
+      )..where((s) => s.id.equals(id))).getSingle();
     });
   }
 
@@ -146,14 +150,16 @@ class AppDatabase extends _$AppDatabase {
     required int actualMinutes,
     required bool completed,
   }) async {
-    final changed = await (update(fastingSessions)
-      ..where((s) => s.id.equals(id) & s.endTime.isNull())).write(
-      FastingSessionsCompanion(
-        endTime: Value(endTime),
-        actualMinutes: Value(actualMinutes),
-        completed: Value(completed),
-      ),
-    );
+    final changed =
+        await (update(
+          fastingSessions,
+        )..where((s) => s.id.equals(id) & s.endTime.isNull())).write(
+          FastingSessionsCompanion(
+            endTime: Value(endTime),
+            actualMinutes: Value(actualMinutes),
+            completed: Value(completed),
+          ),
+        );
     return changed == 1;
   }
 
@@ -167,8 +173,9 @@ class AppDatabase extends _$AppDatabase {
   // --- Body Metrics ---
 
   Future<List<BodyMetric>> getAllMetrics() {
-    return (select(bodyMetrics)
-      ..orderBy([(m) => OrderingTerm.desc(m.date)])).get();
+    return (select(
+      bodyMetrics,
+    )..orderBy([(m) => OrderingTerm.desc(m.date)])).get();
   }
 
   Future<BodyMetric?> getLatestMetric() {
@@ -196,8 +203,9 @@ class AppDatabase extends _$AppDatabase {
   // --- Meals ---
 
   Future<List<Meal>> getAllMeals() {
-    return (select(meals)
-      ..orderBy([(m) => OrderingTerm.desc(m.dateTime_)])).get();
+    return (select(
+      meals,
+    )..orderBy([(m) => OrderingTerm.desc(m.dateTime_)])).get();
   }
 
   Future<List<Meal>> getMealsInRange(DateTime start, DateTime end) {
@@ -228,17 +236,18 @@ class AppDatabase extends _$AppDatabase {
   // --- Water Intake ---
 
   Future<List<WaterIntakeData>> getAllWater() {
-    return (select(waterIntake)
-      ..orderBy([(w) => OrderingTerm.desc(w.date)])).get();
+    return (select(
+      waterIntake,
+    )..orderBy([(w) => OrderingTerm.desc(w.date)])).get();
   }
 
   Future<List<WaterIntakeData>> getWaterInRange(DateTime start, DateTime end) {
-    return (select(waterIntake)
-      ..where(
-        (w) =>
-            w.date.isBiggerOrEqualValue(start) &
-            w.date.isSmallerThanValue(end),
-      )).get();
+    return (select(waterIntake)..where(
+          (w) =>
+              w.date.isBiggerOrEqualValue(start) &
+              w.date.isSmallerThanValue(end),
+        ))
+        .get();
   }
 
   Future<List<WaterIntakeData>> getWaterForDate(DateTime date) {
@@ -271,9 +280,9 @@ class AppDatabase extends _$AppDatabase {
   // --- Settings ---
 
   Future<String?> getSetting(String key) async {
-    final result =
-        await (select(settings)
-          ..where((s) => s.key.equals(key))).getSingleOrNull();
+    final result = await (select(
+      settings,
+    )..where((s) => s.key.equals(key))).getSingleOrNull();
     return result?.value;
   }
 
@@ -281,6 +290,15 @@ class AppDatabase extends _$AppDatabase {
     return into(settings).insertOnConflictUpdate(
       SettingsCompanion(key: Value(key), value: Value(value)),
     );
+  }
+
+  /// Erases every table: shots, symptoms, metrics, meals, water, settings.
+  Future<void> deleteAllUserData() {
+    return transaction(() async {
+      for (final table in allTables) {
+        await delete(table).go();
+      }
+    });
   }
 
   /// Replaces GLP-1 user records atomically during local JSON backup restore.
@@ -317,10 +335,19 @@ class AppDatabase extends _$AppDatabase {
   }
 }
 
+Future<File> _databaseFile() async {
+  final dbFolder = await getApplicationDocumentsDirectory();
+  return File(p.join(dbFolder.path, 'fasting_app.sqlite'));
+}
+
+/// FastTrack 1.3.x encrypted this file in place; opening it as plaintext
+/// fails for every user upgrading from that version.
+/// Removes a database that could not be decrypted after its key was lost.
+Future<void> deleteUnreadableDatabaseCopy() async {
+  final copy = File(unreadableDatabasePath((await _databaseFile()).path));
+  if (copy.existsSync()) copy.deleteSync();
+}
+
 LazyDatabase _openConnection() {
-  return LazyDatabase(() async {
-    final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'fasting_app.sqlite'));
-    return NativeDatabase.createInBackground(file);
-  });
+  return LazyDatabase(() async => openEncryptedDatabase(await _databaseFile()));
 }

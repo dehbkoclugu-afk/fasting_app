@@ -3115,7 +3115,7 @@ abstract class AppLocalizations {
   /// No description provided for @foodScan_consentBody.
   ///
   /// In en, this message translates to:
-  /// **'To estimate calories and macros, each meal photo you take or choose is sent to Google\'s Gemini AI service. The photo is used only for this analysis and is not stored on our servers.'**
+  /// **'To estimate calories and macros, each meal photo you take or choose is sent to Google\'s Gemini AI service. Google may use photos to improve its products, and human reviewers may see them, so keep people, documents and other personal details out of the frame. We don\'t store photos on our servers.'**
   String get foodScan_consentBody;
 
   /// No description provided for @foodScan_consentAgree.
@@ -3754,6 +3754,18 @@ abstract class AppLocalizations {
   /// **'High'**
   String get glp_sevSevere;
 
+  /// No description provided for @glp_redFlagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to your prescriber'**
+  String get glp_redFlagTitle;
+
+  /// No description provided for @glp_redFlagBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You rated a side effect as high. Contact your doctor or pharmacist about it. Get urgent medical help if you have severe stomach pain that won\'t go away (it may spread to your back), vomiting that stops you keeping fluids down, swelling of the face or throat, or trouble breathing.'**
+  String get glp_redFlagBody;
+
   /// No description provided for @glp_logFirstShot.
   ///
   /// In en, this message translates to:
@@ -4161,6 +4173,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prep & rotate your injection site'**
   String get glp_checklistSite;
+
+  /// No description provided for @paywall_trialThen.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}-day free trial, then {price} ({plan})'**
+  String paywall_trialThen(int days, String price, String plan);
+
+  /// No description provided for @profile_deleteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all my data'**
+  String get profile_deleteData;
+
+  /// No description provided for @profile_deleteDataAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get profile_deleteDataAction;
+
+  /// No description provided for @glp_deleteDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your shots, symptoms, weight, meals, water and settings from this device. It cannot be undone. Subscriptions are managed in your store account.'**
+  String get glp_deleteDataConfirm;
 }
 
 class _AppLocalizationsDelegate

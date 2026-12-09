@@ -103,7 +103,7 @@ class GlpMedication {
   static const custom = GlpMedication(
     id: 'custom',
     genericName: 'Custom GLP-1',
-    commonBrands: 'Custom / Compounded',
+    commonBrands: 'Other / Custom',
     halfLifeHours: 144.0,
     tMaxHours: 36.0,
     absorptionRatePerHour: 0.078,
@@ -118,12 +118,15 @@ class GlpMedication {
     tirzepatide,
     liraglutide,
     oralSemaglutide,
-    retatrutide,
     custom,
   ];
 
+  /// No longer selectable (unapproved drug, store policy risk) but still
+  /// resolvable so existing logs keep their pharmacokinetic profile.
+  static const List<GlpMedication> _legacy = [retatrutide];
+
   static GlpMedication byId(String id) {
-    for (final med in all) {
+    for (final med in [...all, ..._legacy]) {
       if (med.id == id) return med;
     }
     return semaglutide;

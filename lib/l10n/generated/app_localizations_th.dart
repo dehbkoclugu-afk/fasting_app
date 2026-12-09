@@ -1603,7 +1603,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'เพื่อประมาณแคลอรีและสารอาหารหลัก รูปอาหารทุกรูปที่คุณถ่ายหรือเลือกจะถูกส่งไปยังบริการ AI Gemini ของ Google รูปภาพจะใช้สำหรับการวิเคราะห์นี้เท่านั้นและไม่ถูกจัดเก็บบนเซิร์ฟเวอร์ของเรา';
+      'เพื่อประเมินแคลอรีและสารอาหารหลัก รูปอาหารทุกรูปที่คุณถ่ายหรือเลือกจะถูกส่งไปยังบริการ AI Gemini ของ Google ซึ่ง Google อาจใช้รูปเพื่อปรับปรุงผลิตภัณฑ์และผู้ตรวจสอบที่เป็นมนุษย์อาจเห็นได้ ดังนั้นอย่าให้มีบุคคล เอกสาร หรือข้อมูลส่วนตัวอื่นในภาพ เราไม่เก็บรูปภาพไว้บนเซิร์ฟเวอร์ของเรา';
 
   @override
   String get foodScan_consentAgree => 'ยอมรับและดำเนินการต่อ';
@@ -1949,6 +1949,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get glp_sevSevere => 'มาก';
 
   @override
+  String get glp_redFlagTitle => 'ปรึกษาแพทย์ของคุณ';
+
+  @override
+  String get glp_redFlagBody =>
+      'คุณให้คะแนนผลข้างเคียงอยู่ในระดับมาก โปรดปรึกษาแพทย์หรือเภสัชกรของคุณ รีบไปพบแพทย์ทันทีหากมีอาการปวดท้องรุนแรงที่ไม่หายไป (อาจร้าวไปถึงหลัง) อาเจียนจนไม่สามารถดื่มน้ำได้ ใบหน้าหรือลำคอบวม หรือหายใจลำบาก';
+
+  @override
   String get glp_logFirstShot => 'บันทึกโดสแรก';
 
   @override
@@ -2174,4 +2181,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'เตรียมและสลับตำแหน่งฉีดยา';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return 'ทดลองใช้ฟรี $days วัน จากนั้น $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'ลบข้อมูลทั้งหมดของฉัน';
+
+  @override
+  String get profile_deleteDataAction => 'ลบทั้งหมด';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'การดำเนินการนี้จะลบการฉีดยา อาการ น้ำหนัก มื้ออาหาร การดื่มน้ำ และการตั้งค่าออกจากอุปกรณ์นี้อย่างถาวร ไม่สามารถย้อนกลับได้ การสมัครสมาชิกจัดการได้ในบัญชีสโตร์ของคุณ';
 }

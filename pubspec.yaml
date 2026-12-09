@@ -1,10 +1,10 @@
 name: fasting_app
 description: "GLP-1 Shot, Estimated Level & AI Protein/Fiber Companion"
 publish_to: 'none'
-version: 2.0.0+30
+version: 2.0.0+35
 
 environment:
-  sdk: ^3.7.0-323.2.beta
+  sdk: ^3.10.0
 
 dependencies:
   flutter:
@@ -21,8 +21,9 @@ dependencies:
   go_router: ^14.8.1
 
   # Database
-  drift: ^2.22.1
-  sqlite3_flutter_libs: ^0.5.28
+  drift: ^2.32.0
+  sqlite3: '>=3.1.5 <3.6.0'
+  flutter_secure_storage: ^11.2.0
   path_provider: ^2.1.5
   path: ^1.9.1
 
@@ -56,12 +57,15 @@ dependencies:
   google_mobile_ads: ^6.0.0
   app_tracking_transparency: ^2.0.7
   url_launcher: ^6.3.2
+  in_app_review: ^2.0.12
+  sentry_flutter: ^9.0.0
+  facebook_app_events: 0.28.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
-  drift_dev: ^2.22.1
+  drift_dev: ^2.32.0
   build_runner: ^2.4.14
   flutter_launcher_icons: ^0.14.3
   flutter_native_splash: ^2.4.4
@@ -113,3 +117,12 @@ flutter:
     - assets/animations/
     - assets/mascot/
     - assets/lumi_cards/
+    # Static Outfit / Plus Jakarta Sans weights (instanced from google/fonts
+    # variable fonts). google_fonts loads these before trying the network.
+    - assets/fonts/
+
+# Encrypted database (SQLite3MultipleCiphers); 1.3.x installs are already encrypted.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc

@@ -19,6 +19,9 @@ class WeightChart extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    // Callers pass newest-first or oldest-first; the x axis is time, so sort.
+    final weightData = [...this.weightData]
+      ..sort((a, b) => (a['date'] as DateTime).compareTo(b['date'] as DateTime));
 
     if (weightData.isEmpty) {
       return FastingSplitArtCard(
@@ -58,9 +61,15 @@ class WeightChart extends StatelessWidget {
     final spots = weightData.asMap().entries.map((entry) {
       return FlSpot(entry.key.toDouble(), entry.value['weight'] as double);
     }).toList();
-    final weights = weightData.map((data) => data['weight'] as double).toList();
+    // The target line must stay inside the axis even when it is far away.
+    final weights = [
+      ...weightData.map((data) => data['weight'] as double),
+      if (targetWeight != null) targetWeight!,
+    ];
     final minWeight = weights.reduce((a, b) => a < b ? a : b) - 2;
     final maxWeight = weights.reduce((a, b) => a > b ? a : b) + 2;
+    // One record still needs a visible width for the target line.
+    final maxX = spots.length > 1 ? spots.length - 1.0 : 1.0;
 
     return Container(
       height: 236,
@@ -75,6 +84,8 @@ class WeightChart extends StatelessWidget {
           LineChartData(
             minY: minWeight,
             maxY: maxWeight,
+            minX: 0,
+            maxX: maxX,
             gridData: FlGridData(
               show: true,
               drawVerticalLine: false,
@@ -164,7 +175,7 @@ class WeightChart extends StatelessWidget {
                 LineChartBarData(
                   spots: [
                     FlSpot(0, targetWeight!),
-                    FlSpot(spots.length.toDouble() - 1, targetWeight!),
+                    FlSpot(maxX, targetWeight!),
                   ],
                   isCurved: false,
                   color: AppColors.success.withValues(alpha: .75),

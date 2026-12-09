@@ -23,9 +23,11 @@ class ShotRecord {
 
 class LevelPoint {
   final DateTime time;
-  final double levelMg;
 
-  const LevelPoint({required this.time, required this.levelMg});
+  /// Level as % of the latest dose cycle's peak (see [GlpPharmacokinetics.levelPercentAt]).
+  final double percent;
+
+  const LevelPoint({required this.time, required this.percent});
 }
 
 enum GlpCyclePhase {
@@ -93,6 +95,33 @@ class GlpPharmacokinetics {
     return total;
   }
 
+  /// Peak of the latest dose cycle: total level at the latest shot's Tmax.
+  /// Used as the 100% reference so the UI never shows a pseudo blood level
+  /// in mg.
+  static double latestCyclePeak(List<ShotRecord> shots) {
+    if (shots.isEmpty) return 0.0;
+    final latest = shots.reduce(
+      (a, b) => a.injectedAt.isAfter(b.injectedAt) ? a : b,
+    );
+    final med = GlpMedication.byId(latest.medicationId);
+    final ke = math.ln2 / med.halfLifeHours;
+    final ka = med.absorptionRatePerHour;
+    final tMaxHours =
+        (ka - ke).abs() < 1e-6 ? 1.0 / ke : math.log(ka / ke) / (ka - ke);
+    return estimateLevelAt(
+      shots,
+      latest.injectedAt.add(Duration(minutes: (tMaxHours * 60).round())),
+    );
+  }
+
+  /// Level at [at] as % of [latestCyclePeak]. Earlier cycles at a higher
+  /// dose can read above 100.
+  static double levelPercentAt(List<ShotRecord> shots, DateTime at) =>
+      _toPercent(estimateLevelAt(shots, at), latestCyclePeak(shots));
+
+  static double _toPercent(double level, double peak) =>
+      peak > 0 ? level / peak * 100.0 : 0.0;
+
   /// Generates [points] evenly spaced curve samples between [start] and [end].
   static List<LevelPoint> generateCurve(
     List<ShotRecord> shots, {
@@ -100,15 +129,18 @@ class GlpPharmacokinetics {
     required DateTime end,
     int points = 56,
   }) {
-    if (points < 2 || !end.isAfter(start)) {
-      return [LevelPoint(time: start, levelMg: estimateLevelAt(shots, start))];
-    }
+    final peak = latestCyclePeak(shots);
+    LevelPoint at(DateTime time) => LevelPoint(
+      time: time,
+      percent: _toPercent(estimateLevelAt(shots, time), peak),
+    );
+    if (points < 2 || !end.isAfter(start)) return [at(start)];
     final totalMinutes = end.difference(start).inMinutes;
     final stepMinutes = totalMinutes / (points - 1);
-    return List<LevelPoint>.generate(points, (i) {
-      final time = start.add(Duration(minutes: (stepMinutes * i).round()));
-      return LevelPoint(time: time, levelMg: estimateLevelAt(shots, time));
-    });
+    return List<LevelPoint>.generate(
+      points,
+      (i) => at(start.add(Duration(minutes: (stepMinutes * i).round()))),
+    );
   }
 
   /// Computes the next scheduled shot timestamp.

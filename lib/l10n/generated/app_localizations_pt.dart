@@ -1619,7 +1619,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Para estimar calorias e macronutrientes, cada foto de refeição que você tirar ou escolher é enviada ao serviço de IA Gemini do Google. A foto é usada apenas para esta análise e não é armazenada em nossos servidores.';
+      'Para estimar calorias e macros, cada foto de refeição que você tira ou escolhe é enviada ao serviço de IA Gemini do Google. O Google pode usar as fotos para melhorar seus produtos e revisores humanos podem vê-las, então deixe pessoas, documentos e outros dados pessoais fora do enquadramento. Não armazenamos as fotos em nossos servidores.';
 
   @override
   String get foodScan_consentAgree => 'Aceitar e continuar';
@@ -1969,6 +1969,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get glp_sevSevere => 'Alto';
 
   @override
+  String get glp_redFlagTitle => 'Fale com o seu médico';
+
+  @override
+  String get glp_redFlagBody =>
+      'Indicou um efeito secundário como alto. Fale sobre isso com o seu médico ou farmacêutico. Procure ajuda médica urgente se tiver dor de estômago intensa que não passa (pode estender-se às costas), vómitos que o impedem de reter líquidos, inchaço da cara ou da garganta, ou dificuldade em respirar.';
+
+  @override
   String get glp_logFirstShot => 'Registrar 1ª dose';
 
   @override
@@ -2197,6 +2204,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Prepare e alterne o local de injeção';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days dias de teste grátis, depois $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Excluir todos os meus dados';
+
+  @override
+  String get profile_deleteDataAction => 'Excluir tudo';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Isso apaga permanentemente suas aplicações, sintomas, peso, refeições, água e configurações deste aparelho. Não dá para desfazer. Assinaturas são gerenciadas na sua conta da loja.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -3814,7 +3836,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get foodScan_consentBody =>
-      'Para estimar calorias e macronutrientes, cada foto de refeição que você tirar ou escolher é enviada ao serviço de IA Gemini do Google. A foto é usada apenas para esta análise e não é armazenada em nossos servidores.';
+      'Para estimar calorias e macros, cada foto de refeição que você tira ou escolhe é enviada ao serviço de IA Gemini do Google. O Google pode usar as fotos para melhorar seus produtos e revisores humanos podem vê-las, então deixe pessoas, documentos e outros dados pessoais fora do enquadramento. Não armazenamos as fotos em nossos servidores.';
 
   @override
   String get foodScan_consentAgree => 'Aceitar e continuar';
@@ -4164,6 +4186,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get glp_sevSevere => 'Alto';
 
   @override
+  String get glp_redFlagTitle => 'Fale com seu médico';
+
+  @override
+  String get glp_redFlagBody =>
+      'Você marcou um efeito colateral como alto. Converse sobre isso com seu médico ou farmacêutico. Procure atendimento médico urgente se tiver dor de estômago forte que não passa (pode se espalhar para as costas), vômitos que impedem você de manter líquidos, inchaço no rosto ou na garganta, ou dificuldade para respirar.';
+
+  @override
   String get glp_logFirstShot => 'Registrar 1ª dose';
 
   @override
@@ -4392,4 +4421,19 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_checklistSite => 'Prepare e alterne o local da aplicação';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days dias de teste grátis, depois $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Excluir todos os meus dados';
+
+  @override
+  String get profile_deleteDataAction => 'Excluir tudo';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Isso apaga permanentemente suas aplicações, sintomas, peso, refeições, água e configurações deste aparelho. Não dá para desfazer. Assinaturas são gerenciadas na sua conta da loja.';
 }

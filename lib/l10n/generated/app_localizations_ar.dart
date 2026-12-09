@@ -1599,7 +1599,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'لتقدير السعرات الحرارية والعناصر الغذائية، تُرسل كل صورة وجبة تلتقطها أو تختارها إلى خدمة Gemini للذكاء الاصطناعي من Google. تُستخدم الصورة لهذا التحليل فقط ولا تُخزَّن على خوادمنا.';
+      'لتقدير السعرات والمغذيات الكبرى، تُرسل كل صورة وجبة تلتقطها أو تختارها إلى خدمة Gemini للذكاء الاصطناعي من Google. قد تستخدم Google الصور لتحسين منتجاتها وقد يراها مراجعون بشريون، لذا لا تُظهر في الصورة أشخاصًا أو مستندات أو بيانات شخصية أخرى. لا نخزن الصور على خوادمنا.';
 
   @override
   String get foodScan_consentAgree => 'موافق ومتابعة';
@@ -1945,6 +1945,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get glp_sevSevere => 'شديد';
 
   @override
+  String get glp_redFlagTitle => 'تحدّث مع طبيبك';
+
+  @override
+  String get glp_redFlagBody =>
+      'لقد قيّمت أحد الأعراض الجانبية بأنه شديد. تحدّث مع طبيبك أو الصيدلي بشأنه. اطلب مساعدة طبية عاجلة إذا كان لديك ألم شديد في البطن لا يزول (قد يمتد إلى الظهر)، أو قيء يمنعك من الاحتفاظ بالسوائل، أو تورّم في الوجه أو الحلق، أو صعوبة في التنفس.';
+
+  @override
   String get glp_logFirstShot => 'سجّل أول جرعة';
 
   @override
@@ -2172,4 +2179,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'جهّز موضع الحقن وبدّله';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return 'تجربة مجانية لمدة $days يوم، ثم $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'حذف جميع بياناتي';
+
+  @override
+  String get profile_deleteDataAction => 'حذف الكل';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'سيؤدي هذا إلى حذف حقنك وأعراضك ووزنك ووجباتك وشرب الماء والإعدادات نهائيًا من هذا الجهاز. لا يمكن التراجع عن ذلك. تُدار الاشتراكات من حساب المتجر.';
 }

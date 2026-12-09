@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "Ai folosit scanările de azi. Încearcă din nou mâine.",
   "foodScan_privacyNote": "Fotografia este trimisă către Gemini API de la Google pentru analiză și nu este stocată pe serverele noastre.",
   "foodScan_consentTitle": "Trimiți fotografiile către Google Gemini?",
-  "foodScan_consentBody": "Pentru a estima caloriile și macronutrienții, fiecare fotografie cu masa pe care o faci sau o alegi este trimisă serviciului AI Gemini de la Google. Fotografia este folosită doar pentru această analiză și nu este stocată pe serverele noastre.",
+  "foodScan_consentBody": "Pentru a estima caloriile și macronutrienții, fiecare fotografie a mesei făcută sau aleasă este trimisă către serviciul AI Gemini de la Google. Google poate folosi fotografiile pentru a-și îmbunătăți produsele, iar evaluatori umani le pot vedea, așa că lasă în afara cadrului persoane, documente și alte date personale. Nu stocăm fotografiile pe serverele noastre.",
   "foodScan_consentAgree": "Accept și continui",
   "foodScan_analyzing": "Îți analizăm masa…",
   "foodScan_analyzingHint": "De obicei durează câteva secunde",
@@ -858,6 +858,8 @@
   "glp_sevMild": "Ușor",
   "glp_sevModerate": "Mod",
   "glp_sevSevere": "Sever",
+  "glp_redFlagTitle": "Vorbește cu medicul tău",
+  "glp_redFlagBody": "Ai marcat un efect secundar ca sever. Discută despre el cu medicul sau farmacistul. Solicită de urgență ajutor medical dacă ai durere abdominală puternică ce nu trece (se poate extinde spre spate), vărsături care te împiedică să reții lichidele, umflarea feței sau a gâtului ori dificultăți de respirație.",
   "glp_logFirstShot": "Înregistrează 1-a doză",
   "glp_shotDueNow": "Ziua dozei!",
   "glp_daysHoursShort": "{days}z {hours}h",
@@ -925,5 +927,9 @@
   "glp_shotDayChecklistTitle": "Lista zilei de doză",
   "glp_checklistHydrate": "Hidratează-te cu 500 ml apă + electroliți",
   "glp_checklistProtein": "Ia o masă ușoară bogată în proteine",
-  "glp_checklistSite": "Pregătește și rotește locul injecției"
+  "glp_checklistSite": "Pregătește și rotește locul injecției",
+  "paywall_trialThen": "{days} zile de probă gratuită, apoi {price} ({plan})",
+  "profile_deleteData": "Șterge toate datele mele",
+  "profile_deleteDataAction": "Șterge tot",
+  "glp_deleteDataConfirm": "Aceasta șterge definitiv injecțiile, simptomele, greutatea, mesele, apa și setările de pe acest dispozitiv. Acțiunea nu poate fi anulată. Abonamentele se gestionează din contul magazinului."
 }

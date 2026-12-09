@@ -6,7 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/constants/glp_medications.dart';
 import '../../../core/utils/glp_pharmacokinetics.dart';
+import '../../../data/database/app_database.dart';
 import '../../../services/notification_service.dart';
+import '../../timer/providers/water_provider.dart';
 
 class AppSettings {
   final ThemeMode themeMode;
@@ -146,8 +148,33 @@ class AppSettings {
 class SettingsNotifier extends StateNotifier<AppSettings> {
   late final Future<void> ready;
 
-  SettingsNotifier() : super(const AppSettings()) {
+  SettingsNotifier([this._database]) : super(const AppSettings()) {
     ready = _load();
+  }
+
+  final AppDatabase Function()? _database;
+
+  /// FastTrack 1.3.x moved name, height, weight, target weight and age out of
+  /// preferences into the encrypted settings table as `profile_<key>`.
+  Future<Map<String, String>> _legacyProfile() async {
+    final database = _database;
+    if (database == null) return const {};
+    try {
+      final db = database();
+      return {
+        for (final key in const [
+          'userName',
+          'height',
+          'weight',
+          'targetWeight',
+          'age',
+        ])
+          if (await db.getSetting('profile_$key') case final value?) key: value,
+      };
+    } catch (error) {
+      debugPrint('Legacy profile unavailable: $error');
+      return const {};
+    }
   }
 
   Future<void> _load() async {
@@ -171,7 +198,8 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
       age: prefs.getInt('age'),
       isMale: prefs.getBool('isMale') ?? true,
       medicationId: medId,
-      medicationLabel: prefs.getString('glp_medication_label') ?? med.genericName,
+      medicationLabel:
+          prefs.getString('glp_medication_label') ?? med.genericName,
       currentDoseMg:
           prefs.getDouble('glp_current_dose_mg') ?? med.presetDosesMg.first,
       shotIntervalDays:
@@ -194,6 +222,22 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
       showCompanion: prefs.getBool('glp_show_companion') ?? true,
       locale: prefs.getString('locale'),
     );
+    if (prefs.containsKey('weight')) return;
+    // After the prefs-backed state is live, so opening (and possibly
+    // migrating) the database never delays locale and theme.
+    // ponytail: body info returns to plaintext prefs (Lumi's store); move it
+    // into the encrypted settings table if that guarantee matters again.
+    final legacy = await _legacyProfile();
+    if (legacy.isEmpty || !mounted) return;
+    double? number(String key) => double.tryParse(legacy[key] ?? '');
+    state = state.copyWith(
+      userName: state.userName.isEmpty ? legacy['userName'] : null,
+      height: state.height ?? number('height'),
+      weight: state.weight ?? number('weight'),
+      targetWeight: state.targetWeight ?? number('targetWeight'),
+      age: state.age ?? number('age')?.toInt(),
+    );
+    await _save();
   }
 
   Future<void> _save() async {
@@ -218,7 +262,10 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     await prefs.setString('glp_medication_label', state.medicationLabel);
     await prefs.setDouble('glp_current_dose_mg', state.currentDoseMg);
     await prefs.setInt('glp_shot_interval_days', state.shotIntervalDays);
-    await prefs.setInt('glp_preferred_shot_weekday', state.preferredShotWeekday);
+    await prefs.setInt(
+      'glp_preferred_shot_weekday',
+      state.preferredShotWeekday,
+    );
     await prefs.setInt('glp_reminder_hour', state.shotReminderHour);
     await prefs.setInt('glp_reminder_minute', state.shotReminderMinute);
     await prefs.setInt('glp_protein_goal_g', state.proteinGoalGrams);
@@ -300,7 +347,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     _save();
   }
 
-  void setGlpPlan({
+  Future<void> setGlpPlan({
     String? medicationId,
     String? medicationLabel,
     double? currentDoseMg,
@@ -328,7 +375,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
       penDosesRemaining: effectiveRemaining,
       penDosesPerPen: effectivePerPen,
     );
-    unawaited(_saveAndRefreshNotifications());
+    return _saveAndRefreshNotifications();
   }
 
   void setDailyTargets({
@@ -352,10 +399,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
 
   void startNewPen({int? dosesPerPen}) {
     final total = (dosesPerPen ?? state.penDosesPerPen).clamp(1, 30);
-    state = state.copyWith(
-      penDosesPerPen: total,
-      penDosesRemaining: total,
-    );
+    state = state.copyWith(penDosesPerPen: total, penDosesRemaining: total);
     _save();
   }
 
@@ -389,12 +433,12 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     final lastShotMs = prefs.getInt('glp_last_shot_ms');
     final lastShot = lastShotMs != null
         ? ShotRecord(
-          id: 0,
-          medicationId: state.medicationId,
-          doseMg: state.currentDoseMg,
-          site: InjectionSite.abdomenLeft,
-          injectedAt: DateTime.fromMillisecondsSinceEpoch(lastShotMs),
-        )
+            id: 0,
+            medicationId: state.medicationId,
+            doseMg: state.currentDoseMg,
+            site: InjectionSite.abdomenLeft,
+            injectedAt: DateTime.fromMillisecondsSinceEpoch(lastShotMs),
+          )
         : null;
     final nextShot = GlpPharmacokinetics.nextShotTime(
       lastShot: lastShot,
@@ -418,5 +462,5 @@ const _unset = Object();
 final settingsProvider = StateNotifierProvider<SettingsNotifier, AppSettings>((
   ref,
 ) {
-  return SettingsNotifier();
+  return SettingsNotifier(() => ref.read(databaseProvider));
 });

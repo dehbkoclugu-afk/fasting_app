@@ -1610,7 +1610,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'För att uppskatta kalorier och makronäringsämnen skickas varje måltidsfoto du tar eller väljer till Googles AI-tjänst Gemini. Fotot används bara för den här analysen och sparas inte på våra servrar.';
+      'För att uppskatta kalorier och makron skickas varje måltidsfoto du tar eller väljer till Googles AI-tjänst Gemini. Google kan använda foton för att förbättra sina produkter och mänskliga granskare kan se dem, så håll personer, dokument och andra personuppgifter utanför bilden. Vi lagrar inte foton på våra servrar.';
 
   @override
   String get foodScan_consentAgree => 'Godkänn och fortsätt';
@@ -1959,6 +1959,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get glp_sevSevere => 'Hög';
 
   @override
+  String get glp_redFlagTitle => 'Prata med din läkare';
+
+  @override
+  String get glp_redFlagBody =>
+      'Du har angett en biverkning som hög. Prata med din läkare eller farmaceut om det. Sök akut vård vid svår magsmärta som inte går över (den kan stråla ut i ryggen), kräkningar så att du inte kan behålla vätska, svullnad i ansikte eller hals eller andningssvårigheter.';
+
+  @override
   String get glp_logFirstShot => 'Logga första dosen';
 
   @override
@@ -2186,4 +2193,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Förbered & rotera injektionsställe';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days dagars gratis provperiod, sedan $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Radera alla mina data';
+
+  @override
+  String get profile_deleteDataAction => 'Radera allt';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Detta raderar permanent dina injektioner, symtom, vikt, måltider, vatten och inställningar från den här enheten. Det går inte att ångra. Prenumerationer hanteras i ditt butikskonto.';
 }

@@ -136,7 +136,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
       intervalDays: settings.shotIntervalDays,
       now: now,
     );
-    final levelMg = glp.estimatedLevelNow(now);
+    final levelPercent = glp.levelPercentNow(now);
     final nextSite = GlpPharmacokinetics.recommendNextSite(
       glp.shotRecords,
       isOral: med.isOral,
@@ -339,34 +339,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
               ),
               const SizedBox(height: 14),
 
-              // 1. EXPANDED LUMI COMPANION STAGE + LIVE RPG STAT BARS
-              if (settings.showCompanion) ...[
-                GlpCompanionCard(
-                  mood: companionMood,
-                  proteinProgress: meals.proteinProgress,
-                  fiberProgress: meals.fiberProgress,
-                  waterProgress: waterProgress,
-                  actionLabel: companionActionLabel,
-                  onAction: companionAction,
-                ),
-                const SizedBox(height: 14),
-              ],
-
-              // 2. SHOT DAY CHECKLIST (AUTO-APPEARS ON DOSE DAY / FIRST DOSE)
-              if (lastShot == null || isDue) ...[
-                _ShotDayChecklistCard(
-                  l10n: l10n,
-                  siteLabel: med.isOral
-                      ? null
-                      : localizedSiteName(l10n, nextSite),
-                  checkedTasks: _checkedTasks,
-                  onToggle: _toggleChecklistTask,
-                  onLogShot: () => _openLogShot(context),
-                ),
-                const SizedBox(height: 14),
-              ],
-
-              // 3. CLEAN GLAPP-STYLE CYCLE HERO CARD (SPACIOUS, ZERO OVERLAP)
+              // 1. NEXT DOSE: the answer a patient opens the app for
               Container(
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
@@ -512,7 +485,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                                       ),
                                       const SizedBox(height: 3),
                                       Text(
-                                        '${levelMg.toStringAsFixed(2)} mg',
+                                        '${levelPercent.round()}%',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: theme.textTheme.titleMedium
@@ -645,6 +618,20 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                 ),
               ),
               const SizedBox(height: 16),
+
+              // 2. SHOT DAY CHECKLIST (AUTO-APPEARS ON DOSE DAY / FIRST DOSE)
+              if (lastShot == null || isDue) ...[
+                _ShotDayChecklistCard(
+                  l10n: l10n,
+                  siteLabel: med.isOral
+                      ? null
+                      : localizedSiteName(l10n, nextSite),
+                  checkedTasks: _checkedTasks,
+                  onToggle: _toggleChecklistTask,
+                  onLogShot: () => _openLogShot(context),
+                ),
+                const SizedBox(height: 14),
+              ],
 
               // 4. 2×2 BENTO DAILY ESSENTIALS GRID (4 DISTINCT VISUAL METAPHORS)
               Row(
@@ -907,6 +894,19 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                   ),
                 ),
               const SizedBox(height: 14),
+
+              // Companion: secondary, below the daily numbers
+              if (settings.showCompanion) ...[
+                GlpCompanionCard(
+                  mood: companionMood,
+                  proteinProgress: meals.proteinProgress,
+                  fiberProgress: meals.fiberProgress,
+                  waterProgress: waterProgress,
+                  actionLabel: companionActionLabel,
+                  onAction: companionAction,
+                ),
+                const SizedBox(height: 14),
+              ],
 
               // 6. TODAY'S SYMPTOMS & FOOD NOISE CHECK-IN (FULL-BLEED LUMI ART CARD)
               LumiArtCard(
@@ -1629,8 +1629,8 @@ class _MiniLevelChart extends StatelessWidget {
 
     for (final p in points) {
       final x = (p.time.millisecondsSinceEpoch - startMs) / spanMs * 7.0;
-      if (p.levelMg > maxY) maxY = p.levelMg;
-      final spot = FlSpot(x, p.levelMg);
+      if (p.percent > maxY) maxY = p.percent;
+      final spot = FlSpot(x, p.percent);
       if (x <= nowX) {
         pastSpots.add(spot);
         bridgeSpot = spot;
@@ -1720,7 +1720,7 @@ class _MiniLevelChart extends StatelessWidget {
             getTooltipItems: (items) => items
                 .map(
                   (spot) => LineTooltipItem(
-                    '${spot.y.toStringAsFixed(2)} mg',
+                    '${spot.y.round()}%',
                     TextStyle(
                       color: cs.onSurface,
                       fontWeight: FontWeight.w700,

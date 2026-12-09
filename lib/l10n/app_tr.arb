@@ -723,7 +723,7 @@
   "foodScan_quotaReached": "Bugünkü tarama hakkın doldu. Yarın tekrar dene.",
   "foodScan_privacyNote": "Fotoğraf analiz için Google Gemini API'sine gönderilir ve sunucularımızda saklanmaz.",
   "foodScan_consentTitle": "Fotoğraflar Google Gemini'ye gönderilsin mi?",
-  "foodScan_consentBody": "Kalori ve makroları tahmin etmek için çektiğin veya seçtiğin her yemek fotoğrafı Google'ın Gemini yapay zekâ hizmetine gönderilir. Fotoğraf yalnızca bu analiz için kullanılır ve sunucularımızda saklanmaz.",
+  "foodScan_consentBody": "Kalori ve makroları tahmin etmek için çektiğin veya seçtiğin her yemek fotoğrafı Google'ın Gemini yapay zekâ hizmetine gönderilir. Google fotoğrafları ürünlerini geliştirmek için kullanabilir ve insan inceleyiciler görebilir; bu yüzden karede kişi, belge veya başka kişisel bilgi olmasın. Fotoğrafları kendi sunucularımızda saklamayız.",
   "foodScan_consentAgree": "Kabul et ve devam et",
   "foodScan_analyzing": "Öğünün analiz ediliyor…",
   "foodScan_analyzingHint": "Bu genelde birkaç saniye sürer",
@@ -830,6 +830,8 @@
   "glp_sevMild": "Hafif",
   "glp_sevModerate": "Orta",
   "glp_sevSevere": "Şiddetli",
+  "glp_redFlagTitle": "Doktorunla konuş",
+  "glp_redFlagBody": "Bir yan etkiyi şiddetli olarak işaretledin. Bunu doktoruna veya eczacına danış. Geçmeyen şiddetli karın ağrın varsa (sırtına yayılabilir), sıvıları tutamayacak kadar kusuyorsan, yüzünde veya boğazında şişlik ya da nefes almakta zorluk varsa hemen acil tıbbi yardım al.",
   "glp_logFirstShot": "İlk Dozu Kaydet",
   "glp_shotDueNow": "Doz Günü!",
   "glp_daysHoursShort": "{days}g {hours}s",
@@ -897,5 +899,9 @@
   "glp_shotDayChecklistTitle": "Doz Günü Hazırlık Listesi",
   "glp_checklistHydrate": "500 ml su + elektrolit ile hidrasyon",
   "glp_checklistProtein": "Hafif ve yüksek proteinli bir öğün ye",
-  "glp_checklistSite": "Enjeksiyon bölgesini hazırla ve değiştir"
+  "glp_checklistSite": "Enjeksiyon bölgesini hazırla ve değiştir",
+  "paywall_trialThen": "{days} gün ücretsiz deneme, sonra {price} ({plan})",
+  "profile_deleteData": "Tüm verilerimi sil",
+  "profile_deleteDataAction": "Her şeyi sil",
+  "glp_deleteDataConfirm": "Bu işlem dozlarını, belirtilerini, kilo, öğün ve su kayıtlarını ve ayarlarını bu cihazdan kalıcı olarak siler. Geri alınamaz. Abonelikler mağaza hesabından yönetilir."
 }

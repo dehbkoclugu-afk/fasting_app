@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "Dnešné skeny ste vyčerpali. Skúste to znova zajtra.",
   "foodScan_privacyNote": "Fotografia sa odošle na analýzu do rozhrania Gemini API spoločnosti Google a neukladá sa na našich serveroch.",
   "foodScan_consentTitle": "Odoslať fotky do Google Gemini?",
-  "foodScan_consentBody": "Na odhad kalórií a makroživín sa každá fotka jedla, ktorú odfotíte alebo vyberiete, odošle do služby umelej inteligencie Google Gemini. Fotka sa použije len na túto analýzu a na našich serveroch sa neukladá.",
+  "foodScan_consentBody": "Na odhad kalórií a makroživín sa každá nasnímaná alebo vybraná fotka jedla odošle do AI služby Gemini od Googlu. Google môže fotky použiť na zlepšovanie svojich produktov a môžu ich vidieť ľudskí kontrolóri, preto do záberu nedávajte osoby, dokumenty ani iné osobné údaje. Fotky na našich serveroch neukladáme.",
   "foodScan_consentAgree": "Súhlasím a pokračovať",
   "foodScan_analyzing": "Analyzujeme vaše jedlo…",
   "foodScan_analyzingHint": "Zvyčajne to trvá niekoľko sekúnd",
@@ -858,6 +858,8 @@
   "glp_sevMild": "Mierne",
   "glp_sevModerate": "Str.",
   "glp_sevSevere": "Silné",
+  "glp_redFlagTitle": "Poraďte sa s lekárom",
+  "glp_redFlagBody": "Označili ste vedľajší účinok ako silný. Poraďte sa o ňom s lekárom alebo lekárnikom. Okamžite vyhľadajte lekársku pomoc pri silnej bolesti brucha, ktorá neustupuje (môže vyžarovať do chrbta), vracaní, pre ktoré neudržíte tekutiny, opuchu tváre alebo hrdla alebo ťažkostiach s dýchaním.",
   "glp_logFirstShot": "Zapísať 1. dávku",
   "glp_shotDueNow": "Deň dávky!",
   "glp_daysHoursShort": "{days}d {hours}h",
@@ -925,5 +927,9 @@
   "glp_shotDayChecklistTitle": "Zoznam dňa dávky",
   "glp_checklistHydrate": "Vypite 500 ml vody s elektrolytmi",
   "glp_checklistProtein": "Dajte si ľahké jedlo bohaté na bielkoviny",
-  "glp_checklistSite": "Pripravte a vystriedajte miesto vpichu"
+  "glp_checklistSite": "Pripravte a vystriedajte miesto vpichu",
+  "paywall_trialThen": "Skúšobná verzia zadarmo: {days} dní, potom {price} ({plan})",
+  "profile_deleteData": "Vymazať všetky moje údaje",
+  "profile_deleteDataAction": "Vymazať všetko",
+  "glp_deleteDataConfirm": "Týmto natrvalo vymažete z tohto zariadenia svoje injekcie, príznaky, hmotnosť, jedlá, vodu a nastavenia. Nedá sa to vrátiť späť. Predplatné spravujete vo svojom účte obchodu."
 }

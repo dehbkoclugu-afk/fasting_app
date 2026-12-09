@@ -83,8 +83,8 @@ class GlpState {
     return map;
   }
 
-  double estimatedLevelNow([DateTime? now]) =>
-      GlpPharmacokinetics.estimateLevelAt(shotRecords, now ?? DateTime.now());
+  double levelPercentNow([DateTime? now]) =>
+      GlpPharmacokinetics.levelPercentAt(shotRecords, now ?? DateTime.now());
 
   /// Correlates symptom severity & food noise against day of shot cycle (Day 1..7).
   List<CycleDaySummary> cycleCorrelation(int intervalDays) {
@@ -208,10 +208,17 @@ class GlpNotifier extends StateNotifier<GlpState> {
     // Keep active settings in sync with latest dose if newer.
     final latest = state.latestInjection;
     if (latest == null || !injectedAt.isBefore(latest.injectedAt)) {
-      _ref.read(settingsProvider.notifier).setGlpPlan(
+      final settings = _ref.read(settingsProvider);
+      // Switching e.g. weekly semaglutide to daily liraglutide must also
+      // switch the reminder interval. Awaited so this reschedule (which reads
+      // the previous last-shot time) finishes before loadAll's correct one.
+      await _ref.read(settingsProvider.notifier).setGlpPlan(
         medicationId: medicationId,
         medicationLabel: brandLabel,
         currentDoseMg: doseMg,
+        shotIntervalDays: medicationId != settings.medicationId
+            ? GlpMedication.byId(medicationId).defaultIntervalDays
+            : null,
       );
     }
     await loadAll();
@@ -222,11 +229,12 @@ class GlpNotifier extends StateNotifier<GlpState> {
     await loadAll();
     final latest = state.latestInjection;
     if (latest != null && latest.id == updated.id) {
-      _ref.read(settingsProvider.notifier).setGlpPlan(
+      await _ref.read(settingsProvider.notifier).setGlpPlan(
         medicationId: updated.medicationId,
         medicationLabel: updated.brandLabel,
         currentDoseMg: updated.doseMg,
       );
+      await _syncWidgetAndReminder();
     }
   }
 
@@ -344,7 +352,7 @@ class GlpNotifier extends StateNotifier<GlpState> {
     final remainingLabel = diff.isNegative
         ? '0d'
         : (diff.inDays >= 1 ? '${diff.inDays}d' : '${diff.inHours}h');
-    final levelMg = state.estimatedLevelNow(now);
+    final levelPercent = state.levelPercentNow(now);
     final totalHours = settings.shotIntervalDays.clamp(1, 30) * 24.0;
     final elapsedHours = state.latestShotRecord == null
         ? 0.0
@@ -357,7 +365,7 @@ class GlpNotifier extends StateNotifier<GlpState> {
           '${settings.medicationLabel} ${formatDoseMg(settings.currentDoseMg)} mg',
       remainingTime: remainingLabel,
       progress: progress,
-      phaseName: '${levelMg.toStringAsFixed(2)} mg',
+      phaseName: '${levelPercent.round()}%',
     );
   }
 
@@ -418,9 +426,6 @@ class GlpNotifier extends StateNotifier<GlpState> {
       ..writeln(
         'Medication: ${settings.medicationLabel} (${formatDoseMg(settings.currentDoseMg)} mg, every ${settings.shotIntervalDays}d)',
       )
-      ..writeln(
-        'Est. Active Level Today: ${state.estimatedLevelNow(now).toStringAsFixed(2)} mg',
-      )
       ..writeln('Total Logged Shots: ${state.injections.length}')
       ..writeln('');
 
@@ -458,6 +463,9 @@ class GlpNotifier extends StateNotifier<GlpState> {
         '- Constipation: ${avgOf((s) => s.constipation).toStringAsFixed(1)} / 3',
       )
       ..writeln('- Reflux: ${avgOf((s) => s.reflux).toStringAsFixed(1)} / 3')
+      ..writeln(
+        '- Headache: ${avgOf((s) => s.headache).toStringAsFixed(1)} / 3',
+      )
       ..writeln(
         '- Food Noise: ${avgOf((s) => s.foodNoise).toStringAsFixed(1)} / 5',
       )

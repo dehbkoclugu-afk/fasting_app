@@ -58,6 +58,32 @@ void main() {
       expect(afterWeek4Peak, greaterThan(afterWeek1Peak * 1.3));
     });
 
+    test('level percent is 100 at latest shot peak and 0 with no shots', () {
+      final base = DateTime(2026, 12, 1, 9, 0);
+      final shots = [
+        for (var week = 0; week < 3; week++)
+          ShotRecord(
+            id: week + 1,
+            medicationId: GlpMedication.semaglutide.id,
+            doseMg: 1.0,
+            site: InjectionSite.abdomenLeft,
+            injectedAt: base.add(Duration(days: week * 7)),
+          ),
+      ];
+      final peak = GlpPharmacokinetics.latestCyclePeak(shots);
+      var maxPercent = 0.0;
+      for (var h = 0; h <= 168; h += 2) {
+        final p = GlpPharmacokinetics.levelPercentAt(
+          shots,
+          base.add(Duration(days: 14, hours: h)),
+        );
+        if (p > maxPercent) maxPercent = p;
+      }
+      expect(peak, greaterThan(0));
+      expect(maxPercent, closeTo(100, 2));
+      expect(GlpPharmacokinetics.levelPercentAt(const [], base), 0);
+    });
+
     test('recommendNextSite rotates across all 6 sites and never repeats last', () {
       final t = DateTime(2026, 12, 1, 9, 0);
       expect(

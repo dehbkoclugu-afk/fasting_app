@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "Wykorzystano dzisiejsze skany. Spróbuj ponownie jutro.",
   "foodScan_privacyNote": "Zdjęcie jest wysyłane do interfejsu Gemini API firmy Google w celu analizy i nie jest przechowywane na naszych serwerach.",
   "foodScan_consentTitle": "Wysłać zdjęcia do Google Gemini?",
-  "foodScan_consentBody": "Aby oszacować kalorie i makroskładniki, każde zrobione lub wybrane zdjęcie posiłku jest wysyłane do usługi AI Gemini firmy Google. Zdjęcie jest używane tylko do tej analizy i nie jest przechowywane na naszych serwerach.",
+  "foodScan_consentBody": "Aby oszacować kalorie i makroskładniki, każde zrobione lub wybrane zdjęcie posiłku jest wysyłane do usługi AI Gemini firmy Google. Google może używać zdjęć do ulepszania swoich produktów, a ludzie mogą je oglądać podczas weryfikacji, więc nie umieszczaj w kadrze osób, dokumentów ani innych danych osobowych. Nie przechowujemy zdjęć na naszych serwerach.",
   "foodScan_consentAgree": "Akceptuję i kontynuuję",
   "foodScan_analyzing": "Analizujemy Twój posiłek…",
   "foodScan_analyzingHint": "Zwykle zajmuje to kilka sekund",
@@ -858,6 +858,8 @@
   "glp_sevMild": "Lekki",
   "glp_sevModerate": "Śred.",
   "glp_sevSevere": "Silny",
+  "glp_redFlagTitle": "Porozmawiaj z lekarzem",
+  "glp_redFlagBody": "Oznaczono działanie niepożądane jako silne. Skonsultuj to z lekarzem lub farmaceutą. Natychmiast zgłoś się po pomoc medyczną, jeśli masz silny ból brzucha, który nie mija (może promieniować do pleców), wymioty uniemożliwiające zatrzymanie płynów, obrzęk twarzy lub gardła albo trudności z oddychaniem.",
   "glp_logFirstShot": "Zapisz 1. dawkę",
   "glp_shotDueNow": "Dzień dawki!",
   "glp_daysHoursShort": "{days}d {hours}g",
@@ -925,5 +927,9 @@
   "glp_shotDayChecklistTitle": "Lista na dzień dawki",
   "glp_checklistHydrate": "Wypij 500 ml wody z elektrolitami",
   "glp_checklistProtein": "Zjedz lekki posiłek bogaty w białko",
-  "glp_checklistSite": "Przygotuj i zmień miejsce wkłucia"
+  "glp_checklistSite": "Przygotuj i zmień miejsce wkłucia",
+  "paywall_trialThen": "{days} dni bezpłatnego okresu próbnego, potem {price} ({plan})",
+  "profile_deleteData": "Usuń wszystkie moje dane",
+  "profile_deleteDataAction": "Usuń wszystko",
+  "glp_deleteDataConfirm": "Spowoduje to trwałe usunięcie z tego urządzenia zastrzyków, objawów, wagi, posiłków, wody i ustawień. Tej operacji nie można cofnąć. Subskrypcjami zarządzasz w koncie sklepu."
 }

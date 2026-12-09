@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "Dnešní skeny jste vyčerpali. Zkuste to znovu zítra.",
   "foodScan_privacyNote": "Fotografie se odešle k analýze do rozhraní Gemini API společnosti Google a na našich serverech se neukládá.",
   "foodScan_consentTitle": "Odeslat fotky do Google Gemini?",
-  "foodScan_consentBody": "Pro odhad kalorií a makroživin se každá fotka jídla, kterou pořídíte nebo vyberete, odešle do služby umělé inteligence Google Gemini. Fotka se použije jen pro tuto analýzu a na našich serverech se neukládá.",
+  "foodScan_consentBody": "Pro odhad kalorií a makroživin se každá pořízená nebo vybraná fotka jídla odešle do AI služby Gemini od Googlu. Google může fotky použít ke zlepšování svých produktů a mohou je vidět lidští kontroloři, proto do záběru nedávejte osoby, dokumenty ani jiné osobní údaje. Fotky na našich serverech neukládáme.",
   "foodScan_consentAgree": "Souhlasím a pokračovat",
   "foodScan_analyzing": "Analyzujeme vaše jídlo…",
   "foodScan_analyzingHint": "Obvykle to trvá několik sekund",
@@ -858,6 +858,8 @@
   "glp_sevMild": "Mírné",
   "glp_sevModerate": "Stř.",
   "glp_sevSevere": "Silné",
+  "glp_redFlagTitle": "Poraďte se s lékařem",
+  "glp_redFlagBody": "Označili jste nežádoucí účinek jako silný. Poraďte se o něm s lékařem nebo lékárníkem. Okamžitě vyhledejte lékařskou pomoc při silné bolesti břicha, která neustupuje (může vystřelovat do zad), zvracení, kvůli kterému neudržíte tekutiny, otoku obličeje nebo hrdla nebo potížích s dýcháním.",
   "glp_logFirstShot": "Zapsat 1. dávku",
   "glp_shotDueNow": "Den dávky!",
   "glp_daysHoursShort": "{days}d {hours}h",
@@ -925,5 +927,9 @@
   "glp_shotDayChecklistTitle": "Kontrolní seznam dne dávky",
   "glp_checklistHydrate": "Vypijte 500 ml vody s elektrolyty",
   "glp_checklistProtein": "Dejte si lehké jídlo bohaté na bílkoviny",
-  "glp_checklistSite": "Připravte a vystřídejte místo vpichu"
+  "glp_checklistSite": "Připravte a vystřídejte místo vpichu",
+  "paywall_trialThen": "Zkušební verze zdarma: {days} dní, pak {price} ({plan})",
+  "profile_deleteData": "Smazat všechna moje data",
+  "profile_deleteDataAction": "Smazat vše",
+  "glp_deleteDataConfirm": "Tímto trvale smažete z tohoto zařízení své injekce, příznaky, hmotnost, jídla, vodu a nastavení. Nelze to vrátit zpět. Předplatné spravujete ve svém účtu obchodu."
 }

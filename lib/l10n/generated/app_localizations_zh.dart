@@ -1561,7 +1561,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      '为估算卡路里和宏量营养素，你拍摄或选择的每张餐食照片都会发送到 Google 的 Gemini AI 服务。照片仅用于此次分析，不会存储在我们的服务器上。';
+      '为估算卡路里和宏量营养素，你拍摄或选择的每张餐食照片都会发送到 Google 的 Gemini AI 服务。Google 可能用照片改进产品，人工审核员也可能看到，因此请勿在画面中包含人物、证件或其他个人信息。我们不会将照片存储在自己的服务器上。';
 
   @override
   String get foodScan_consentAgree => '同意并继续';
@@ -1888,6 +1888,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_sevSevere => '重';
 
   @override
+  String get glp_redFlagTitle => '请咨询你的医生';
+
+  @override
+  String get glp_redFlagBody =>
+      '你将一项副作用标记为“重”。请就此咨询医生或药师。如果出现持续不缓解的剧烈腹痛（可能放射到背部）、呕吐到无法留住液体、面部或喉咙肿胀，或呼吸困难，请立即就医。';
+
+  @override
   String get glp_logFirstShot => '记录首次剂量';
 
   @override
@@ -2102,6 +2109,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get glp_checklistSite => '準備並輪換注射部位';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '免费试用 $days 天，之后 $price（$plan）';
+  }
+
+  @override
+  String get profile_deleteData => '删除我的所有数据';
+
+  @override
+  String get profile_deleteDataAction => '全部删除';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      '这会从此设备永久删除你的注射、症状、体重、餐食、饮水记录和设置。此操作无法撤销。订阅请在商店账户中管理。';
 }
 
 /// The translations for Chinese, as used in China (`zh_CN`).
@@ -3661,7 +3683,7 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get foodScan_consentBody =>
-      '为估算卡路里和宏量营养素，你拍摄或选择的每张餐食照片都会发送到 Google 的 Gemini AI 服务。照片仅用于此次分析，不会存储在我们的服务器上。';
+      '为估算卡路里和宏量营养素，你拍摄或选择的每张餐食照片都会发送到 Google 的 Gemini AI 服务。Google 可能用照片改进产品，人工审核员也可能看到，因此请勿在画面中包含人物、证件或其他个人信息。我们不会将照片存储在自己的服务器上。';
 
   @override
   String get foodScan_consentAgree => '同意并继续';
@@ -3988,6 +4010,13 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
   String get glp_sevSevere => '重';
 
   @override
+  String get glp_redFlagTitle => '请咨询你的医生';
+
+  @override
+  String get glp_redFlagBody =>
+      '你将一项副作用标记为“重”。请就此咨询医生或药师。如果出现持续不缓解的剧烈腹痛（可能放射到背部）、呕吐到无法留住液体、面部或喉咙肿胀，或呼吸困难，请立即就医。';
+
+  @override
   String get glp_logFirstShot => '记录首次剂量';
 
   @override
@@ -4202,4 +4231,19 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get glp_checklistSite => '准备并轮换注射部位';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '免费试用 $days 天，之后 $price（$plan）';
+  }
+
+  @override
+  String get profile_deleteData => '删除我的所有数据';
+
+  @override
+  String get profile_deleteDataAction => '全部删除';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      '这会从此设备永久删除你的注射、症状、体重、餐食、饮水记录和设置。此操作无法撤销。订阅请在商店账户中管理。';
 }

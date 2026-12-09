@@ -1613,7 +1613,7 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'For å anslå kalorier og makronæringsstoffer sendes hvert måltidsbilde du tar eller velger, til Googles KI-tjeneste Gemini. Bildet brukes bare til denne analysen og lagres ikke på serverne våre.';
+      'For å anslå kalorier og makroer sendes hvert måltidsbilde du tar eller velger til Googles Gemini AI-tjeneste. Google kan bruke bilder til å forbedre produktene sine, og menneskelige kontrollører kan se dem, så hold personer, dokumenter og andre personopplysninger ute av bildet. Vi lagrer ikke bilder på serverne våre.';
 
   @override
   String get foodScan_consentAgree => 'Godta og fortsett';
@@ -1961,6 +1961,13 @@ class AppLocalizationsNo extends AppLocalizations {
   String get glp_sevSevere => 'Høy';
 
   @override
+  String get glp_redFlagTitle => 'Snakk med legen din';
+
+  @override
+  String get glp_redFlagBody =>
+      'Du har angitt en bivirkning som høy. Snakk med legen din eller apoteket om det. Søk akutt legehjelp ved sterke magesmerter som ikke går over (de kan stråle ut i ryggen), oppkast som gjør at du ikke klarer å holde på væske, hevelse i ansikt eller hals eller pustevansker.';
+
+  @override
   String get glp_logFirstShot => 'Logg første dose';
 
   @override
@@ -2188,4 +2195,19 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Forbered & bytt injeksjonssted';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days dager gratis prøve, deretter $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Slett alle dataene mine';
+
+  @override
+  String get profile_deleteDataAction => 'Slett alt';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Dette sletter injeksjonene, symptomene, vekt, måltider, vann og innstillingene dine permanent fra denne enheten. Det kan ikke angres. Abonnementer administreres i butikkontoen din.';
 }

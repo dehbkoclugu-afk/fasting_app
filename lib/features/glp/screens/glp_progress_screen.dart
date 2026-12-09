@@ -249,7 +249,7 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
                         ),
                       ),
                       Text(
-                        '-- mg',
+                        '--%',
                         style: theme.textTheme.labelMedium?.copyWith(
                           color: cs.onSurface.withValues(alpha: 0.45),
                           fontWeight: FontWeight.w700,
@@ -316,7 +316,7 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
                         ),
                       ),
                       Text(
-                        '${glp.estimatedLevelNow(now).toStringAsFixed(2)} mg',
+                        '${glp.levelPercentNow(now).round()}%',
                         style: theme.textTheme.titleSmall?.copyWith(
                           color: AppColors.levelViolet,
                           fontWeight: FontWeight.w800,
@@ -824,8 +824,8 @@ class _LevelAreaChart extends StatelessWidget {
     final spots = <FlSpot>[];
     for (final p in points) {
       final x = (p.time.millisecondsSinceEpoch - startMs) / spanMs * 100.0;
-      if (p.levelMg > maxY) maxY = p.levelMg;
-      spots.add(FlSpot(x, p.levelMg));
+      if (p.percent > maxY) maxY = p.percent;
+      spots.add(FlSpot(x, p.percent));
     }
     final nowX =
         ((now.millisecondsSinceEpoch - startMs) / spanMs * 100.0).clamp(
@@ -842,7 +842,7 @@ class _LevelAreaChart extends StatelessWidget {
         gridData: FlGridData(
           show: true,
           drawVerticalLine: false,
-          horizontalInterval: (maxY / 3).clamp(0.25, 10),
+          horizontalInterval: (maxY / 3).clamp(10, 100),
           getDrawingHorizontalLine: (_) => FlLine(
             color: cs.outlineVariant.withValues(alpha: 0.4),
             strokeWidth: 1,
@@ -863,7 +863,7 @@ class _LevelAreaChart extends StatelessWidget {
               showTitles: true,
               reservedSize: 40,
               getTitlesWidget: (v, _) => Text(
-                v.toStringAsFixed(1),
+                '${v.round()}%',
                 style: TextStyle(
                   fontSize: 10,
                   color: cs.onSurface.withValues(alpha: 0.55),
@@ -910,7 +910,7 @@ class _LevelAreaChart extends StatelessWidget {
               final ms = startMs + (spot.x / 100.0) * spanMs;
               final dt = DateTime.fromMillisecondsSinceEpoch(ms.round());
               return LineTooltipItem(
-                '${DateFormat.MMMd(localeTag).format(dt)}\n${spot.y.toStringAsFixed(2)} mg',
+                '${DateFormat.MMMd(localeTag).format(dt)}\n${spot.y.round()}%',
                 TextStyle(
                   color: cs.onSurface,
                   fontWeight: FontWeight.w700,

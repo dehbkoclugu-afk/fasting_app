@@ -193,7 +193,8 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
               ...List.generate(
                 _weightHistory.length > 10 ? 10 : _weightHistory.length,
                 (i) {
-                  final entry = _weightHistory[_weightHistory.length - 1 - i];
+                  // getAllMetrics is newest-first; show the 10 newest.
+                  final entry = _weightHistory[i];
                   final date = entry['date'] as DateTime;
                   final weight = entry['weight'] as double;
                   return Padding(

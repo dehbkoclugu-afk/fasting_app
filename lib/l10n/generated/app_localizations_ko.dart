@@ -1571,7 +1571,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      '칼로리와 영양소를 추정하기 위해 촬영하거나 선택한 식사 사진이 Google의 AI 서비스 Gemini로 전송됩니다. 사진은 이 분석에만 사용되며 당사 서버에 저장되지 않습니다.';
+      '칼로리와 영양소를 추정하기 위해 촬영하거나 선택한 모든 식사 사진이 Google의 Gemini AI 서비스로 전송됩니다. Google은 사진을 제품 개선에 사용할 수 있고 사람 검토자가 볼 수 있으므로 사람, 문서, 기타 개인 정보가 사진에 나오지 않게 하세요. 당사 서버에는 사진을 저장하지 않습니다.';
 
   @override
   String get foodScan_consentAgree => '동의하고 계속';
@@ -1899,6 +1899,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get glp_sevSevere => '심함';
 
   @override
+  String get glp_redFlagTitle => '담당 의사와 상담하세요';
+
+  @override
+  String get glp_redFlagBody =>
+      '부작용을 \'심함\'으로 기록했습니다. 의사나 약사와 상담하세요. 가라앉지 않는 심한 복통(등으로 퍼질 수 있음), 수분을 유지할 수 없을 정도의 구토, 얼굴이나 목의 부기, 호흡 곤란이 있으면 즉시 응급 진료를 받으세요.';
+
+  @override
   String get glp_logFirstShot => '첫 투여 기록';
 
   @override
@@ -2114,4 +2121,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get glp_checklistSite => '주사 부위 준비 및 순환하기';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days일 무료 체험 후 $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => '내 데이터 모두 삭제';
+
+  @override
+  String get profile_deleteDataAction => '모두 삭제';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      '이 기기에서 주사, 증상, 체중, 식사, 수분 기록과 설정이 영구적으로 삭제됩니다. 되돌릴 수 없습니다. 구독은 스토어 계정에서 관리합니다.';
 }

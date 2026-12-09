@@ -1625,7 +1625,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Per stimare calorie e macronutrienti, ogni foto del pasto che scatti o scegli viene inviata al servizio di IA Gemini di Google. La foto viene usata solo per questa analisi e non viene conservata sui nostri server.';
+      'Per stimare calorie e macro, ogni foto del pasto scattata o scelta viene inviata al servizio di IA Gemini di Google. Google può usare le foto per migliorare i suoi prodotti e revisori umani possono vederle, quindi tieni fuori dall\'inquadratura persone, documenti e altri dati personali. Non conserviamo le foto sui nostri server.';
 
   @override
   String get foodScan_consentAgree => 'Accetta e continua';
@@ -1974,6 +1974,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get glp_sevSevere => 'Forte';
 
   @override
+  String get glp_redFlagTitle => 'Parlane con il tuo medico';
+
+  @override
+  String get glp_redFlagBody =>
+      'Hai indicato un effetto collaterale come forte. Parlane con il tuo medico o farmacista. Chiedi subito aiuto medico in caso di forte dolore addominale che non passa (può estendersi alla schiena), vomito che ti impedisce di trattenere i liquidi, gonfiore del viso o della gola, o difficoltà a respirare.';
+
+  @override
   String get glp_logFirstShot => 'Registra 1ª dose';
 
   @override
@@ -2201,4 +2208,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Prepara e ruota il sito di iniezione';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days giorni di prova gratuita, poi $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Elimina tutti i miei dati';
+
+  @override
+  String get profile_deleteDataAction => 'Elimina tutto';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Questa azione elimina definitivamente iniezioni, sintomi, peso, pasti, acqua e impostazioni da questo dispositivo. Non può essere annullata. Gli abbonamenti si gestiscono nell\'account dello store.';
 }

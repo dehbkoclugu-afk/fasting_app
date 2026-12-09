@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "Je hebt de scans van vandaag gebruikt. Probeer het morgen opnieuw.",
   "foodScan_privacyNote": "De foto wordt voor analyse naar de Gemini-API van Google gestuurd en wordt niet op onze servers opgeslagen.",
   "foodScan_consentTitle": "Foto's naar Google Gemini sturen?",
-  "foodScan_consentBody": "Om calorieën en macro's te schatten, wordt elke maaltijdfoto die je maakt of kiest naar de AI-dienst Gemini van Google gestuurd. De foto wordt alleen voor deze analyse gebruikt en niet op onze servers opgeslagen.",
+  "foodScan_consentBody": "Om calorieën en macro's te schatten, wordt elke maaltijdfoto die je maakt of kiest naar de Gemini AI-dienst van Google gestuurd. Google kan foto's gebruiken om zijn producten te verbeteren en menselijke beoordelaars kunnen ze zien, dus houd personen, documenten en andere persoonlijke gegevens buiten beeld. Wij bewaren foto's niet op onze servers.",
   "foodScan_consentAgree": "Akkoord en doorgaan",
   "foodScan_analyzing": "Je maaltijd wordt geanalyseerd…",
   "foodScan_analyzingHint": "Dit duurt meestal enkele seconden",
@@ -858,6 +858,8 @@
   "glp_sevMild": "Licht",
   "glp_sevModerate": "Matig",
   "glp_sevSevere": "Hoog",
+  "glp_redFlagTitle": "Overleg met je arts",
+  "glp_redFlagBody": "Je hebt een bijwerking als hoog aangegeven. Bespreek dit met je arts of apotheker. Zoek direct medische hulp bij hevige buikpijn die niet overgaat (die kan uitstralen naar je rug), braken waardoor je geen vocht binnenhoudt, zwelling van gezicht of keel, of moeite met ademhalen.",
   "glp_logFirstShot": "Log 1e dosis",
   "glp_shotDueNow": "Dosisdag!",
   "glp_daysHoursShort": "{days}d {hours}u",
@@ -925,5 +927,9 @@
   "glp_shotDayChecklistTitle": "Dosisdag-checklist",
   "glp_checklistHydrate": "Drink 500 ml water + elektrolyten",
   "glp_checklistProtein": "Eet een lichte, eiwitrijke maaltijd",
-  "glp_checklistSite": "Bereid de injectieplaats voor & wissel af"
+  "glp_checklistSite": "Bereid de injectieplaats voor & wissel af",
+  "paywall_trialThen": "{days} dagen gratis proberen, daarna {price} ({plan})",
+  "profile_deleteData": "Al mijn gegevens verwijderen",
+  "profile_deleteDataAction": "Alles verwijderen",
+  "glp_deleteDataConfirm": "Hiermee worden je injecties, symptomen, gewicht, maaltijden, water en instellingen permanent van dit apparaat verwijderd. Dit kan niet ongedaan worden gemaakt. Abonnementen beheer je in je store-account."
 }

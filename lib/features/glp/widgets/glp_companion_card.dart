@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -267,7 +266,8 @@ class GlpCompanionCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                GlpCompanionAvatar(mood: mood, size: 108, onTap: onAction),
+                // No onTap: tapping the mascot used to log +250 ml water unseen.
+                GlpCompanionAvatar(mood: mood, size: 72),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -300,28 +300,6 @@ class GlpCompanionCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      // 3 Live RPG Status Bars (MeAgain Capy-inspired)
-                      _RpgStatBar(
-                        icon: PhosphorIconsFill.barbell,
-                        color: AppColors.secondary,
-                        progress: proteinProgress,
-                        pctText: '${(proteinProgress * 100).round()}%',
-                      ),
-                      const SizedBox(height: 5),
-                      _RpgStatBar(
-                        icon: PhosphorIconsFill.leaf,
-                        color: AppColors.fiberGreen,
-                        progress: fiberProgress,
-                        pctText: '${(fiberProgress * 100).round()}%',
-                      ),
-                      const SizedBox(height: 5),
-                      _RpgStatBar(
-                        icon: PhosphorIconsFill.drop,
-                        color: AppColors.tertiary,
-                        progress: waterProgress,
-                        pctText: '${(waterProgress * 100).round()}%',
-                      ),
                     ],
                   ),
                 ),
@@ -336,7 +314,7 @@ class GlpCompanionCard extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     backgroundColor: accent.withValues(alpha: 0.14),
                     foregroundColor: accent,
-                    minimumSize: const Size(0, 38),
+                    minimumSize: const Size(0, 48),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 14,
                       vertical: 8,
@@ -363,53 +341,3 @@ class GlpCompanionCard extends StatelessWidget {
   }
 }
 
-class _RpgStatBar extends StatelessWidget {
-  final IconData icon;
-  final Color color;
-  final double progress;
-  final String pctText;
-
-  const _RpgStatBar({
-    required this.icon,
-    required this.color,
-    required this.progress,
-    required this.pctText,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final clamped = progress.clamp(0.0, 1.0);
-    return Row(
-      children: [
-        Icon(icon, size: 13, color: color),
-        const SizedBox(width: 6),
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: clamped,
-              minHeight: 7,
-              backgroundColor: color.withValues(alpha: 0.14),
-              valueColor: AlwaysStoppedAnimation(color),
-            ),
-          ),
-        ),
-        const SizedBox(width: 6),
-        SizedBox(
-          width: 34,
-          child: Text(
-            pctText,
-            textAlign: TextAlign.end,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              color: cs.onSurface.withValues(alpha: 0.68),
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}

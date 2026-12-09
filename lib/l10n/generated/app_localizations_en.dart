@@ -1612,7 +1612,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'To estimate calories and macros, each meal photo you take or choose is sent to Google\'s Gemini AI service. The photo is used only for this analysis and is not stored on our servers.';
+      'To estimate calories and macros, each meal photo you take or choose is sent to Google\'s Gemini AI service. Google may use photos to improve its products, and human reviewers may see them, so keep people, documents and other personal details out of the frame. We don\'t store photos on our servers.';
 
   @override
   String get foodScan_consentAgree => 'Agree and continue';
@@ -1960,6 +1960,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get glp_sevSevere => 'High';
 
   @override
+  String get glp_redFlagTitle => 'Talk to your prescriber';
+
+  @override
+  String get glp_redFlagBody =>
+      'You rated a side effect as high. Contact your doctor or pharmacist about it. Get urgent medical help if you have severe stomach pain that won\'t go away (it may spread to your back), vomiting that stops you keeping fluids down, swelling of the face or throat, or trouble breathing.';
+
+  @override
   String get glp_logFirstShot => 'Log First Dose';
 
   @override
@@ -2187,4 +2194,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Prep & rotate your injection site';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days-day free trial, then $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Delete all my data';
+
+  @override
+  String get profile_deleteDataAction => 'Delete everything';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'This permanently deletes your shots, symptoms, weight, meals, water and settings from this device. It cannot be undone. Subscriptions are managed in your store account.';
 }

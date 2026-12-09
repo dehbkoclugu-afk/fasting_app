@@ -1618,7 +1618,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Чтобы оценить калории и БЖУ, каждое снятое или выбранное фото блюда отправляется в ИИ-сервис Google Gemini. Фото используется только для этого анализа и не хранится на наших серверах.';
+      'Чтобы оценить калории и макронутриенты, каждое снятое или выбранное фото еды отправляется в ИИ-сервис Gemini от Google. Google может использовать фото для улучшения своих продуктов, а проверяющие люди могут их видеть, поэтому не снимайте людей, документы и другие личные данные. Мы не храним фото на своих серверах.';
 
   @override
   String get foodScan_consentAgree => 'Принять и продолжить';
@@ -1964,6 +1964,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get glp_sevSevere => 'Сильно';
 
   @override
+  String get glp_redFlagTitle => 'Обратитесь к врачу';
+
+  @override
+  String get glp_redFlagBody =>
+      'Вы отметили побочный эффект как сильный. Обсудите это с врачом или фармацевтом. Срочно обратитесь за медицинской помощью при сильной боли в животе, которая не проходит (может отдавать в спину), рвоте, из-за которой вы не можете удержать жидкость, отёке лица или горла либо затруднённом дыхании.';
+
+  @override
   String get glp_logFirstShot => 'Записать 1-ю дозу';
 
   @override
@@ -2190,4 +2197,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Подготовьте и смените место инъекции';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return 'Бесплатно: $days дн., затем $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Удалить все мои данные';
+
+  @override
+  String get profile_deleteDataAction => 'Удалить всё';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Это навсегда удалит с устройства ваши инъекции, симптомы, вес, приёмы пищи, воду и настройки. Отменить нельзя. Подписками можно управлять в аккаунте магазина.';
 }

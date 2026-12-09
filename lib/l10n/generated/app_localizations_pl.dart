@@ -1620,7 +1620,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Aby oszacować kalorie i makroskładniki, każde zrobione lub wybrane zdjęcie posiłku jest wysyłane do usługi AI Gemini firmy Google. Zdjęcie jest używane tylko do tej analizy i nie jest przechowywane na naszych serwerach.';
+      'Aby oszacować kalorie i makroskładniki, każde zrobione lub wybrane zdjęcie posiłku jest wysyłane do usługi AI Gemini firmy Google. Google może używać zdjęć do ulepszania swoich produktów, a ludzie mogą je oglądać podczas weryfikacji, więc nie umieszczaj w kadrze osób, dokumentów ani innych danych osobowych. Nie przechowujemy zdjęć na naszych serwerach.';
 
   @override
   String get foodScan_consentAgree => 'Akceptuję i kontynuuję';
@@ -1969,6 +1969,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get glp_sevSevere => 'Silny';
 
   @override
+  String get glp_redFlagTitle => 'Porozmawiaj z lekarzem';
+
+  @override
+  String get glp_redFlagBody =>
+      'Oznaczono działanie niepożądane jako silne. Skonsultuj to z lekarzem lub farmaceutą. Natychmiast zgłoś się po pomoc medyczną, jeśli masz silny ból brzucha, który nie mija (może promieniować do pleców), wymioty uniemożliwiające zatrzymanie płynów, obrzęk twarzy lub gardła albo trudności z oddychaniem.';
+
+  @override
   String get glp_logFirstShot => 'Zapisz 1. dawkę';
 
   @override
@@ -2197,4 +2204,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Przygotuj i zmień miejsce wkłucia';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days dni bezpłatnego okresu próbnego, potem $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Usuń wszystkie moje dane';
+
+  @override
+  String get profile_deleteDataAction => 'Usuń wszystko';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Spowoduje to trwałe usunięcie z tego urządzenia zastrzyków, objawów, wagi, posiłków, wody i ustawień. Tej operacji nie można cofnąć. Subskrypcjami zarządzasz w koncie sklepu.';
 }

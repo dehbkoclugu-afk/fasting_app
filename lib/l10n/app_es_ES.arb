@@ -721,7 +721,7 @@
   "foodScan_quotaReached": "Has usado los escaneos de hoy. Inténtalo mañana.",
   "foodScan_privacyNote": "La foto se envía a la API Gemini de Google para su análisis y no se almacena en nuestros servidores.",
   "foodScan_consentTitle": "¿Enviar fotos a Google Gemini?",
-  "foodScan_consentBody": "Para estimar calorías y macronutrientes, cada foto de comida que tomes o elijas se envía al servicio de IA Gemini de Google. La foto solo se usa para este análisis y no se guarda en nuestros servidores.",
+  "foodScan_consentBody": "Para estimar calorías y macros, cada foto de comida que hagas o elijas se envía al servicio de IA Gemini de Google. Google puede usar las fotos para mejorar sus productos y pueden verlas revisores humanos, así que deja fuera del encuadre personas, documentos y otros datos personales. No guardamos las fotos en nuestros servidores.",
   "foodScan_consentAgree": "Aceptar y continuar",
   "foodScan_analyzing": "Analizando tu comida…",
   "foodScan_analyzingHint": "Suele tardar unos segundos",
@@ -830,6 +830,8 @@
   "glp_sevMild": "Leve",
   "glp_sevModerate": "Mod",
   "glp_sevSevere": "Alto",
+  "glp_redFlagTitle": "Habla con tu médico",
+  "glp_redFlagBody": "Has marcado un efecto secundario como alto. Consúltalo con tu médico o farmacéutico. Busca atención médica urgente si tienes un dolor de estómago intenso que no desaparece (puede extenderse a la espalda), vómitos que te impiden retener líquidos, hinchazón de la cara o la garganta, o dificultad para respirar.",
   "glp_logFirstShot": "Registra tu primera dosis",
   "glp_shotDueNow": "¡Día de dosis!",
   "glp_daysHoursShort": "{days}d {hours}h",
@@ -897,5 +899,9 @@
   "glp_shotDayChecklistTitle": "Lista del día de dosis",
   "glp_checklistHydrate": "Bebe 500 ml de agua con electrolitos",
   "glp_checklistProtein": "Haz una comida ligera rica en proteína",
-  "glp_checklistSite": "Prepara y rota la zona de inyección"
+  "glp_checklistSite": "Prepara y rota la zona de inyección",
+  "paywall_trialThen": "{days} días de prueba gratis, luego {price} ({plan})",
+  "profile_deleteData": "Eliminar todos mis datos",
+  "profile_deleteDataAction": "Eliminar todo",
+  "glp_deleteDataConfirm": "Esto elimina de forma permanente tus inyecciones, síntomas, peso, comidas, agua y ajustes de este dispositivo. No se puede deshacer. Las suscripciones se gestionan en tu cuenta de la tienda."
 }

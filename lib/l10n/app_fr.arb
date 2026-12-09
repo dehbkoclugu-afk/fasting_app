@@ -721,7 +721,7 @@
   "foodScan_quotaReached": "Vous avez utilisé les scans du jour. Réessayez demain.",
   "foodScan_privacyNote": "La photo est envoyée à l'API Gemini de Google pour analyse et n'est pas conservée sur nos serveurs.",
   "foodScan_consentTitle": "Envoyer les photos à Google Gemini ?",
-  "foodScan_consentBody": "Pour estimer les calories et les macronutriments, chaque photo de repas que vous prenez ou choisissez est envoyée au service d'IA Gemini de Google. La photo sert uniquement à cette analyse et n'est pas conservée sur nos serveurs.",
+  "foodScan_consentBody": "Pour estimer les calories et les macros, chaque photo de repas prise ou choisie est envoyée au service d'IA Gemini de Google. Google peut utiliser les photos pour améliorer ses produits et des réviseurs humains peuvent les voir ; évitez donc de cadrer des personnes, des documents ou d'autres données personnelles. Nous ne conservons pas les photos sur nos serveurs.",
   "foodScan_consentAgree": "Accepter et continuer",
   "foodScan_analyzing": "Analyse de votre repas…",
   "foodScan_analyzingHint": "Cela prend généralement quelques secondes",
@@ -830,6 +830,8 @@
   "glp_sevMild": "Léger",
   "glp_sevModerate": "Mod",
   "glp_sevSevere": "Fort",
+  "glp_redFlagTitle": "Parlez-en à votre médecin",
+  "glp_redFlagBody": "Vous avez indiqué un effet secondaire comme fort. Parlez-en à votre médecin ou à votre pharmacien. Consultez en urgence en cas de douleur abdominale intense qui ne passe pas (elle peut s'étendre au dos), de vomissements qui vous empêchent de garder les liquides, de gonflement du visage ou de la gorge, ou de difficultés à respirer.",
   "glp_logFirstShot": "Noter la 1re dose",
   "glp_shotDueNow": "Jour de dose !",
   "glp_daysHoursShort": "{days}j {hours}h",
@@ -897,5 +899,9 @@
   "glp_shotDayChecklistTitle": "Checklist du jour de dose",
   "glp_checklistHydrate": "Buvez 500 ml d'eau + électrolytes",
   "glp_checklistProtein": "Prenez un repas léger riche en protéines",
-  "glp_checklistSite": "Préparez et alternez le site d'injection"
+  "glp_checklistSite": "Préparez et alternez le site d'injection",
+  "paywall_trialThen": "Essai gratuit de {days} jours, puis {price} ({plan})",
+  "profile_deleteData": "Supprimer toutes mes données",
+  "profile_deleteDataAction": "Tout supprimer",
+  "glp_deleteDataConfirm": "Cela supprime définitivement vos injections, symptômes, poids, repas, eau et réglages de cet appareil. Action irréversible. Les abonnements se gèrent dans votre compte du store."
 }

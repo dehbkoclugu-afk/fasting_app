@@ -1629,7 +1629,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Um Kalorien und Makronährstoffe zu schätzen, wird jedes Mahlzeitenfoto, das du aufnimmst oder auswählst, an Googles KI-Dienst Gemini gesendet. Das Foto wird nur für diese Analyse verwendet und nicht auf unseren Servern gespeichert.';
+      'Um Kalorien und Makros zu schätzen, wird jedes aufgenommene oder ausgewählte Mahlzeitenfoto an den KI-Dienst Gemini von Google gesendet. Google kann Fotos zur Verbesserung seiner Produkte nutzen und menschliche Prüfer können sie sehen. Halte daher Personen, Dokumente und andere persönliche Angaben aus dem Bild. Wir speichern Fotos nicht auf unseren Servern.';
 
   @override
   String get foodScan_consentAgree => 'Zustimmen und fortfahren';
@@ -1980,6 +1980,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get glp_sevSevere => 'Stark';
 
   @override
+  String get glp_redFlagTitle => 'Sprich mit deiner Ärztin oder deinem Arzt';
+
+  @override
+  String get glp_redFlagBody =>
+      'Du hast eine Nebenwirkung als stark eingestuft. Sprich darüber mit deiner Ärztin, deinem Arzt oder in der Apotheke. Hol dir sofort ärztliche Hilfe bei starken Bauchschmerzen, die nicht weggehen (sie können in den Rücken ausstrahlen), bei Erbrechen, durch das du keine Flüssigkeit bei dir behalten kannst, bei Schwellungen im Gesicht oder Hals oder bei Atemnot.';
+
+  @override
   String get glp_logFirstShot => 'Erste Dosis eintragen';
 
   @override
@@ -2208,4 +2215,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Injektionsstelle vorbereiten & wechseln';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return '$days Tage kostenlos testen, danach $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Alle meine Daten löschen';
+
+  @override
+  String get profile_deleteDataAction => 'Alles löschen';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Dadurch werden deine Injektionen, Symptome, Gewichts-, Mahlzeiten- und Wassereinträge sowie Einstellungen dauerhaft von diesem Gerät gelöscht. Das kann nicht rückgängig gemacht werden. Abos verwaltest du in deinem Store-Konto.';
 }

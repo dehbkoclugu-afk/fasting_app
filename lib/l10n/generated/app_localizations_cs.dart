@@ -1612,7 +1612,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Pro odhad kalorií a makroživin se každá fotka jídla, kterou pořídíte nebo vyberete, odešle do služby umělé inteligence Google Gemini. Fotka se použije jen pro tuto analýzu a na našich serverech se neukládá.';
+      'Pro odhad kalorií a makroživin se každá pořízená nebo vybraná fotka jídla odešle do AI služby Gemini od Googlu. Google může fotky použít ke zlepšování svých produktů a mohou je vidět lidští kontroloři, proto do záběru nedávejte osoby, dokumenty ani jiné osobní údaje. Fotky na našich serverech neukládáme.';
 
   @override
   String get foodScan_consentAgree => 'Souhlasím a pokračovat';
@@ -1961,6 +1961,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get glp_sevSevere => 'Silné';
 
   @override
+  String get glp_redFlagTitle => 'Poraďte se s lékařem';
+
+  @override
+  String get glp_redFlagBody =>
+      'Označili jste nežádoucí účinek jako silný. Poraďte se o něm s lékařem nebo lékárníkem. Okamžitě vyhledejte lékařskou pomoc při silné bolesti břicha, která neustupuje (může vystřelovat do zad), zvracení, kvůli kterému neudržíte tekutiny, otoku obličeje nebo hrdla nebo potížích s dýcháním.';
+
+  @override
   String get glp_logFirstShot => 'Zapsat 1. dávku';
 
   @override
@@ -2186,4 +2193,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Připravte a vystřídejte místo vpichu';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return 'Zkušební verze zdarma: $days dní, pak $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Smazat všechna moje data';
+
+  @override
+  String get profile_deleteDataAction => 'Smazat vše';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Tímto trvale smažete z tohoto zařízení své injekce, příznaky, hmotnost, jídla, vodu a nastavení. Nelze to vrátit zpět. Předplatné spravujete ve svém účtu obchodu.';
 }

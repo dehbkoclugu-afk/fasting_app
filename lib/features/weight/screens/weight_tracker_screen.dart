@@ -428,6 +428,7 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
               if (weight == null ||
                   !weight.isFinite ||
                   weight <= 0 ||
+                  weight > 500 ||
                   _savingWeight)
                 return;
               _savingWeight = true;

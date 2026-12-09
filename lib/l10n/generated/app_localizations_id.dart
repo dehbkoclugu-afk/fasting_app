@@ -1616,7 +1616,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get foodScan_consentBody =>
-      'Untuk memperkirakan kalori dan makro, setiap foto makanan yang Anda ambil atau pilih dikirim ke layanan AI Gemini dari Google. Foto hanya digunakan untuk analisis ini dan tidak disimpan di server kami.';
+      'Untuk memperkirakan kalori dan makro, setiap foto makanan yang Anda ambil atau pilih dikirim ke layanan AI Gemini milik Google. Google dapat menggunakan foto untuk meningkatkan produknya dan peninjau manusia dapat melihatnya, jadi jangan sertakan orang, dokumen, atau data pribadi lain dalam bingkai. Kami tidak menyimpan foto di server kami.';
 
   @override
   String get foodScan_consentAgree => 'Setuju dan lanjutkan';
@@ -1965,6 +1965,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get glp_sevSevere => 'Berat';
 
   @override
+  String get glp_redFlagTitle => 'Bicarakan dengan dokter Anda';
+
+  @override
+  String get glp_redFlagBody =>
+      'Anda menilai salah satu efek samping sebagai berat. Konsultasikan dengan dokter atau apoteker Anda. Segera cari pertolongan medis jika Anda mengalami nyeri perut hebat yang tidak hilang (bisa menjalar ke punggung), muntah hingga tidak bisa menahan cairan, bengkak di wajah atau tenggorokan, atau sulit bernapas.';
+
+  @override
   String get glp_logFirstShot => 'Catat Dosis Pertama';
 
   @override
@@ -2191,4 +2198,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get glp_checklistSite => 'Siapkan & rotasi lokasi suntikan';
+
+  @override
+  String paywall_trialThen(int days, String price, String plan) {
+    return 'Uji coba gratis $days hari, lalu $price ($plan)';
+  }
+
+  @override
+  String get profile_deleteData => 'Hapus semua data saya';
+
+  @override
+  String get profile_deleteDataAction => 'Hapus semua';
+
+  @override
+  String get glp_deleteDataConfirm =>
+      'Ini menghapus permanen suntikan, gejala, berat badan, makanan, air, dan pengaturan Anda dari perangkat ini. Tidak dapat dibatalkan. Langganan dikelola di akun toko Anda.';
 }

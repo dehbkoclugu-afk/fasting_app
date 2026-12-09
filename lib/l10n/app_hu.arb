@@ -749,7 +749,7 @@
   "foodScan_quotaReached": "Elhasználtad a mai beolvasásokat. Próbáld újra holnap.",
   "foodScan_privacyNote": "A fényképet elemzésre elküldjük a Google Gemini API-jának, és nem tároljuk a szervereinken.",
   "foodScan_consentTitle": "Elküldöd a fotókat a Google Gemininek?",
-  "foodScan_consentBody": "A kalória és a makrotápanyagok becsléséhez minden általad készített vagy kiválasztott ételfotót elküldünk a Google Gemini MI-szolgáltatásának. A fotót csak ehhez az elemzéshez használjuk, és nem tároljuk a szervereinken.",
+  "foodScan_consentBody": "A kalóriák és makrók becsléséhez minden készített vagy kiválasztott ételfotó a Google Gemini MI-szolgáltatásához kerül. A Google felhasználhatja a fotókat termékei fejlesztésére, és emberi ellenőrök is láthatják őket, ezért ne legyenek a képen személyek, dokumentumok vagy más személyes adatok. A fotókat nem tároljuk a saját szervereinken.",
   "foodScan_consentAgree": "Elfogadom és folytatom",
   "foodScan_analyzing": "Az étkezés elemzése…",
   "foodScan_analyzingHint": "Ez általában néhány másodpercet vesz igénybe",
@@ -858,6 +858,8 @@
   "glp_sevMild": "Enyhe",
   "glp_sevModerate": "Köz.",
   "glp_sevSevere": "Erős",
+  "glp_redFlagTitle": "Beszélj az orvosoddal",
+  "glp_redFlagBody": "Egy mellékhatást erősnek jelöltél. Beszéld meg orvosoddal vagy gyógyszerészeddel. Azonnal kérj orvosi segítséget, ha erős, el nem múló hasi fájdalmad van (a hátba is kisugározhat), olyan hányásod, ami miatt nem tudod magadban tartani a folyadékot, az arc vagy a torok duzzanata, vagy nehézlégzés.",
   "glp_logFirstShot": "1. adag naplózása",
   "glp_shotDueNow": "Adagnap!",
   "glp_daysHoursShort": "{days}n {hours}ó",
@@ -925,5 +927,9 @@
   "glp_shotDayChecklistTitle": "Adagnapi teendők",
   "glp_checklistHydrate": "Igyál 500 ml vizet elektrolitokkal",
   "glp_checklistProtein": "Egyél könnyű, fehérjedús ételt",
-  "glp_checklistSite": "Készítsd elő és váltogasd a beadás helyét"
+  "glp_checklistSite": "Készítsd elő és váltogasd a beadás helyét",
+  "paywall_trialThen": "{days} nap ingyenes próba, utána {price} ({plan})",
+  "profile_deleteData": "Összes adatom törlése",
+  "profile_deleteDataAction": "Minden törlése",
+  "glp_deleteDataConfirm": "Ez véglegesen törli az injekcióidat, tüneteidet, testsúly-, étkezés- és vízbejegyzéseidet, valamint a beállításaidat erről az eszközről. Nem vonható vissza. Az előfizetéseket az áruházfiókodban kezelheted."
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +13,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/glp_l10n_helpers.dart';
 import '../../../core/utils/glp_pharmacokinetics.dart';
 import '../../../data/database/app_database.dart';
+import '../../../services/review_prompt_service.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
 import 'lumi_art_card.dart';
@@ -82,7 +85,7 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
       context: context,
       initialDate: _injectedAt,
       firstDate: DateTime(2020),
-      lastDate: DateTime.now().add(const Duration(days: 1)),
+      lastDate: DateTime.now(),
     );
     if (date == null || !mounted) return;
     final time = await showTimePicker(
@@ -90,21 +93,48 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
       initialTime: TimeOfDay.fromDateTime(_injectedAt),
     );
     if (!mounted) return;
-    setState(() {
-      _injectedAt = DateTime(
-        date.year,
-        date.month,
-        date.day,
-        time?.hour ?? _injectedAt.hour,
-        time?.minute ?? _injectedAt.minute,
-      );
-    });
+    final picked = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time?.hour ?? _injectedAt.hour,
+      time?.minute ?? _injectedAt.minute,
+    );
+    final now = DateTime.now();
+    // A future shot shifts the next reminder and hides from the level curve.
+    setState(() => _injectedAt = picked.isAfter(now) ? now : picked);
   }
 
   Future<void> _save() async {
     if (_saving) return;
     final parsed = double.tryParse(_customDoseCtrl.text.replaceAll(',', '.'));
     final dose = (parsed != null && parsed > 0) ? parsed : _doseMg;
+    // Typo guard: 25 instead of 2.5 mg would be logged silently otherwise.
+    final maxPreset = _med.presetDosesMg.reduce((a, b) => a > b ? a : b);
+    if (dose > maxPreset * 1.5) {
+      final l10n = AppLocalizations.of(context)!;
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text('${formatDoseMg(dose)} mg?'),
+          content: Text(
+            '${_med.genericName}: ${formatDoseMg(_med.presetDosesMg.first)}'
+            '–${formatDoseMg(maxPreset)} mg',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l10n.common_cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l10n.common_save),
+            ),
+          ],
+        ),
+      );
+      if (ok != true || !mounted) return;
+    }
     setState(() => _saving = true);
     HapticFeedback.mediumImpact();
 
@@ -132,6 +162,7 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
         notes: _notesCtrl.text.trim(),
         decrementPen: _decrementPen,
       );
+      unawaited(ReviewPromptService.onShotLogged());
     }
     if (mounted) Navigator.pop(context, true);
   }
