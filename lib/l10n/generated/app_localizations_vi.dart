@@ -1969,7 +1969,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get glp_redFlagBody =>
-      'Bạn đã đánh giá một tác dụng phụ ở mức cao. Hãy trao đổi với bác sĩ hoặc dược sĩ của bạn. Hãy đi cấp cứu ngay nếu bạn bị đau bụng dữ dội không dứt (có thể lan ra sau lưng), nôn đến mức không giữ được nước, sưng mặt hoặc cổ họng, hoặc khó thở.';
+      'Bạn đã đánh giá một tác dụng phụ ở mức nặng. Hãy trao đổi với bác sĩ hoặc dược sĩ của bạn. Hãy đi cấp cứu ngay nếu bạn bị đau bụng dữ dội không dứt (có thể lan ra sau lưng), nôn đến mức không giữ được nước, sưng mặt hoặc cổ họng, hoặc khó thở.';
 
   @override
   String get glp_logFirstShot => 'Ghi liều đầu tiên';

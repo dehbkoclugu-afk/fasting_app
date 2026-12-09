@@ -859,7 +859,7 @@
   "glp_sevModerate": "中",
   "glp_sevSevere": "重",
   "glp_redFlagTitle": "请咨询你的医生",
-  "glp_redFlagBody": "你将一项副作用标记为严重。请就此咨询医生或药师。如果出现持续不缓解的剧烈腹痛（可能放射到背部）、呕吐到无法留住液体、面部或喉咙肿胀，或呼吸困难，请立即就医。",
+  "glp_redFlagBody": "你将一项副作用标记为“重”。请就此咨询医生或药师。如果出现持续不缓解的剧烈腹痛（可能放射到背部）、呕吐到无法留住液体、面部或喉咙肿胀，或呼吸困难，请立即就医。",
   "glp_logFirstShot": "记录首次剂量",
   "glp_shotDueNow": "今日用药！",
   "glp_daysHoursShort": "{days}天 {hours}时",

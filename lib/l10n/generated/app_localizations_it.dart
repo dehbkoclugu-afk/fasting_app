@@ -1978,7 +1978,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get glp_redFlagBody =>
-      'Hai indicato un effetto collaterale come elevato. Parlane con il tuo medico o farmacista. Chiedi subito aiuto medico in caso di forte dolore addominale che non passa (può estendersi alla schiena), vomito che ti impedisce di trattenere i liquidi, gonfiore del viso o della gola, o difficoltà a respirare.';
+      'Hai indicato un effetto collaterale come forte. Parlane con il tuo medico o farmacista. Chiedi subito aiuto medico in caso di forte dolore addominale che non passa (può estendersi alla schiena), vomito che ti impedisce di trattenere i liquidi, gonfiore del viso o della gola, o difficoltà a respirare.';
 
   @override
   String get glp_logFirstShot => 'Registra 1ª dose';

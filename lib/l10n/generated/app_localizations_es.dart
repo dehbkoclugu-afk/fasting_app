@@ -4194,7 +4194,7 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
 
   @override
   String get glp_redFlagBody =>
-      'Has marcado un efecto secundario como alto. Consúltalo con tu médico o farmacéutico. Busca atención médica urgente si tienes un dolor de estómago intenso que no desaparece (puede extenderse a la espalda), vómitos que te impiden retener líquidos, hinchazón de la cara o la garganta, o dificultad para respirar.';
+      'Marcaste un efecto secundario como alto. Consúltalo con tu médico o farmacéutico. Busca atención médica urgente si tienes un dolor de estómago intenso que no desaparece (puede extenderse a la espalda), vómitos que te impiden retener líquidos, hinchazón de la cara o la garganta, o dificultad para respirar.';
 
   @override
   String get glp_logFirstShot => 'Registra tu primera dosis';

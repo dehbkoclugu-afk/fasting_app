@@ -1973,7 +1973,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get glp_redFlagBody =>
-      'Indicou um efeito secundário como elevado. Fale sobre isso com o seu médico ou farmacêutico. Procure ajuda médica urgente se tiver dor de estômago intensa que não passa (pode estender-se às costas), vómitos que o impedem de reter líquidos, inchaço da cara ou da garganta, ou dificuldade em respirar.';
+      'Indicou um efeito secundário como alto. Fale sobre isso com o seu médico ou farmacêutico. Procure ajuda médica urgente se tiver dor de estômago intensa que não passa (pode estender-se às costas), vómitos que o impedem de reter líquidos, inchaço da cara ou da garganta, ou dificuldade em respirar.';
 
   @override
   String get glp_logFirstShot => 'Registrar 1ª dose';
