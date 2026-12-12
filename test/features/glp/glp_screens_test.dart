@@ -225,10 +225,18 @@ void main() {
       await tester.pump();
 
       await tester.tap(find.text(l10n.common_save));
-      await tester.runAsync(() => Future<void>.delayed(
-            const Duration(milliseconds: 100),
-          ));
-      await tester.pumpAndSettle();
+      // Drift completes outside fake time. Wait for the visible result of save.
+      for (var attempt = 0; attempt < 100; attempt++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 25)),
+        );
+        await tester.pumpAndSettle();
+        if (severe
+            ? find.text(l10n.glp_redFlagTitle).evaluate().isNotEmpty
+            : find.byType(LogSymptomSheet).evaluate().isEmpty) {
+          break;
+        }
+      }
 
       expect(find.text(l10n.glp_redFlagTitle), severe ? findsOneWidget : findsNothing);
       if (severe) {

@@ -1907,7 +1907,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get glp_symptomCheckInTitle => 'เช็กอินประจำวัน';
 
   @override
-  String get glp_foodNoiseLabel => 'Food Noise';
+  String get glp_foodNoiseLabel => 'ความคิดวนเวียนเรื่องอาหาร';
 
   @override
   String get glp_foodNoiseHint => '0 = สงบ · 5 = อยากอาหารตลอด';
@@ -2087,7 +2087,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get glp_cycleInsightsSubtitle =>
-      'ค่าเฉลี่ย Food Noise และอาการตามวันหลังรับโดส';
+      'ระดับเฉลี่ยของความคิดวนเวียนเรื่องอาหารและอาการในแต่ละวันหลังได้รับยา';
 
   @override
   String glp_cycleDayN(int day) {

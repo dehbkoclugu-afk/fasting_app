@@ -1938,7 +1938,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get glp_symptomCheckInTitle => 'Täglicher Check-in';
 
   @override
-  String get glp_foodNoiseLabel => 'Food Noise';
+  String get glp_foodNoiseLabel => 'Gedanken ans Essen';
 
   @override
   String get glp_foodNoiseHint => '0 = ruhiger Kopf · 5 = ständiger Heißhunger';
@@ -2120,7 +2120,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get glp_cycleInsightsSubtitle =>
-      'Durchschnittliches Food Noise & Nebenwirkungen nach Zyklustag.';
+      'Gedanken ans Essen und Nebenwirkungen im Durchschnitt je Tag nach der Dosis.';
 
   @override
   String glp_cycleDayN(int day) {
