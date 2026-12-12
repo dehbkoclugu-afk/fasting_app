@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Nessun account. Le foto dei pasti lasciano il telefono solo quando ne scansioni una. Esporta un backup quando vuoi.",
   "glp_exportBackupBtn": "Copia backup JSON locale",
   "glp_backupCopied": "Backup JSON copiato",
+  "glp_confirmRestore": "Sostituire tutti i dati locali con questo backup? Controlla il piano seguente. I promemoria continueranno a usarlo.",
+  "paywall_pending": "Pagamento in attesa di approvazione",
   "glp_restoreBackupTitle": "Ripristina backup JSON",
   "glp_restoreBackupHint": "Incolla qui il backup JSON esportato",
   "glp_restoreBackupBtn": "Ripristina",

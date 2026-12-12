@@ -95,23 +95,54 @@ class GlpPharmacokinetics {
     return total;
   }
 
-  /// Peak of the latest dose cycle: total level at the latest shot's Tmax.
-  /// Used as the 100% reference so the UI never shows a pseudo blood level
-  /// in mg.
+  /// Maximum of the combined curve after the last entry, at the same
+  /// minute resolution as estimateLevelAt. Earlier entries can move the peak.
   static double latestCyclePeak(List<ShotRecord> shots) {
-    if (shots.isEmpty) return 0.0;
-    final latest = shots.reduce(
-      (a, b) => a.injectedAt.isAfter(b.injectedAt) ? a : b,
-    );
-    final med = GlpMedication.byId(latest.medicationId);
-    final ke = math.ln2 / med.halfLifeHours;
-    final ka = med.absorptionRatePerHour;
-    final tMaxHours =
-        (ka - ke).abs() < 1e-6 ? 1.0 / ke : math.log(ka / ke) / (ka - ke);
-    return estimateLevelAt(
-      shots,
-      latest.injectedAt.add(Duration(minutes: (tMaxHours * 60).round())),
-    );
+    if (shots.isEmpty) return 0;
+    final start = shots
+        .map((s) => s.injectedAt)
+        .reduce((a, b) => a.isAfter(b) ? a : b);
+    final active = <ShotRecord>[];
+    final cuts = <int>{};
+    var end = 0;
+    for (final shot in shots) {
+      final age = start.difference(shot.injectedAt).inMinutes;
+      final med = GlpMedication.byId(shot.medicationId);
+      final cutoff = (med.halfLifeHours * 600).floor() - age;
+      if (cutoff < 0) continue;
+      active.add(shot);
+      cuts.add(cutoff);
+      final ke = math.ln2 / med.halfLifeHours;
+      final ka = med.absorptionRatePerHour;
+      final hours = (ka - ke).abs() < 1e-6
+          ? 1 / ke
+          : math.log(ka / ke) / (ka - ke);
+      end = math.max(end, (hours * 60).ceil() - age);
+    }
+    // Beyond the last individual maximum every component is falling.
+    // All supported absorption rates exceed all elimination rates. Between
+    // tail cutoffs the sum therefore changes from rising to falling at most once.
+    double level(int minute) =>
+        estimateLevelAt(active, start.add(Duration(minutes: minute)));
+    final bounds = cuts.where((m) => m < end).toList()
+      ..add(end)
+      ..sort();
+    var best = 0.0;
+    var low = 0;
+    for (final bound in bounds) {
+      var high = bound;
+      while (low < high) {
+        final mid = (low + high) ~/ 2;
+        if (level(mid) < level(mid + 1)) {
+          low = mid + 1;
+        } else {
+          high = mid;
+        }
+      }
+      best = math.max(best, level(low));
+      low = bound + 1;
+    }
+    return best;
   }
 
   /// Level at [at] as % of [latestCyclePeak]. Earlier cycles at a higher
@@ -154,11 +185,11 @@ class GlpPharmacokinetics {
   }) {
     final safeInterval = intervalDays.clamp(1, 30);
     if (lastShot != null) {
-      final base = lastShot.injectedAt.add(Duration(days: safeInterval));
+      final base = lastShot.injectedAt;
       return DateTime(
         base.year,
         base.month,
-        base.day,
+        base.day + safeInterval,
         reminderHour,
         reminderMinute,
       );
@@ -175,13 +206,25 @@ class GlpPharmacokinetics {
     if (safeInterval == 1) {
       return todayTarget.isAfter(now)
           ? todayTarget
-          : todayTarget.add(const Duration(days: 1));
+          : DateTime(
+              now.year,
+              now.month,
+              now.day + 1,
+              reminderHour,
+              reminderMinute,
+            );
     }
     var daysUntil = (preferredWeekday - now.weekday) % 7;
     if (daysUntil == 0 && !todayTarget.isAfter(now)) {
       daysUntil = 7;
     }
-    return todayTarget.add(Duration(days: daysUntil));
+    return DateTime(
+      now.year,
+      now.month,
+      now.day + daysUntil,
+      reminderHour,
+      reminderMinute,
+    );
   }
 
   /// Classifies where the user currently is in their dosing cycle.

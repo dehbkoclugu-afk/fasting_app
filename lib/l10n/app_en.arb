@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "No account needed. Meal photos leave your phone only when you scan one. Export a backup anytime.",
   "glp_exportBackupBtn": "Export Local Backup",
   "glp_backupCopied": "Backup JSON copied to clipboard",
+  "glp_confirmRestore": "Replace all local records with this backup? Check the plan below. It will stay in use for reminders.",
+  "paywall_pending": "Payment pending approval",
   "glp_restoreBackupTitle": "Restore Backup",
   "glp_restoreBackupHint": "Paste your previously exported JSON backup here",
   "glp_restoreBackupBtn": "Restore",

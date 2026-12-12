@@ -1943,6 +1943,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get glp_backupCopied => 'JSON záloha zkopírována';
 
   @override
+  String get glp_confirmRestore =>
+      'Nahradit všechny místní záznamy touto zálohou? Zkontrolujte plán níže. Připomínky jej budou nadále používat.';
+
+  @override
+  String get paywall_pending => 'Platba čeká na schválení';
+
+  @override
   String get glp_restoreBackupTitle => 'Obnovit JSON zálohu';
 
   @override

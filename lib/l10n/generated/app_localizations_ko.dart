@@ -1882,6 +1882,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get glp_backupCopied => 'JSON 백업 복사됨';
 
   @override
+  String get glp_confirmRestore =>
+      '모든 로컬 기록을 이 백업으로 바꿀까요? 아래 일정을 확인하세요. 알림에는 이 일정이 계속 사용됩니다.';
+
+  @override
+  String get paywall_pending => '결제 승인 대기 중';
+
+  @override
   String get glp_restoreBackupTitle => 'JSON 백업 복원';
 
   @override

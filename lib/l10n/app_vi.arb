@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Không cần tài khoản. Ảnh bữa ăn chỉ rời điện thoại khi bạn quét. Xuất bản sao lưu bất cứ lúc nào.",
   "glp_exportBackupBtn": "Sao chép bản sao lưu JSON",
   "glp_backupCopied": "Đã sao chép JSON",
+  "glp_confirmRestore": "Thay thế tất cả bản ghi trên thiết bị bằng bản sao lưu này? Hãy kiểm tra lịch bên dưới. Lời nhắc sẽ tiếp tục dùng lịch này.",
+  "paywall_pending": "Thanh toán đang chờ phê duyệt",
   "glp_restoreBackupTitle": "Khôi phục bản sao lưu JSON",
   "glp_restoreBackupHint": "Dán dữ liệu JSON đã xuất tại đây",
   "glp_restoreBackupBtn": "Khôi phục",

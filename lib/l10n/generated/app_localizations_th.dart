@@ -1930,6 +1930,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get glp_backupCopied => 'คัดลอก JSON แล้ว';
 
   @override
+  String get glp_confirmRestore =>
+      'แทนที่บันทึกทั้งหมดในเครื่องด้วยข้อมูลสำรองนี้หรือไม่ ตรวจสอบแผนด้านล่าง การแจ้งเตือนจะยังใช้แผนนี้';
+
+  @override
+  String get paywall_pending => 'การชำระเงินรออนุมัติ';
+
+  @override
   String get glp_restoreBackupTitle => 'กู้คืนข้อมูลจาก JSON';
 
   @override

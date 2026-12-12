@@ -776,6 +776,8 @@
   "glp_privacyLocalDesc": "Aucun compte requis. Les photos de repas ne quittent votre téléphone que lors d'un scan. Exportez une sauvegarde à tout moment.",
   "glp_exportBackupBtn": "Copier la sauvegarde JSON",
   "glp_backupCopied": "Sauvegarde JSON copiée",
+  "glp_confirmRestore": "Remplacer toutes les données locales par cette sauvegarde ? Vérifiez le programme ci-dessous. Il restera utilisé pour les rappels.",
+  "paywall_pending": "Paiement en attente de validation",
   "glp_restoreBackupTitle": "Restaurer une sauvegarde JSON",
   "glp_restoreBackupHint": "Collez votre sauvegarde JSON exportée ici",
   "glp_restoreBackupBtn": "Restaurer",

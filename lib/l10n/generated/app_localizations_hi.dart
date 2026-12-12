@@ -1937,6 +1937,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get glp_backupCopied => 'JSON बैकअप कॉपी हो गया';
 
   @override
+  String get glp_confirmRestore =>
+      'क्या इस बैकअप से सभी स्थानीय रिकॉर्ड बदलें? नीचे की योजना जाँचें। रिमाइंडर इसी के अनुसार जारी रहेंगे।';
+
+  @override
+  String get paywall_pending => 'भुगतान स्वीकृति की प्रतीक्षा में है';
+
+  @override
   String get glp_restoreBackupTitle => 'JSON बैकअप रिस्टोर करें';
 
   @override

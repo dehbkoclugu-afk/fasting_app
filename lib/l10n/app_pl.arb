@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Bez konta. Zdjęcia posiłków opuszczają telefon tylko podczas skanowania. Eksportuj kopię zapasową w każdej chwili.",
   "glp_exportBackupBtn": "Kopiuj kopię JSON",
   "glp_backupCopied": "Kopia JSON skopiowana",
+  "glp_confirmRestore": "Zastąpić wszystkie lokalne wpisy tą kopią? Sprawdź poniższy plan. Przypomnienia nadal będą z niego korzystać.",
+  "paywall_pending": "Płatność oczekuje na zatwierdzenie",
   "glp_restoreBackupTitle": "Przywróć kopię JSON",
   "glp_restoreBackupHint": "Wklej tutaj wyeksportowany plik JSON",
   "glp_restoreBackupBtn": "Przywróć",

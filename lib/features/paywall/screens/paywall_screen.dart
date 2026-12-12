@@ -53,8 +53,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     for (final package in packages) {
       if (package.packageType == PackageType.annual) return package;
     }
-    final subscriptions =
-        packages.where((p) => p.packageType != PackageType.lifetime).toList();
+    final subscriptions = packages
+        .where((p) => p.packageType != PackageType.lifetime)
+        .toList();
     if (subscriptions.isNotEmpty) return subscriptions.last;
     return packages.first;
   }
@@ -92,33 +93,38 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     return percent > 0 ? percent : null;
   }
 
-  /// Free trial length in days, when the store product has one attached.
-  int? _trialDays(Package package) {
-    final intro = package.storeProduct.introductoryPrice;
-    if (intro == null || intro.price > 0) return null;
-    final unitDays = switch (intro.periodUnit) {
+  int? _trialDays(SubscriptionState state, Package package) {
+    final product = package.storeProduct;
+    if (package.packageType == PackageType.lifetime ||
+        !state.eligibleTrialIds.contains(product.identifier)) {
+      return null;
+    }
+    final phase = product.defaultOption?.freePhase;
+    final intro = product.introductoryPrice;
+    if (phase == null && intro?.price != 0) return null;
+    final period = phase?.billingPeriod;
+    final unit = phase == null ? intro?.periodUnit : period?.unit;
+    final value = phase == null ? intro?.periodNumberOfUnits : period?.value;
+    final cycles = phase == null ? intro?.cycles : phase.billingCycleCount;
+    // A calendar month or year cannot be represented by an exact day count.
+    final multiplier = switch (unit) {
       PeriodUnit.day => 1,
       PeriodUnit.week => 7,
-      PeriodUnit.month => 30,
-      PeriodUnit.year => 365,
-      PeriodUnit.unknown => 0,
+      _ => 0,
     };
-    final days =
-        unitDays *
-        intro.periodNumberOfUnits *
-        (intro.cycles > 0 ? intro.cycles : 1);
+    final days = multiplier * (value ?? 0) * ((cycles ?? 0) > 0 ? cycles! : 1);
     return days > 0 ? days : null;
   }
 
-  String _planTitle(AppLocalizations l10n, Package package) => switch (package
-      .packageType) {
-    PackageType.weekly => l10n.paywall_weekly,
-    PackageType.monthly => l10n.paywall_monthly,
-    PackageType.annual => l10n.paywall_yearly,
-    PackageType.lifetime => l10n.paywall_lifetime,
-    // Three/six month and custom packages carry their own store title.
-    _ => package.storeProduct.title,
-  };
+  String _planTitle(AppLocalizations l10n, Package package) =>
+      switch (package.packageType) {
+        PackageType.weekly => l10n.paywall_weekly,
+        PackageType.monthly => l10n.paywall_monthly,
+        PackageType.annual => l10n.paywall_yearly,
+        PackageType.lifetime => l10n.paywall_lifetime,
+        // Three/six month and custom packages carry their own store title.
+        _ => package.storeProduct.title,
+      };
 
   Future<void> _purchase() async {
     final package = _selected(ref.read(subscriptionProvider));
@@ -174,7 +180,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     if (state.isPremium) return _premiumActive(context, l10n);
 
     final selected = _selected(state);
-    final trialDays = selected == null ? null : _trialDays(selected);
+    final trialDays = selected == null ? null : _trialDays(state, selected);
 
     return Scaffold(
       body: SafeArea(
@@ -189,8 +195,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                     Align(
                       alignment: AlignmentDirectional.centerEnd,
                       child: IconButton.filledTonal(
-                        tooltip:
-                            MaterialLocalizations.of(context).closeButtonTooltip,
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).closeButtonTooltip,
                         onPressed: () => Navigator.pop(context),
                         icon: const Icon(PhosphorIconsBold.x, size: 18),
                       ),
@@ -249,13 +256,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
-              child: _bottomBar(
-                context,
-                l10n,
-                state,
-                selected,
-                trialDays,
-              ),
+              child: _bottomBar(context, l10n, state, selected, trialDays),
             ),
           ],
         ),
@@ -321,8 +322,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
 
   Widget _header(BuildContext context, AppLocalizations l10n) {
     final textScale = MediaQuery.textScalerOf(context).scale(1);
-    final accessibleHeight =
-        164.0 + ((textScale - 1).clamp(0.0, 1.0) * 60);
+    final accessibleHeight = 164.0 + ((textScale - 1).clamp(0.0, 1.0) * 60);
     final theme = Theme.of(context);
     return LumiArtCard(
       assetPath: 'assets/lumi_cards/card_lumi_celebrate.webp',
@@ -508,15 +508,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     final savings = _savingsPercent(state, package);
     final monthly = _monthlyPrice(package);
     final months = _months(package);
-    final trialDays = _trialDays(package);
+    final trialDays = _trialDays(state, package);
 
     final subtitle = switch (package.packageType) {
       PackageType.lifetime => l10n.paywall_once,
       _ when trialDays != null => l10n.paywall_freeTrialDays(trialDays),
-      _ when monthly != null && months != null && months > 1 => l10n
-          .paywall_perMonth(
-            _formatPrice(monthly, package.storeProduct.priceString),
-          ),
+      _ when monthly != null && months != null && months > 1 =>
+        l10n.paywall_perMonth(
+          _formatPrice(monthly, package.storeProduct.priceString),
+        ),
       _ => package.storeProduct.description,
     };
 
@@ -533,10 +533,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             color: isSelected ? AppColors.primary.withValues(alpha: .08) : null,
             borderRadius: AppSpacing.borderRadiusLg,
             border: Border.all(
-              color:
-                  isSelected
-                      ? AppColors.primary
-                      : theme.colorScheme.outlineVariant,
+              color: isSelected
+                  ? AppColors.primary
+                  : theme.colorScheme.outlineVariant,
               width: isSelected ? 2 : 1,
             ),
           ),
@@ -550,17 +549,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   shape: BoxShape.circle,
                   color: isSelected ? AppColors.primary : Colors.transparent,
                   border: Border.all(
-                    color:
-                        isSelected
-                            ? AppColors.primary
-                            : theme.colorScheme.outlineVariant,
+                    color: isSelected
+                        ? AppColors.primary
+                        : theme.colorScheme.outlineVariant,
                     width: 2,
                   ),
                 ),
-                child:
-                    isSelected
-                        ? const Icon(Icons.check, size: 14, color: Colors.white)
-                        : null,
+                child: isSelected
+                    ? const Icon(Icons.check, size: 14, color: Colors.white)
+                    : null,
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -650,20 +647,24 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   ) {
     final theme = Theme.of(context);
     final canRetry = state.hasNoProducts;
-    final label =
-        state.isLoading
-            ? l10n.paywall_processing
-            : canRetry
-            ? l10n.paywall_retry
-            : selected == null
-            ? l10n.paywall_continue
-            : trialDays != null
-            ? '${l10n.paywall_startFreeTrial} · ${selected.storeProduct.priceString}'
-            : '${_planTitle(l10n, selected)} · ${selected.storeProduct.priceString}';
+    final label = state.paymentPending
+        ? l10n.paywall_pending
+        : state.isLoading
+        ? l10n.paywall_processing
+        : canRetry
+        ? l10n.paywall_retry
+        : selected == null
+        ? l10n.paywall_continue
+        : trialDays != null
+        ? '${l10n.paywall_startFreeTrial} · ${selected.storeProduct.priceString}'
+        : '${_planTitle(l10n, selected)} · ${selected.storeProduct.priceString}';
 
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerLow, borderRadius: BorderRadius.circular(24)),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(24),
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -698,18 +699,21 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             isLoading: state.isLoading || state.isLoadingProducts,
             colors: const [AppColors.primary, AppColors.secondary],
             onPressed:
-                state.isLoading || state.isLoadingProducts
-                    ? null
-                    : canRetry
-                    ? () =>
-                        ref.read(subscriptionProvider.notifier).loadProducts()
-                    : selected == null
-                    ? null
-                    : _purchase,
+                state.paymentPending ||
+                    state.isLoading ||
+                    state.isLoadingProducts
+                ? null
+                : canRetry
+                ? () => ref.read(subscriptionProvider.notifier).loadProducts()
+                : selected == null
+                ? null
+                : _purchase,
           ),
           const SizedBox(height: 4),
           Text(
-            l10n.paywall_secureNote,
+            selected?.packageType == PackageType.lifetime
+                ? l10n.paywall_once
+                : l10n.paywall_secureNote,
             textAlign: TextAlign.center,
             style: theme.textTheme.labelSmall?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: .5),
@@ -749,12 +753,11 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     // The decimal separator is the last '.' or ',' with exactly two digits
     // after it — everything else in the amount is a grouping separator.
     final decimal = RegExp(r'[.,](?=\d{2}$)').firstMatch(amount)?.group(0);
-    final formatted =
-        decimal == null
-            ? value
-                .round()
-                .toString() // zero-decimal currency (e.g. ¥, ₩)
-            : value.toStringAsFixed(2).replaceFirst('.', decimal);
+    final formatted = decimal == null
+        ? value
+              .round()
+              .toString() // zero-decimal currency (e.g. ¥, ₩)
+        : value.toStringAsFixed(2).replaceFirst('.', decimal);
     return template.replaceFirst(amount, formatted);
   }
 }

@@ -1943,6 +1943,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get glp_backupCopied => 'JSON-бэкап скопирован';
 
   @override
+  String get glp_confirmRestore =>
+      'Заменить все локальные записи этой копией? Проверьте план ниже. Напоминания по-прежнему будут следовать ему.';
+
+  @override
+  String get paywall_pending => 'Платёж ожидает подтверждения';
+
+  @override
   String get glp_restoreBackupTitle => 'Восстановить из JSON';
 
   @override

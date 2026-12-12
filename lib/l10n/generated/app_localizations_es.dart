@@ -1949,6 +1949,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get glp_backupCopied => 'Respaldo JSON copiado';
 
   @override
+  String get glp_confirmRestore =>
+      '¿Reemplazar todos los registros locales con esta copia? Revisa el plan que se seguirá usando para los recordatorios.';
+
+  @override
+  String get paywall_pending => 'Pago pendiente de aprobación';
+
+  @override
   String get glp_restoreBackupTitle => 'Restaurar respaldo JSON';
 
   @override
@@ -3966,6 +3973,13 @@ class AppLocalizationsEs419 extends AppLocalizationsEs {
   String get glp_backupCopied => 'Respaldo JSON copiado';
 
   @override
+  String get glp_confirmRestore =>
+      '¿Reemplazar todos los registros locales con esta copia? Revisa el plan que se seguirá usando para los recordatorios.';
+
+  @override
+  String get paywall_pending => 'Pago pendiente de aprobación';
+
+  @override
   String get glp_restoreBackupTitle => 'Restaurar respaldo JSON';
 
   @override
@@ -5980,6 +5994,13 @@ class AppLocalizationsEsEs extends AppLocalizationsEs {
 
   @override
   String get glp_backupCopied => 'Respaldo JSON copiado';
+
+  @override
+  String get glp_confirmRestore =>
+      '¿Reemplazar todos los registros locales con esta copia? Revisa el plan que se seguirá usando para los recordatorios.';
+
+  @override
+  String get paywall_pending => 'Pago pendiente de aprobación';
 
   @override
   String get glp_restoreBackupTitle => 'Restaurar respaldo JSON';

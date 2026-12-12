@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Bez účtu. Fotky jídel opouštějí telefon jen při skenování. Zálohu můžete kdykoli exportovat.",
   "glp_exportBackupBtn": "Kopírovat lokální JSON zálohu",
   "glp_backupCopied": "JSON záloha zkopírována",
+  "glp_confirmRestore": "Nahradit všechny místní záznamy touto zálohou? Zkontrolujte plán níže. Připomínky jej budou nadále používat.",
+  "paywall_pending": "Platba čeká na schválení",
   "glp_restoreBackupTitle": "Obnovit JSON zálohu",
   "glp_restoreBackupHint": "Sem vložte exportovaný JSON",
   "glp_restoreBackupBtn": "Obnovit",

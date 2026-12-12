@@ -1947,6 +1947,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get glp_backupCopied => 'JSON back-up gekopieerd';
 
   @override
+  String get glp_confirmRestore =>
+      'Alle lokale gegevens vervangen door deze back-up? Controleer onderstaand schema. Herinneringen blijven dit schema gebruiken.';
+
+  @override
+  String get paywall_pending => 'Betaling wacht op goedkeuring';
+
+  @override
   String get glp_restoreBackupTitle => 'JSON back-up herstellen';
 
   @override

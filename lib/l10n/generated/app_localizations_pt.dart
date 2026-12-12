@@ -1949,6 +1949,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get glp_backupCopied => 'Backup JSON copiado';
 
   @override
+  String get glp_confirmRestore =>
+      'Substituir todos os registos locais por esta cópia? Verifique o plano abaixo. Os lembretes continuarão a usá-lo.';
+
+  @override
+  String get paywall_pending => 'Pagamento pendente de aprovação';
+
+  @override
   String get glp_restoreBackupTitle => 'Restaurar backup JSON';
 
   @override
@@ -3963,6 +3970,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get glp_backupCopied => 'Backup JSON copiado';
+
+  @override
+  String get glp_confirmRestore =>
+      'Substituir todos os registros locais por este backup? Confira o plano abaixo. Ele continuará em uso nos lembretes.';
+
+  @override
+  String get paywall_pending => 'Pagamento aguardando aprovação';
 
   @override
   String get glp_restoreBackupTitle => 'Restaurar backup JSON';

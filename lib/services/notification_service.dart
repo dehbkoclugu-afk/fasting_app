@@ -253,10 +253,18 @@ class NotificationService {
     // ponytail: fixed 4-day cap (shortest label missed-dose window,
     // tirzepatide); per-drug windows if the app ever shows label guidance.
     var dueTime = nextShotTime;
-    while (!dueTime.isAfter(now)) {
-      dueTime = dueTime.add(const Duration(days: 1));
+    var daysLate = 0;
+    while (!dueTime.isAfter(now) && daysLate < 4) {
+      daysLate++;
+      dueTime = DateTime(
+        nextShotTime.year,
+        nextShotTime.month,
+        nextShotTime.day + daysLate,
+        nextShotTime.hour,
+        nextShotTime.minute,
+      );
     }
-    if (dueTime.difference(nextShotTime).inDays <= 4) {
+    if (dueTime.isAfter(now)) {
       await _scheduleNotification(
         id: glpShotDueId,
         title: _l10n.glp_notifShotDueTitle,
@@ -280,7 +288,7 @@ class NotificationService {
       for (var i = 0; i < hours.length; i++) {
         var target = DateTime(now.year, now.month, now.day, hours[i]);
         if (!target.isAfter(now)) {
-          target = target.add(const Duration(days: 1));
+          target = DateTime(now.year, now.month, now.day + 1, hours[i]);
         }
         await _scheduleNotification(
           id: waterReminderId + 1 + i,

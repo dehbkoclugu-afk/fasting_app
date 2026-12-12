@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "ללא חשבון. תמונות ארוחות יוצאות מהטלפון רק כשאתם סורקים אחת. ייצאו גיבוי בכל עת.",
   "glp_exportBackupBtn": "העתק גיבוי JSON מקומי",
   "glp_backupCopied": "גיבוי JSON הועתק",
+  "glp_confirmRestore": "להחליף את כל הרשומות המקומיות בגיבוי הזה? יש לבדוק את התוכנית שלמטה. התזכורות ימשיכו להשתמש בה.",
+  "paywall_pending": "התשלום ממתין לאישור",
   "glp_restoreBackupTitle": "שחזר גיבוי JSON",
   "glp_restoreBackupHint": "הדבק כאן את גיבוי ה-JSON שלך",
   "glp_restoreBackupBtn": "שחזר",

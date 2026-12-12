@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "계정이 필요 없습니다. 식사 사진은 스캔할 때만 휴대폰 밖으로 전송됩니다. 언제든 백업을 내보낼 수 있습니다.",
   "glp_exportBackupBtn": "로컬 JSON 백업 복사",
   "glp_backupCopied": "JSON 백업 복사됨",
+  "glp_confirmRestore": "모든 로컬 기록을 이 백업으로 바꿀까요? 아래 일정을 확인하세요. 알림에는 이 일정이 계속 사용됩니다.",
+  "paywall_pending": "결제 승인 대기 중",
   "glp_restoreBackupTitle": "JSON 백업 복원",
   "glp_restoreBackupHint": "내보낸 JSON 백업을 여기에 붙여넣으세요",
   "glp_restoreBackupBtn": "복원",

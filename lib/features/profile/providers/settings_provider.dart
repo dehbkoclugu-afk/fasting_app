@@ -348,6 +348,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
   }
 
   Future<void> setGlpPlan({
+    bool refreshNotifications = true,
     String? medicationId,
     String? medicationLabel,
     double? currentDoseMg,
@@ -375,7 +376,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
       penDosesRemaining: effectiveRemaining,
       penDosesPerPen: effectivePerPen,
     );
-    return _saveAndRefreshNotifications();
+    return refreshNotifications ? _saveAndRefreshNotifications() : _save();
   }
 
   void setDailyTargets({

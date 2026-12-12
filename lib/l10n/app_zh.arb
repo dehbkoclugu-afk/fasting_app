@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "无需账户。餐食照片仅在你扫描时离开手机。随时导出备份。",
   "glp_exportBackupBtn": "复制本地 JSON 备份",
   "glp_backupCopied": "JSON 备份已复制",
+  "glp_confirmRestore": "用此备份替换所有本地记录？请核对以下计划。提醒将继续使用此计划。",
+  "paywall_pending": "付款等待批准",
   "glp_restoreBackupTitle": "恢复 JSON 备份",
   "glp_restoreBackupHint": "在此粘贴之前导出的 JSON 备份",
   "glp_restoreBackupBtn": "恢复",

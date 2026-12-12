@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Fără cont. Fotografiile meselor părăsesc telefonul doar când scanezi una. Exportă o copie oricând.",
   "glp_exportBackupBtn": "Copiază backup JSON local",
   "glp_backupCopied": "Backup JSON copiat",
+  "glp_confirmRestore": "Înlocuiești toate înregistrările locale cu această copie? Verifică planul de mai jos. Va fi folosit în continuare pentru mementouri.",
+  "paywall_pending": "Plata așteaptă aprobarea",
   "glp_restoreBackupTitle": "Restaurează backup JSON",
   "glp_restoreBackupHint": "Lipește aici backup-ul JSON exportat",
   "glp_restoreBackupBtn": "Restaurează",

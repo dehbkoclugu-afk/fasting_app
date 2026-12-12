@@ -1951,6 +1951,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get glp_backupCopied => 'Backup JSON copiato';
 
   @override
+  String get glp_confirmRestore =>
+      'Sostituire tutti i dati locali con questo backup? Controlla il piano seguente. I promemoria continueranno a usarlo.';
+
+  @override
+  String get paywall_pending => 'Pagamento in attesa di approvazione';
+
+  @override
   String get glp_restoreBackupTitle => 'Ripristina backup JSON';
 
   @override

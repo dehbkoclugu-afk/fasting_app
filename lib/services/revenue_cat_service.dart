@@ -6,7 +6,14 @@ import '../core/config/build_config.dart';
 
 /// Result of a purchase attempt, so the UI can tell a user cancel (say
 /// nothing) apart from a real failure (show an error).
-enum PurchaseOutcome { success, cancelled, alreadyOwned, notConfigured, failed }
+enum PurchaseOutcome {
+  success,
+  pending,
+  cancelled,
+  alreadyOwned,
+  notConfigured,
+  failed,
+}
 
 /// Result of a restore attempt.
 enum RestoreOutcome { success, nothingToRestore, notConfigured, failed }
@@ -18,6 +25,7 @@ abstract interface class SubscriptionStore {
   VoidCallback addPremiumListener(void Function(bool isPremium) listener);
   Future<bool> isPremium();
   Future<List<Package>> getPackages();
+  Future<Set<String>> eligibleTrialIds(List<Package> packages);
   Future<PurchaseOutcome> purchasePackage(Package package);
   Future<RestoreOutcome> restorePurchases();
 }
@@ -133,6 +141,35 @@ class RevenueCatService implements SubscriptionStore {
     }
   }
 
+  @override
+  Future<Set<String>> eligibleTrialIds(List<Package> packages) async {
+    if (!_initialized) return const {};
+    final products = packages
+        .where((p) => p.packageType != PackageType.lifetime)
+        .map((p) => p.storeProduct);
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return {
+        for (final product in products)
+          if (product.defaultOption?.freePhase != null) product.identifier,
+      };
+    }
+    if (defaultTargetPlatform != TargetPlatform.iOS) return const {};
+    final ids = products
+        .where((p) => p.introductoryPrice?.price == 0)
+        .map((p) => p.identifier)
+        .toSet();
+    if (ids.isEmpty) return const {};
+    final offers = await Purchases.checkTrialOrIntroductoryPriceEligibility(
+      ids.toList(),
+    ).timeout(const Duration(seconds: 5));
+    return {
+      for (final id in ids)
+        if (offers[id]?.status ==
+            IntroEligibilityStatus.introEligibilityStatusEligible)
+          id,
+    };
+  }
+
   static const _typeOrder = <PackageType, int>{
     PackageType.weekly: 0,
     PackageType.monthly: 1,
@@ -168,6 +205,7 @@ class RevenueCatService implements SubscriptionStore {
       final code = PurchasesErrorHelper.getErrorCode(e);
       debugPrint('RevenueCat purchase error: $code (${e.message})');
       return switch (code) {
+        PurchasesErrorCode.paymentPendingError => PurchaseOutcome.pending,
         PurchasesErrorCode.purchaseCancelledError => PurchaseOutcome.cancelled,
         PurchasesErrorCode.productAlreadyPurchasedError ||
         PurchasesErrorCode.receiptAlreadyInUseError =>

@@ -776,6 +776,8 @@
   "glp_privacyLocalDesc": "Hesap gerekmez. Yemek fotoğrafı yalnızca tarama yaptığında telefonundan çıkar. İstediğin zaman yedek al.",
   "glp_exportBackupBtn": "Verilerimi Yedekle",
   "glp_backupCopied": "Yedek JSON panoya kopyalandı",
+  "glp_confirmRestore": "Tüm yerel kayıtlar bu yedekle değiştirilsin mi? Aşağıdaki planı kontrol et. Hatırlatmalar bu planla devam edecek.",
+  "paywall_pending": "Ödeme onay bekliyor",
   "glp_restoreBackupTitle": "Yedekten Geri Yükle",
   "glp_restoreBackupHint": "Daha önce dışa aktardığın JSON yedeğini buraya yapıştır",
   "glp_restoreBackupBtn": "Geri Yükle",

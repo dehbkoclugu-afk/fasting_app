@@ -1924,6 +1924,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get glp_backupCopied => 'גיבוי JSON הועתק';
 
   @override
+  String get glp_confirmRestore =>
+      'להחליף את כל הרשומות המקומיות בגיבוי הזה? יש לבדוק את התוכנית שלמטה. התזכורות ימשיכו להשתמש בה.';
+
+  @override
+  String get paywall_pending => 'התשלום ממתין לאישור';
+
+  @override
   String get glp_restoreBackupTitle => 'שחזר גיבוי JSON';
 
   @override

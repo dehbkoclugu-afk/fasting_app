@@ -429,8 +429,9 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
                   !weight.isFinite ||
                   weight <= 0 ||
                   weight > 500 ||
-                  _savingWeight)
+                  _savingWeight) {
                 return;
+              }
               _savingWeight = true;
               try {
                 final db = ref.read(databaseProvider);
@@ -450,7 +451,7 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
                 if (ctx.mounted) Navigator.pop(ctx);
                 await _loadWeightHistory();
               } catch (error) {
-                if (mounted) {
+                if (context.mounted) {
                   ScaffoldMessenger.of(
                     context,
                   ).showSnackBar(SnackBar(content: Text(l10n.common_retry)));

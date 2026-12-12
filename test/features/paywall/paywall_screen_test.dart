@@ -54,6 +54,73 @@ void main() {
   final annual = _package(r'$rc_annual', PackageType.annual, 499.99, '₺499,99');
   final custom = _package('premium_pro', PackageType.custom, 149.99, '₺149,99');
 
+  for (final eligible in [false, true]) {
+    testWidgets('trial offer requires verified eligibility ($eligible)', (
+      tester,
+    ) async {
+      const offer = Package(
+        'annual',
+        PackageType.annual,
+        StoreProduct(
+          'sku',
+          'Annual',
+          'Annual',
+          10,
+          '10',
+          'USD',
+          introductoryPrice: IntroductoryPrice(
+            0,
+            'free',
+            'P1W',
+            1,
+            PeriodUnit.week,
+            1,
+          ),
+        ),
+        PresentedOfferingContext('default', null, null),
+      );
+      await tester.pumpWidget(
+        _app(
+          SubscriptionState(
+            availablePackages: [offer],
+            eligibleTrialIds: {if (eligible) 'sku'},
+          ),
+        ),
+      );
+      await tester.pump();
+      final button = tester.widget<GradientButton>(find.byType(GradientButton));
+      expect(button.text.startsWith('Start free trial'), eligible);
+      expect(
+        find.textContaining('7-day free trial'),
+        eligible ? findsWidgets : findsNothing,
+      );
+    });
+  }
+  testWidgets('pending purchase disables repeat payment', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        SubscriptionState(availablePackages: [annual], paymentPending: true),
+      ),
+    );
+    await tester.pump();
+    final button = tester.widget<GradientButton>(find.byType(GradientButton));
+    expect(button.onPressed, isNull);
+    expect(button.text, 'Payment pending approval');
+  });
+  testWidgets('lifetime offer has no cancellation promise', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        SubscriptionState(
+          availablePackages: [
+            _package('forever', PackageType.lifetime, 99, '99'),
+          ],
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.textContaining('Cancel anytime'), findsNothing);
+    expect(find.text('one-time'), findsWidgets);
+  });
   testWidgets('renders an enabled purchase button for the loaded packages', (
     tester,
   ) async {

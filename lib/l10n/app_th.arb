@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "ไม่ต้องมีบัญชี รูปอาหารจะออกจากโทรศัพท์เฉพาะเมื่อคุณสแกนเท่านั้น ส่งออกข้อมูลสำรองได้ทุกเมื่อ",
   "glp_exportBackupBtn": "คัดลอกไฟล์สำรอง JSON",
   "glp_backupCopied": "คัดลอก JSON แล้ว",
+  "glp_confirmRestore": "แทนที่บันทึกทั้งหมดในเครื่องด้วยข้อมูลสำรองนี้หรือไม่ ตรวจสอบแผนด้านล่าง การแจ้งเตือนจะยังใช้แผนนี้",
+  "paywall_pending": "การชำระเงินรออนุมัติ",
   "glp_restoreBackupTitle": "กู้คืนข้อมูลจาก JSON",
   "glp_restoreBackupHint": "วางข้อมูล JSON ที่สำรองไว้ที่นี่",
   "glp_restoreBackupBtn": "กู้คืน",

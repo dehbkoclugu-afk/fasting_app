@@ -1940,6 +1940,13 @@ class AppLocalizationsDa extends AppLocalizations {
   String get glp_backupCopied => 'JSON-backup kopieret';
 
   @override
+  String get glp_confirmRestore =>
+      'Erstat alle lokale poster med denne sikkerhedskopi? Tjek planen nedenfor. Den bruges fortsat til påmindelser.';
+
+  @override
+  String get paywall_pending => 'Betaling afventer godkendelse';
+
+  @override
   String get glp_restoreBackupTitle => 'Gendan JSON-backup';
 
   @override

@@ -1949,6 +1949,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get glp_backupCopied => 'Kopia JSON skopiowana';
 
   @override
+  String get glp_confirmRestore =>
+      'Zastąpić wszystkie lokalne wpisy tą kopią? Sprawdź poniższy plan. Przypomnienia nadal będą z niego korzystać.';
+
+  @override
+  String get paywall_pending => 'Płatność oczekuje na zatwierdzenie';
+
+  @override
   String get glp_restoreBackupTitle => 'Przywróć kopię JSON';
 
   @override

@@ -1941,6 +1941,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get glp_backupCopied => 'JSON-бекап скопійовано';
 
   @override
+  String get glp_confirmRestore =>
+      'Замінити всі локальні записи цією копією? Перевірте план нижче. Нагадування й надалі використовуватимуть його.';
+
+  @override
+  String get paywall_pending => 'Платіж очікує на підтвердження';
+
+  @override
   String get glp_restoreBackupTitle => 'Відновити з JSON';
 
   @override

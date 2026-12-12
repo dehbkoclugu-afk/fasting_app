@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Geen account nodig. Maaltijdfoto's verlaten je telefoon alleen als je er een scant. Exporteer altijd een back-up.",
   "glp_exportBackupBtn": "Kopieer lokale JSON back-up",
   "glp_backupCopied": "JSON back-up gekopieerd",
+  "glp_confirmRestore": "Alle lokale gegevens vervangen door deze back-up? Controleer onderstaand schema. Herinneringen blijven dit schema gebruiken.",
+  "paywall_pending": "Betaling wacht op goedkeuring",
   "glp_restoreBackupTitle": "JSON back-up herstellen",
   "glp_restoreBackupHint": "Plak hier je geëxporteerde JSON back-up",
   "glp_restoreBackupBtn": "Herstellen",
