@@ -776,6 +776,8 @@
   "glp_privacyLocalDesc": "Sin cuenta. Las fotos de comidas solo salen de tu móvil cuando escaneas una. Exporta una copia cuando quieras.",
   "glp_exportBackupBtn": "Copiar respaldo JSON local",
   "glp_backupCopied": "Respaldo JSON copiado",
+  "glp_confirmRestore": "¿Reemplazar todos los registros locales con esta copia? Revisa el plan que se seguirá usando para los recordatorios.",
+  "paywall_pending": "Pago pendiente de aprobación",
   "glp_restoreBackupTitle": "Restaurar respaldo JSON",
   "glp_restoreBackupHint": "Pega aquí tu respaldo JSON exportado",
   "glp_restoreBackupBtn": "Restaurar",

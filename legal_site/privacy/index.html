@@ -7,7 +7,7 @@
 <p>Lumi; GLP-1 ilaç doz kayıtlarını, enjeksiyon bölgesi rotasyonunu, kalem stoğunu, günlük yan etki ve iştah notlarını, su, protein, lif ve kilo hedeflerini kişisel iyi yaşam takibi amacıyla düzenli tutmanıza yardımcı olur. Bu politika uygulamanın verilere nasıl eriştiğini, nasıl kullandığını, koruduğunu ve nasıl silebileceğinizi açıklar.</p>
 
 <h2>Hesap ve yerel-öncelikli veri modeli</h2>
-<p>Lumi zorunlu bir kullanıcı hesabı oluşturmaz. Doz kayıtları, semptom ve yemek gürültüsü günlükleri, kilo, su, öğün, hedef, profil ve tercih kayıtlarının tamamı <strong>cihazınızdaki yerel SQLite depolamasında</strong> tutulur. Cey Studios bu kişisel sağlık ve iyi yaşam kayıtlarını kendi sunucularına yüklemez, saklamaz veya üçüncü taraflarla paylaşmaz. İsterseniz verilerinizi cihazınızdan JSON olarak dışa aktarabilir veya geri yükleyebilirsiniz.</p>
+<p>Lumi zorunlu bir kullanıcı hesabı oluşturmaz. Doz, belirti, yemek düşünceleri, kilo, su ve öğün geçmişiniz cihazınızdaki SQLite veritabanında tutulur. Profil, son kilo, hedefler, ilaç planı ve tercihler ayrıca cihazın yerel ayarlarında (SharedPreferences) saklanır. JSON yedeği kayıt geçmişini içerir. Geri yükleme sırasında cihazdaki plan ve tercihler korunur. Cey Studios bu kişisel sağlık ve iyi yaşam kayıtlarını kendi sunucularına yüklemez, saklamaz veya üçüncü taraflarla paylaşmaz. İsterseniz verilerinizi cihazınızdan JSON olarak dışa aktarabilir veya geri yükleyebilirsiniz.</p>
 
 <h2>İşlenen bilgiler</h2>
 <ul>
@@ -55,7 +55,7 @@
 <p>Lumi helps users track personal GLP-1 dose logs, injection site rotation, pen supply, daily side effects and appetite notes, water, protein, fiber, and weight goals for personal wellness organization.</p>
 
 <h2>Account and local-first data model</h2>
-<p>Lumi does not require or create a user account. All dose logs, symptom and food-noise check-ins, weight, water, meal, goal, profile, and preference records remain in <strong>local SQLite storage on your device</strong>. Cey Studios does not upload these health and wellness records to, or retain them on, its own servers. You may optionally export or restore your local data as portable JSON.</p>
+<p>Lumi does not require or create a user account. Dose logs, symptom and food-noise check-ins, weight history, water and meals are stored in SQLite on your device. Local preferences (SharedPreferences) also store your profile, latest weight, goals, medication schedule and settings. JSON backups cover logged history. Restoring a backup keeps the plan and preferences on the receiving device. Cey Studios does not upload these health and wellness records to, or retain them on, its own servers. You may optionally export or restore your local data as portable JSON.</p>
 
 <h2>Information handled</h2>
 <ul>

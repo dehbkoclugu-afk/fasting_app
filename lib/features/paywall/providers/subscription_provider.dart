@@ -22,6 +22,8 @@ class SubscriptionState {
   final bool isStoreAvailable;
 
   final String? errorMessage;
+  final Set<String> eligibleTrialIds;
+  final bool paymentPending;
 
   const SubscriptionState({
     this.isPremium = false,
@@ -31,6 +33,8 @@ class SubscriptionState {
     this.availablePackages = const [],
     this.isStoreAvailable = true,
     this.errorMessage,
+    this.eligibleTrialIds = const {},
+    this.paymentPending = false,
   });
 
   SubscriptionState copyWith({
@@ -42,9 +46,17 @@ class SubscriptionState {
     bool? isStoreAvailable,
     String? errorMessage,
     bool clearError = false,
+    Set<String>? eligibleTrialIds,
+    bool? paymentPending,
   }) {
     return SubscriptionState(
       isPremium: isPremium ?? this.isPremium,
+      paymentPending: isPremium == true
+          ? false
+          : (paymentPending ?? this.paymentPending),
+      eligibleTrialIds: isPremium == true
+          ? const {}
+          : eligibleTrialIds ?? this.eligibleTrialIds,
       entitlementVerified: entitlementVerified ?? this.entitlementVerified,
       isLoading: isLoading ?? this.isLoading,
       isLoadingProducts: isLoadingProducts ?? this.isLoadingProducts,
@@ -92,18 +104,13 @@ class SubscriptionNotifier extends StateNotifier<SubscriptionState> {
   Future<void> _init() => loadProducts();
 
   void _ensurePremiumListener() {
-    if (!mounted ||
-        _removePremiumListener != null ||
-        !_service.isConfigured) {
+    if (!mounted || _removePremiumListener != null || !_service.isConfigured) {
       return;
     }
     _removePremiumListener = _service.addPremiumListener((isPremium) {
       if (!mounted) return;
       _entitlementRevision++;
-      state = state.copyWith(
-        isPremium: isPremium,
-        entitlementVerified: true,
-      );
+      state = state.copyWith(isPremium: isPremium, entitlementVerified: true);
     });
   }
 
@@ -134,6 +141,15 @@ class SubscriptionNotifier extends StateNotifier<SubscriptionState> {
       if (!mounted) return;
       final packages = await _service.getPackages();
       if (!mounted) return;
+      Set<String> eligible = const {};
+      if (!isPremium && packages.isNotEmpty) {
+        try {
+          eligible = await _service.eligibleTrialIds(packages);
+        } catch (_) {
+          // Keep the standard store price when eligibility cannot be established.
+        }
+      }
+      if (!mounted) return;
       final configured = _service.isConfigured;
       final canApply = configured && revision == _entitlementRevision;
       if (canApply) _entitlementRevision++;
@@ -141,6 +157,7 @@ class SubscriptionNotifier extends StateNotifier<SubscriptionState> {
         isPremium: canApply ? isPremium : null,
         entitlementVerified: canApply ? true : null,
         availablePackages: packages,
+        eligibleTrialIds: canApply ? eligible : const {},
         isStoreAvailable: configured,
         isLoadingProducts: false,
       );
@@ -157,6 +174,8 @@ class SubscriptionNotifier extends StateNotifier<SubscriptionState> {
 
   Future<PurchaseOutcome> purchase(Package package) async {
     if (!mounted || state.isLoading) return PurchaseOutcome.failed;
+    if (state.paymentPending) return PurchaseOutcome.pending;
+    _ensurePremiumListener();
     state = state.copyWith(isLoading: true, clearError: true);
     PurchaseOutcome outcome;
     try {
@@ -167,13 +186,16 @@ class SubscriptionNotifier extends StateNotifier<SubscriptionState> {
     }
     if (!mounted) return outcome;
     final error = switch (outcome) {
-      PurchaseOutcome.success || PurchaseOutcome.cancelled => null,
+      PurchaseOutcome.success ||
+      PurchaseOutcome.cancelled ||
+      PurchaseOutcome.pending => null,
       PurchaseOutcome.alreadyOwned => 'already_owned',
       PurchaseOutcome.notConfigured => 'store_unavailable',
       PurchaseOutcome.failed => 'purchase_failed',
     };
     if (outcome == PurchaseOutcome.success) _entitlementRevision++;
     state = state.copyWith(
+      paymentPending: outcome == PurchaseOutcome.pending && !state.isPremium,
       isPremium: outcome == PurchaseOutcome.success ? true : null,
       entitlementVerified: outcome == PurchaseOutcome.success ? true : null,
       isLoading: false,
@@ -200,7 +222,8 @@ class SubscriptionNotifier extends StateNotifier<SubscriptionState> {
       RestoreOutcome.notConfigured => 'store_unavailable',
       RestoreOutcome.failed => 'restore_failed',
     };
-    final verified = outcome == RestoreOutcome.success ||
+    final verified =
+        outcome == RestoreOutcome.success ||
         outcome == RestoreOutcome.nothingToRestore;
     if (verified) _entitlementRevision++;
     state = state.copyWith(
@@ -220,10 +243,7 @@ class SubscriptionNotifier extends StateNotifier<SubscriptionState> {
       final isPremium = await _service.isPremium();
       if (mounted && revision == _entitlementRevision) {
         _entitlementRevision++;
-        state = state.copyWith(
-          isPremium: isPremium,
-          entitlementVerified: true,
-        );
+        state = state.copyWith(isPremium: isPremium, entitlementVerified: true);
       }
     } catch (error) {
       debugPrint('Subscription refresh failed: $error');

@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "بدون حساب. لا تغادر صور الوجبات هاتفك إلا عند مسحها. صدّر نسخة احتياطية في أي وقت.",
   "glp_exportBackupBtn": "نسخ النسخة الاحتياطية JSON",
   "glp_backupCopied": "تم نسخ JSON الاحتياطي",
+  "glp_confirmRestore": "هل تريد استبدال كل السجلات المحلية بهذه النسخة؟ راجع الخطة أدناه، فستظل مستخدمة للتذكيرات.",
+  "paywall_pending": "الدفع بانتظار الموافقة",
   "glp_restoreBackupTitle": "استعادة نسخة JSON الاحتياطية",
   "glp_restoreBackupHint": "الصق نسخة JSON الاحتياطية هنا",
   "glp_restoreBackupBtn": "استعادة",

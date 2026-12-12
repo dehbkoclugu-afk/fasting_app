@@ -1940,6 +1940,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get glp_backupCopied => 'JSON-backup kopierad';
 
   @override
+  String get glp_confirmRestore =>
+      'Ersätta alla lokala poster med den här säkerhetskopian? Kontrollera schemat nedan. Det används fortfarande för påminnelser.';
+
+  @override
+  String get paywall_pending => 'Betalningen väntar på godkännande';
+
+  @override
   String get glp_restoreBackupTitle => 'Återställ JSON-backup';
 
   @override

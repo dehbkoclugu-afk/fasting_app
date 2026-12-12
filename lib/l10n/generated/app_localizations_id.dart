@@ -1944,6 +1944,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get glp_backupCopied => 'Cadangan JSON disalin';
 
   @override
+  String get glp_confirmRestore =>
+      'Ganti semua catatan lokal dengan cadangan ini? Periksa jadwal berikut. Pengingat akan tetap menggunakan jadwal ini.';
+
+  @override
+  String get paywall_pending => 'Pembayaran menunggu persetujuan';
+
+  @override
   String get glp_restoreBackupTitle => 'Pulihkan Cadangan JSON';
 
   @override

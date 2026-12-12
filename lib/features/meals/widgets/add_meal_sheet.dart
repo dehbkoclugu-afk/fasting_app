@@ -462,14 +462,12 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
         height: 76,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color:
-              selected
-                  ? AppColors.primary.withValues(alpha: 0.12)
-                  : lumiCardSurface(context),
+          color: selected
+              ? AppColors.primary.withValues(alpha: 0.12)
+              : lumiCardSurface(context),
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color:
-                selected ? AppColors.primary : lumiCardBorder(context),
+            color: selected ? AppColors.primary : lumiCardBorder(context),
             width: selected ? 1.8 : 1,
           ),
         ),
@@ -483,12 +481,11 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                     Icon(
                       icon,
                       size: 20,
-                      color:
-                          selected
-                              ? AppColors.primary
-                              : Theme.of(
-                                context,
-                              ).colorScheme.onSurface.withValues(alpha: 0.72),
+                      color: selected
+                          ? AppColors.primary
+                          : Theme.of(
+                              context,
+                            ).colorScheme.onSurface.withValues(alpha: 0.72),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -496,14 +493,15 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                         label,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          color:
-                              selected
+                        style: Theme.of(context).textTheme.labelMedium
+                            ?.copyWith(
+                              color: selected
                                   ? AppColors.primary
                                   : Theme.of(context).colorScheme.onSurface,
-                          fontWeight:
-                              selected ? FontWeight.w800 : FontWeight.w700,
-                        ),
+                              fontWeight: selected
+                                  ? FontWeight.w800
+                                  : FontWeight.w700,
+                            ),
                       ),
                     ),
                   ],
@@ -646,10 +644,11 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
         SnackBar(content: Text(l10n.meals_added(meal['name']! as String))),
       );
     } catch (error) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(AppLocalizations.of(context)!.common_retry)),
         );
+      }
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -695,10 +694,11 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
       navigator.pop();
       messenger.showSnackBar(SnackBar(content: Text(l10n.meals_added(name))));
     } catch (error) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(l10n.common_retry)));
+      }
     } finally {
       if (mounted) setState(() => _saving = false);
     }

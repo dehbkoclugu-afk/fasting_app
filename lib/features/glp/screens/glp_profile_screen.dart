@@ -14,6 +14,7 @@ import '../../paywall/providers/subscription_provider.dart';
 import '../../profile/providers/delete_user_data.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../providers/glp_provider.dart';
+import '../providers/glp_backup.dart';
 import '../widgets/lumi_art_card.dart';
 import '../widgets/lumi_selectors.dart';
 
@@ -174,13 +175,15 @@ class GlpProfileScreen extends ConsumerWidget {
               ),
               FilledButton(
                 onPressed: () {
-                  ref.read(settingsProvider.notifier).setGlpPlan(
-                    medicationId: medId,
-                    medicationLabel: med.genericName,
-                    currentDoseMg: dose,
-                    shotIntervalDays: interval,
-                    penDosesPerPen: penSize,
-                  );
+                  ref
+                      .read(settingsProvider.notifier)
+                      .setGlpPlan(
+                        medicationId: medId,
+                        medicationLabel: med.genericName,
+                        currentDoseMg: dose,
+                        shotIntervalDays: interval,
+                        penDosesPerPen: penSize,
+                      );
                   Navigator.pop(ctx);
                 },
                 child: Text(l10n.common_save),
@@ -262,15 +265,17 @@ class GlpProfileScreen extends ConsumerWidget {
                 final tw = double.tryParse(
                   targetWCtrl.text.replaceAll(',', '.'),
                 );
-                ref.read(settingsProvider.notifier).setDailyTargets(
-                  proteinGoalGrams: p?.clamp(30, 300),
-                  fiberGoalGrams: f?.clamp(10, 100),
-                  waterGoalMl: w?.clamp(1000, 6000),
-                );
+                ref
+                    .read(settingsProvider.notifier)
+                    .setDailyTargets(
+                      proteinGoalGrams: p?.clamp(30, 300),
+                      fiberGoalGrams: f?.clamp(10, 100),
+                      waterGoalMl: w?.clamp(1000, 6000),
+                    );
                 if (tw != null && tw > 25 && tw < 350) {
-                  ref.read(settingsProvider.notifier).setBodyInfo(
-                    targetWeight: tw,
-                  );
+                  ref
+                      .read(settingsProvider.notifier)
+                      .setBodyInfo(targetWeight: tw);
                 }
                 Navigator.pop(ctx);
               },
@@ -292,9 +297,9 @@ class GlpProfileScreen extends ConsumerWidget {
     final jsonStr = await ref.read(glpProvider.notifier).exportBackupJson();
     await Clipboard.setData(ClipboardData(text: jsonStr));
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.glp_backupCopied)),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.glp_backupCopied)));
   }
 
   Future<void> _confirmDeleteData(BuildContext context, WidgetRef ref) async {
@@ -336,46 +341,80 @@ class GlpProfileScreen extends ConsumerWidget {
 
   Future<void> _importBackup(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
-    final ctrl = TextEditingController();
-    String? jsonInput;
+    var input = '';
+    final jsonInput = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.glp_restoreBackupTitle),
+        content: TextField(
+          onChanged: (value) => input = value,
+          maxLines: 6,
+          decoration: InputDecoration(hintText: l10n.glp_restoreBackupHint),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.common_cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, input.trim()),
+            child: Text(l10n.glp_restoreBackupBtn),
+          ),
+        ],
+      ),
+    );
+    if (jsonInput == null || jsonInput.isEmpty || !context.mounted) return;
     try {
-      jsonInput = await showDialog<String>(
+      final backup = GlpBackup.parse(jsonInput);
+      final plan = ref.read(settingsProvider);
+      final latest = backup.injections.isEmpty
+          ? null
+          : backup.injections.reduce(
+              (a, b) => a.injectedAt.value.isBefore(b.injectedAt.value) ? b : a,
+            );
+      final preview = [
+        l10n.glp_confirmRestore,
+        '',
+        '${l10n.glp_shotsTabLabel} · ${backup.injections.length}',
+        if (latest != null)
+          '${latest.brandLabel.value} ${formatDoseMg(latest.doseMg.value)} mg',
+        '${l10n.glp_symptomCheckInTitle} · ${backup.symptoms.length}',
+        '${l10n.profile_weight} · ${backup.metrics.length}',
+        '${l10n.meals_title} · ${backup.meals.length}',
+        '${l10n.water_title} · ${backup.water.length}',
+        '',
+        l10n.glp_planSettingsTitle,
+        '${plan.medicationLabel} ${formatDoseMg(plan.currentDoseMg)} mg · ${plan.shotIntervalDays} ${plan.shotIntervalDays == 1 ? l10n.glp_perDay : l10n.common_days}',
+      ].join('\n');
+      final confirmed = await showDialog<bool>(
         context: context,
         builder: (ctx) => AlertDialog(
           title: Text(l10n.glp_restoreBackupTitle),
-          content: TextField(
-            controller: ctrl,
-            maxLines: 6,
-            decoration: InputDecoration(hintText: l10n.glp_restoreBackupHint),
-          ),
+          scrollable: true,
+          content: Text(preview),
           actions: [
             TextButton(
-              onPressed: () => Navigator.pop(ctx),
+              onPressed: () => Navigator.pop(ctx, false),
               child: Text(l10n.common_cancel),
             ),
             FilledButton(
-              onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
+              onPressed: () => Navigator.pop(ctx, true),
               child: Text(l10n.glp_restoreBackupBtn),
             ),
           ],
         ),
       );
-    } finally {
-      ctrl.dispose();
-    }
-    if (jsonInput == null || jsonInput.isEmpty || !context.mounted) return;
-    try {
-      final count =
-          await ref.read(glpProvider.notifier).importBackupJson(jsonInput);
+      if (!context.mounted || confirmed != true) return;
+      final count = await ref.read(glpProvider.notifier).restoreBackup(backup);
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.glp_restoreSuccess(count))),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.glp_restoreSuccess(count))));
     } catch (_) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.glp_restoreFailed)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.glp_restoreFailed)));
     }
   }
 
@@ -397,9 +436,9 @@ class GlpProfileScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(16),
               child: Text(
                 l10n.profile_language,
-                style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+                style: Theme.of(
+                  ctx,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
               ),
             ),
             Expanded(
@@ -415,9 +454,9 @@ class GlpProfileScreen extends ConsumerWidget {
                     ),
                     trailing: selected
                         ? const Icon(
-                          PhosphorIconsFill.checkCircle,
-                          color: AppColors.primary,
-                        )
+                            PhosphorIconsFill.checkCircle,
+                            color: AppColors.primary,
+                          )
                         : null,
                     onTap: () {
                       ref.read(settingsProvider.notifier).setLocale(item.$1);
@@ -669,32 +708,33 @@ class GlpProfileScreen extends ConsumerWidget {
                   secondary: const Icon(PhosphorIconsDuotone.bellRinging),
                   title: Text(l10n.profile_notifications),
                   value: settings.notificationsEnabled,
-                  onChanged:
-                      ref.read(settingsProvider.notifier).setNotifications,
+                  onChanged: ref
+                      .read(settingsProvider.notifier)
+                      .setNotifications,
                 ),
                 const Divider(height: 1, indent: 54),
                 SwitchListTile(
                   secondary: const Icon(PhosphorIconsDuotone.drop),
                   title: Text(l10n.profile_waterReminder),
                   value: settings.waterReminders,
-                  onChanged:
-                      ref.read(settingsProvider.notifier).setWaterReminders,
+                  onChanged: ref
+                      .read(settingsProvider.notifier)
+                      .setWaterReminders,
                 ),
                 const Divider(height: 1, indent: 54),
                 SwitchListTile(
                   secondary: const Icon(PhosphorIconsDuotone.pawPrint),
                   title: Text(l10n.glp_showCompanionLabel),
                   value: settings.showCompanion,
-                  onChanged:
-                      ref.read(settingsProvider.notifier).setShowCompanion,
+                  onChanged: ref
+                      .read(settingsProvider.notifier)
+                      .setShowCompanion,
                 ),
                 const Divider(height: 1, indent: 54),
                 ListTile(
                   leading: const Icon(PhosphorIconsDuotone.globe),
                   title: Text(l10n.profile_language),
-                  subtitle: Text(
-                    _languageDisplayName(settings.locale, l10n),
-                  ),
+                  subtitle: Text(_languageDisplayName(settings.locale, l10n)),
                   trailing: const Icon(PhosphorIconsRegular.caretRight),
                   onTap: () => _showLanguageSheet(context, ref),
                 ),
@@ -728,10 +768,8 @@ class GlpProfileScreen extends ConsumerWidget {
                           ),
                         ],
                         selected: settings.themeMode,
-                        onSelected:
-                            (v) => ref
-                                .read(settingsProvider.notifier)
-                                .setThemeMode(v),
+                        onSelected: (v) =>
+                            ref.read(settingsProvider.notifier).setThemeMode(v),
                       ),
                     ],
                   ),
@@ -808,7 +846,9 @@ class GlpProfileScreen extends ConsumerWidget {
                   ),
                   title: Text(
                     l10n.profile_deleteData,
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
                   onTap: () => _confirmDeleteData(context, ref),
                 ),

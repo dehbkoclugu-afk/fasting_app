@@ -1,5 +1,9 @@
 import 'dart:convert';
 
+import 'package:fasting_app/l10n/generated/app_localizations.dart';
+import 'package:fasting_app/l10n/generated/app_localizations_en.dart';
+import 'package:intl/intl.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -13,6 +17,7 @@ import '../../../services/widget_service.dart';
 import '../../meals/providers/meal_provider.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../../timer/providers/water_provider.dart';
+import 'glp_backup.dart';
 
 class CycleDaySummary {
   final int cycleDay; // 1..7
@@ -166,7 +171,7 @@ class GlpNotifier extends StateNotifier<GlpState> {
     loadAll();
   }
 
-  Future<void> loadAll() async {
+  Future<void> loadAll({bool syncReminders = true}) async {
     final results = await Future.wait([
       _db.getAllInjections(),
       _db.getAllSymptomLogs(),
@@ -178,7 +183,7 @@ class GlpNotifier extends StateNotifier<GlpState> {
       weightHistory: results[2] as List<BodyMetric>,
       isLoading: false,
     );
-    await _syncWidgetAndReminder();
+    if (syncReminders) await _syncWidgetAndReminder();
   }
 
   Future<void> logShot({
@@ -205,42 +210,45 @@ class GlpNotifier extends StateNotifier<GlpState> {
     if (decrementPen) {
       _ref.read(settingsProvider.notifier).decrementPenDose();
     }
-    // Keep active settings in sync with latest dose if newer.
-    final latest = state.latestInjection;
-    if (latest == null || !injectedAt.isBefore(latest.injectedAt)) {
-      final settings = _ref.read(settingsProvider);
-      // Switching e.g. weekly semaglutide to daily liraglutide must also
-      // switch the reminder interval. Awaited so this reschedule (which reads
-      // the previous last-shot time) finishes before loadAll's correct one.
-      await _ref.read(settingsProvider.notifier).setGlpPlan(
-        medicationId: medicationId,
-        medicationLabel: brandLabel,
-        currentDoseMg: doseMg,
-        shotIntervalDays: medicationId != settings.medicationId
-            ? GlpMedication.byId(medicationId).defaultIntervalDays
-            : null,
-      );
-    }
-    await loadAll();
+    await _reloadAfterShotChange();
   }
 
   Future<void> editShot(GlpInjection updated) async {
     await _db.updateInjection(updated);
-    await loadAll();
+    await _reloadAfterShotChange(editedId: updated.id);
+  }
+
+  Future<void> _reloadAfterShotChange({int? editedId}) async {
+    final previous = state.latestInjection;
+    await loadAll(syncReminders: false);
+    await _ref.read(settingsProvider.notifier).ready;
     final latest = state.latestInjection;
-    if (latest != null && latest.id == updated.id) {
-      await _ref.read(settingsProvider.notifier).setGlpPlan(
-        medicationId: updated.medicationId,
-        medicationLabel: updated.brandLabel,
-        currentDoseMg: updated.doseMg,
-      );
-      await _syncWidgetAndReminder();
+    // Editing a historical record must not override a separately saved plan.
+    if (latest != null &&
+        (latest.id != previous?.id || latest.id == editedId)) {
+      final settings = _ref.read(settingsProvider);
+      final oldDefault = GlpMedication.byId(
+        settings.medicationId,
+      ).defaultIntervalDays;
+      final changed = settings.medicationId != latest.medicationId;
+      await _ref
+          .read(settingsProvider.notifier)
+          .setGlpPlan(
+            medicationId: latest.medicationId,
+            medicationLabel: latest.brandLabel,
+            currentDoseMg: latest.doseMg,
+            shotIntervalDays: changed && settings.shotIntervalDays == oldDefault
+                ? GlpMedication.byId(latest.medicationId).defaultIntervalDays
+                : null,
+            refreshNotifications: false,
+          );
     }
+    await _syncWidgetAndReminder();
   }
 
   Future<void> deleteShot(int id) async {
     await _db.deleteInjection(id);
-    await loadAll();
+    await _reloadAfterShotChange();
   }
 
   Future<void> logSymptoms({
@@ -297,7 +305,9 @@ class GlpNotifier extends StateNotifier<GlpState> {
   Future<void> addWeight(double weightKg, {DateTime? date}) async {
     final settings = _ref.read(settingsProvider);
     final h = settings.height;
-    final bmi = (h != null && h > 0) ? weightKg / ((h / 100) * (h / 100)) : null;
+    final bmi = (h != null && h > 0)
+        ? weightKg / ((h / 100) * (h / 100))
+        : null;
     final entryDate = date ?? DateTime.now();
     await _db.insertMetric(
       BodyMetricsCompanion(
@@ -307,8 +317,9 @@ class GlpNotifier extends StateNotifier<GlpState> {
         date: Value(entryDate),
       ),
     );
-    final latestWeight =
-        state.weightHistory.isEmpty ? null : state.weightHistory.last;
+    final latestWeight = state.weightHistory.isEmpty
+        ? null
+        : state.weightHistory.last;
     if (latestWeight == null || !entryDate.isBefore(latestWeight.date)) {
       _ref.read(settingsProvider.notifier).setBodyInfo(weight: weightKg);
     }
@@ -369,132 +380,122 @@ class GlpNotifier extends StateNotifier<GlpState> {
     );
   }
 
-  /// Generates a concise 1-page clinical summary text for doctor appointments.
+  /// The last 30 local calendar dates, including today. No implicit zeroes
+  /// for missing days or profile-weight fallback for an empty reporting period.
   Future<String> buildDoctorSummaryText({
     required String title,
     required String disclaimer,
+    AppLocalizations? l10n,
+    DateTime? asOf,
   }) async {
-    final settings = _ref.read(settingsProvider);
-    final now = DateTime.now();
-    final thirtyDaysAgo = now.subtract(const Duration(days: 30));
-    final recentMeals = await _db.getMealsInRange(thirtyDaysAgo, now);
-    final recentWater = await _db.getWaterInRange(thirtyDaysAgo, now);
-
-    // Group meals & water by day to compute true logged-day averages.
-    final proteinByDay = <String, double>{};
-    final fiberByDay = <String, double>{};
-    for (final m in recentMeals) {
-      final k = '${m.dateTime_.year}-${m.dateTime_.month}-${m.dateTime_.day}';
-      proteinByDay[k] = (proteinByDay[k] ?? 0) + m.protein;
-      fiberByDay[k] = (fiberByDay[k] ?? 0) + m.fiber;
-    }
-    final waterByDay = <String, int>{};
-    for (final w in recentWater) {
-      final k = '${w.date.year}-${w.date.month}-${w.date.day}';
-      waterByDay[k] = (waterByDay[k] ?? 0) + w.amountMl;
-    }
-
-    final avgProtein = proteinByDay.isEmpty
-        ? 0.0
-        : proteinByDay.values.reduce((a, b) => a + b) / proteinByDay.length;
-    final avgFiber = fiberByDay.isEmpty
-        ? 0.0
-        : fiberByDay.values.reduce((a, b) => a + b) / fiberByDay.length;
-    final avgWater = waterByDay.isEmpty
-        ? 0.0
-        : waterByDay.values.reduce((a, b) => a + b) / waterByDay.length;
-
-    final weights = state.weightHistory;
-    final startW = weights.isNotEmpty ? weights.first.weight : settings.weight;
-    final currentW = weights.isNotEmpty ? weights.last.weight : settings.weight;
-    final deltaW = (startW != null && currentW != null)
-        ? currentW - startW
-        : null;
-
-    final recentSymptoms = state.symptoms
-        .where((s) => s.loggedAt.isAfter(thirtyDaysAgo))
+    final labels = l10n ?? AppLocalizationsEn();
+    final now = asOf ?? DateTime.now();
+    final start = DateTime(now.year, now.month, now.day - 29);
+    bool inPeriod(DateTime d) => !d.isBefore(start) && !d.isAfter(now);
+    final meals = await _db.getMealsInRange(
+      start,
+      now.add(const Duration(seconds: 1)),
+    );
+    final water = await _db.getWaterInRange(
+      start,
+      now.add(const Duration(seconds: 1)),
+    );
+    final weights = state.weightHistory.where((e) => inPeriod(e.date)).toList();
+    final shots = state.injections
+        .where((e) => inPeriod(e.injectedAt))
         .toList();
-    double avgOf(int Function(SymptomLog) f) => recentSymptoms.isEmpty
-        ? 0
-        : recentSymptoms.map(f).reduce((a, b) => a + b) / recentSymptoms.length;
-
+    final symptoms = state.symptoms.where((e) => inPeriod(e.loggedAt)).toList();
+    final numbers = NumberFormat('0.##', labels.localeName);
+    await initializeDateFormatting(labels.localeName);
+    final dates = DateFormat.yMd(labels.localeName);
+    final absent = labels.bodyMetrics_noData;
+    final settings = _ref.read(settingsProvider);
     final buf = StringBuffer()
-      ..writeln('====================================')
       ..writeln(title)
-      ..writeln('Generated: ${now.toIso8601String().substring(0, 10)}')
-      ..writeln('====================================')
+      ..writeln('${dates.format(start)} – ${dates.format(now)}')
+      ..writeln()
+      ..writeln(labels.glp_planSettingsTitle)
       ..writeln(
-        'Medication: ${settings.medicationLabel} (${formatDoseMg(settings.currentDoseMg)} mg, every ${settings.shotIntervalDays}d)',
+        '${settings.medicationLabel} · ${numbers.format(settings.currentDoseMg)} mg / ${settings.shotIntervalDays} ${settings.shotIntervalDays == 1 ? labels.glp_perDay : labels.common_days}',
       )
-      ..writeln('Total Logged Shots: ${state.injections.length}')
-      ..writeln('');
-
-    if (startW != null && currentW != null) {
-      final deltaStr = deltaW != null
-          ? '${deltaW >= 0 ? '+' : ''}${deltaW.toStringAsFixed(1)} kg'
-          : '-';
-      buf.writeln(
-        'Weight: Start ${startW.toStringAsFixed(1)} kg -> Current ${currentW.toStringAsFixed(1)} kg ($deltaStr)',
-      );
-      if (settings.targetWeight != null) {
+      ..writeln()
+      ..writeln(labels.profile_weight);
+    if (weights.isEmpty) {
+      buf.writeln(absent);
+    } else {
+      for (final w in [weights.first, if (weights.length > 1) weights.last]) {
+        buf.writeln('${dates.format(w.date)} · ${numbers.format(w.weight)} kg');
+      }
+      if (weights.length > 1) {
         buf.writeln(
-          'Goal Weight: ${settings.targetWeight!.toStringAsFixed(1)} kg',
+          '${labels.glp_weightChangeLabel}: ${numbers.format(weights.last.weight! - weights.first.weight!)} kg',
         );
       }
-      buf.writeln('');
+    }
+    int days(Iterable<DateTime> dates) =>
+        dates.map((d) => DateTime(d.year, d.month, d.day)).toSet().length;
+    final mealDays = days(meals.map((m) => m.dateTime_));
+    final waterDays = days(water.map((w) => w.date));
+    void daily(String name, Iterable<num> values, int count, String unit) {
+      final value = count == 0
+          ? absent
+          : '${numbers.format(values.reduce((a, b) => a + b) / count)} $unit / ${labels.glp_perDay} ($count/30 ${labels.common_days})';
+      buf.writeln('$name: $value');
     }
 
     buf
-      ..writeln('30-Day Nutrition & Hydration Averages:')
-      ..writeln(
-        '- Protein: ${avgProtein.toStringAsFixed(0)} g / day (Goal: ${settings.proteinGoalGrams} g)',
-      )
-      ..writeln(
-        '- Fiber: ${avgFiber.toStringAsFixed(0)} g / day (Goal: ${settings.fiberGoalGrams} g)',
-      )
-      ..writeln(
-        '- Water: ${avgWater.toStringAsFixed(0)} ml / day (Goal: ${settings.waterGoalMl} ml)',
-      )
-      ..writeln('')
-      ..writeln('30-Day Symptoms & Food Noise (${recentSymptoms.length} logs):')
-      ..writeln('- Nausea: ${avgOf((s) => s.nausea).toStringAsFixed(1)} / 3')
-      ..writeln('- Fatigue: ${avgOf((s) => s.fatigue).toStringAsFixed(1)} / 3')
-      ..writeln(
-        '- Constipation: ${avgOf((s) => s.constipation).toStringAsFixed(1)} / 3',
-      )
-      ..writeln('- Reflux: ${avgOf((s) => s.reflux).toStringAsFixed(1)} / 3')
-      ..writeln(
-        '- Headache: ${avgOf((s) => s.headache).toStringAsFixed(1)} / 3',
-      )
-      ..writeln(
-        '- Food Noise: ${avgOf((s) => s.foodNoise).toStringAsFixed(1)} / 5',
-      )
-      ..writeln('')
-      ..writeln('Recent Shots (up to 8):');
+      ..writeln()
+      ..writeln(labels.stats_average);
+    daily(labels.meals_protein, meals.map((m) => m.protein), mealDays, 'g');
+    daily(labels.glp_fiberLabel, meals.map((m) => m.fiber), mealDays, 'g');
+    daily(labels.water_title, water.map((w) => w.amountMl), waterDays, 'ml');
+    buf
+      ..writeln()
+      ..writeln('${labels.glp_symptomCheckInTitle} (${symptoms.length})');
+    if (symptoms.isEmpty) {
+      buf.writeln(absent);
+    } else {
+      void average(String name, int Function(SymptomLog) score, int max) {
+        final value =
+            symptoms.map(score).reduce((a, b) => a + b) / symptoms.length;
+        buf.writeln('$name: ${numbers.format(value)} / $max');
+      }
 
-    for (final inj in state.injections.take(8)) {
-      final d = inj.injectedAt.toIso8601String().substring(0, 10);
+      average(labels.glp_symptomNausea, (s) => s.nausea, 3);
+      average(labels.glp_symptomFatigue, (s) => s.fatigue, 3);
+      average(labels.glp_symptomConstipation, (s) => s.constipation, 3);
+      average(labels.glp_symptomReflux, (s) => s.reflux, 3);
+      average(labels.glp_symptomHeadache, (s) => s.headache, 3);
+      average(labels.glp_foodNoiseLabel, (s) => s.foodNoise, 5);
+      average(labels.glp_appetiteLabel, (s) => s.appetite, 5);
+    }
+    buf
+      ..writeln()
+      ..writeln('${labels.glp_shotHistoryTitle} (${shots.length})');
+    if (shots.isEmpty) buf.writeln(absent);
+    for (final shot in shots) {
+      final site = localizedSiteName(labels, InjectionSite.fromKey(shot.site));
       buf.writeln(
-        '- $d | ${inj.brandLabel} ${formatDoseMg(inj.doseMg)} mg | ${inj.site}${inj.notes.isNotEmpty ? ' | ${inj.notes}' : ''}',
+        '${dates.format(shot.injectedAt)} · ${shot.brandLabel} ${numbers.format(shot.doseMg)} mg · $site${shot.notes.isEmpty ? "" : " · ${shot.notes}"}',
       );
     }
-
-    buf
-      ..writeln('')
-      ..writeln('Note: $disclaimer');
-
-    return buf.toString();
+    return (buf
+          ..writeln()
+          ..writeln(disclaimer))
+        .toString();
   }
 
   /// Exports all local GLP-1 data as a portable JSON string (zero cloud lock-in).
-  Future<String> exportBackupJson() async {
+  Future<String> exportBackupJson() => _db.transaction(() async {
+    final shots = await _db.getAllInjections();
+    final symptoms = await _db.getAllSymptomLogs();
     final allMeals = await _db.getAllMeals();
     final allWater = await _db.getAllWater();
     final allMetrics = await _db.getAllMetrics();
     final payload = {
       'version': 2,
       'exportedAt': DateTime.now().toIso8601String(),
-      'injections': state.injections
+      'injections': shots
           .map(
             (e) => {
               'medicationId': e.medicationId,
@@ -507,7 +508,7 @@ class GlpNotifier extends StateNotifier<GlpState> {
             },
           )
           .toList(),
-      'symptoms': state.symptoms
+      'symptoms': symptoms
           .map(
             (s) => {
               'loggedAt': s.loggedAt.toIso8601String(),
@@ -548,125 +549,30 @@ class GlpNotifier extends StateNotifier<GlpState> {
           .toList(),
       'water': allWater
           .map(
-            (w) => {
-              'amountMl': w.amountMl,
-              'date': w.date.toIso8601String(),
-            },
+            (w) => {'amountMl': w.amountMl, 'date': w.date.toIso8601String()},
           )
           .toList(),
     };
     return const JsonEncoder.withIndent('  ').convert(payload);
-  }
+  });
 
-  /// Imports a previously exported JSON backup cleanly into SQLite.
-  Future<int> importBackupJson(String jsonStr) async {
-    final decoded = jsonDecode(jsonStr);
-    if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('Invalid backup JSON');
-    }
+  Future<int> importBackupJson(String jsonStr) async =>
+      restoreBackup(GlpBackup.parse(jsonStr));
 
-    final injections = ((decoded['injections'] as List?) ?? const [])
-        .whereType<Map<String, dynamic>>()
-        .map(
-          (e) => GlpInjectionsCompanion(
-            medicationId: Value((e['medicationId'] as String?) ?? 'semaglutide'),
-            brandLabel: Value((e['brandLabel'] as String?) ?? 'Semaglutide'),
-            doseMg: Value(((e['doseMg'] as num?) ?? 0.25).toDouble()),
-            site: Value((e['site'] as String?) ?? 'abdomen_left'),
-            injectedAt: Value(
-              DateTime.tryParse((e['injectedAt'] as String?) ?? '') ??
-                  DateTime.now(),
-            ),
-            painLevel: Value((e['painLevel'] as num?)?.toInt()),
-            notes: Value((e['notes'] as String?) ?? ''),
-          ),
-        )
-        .toList();
-
-    final symptoms = ((decoded['symptoms'] as List?) ?? const [])
-        .whereType<Map<String, dynamic>>()
-        .map(
-          (s) => SymptomLogsCompanion(
-            loggedAt: Value(
-              DateTime.tryParse((s['loggedAt'] as String?) ?? '') ??
-                  DateTime.now(),
-            ),
-            nausea: Value(((s['nausea'] as num?) ?? 0).toInt().clamp(0, 3)),
-            fatigue: Value(((s['fatigue'] as num?) ?? 0).toInt().clamp(0, 3)),
-            constipation: Value(
-              ((s['constipation'] as num?) ?? 0).toInt().clamp(0, 3),
-            ),
-            reflux: Value(((s['reflux'] as num?) ?? 0).toInt().clamp(0, 3)),
-            headache: Value(((s['headache'] as num?) ?? 0).toInt().clamp(0, 3)),
-            foodNoise: Value(
-              ((s['foodNoise'] as num?) ?? 1).toInt().clamp(0, 5),
-            ),
-            appetite: Value(((s['appetite'] as num?) ?? 2).toInt().clamp(0, 5)),
-            notes: Value((s['notes'] as String?) ?? ''),
-          ),
-        )
-        .toList();
-
-    final metrics = ((decoded['metrics'] as List?) ?? const [])
-        .whereType<Map<String, dynamic>>()
-        .map(
-          (m) => BodyMetricsCompanion(
-            weight: Value((m['weight'] as num?)?.toDouble()),
-            height: Value((m['height'] as num?)?.toDouble()),
-            bmi: Value((m['bmi'] as num?)?.toDouble()),
-            date: Value(
-              DateTime.tryParse((m['date'] as String?) ?? '') ?? DateTime.now(),
-            ),
-          ),
-        )
-        .toList();
-
-    final meals = ((decoded['meals'] as List?) ?? const [])
-        .whereType<Map<String, dynamic>>()
-        .map(
-          (m) => MealsCompanion(
-            name: Value((m['name'] as String?) ?? 'Meal'),
-            calories: Value(((m['calories'] as num?) ?? 0).toInt()),
-            protein: Value(((m['protein'] as num?) ?? 0).toDouble()),
-            fiber: Value(((m['fiber'] as num?) ?? 0).toDouble()),
-            carbs: Value(((m['carbs'] as num?) ?? 0).toDouble()),
-            fat: Value(((m['fat'] as num?) ?? 0).toDouble()),
-            mealType: Value((m['mealType'] as String?) ?? 'lunch'),
-            dateTime_: Value(
-              DateTime.tryParse((m['dateTime'] as String?) ?? '') ??
-                  DateTime.now(),
-            ),
-          ),
-        )
-        .toList();
-
-    final water = ((decoded['water'] as List?) ?? const [])
-        .whereType<Map<String, dynamic>>()
-        .map(
-          (w) => WaterIntakeCompanion(
-            amountMl: Value(((w['amountMl'] as num?) ?? 250).toInt()),
-            date: Value(
-              DateTime.tryParse((w['date'] as String?) ?? '') ?? DateTime.now(),
-            ),
-          ),
-        )
-        .toList();
-
+  Future<int> restoreBackup(GlpBackup backup) async {
     await _db.restoreAllGlpData(
-      injections: injections,
-      symptoms: symptoms,
-      metrics: metrics,
-      mealEntries: meals,
-      waterEntries: water,
+      // v2 exports newest first. Insert oldest first so a timestamp tie
+      // keeps the original latest record when SQLite assigns new IDs.
+      injections: backup.injections.reversed.toList(),
+      symptoms: backup.symptoms,
+      metrics: backup.metrics,
+      mealEntries: backup.meals,
+      waterEntries: backup.water,
     );
     await loadAll();
     await _ref.read(mealProvider.notifier).loadToday();
     await _ref.read(waterProvider.notifier).loadToday();
-    return injections.length +
-        symptoms.length +
-        metrics.length +
-        meals.length +
-        water.length;
+    return backup.count;
   }
 }
 

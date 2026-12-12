@@ -101,6 +101,7 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
     final text = await ref
         .read(glpProvider.notifier)
         .buildDoctorSummaryText(
+          l10n: l10n,
           title: l10n.glp_doctorSummaryTitle,
           disclaimer: l10n.glp_shortDisclaimer,
         );
@@ -153,7 +154,8 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
     final isPremium = ref.watch(isPremiumProvider);
 
     final now = DateTime.now();
-    final curveStart = now.subtract(Duration(days: _days));
+    final visibleDays = isPremium ? _days : 7;
+    final curveStart = now.subtract(Duration(days: visibleDays));
     final curvePoints = GlpPharmacokinetics.generateCurve(
       glp.shotRecords,
       start: curveStart,
@@ -162,14 +164,15 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
     );
 
     final weights = glp.weightHistory;
-    final startWeight =
-        weights.isNotEmpty ? weights.first.weight : settings.weight;
-    final currentWeight =
-        weights.isNotEmpty ? weights.last.weight : settings.weight;
-    final weightDelta =
-        (startWeight != null && currentWeight != null)
-            ? currentWeight - startWeight
-            : null;
+    final startWeight = weights.isNotEmpty
+        ? weights.first.weight
+        : settings.weight;
+    final currentWeight = weights.isNotEmpty
+        ? weights.last.weight
+        : settings.weight;
+    final weightDelta = (startWeight != null && currentWeight != null)
+        ? currentWeight - startWeight
+        : null;
     final correlation = glp.cycleCorrelation(settings.shotIntervalDays);
 
     return Scaffold(
@@ -202,16 +205,14 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
               LumiSelectOption<int>(value: 7, label: l10n.glp_range7d),
               LumiSelectOption<int>(
                 value: 30,
-                label:
-                    isPremium ? l10n.glp_range30d : '${l10n.glp_range30d} ★',
+                label: isPremium ? l10n.glp_range30d : '${l10n.glp_range30d} ★',
               ),
               LumiSelectOption<int>(
                 value: 90,
-                label:
-                    isPremium ? l10n.glp_range90d : '${l10n.glp_range90d} ★',
+                label: isPremium ? l10n.glp_range90d : '${l10n.glp_range90d} ★',
               ),
             ],
-            selected: _days,
+            selected: visibleDays,
             onSelected: (next) {
               if (next > 7 && !isPremium) {
                 context.push('/paywall');
@@ -817,8 +818,10 @@ class _LevelAreaChart extends StatelessWidget {
     if (points.isEmpty) return const SizedBox.shrink();
 
     final startMs = points.first.time.millisecondsSinceEpoch.toDouble();
-    final spanMs = (points.last.time.millisecondsSinceEpoch - startMs)
-        .clamp(1.0, double.infinity);
+    final spanMs = (points.last.time.millisecondsSinceEpoch - startMs).clamp(
+      1.0,
+      double.infinity,
+    );
 
     var maxY = 0.5;
     final spots = <FlSpot>[];
@@ -827,11 +830,8 @@ class _LevelAreaChart extends StatelessWidget {
       if (p.percent > maxY) maxY = p.percent;
       spots.add(FlSpot(x, p.percent));
     }
-    final nowX =
-        ((now.millisecondsSinceEpoch - startMs) / spanMs * 100.0).clamp(
-          0.0,
-          100.0,
-        );
+    final nowX = ((now.millisecondsSinceEpoch - startMs) / spanMs * 100.0)
+        .clamp(0.0, 100.0);
 
     return LineChart(
       LineChartData(
@@ -1094,18 +1094,16 @@ class _GhostLevelCurvePainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    final path =
-        Path()
-          ..moveTo(0, h * 0.78)
-          ..cubicTo(w * 0.14, h * 0.74, w * 0.22, h * 0.20, w * 0.36, h * 0.22)
-          ..cubicTo(w * 0.52, h * 0.25, w * 0.62, h * 0.64, w * 0.78, h * 0.68)
-          ..cubicTo(w * 0.88, h * 0.70, w * 0.94, h * 0.42, w, h * 0.38);
+    final path = Path()
+      ..moveTo(0, h * 0.78)
+      ..cubicTo(w * 0.14, h * 0.74, w * 0.22, h * 0.20, w * 0.36, h * 0.22)
+      ..cubicTo(w * 0.52, h * 0.25, w * 0.62, h * 0.64, w * 0.78, h * 0.68)
+      ..cubicTo(w * 0.88, h * 0.70, w * 0.94, h * 0.42, w, h * 0.38);
 
-    final area =
-        Path.from(path)
-          ..lineTo(w, h)
-          ..lineTo(0, h)
-          ..close();
+    final area = Path.from(path)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
 
     canvas.drawPath(
       area,
@@ -1138,7 +1136,11 @@ class _GhostLevelCurvePainter extends CustomPainter {
     // Subtle peak node glow
     final peak = Offset(w * 0.36, h * 0.22);
     canvas.drawCircle(peak, 8, Paint()..color = color.withValues(alpha: 0.18));
-    canvas.drawCircle(peak, 3.5, Paint()..color = color.withValues(alpha: 0.65));
+    canvas.drawCircle(
+      peak,
+      3.5,
+      Paint()..color = color.withValues(alpha: 0.65),
+    );
   }
 
   @override
@@ -1157,17 +1159,15 @@ class _GhostWeightTrendPainter extends CustomPainter {
     final w = size.width;
     final h = size.height;
 
-    final path =
-        Path()
-          ..moveTo(0, h * 0.24)
-          ..cubicTo(w * 0.28, h * 0.26, w * 0.36, h * 0.48, w * 0.56, h * 0.52)
-          ..cubicTo(w * 0.74, h * 0.56, w * 0.84, h * 0.72, w, h * 0.78);
+    final path = Path()
+      ..moveTo(0, h * 0.24)
+      ..cubicTo(w * 0.28, h * 0.26, w * 0.36, h * 0.48, w * 0.56, h * 0.52)
+      ..cubicTo(w * 0.74, h * 0.56, w * 0.84, h * 0.72, w, h * 0.78);
 
-    final area =
-        Path.from(path)
-          ..lineTo(w, h)
-          ..lineTo(0, h)
-          ..close();
+    final area = Path.from(path)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
 
     canvas.drawPath(
       area,

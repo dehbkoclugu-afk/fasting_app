@@ -109,8 +109,9 @@ class _RewardLedgerNotifier extends StateNotifier<_RewardLedger> {
   void record(int xp, Iterable<String> badgeIds) {
     if (!mounted) return;
     final badges = {...state.unlockedBadges, ...badgeIds};
-    if (xp <= state.xpFloor && badges.length == state.unlockedBadges.length)
+    if (xp <= state.xpFloor && badges.length == state.unlockedBadges.length) {
       return;
+    }
     state = _RewardLedger(math.max(xp, state.xpFloor), badges);
     _pending = _pending.catchError((_) {}).then((_) async {
       try {

@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Ingen konto nødvendig. Måltidsbilleder forlader kun telefonen, når du scanner et. Eksportér en backup når som helst.",
   "glp_exportBackupBtn": "Kopiér lokal JSON-backup",
   "glp_backupCopied": "JSON-backup kopieret",
+  "glp_confirmRestore": "Erstat alle lokale poster med denne sikkerhedskopi? Tjek planen nedenfor. Den bruges fortsat til påmindelser.",
+  "paywall_pending": "Betaling afventer godkendelse",
   "glp_restoreBackupTitle": "Gendan JSON-backup",
   "glp_restoreBackupHint": "Indsæt din eksporterede JSON-backup her",
   "glp_restoreBackupBtn": "Gendan",

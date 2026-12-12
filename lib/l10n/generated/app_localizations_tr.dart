@@ -1941,6 +1941,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get glp_backupCopied => 'Yedek JSON panoya kopyalandı';
 
   @override
+  String get glp_confirmRestore =>
+      'Tüm yerel kayıtlar bu yedekle değiştirilsin mi? Aşağıdaki planı kontrol et. Hatırlatmalar bu planla devam edecek.';
+
+  @override
+  String get paywall_pending => 'Ödeme onay bekliyor';
+
+  @override
   String get glp_restoreBackupTitle => 'Yedekten Geri Yükle';
 
   @override

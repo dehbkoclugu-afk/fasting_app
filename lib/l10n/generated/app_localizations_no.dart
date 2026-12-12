@@ -1943,6 +1943,13 @@ class AppLocalizationsNo extends AppLocalizations {
   String get glp_backupCopied => 'JSON-backup kopiert';
 
   @override
+  String get glp_confirmRestore =>
+      'Erstatte alle lokale oppføringer med denne sikkerhetskopien? Sjekk planen nedenfor. Den brukes fortsatt til påminnelser.';
+
+  @override
+  String get paywall_pending => 'Betaling venter på godkjenning';
+
+  @override
   String get glp_restoreBackupTitle => 'Gjenopprett JSON-backup';
 
   @override

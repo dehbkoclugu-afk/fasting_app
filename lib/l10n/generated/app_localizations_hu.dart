@@ -1945,6 +1945,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get glp_backupCopied => 'JSON mentés másolva';
 
   @override
+  String get glp_confirmRestore =>
+      'Lecseréli az összes helyi bejegyzést erre a mentésre? Ellenőrizze az alábbi tervet. Az emlékeztetők továbbra is ezt használják.';
+
+  @override
+  String get paywall_pending => 'A fizetés jóváhagyásra vár';
+
+  @override
   String get glp_restoreBackupTitle => 'JSON mentés visszaállítása';
 
   @override

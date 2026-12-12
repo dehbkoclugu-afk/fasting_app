@@ -1931,6 +1931,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get glp_backupCopied => 'تم نسخ JSON الاحتياطي';
 
   @override
+  String get glp_confirmRestore =>
+      'هل تريد استبدال كل السجلات المحلية بهذه النسخة؟ راجع الخطة أدناه، فستظل مستخدمة للتذكيرات.';
+
+  @override
+  String get paywall_pending => 'الدفع بانتظار الموافقة';
+
+  @override
   String get glp_restoreBackupTitle => 'استعادة نسخة JSON الاحتياطية';
 
   @override

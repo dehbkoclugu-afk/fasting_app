@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Без акаунта. Фото страв залишають телефон, лише коли ви їх скануєте. Експортуйте копію будь-коли.",
   "glp_exportBackupBtn": "Копіювати JSON-бекап",
   "glp_backupCopied": "JSON-бекап скопійовано",
+  "glp_confirmRestore": "Замінити всі локальні записи цією копією? Перевірте план нижче. Нагадування й надалі використовуватимуть його.",
+  "paywall_pending": "Платіж очікує на підтвердження",
   "glp_restoreBackupTitle": "Відновити з JSON",
   "glp_restoreBackupHint": "Вставте експортований JSON сюди",
   "glp_restoreBackupBtn": "Відновити",

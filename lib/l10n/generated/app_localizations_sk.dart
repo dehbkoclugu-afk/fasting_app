@@ -1943,6 +1943,13 @@ class AppLocalizationsSk extends AppLocalizations {
   String get glp_backupCopied => 'JSON záloha skopírovaná';
 
   @override
+  String get glp_confirmRestore =>
+      'Nahradiť všetky miestne záznamy touto zálohou? Skontrolujte plán nižšie. Pripomienky ho budú používať aj naďalej.';
+
+  @override
+  String get paywall_pending => 'Platba čaká na schválenie';
+
+  @override
   String get glp_restoreBackupTitle => 'Obnoviť JSON zálohu';
 
   @override

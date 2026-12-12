@@ -1950,6 +1950,13 @@ class AppLocalizationsRo extends AppLocalizations {
   String get glp_backupCopied => 'Backup JSON copiat';
 
   @override
+  String get glp_confirmRestore =>
+      'Înlocuiești toate înregistrările locale cu această copie? Verifică planul de mai jos. Va fi folosit în continuare pentru mementouri.';
+
+  @override
+  String get paywall_pending => 'Plata așteaptă aprobarea';
+
+  @override
   String get glp_restoreBackupTitle => 'Restaurează backup JSON';
 
   @override

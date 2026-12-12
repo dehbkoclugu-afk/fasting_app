@@ -21,6 +21,27 @@ SubscriptionNotifier notifierFor(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test(
+    'pending payment blocks duplicate charges until the store grants access',
+    () async {
+      final store = FakeSubscriptionStore()
+        ..purchaseResult = Completer<PurchaseOutcome>();
+      final notifier = notifierFor(store);
+      addTearDown(notifier.dispose);
+      store.purchaseResult!.complete(PurchaseOutcome.pending);
+      expect(await notifier.purchase(monthly), PurchaseOutcome.pending);
+      expect(notifier.state.paymentPending, isTrue);
+      expect(notifier.state.errorMessage, isNull);
+      expect(notifier.state.isPremium, isFalse);
+      await notifier.refreshStatus();
+      expect(await notifier.purchase(monthly), PurchaseOutcome.pending);
+      expect(store.purchaseCalls, 1);
+      store.listener!(true);
+      expect(notifier.state.paymentPending, isFalse);
+      expect(notifier.state.isPremium, isTrue);
+    },
+  );
+
   test('a store that never configured is not proof of no subscription', () async {
     final store = FakeSubscriptionStore()
       ..configured = false
@@ -259,6 +280,9 @@ class FakeSubscriptionStore implements SubscriptionStore {
     if (pending != null) return pending.future;
     return false;
   }
+
+  @override
+  Future<Set<String>> eligibleTrialIds(List<Package> packages) async => const {};
 
   @override
   Future<List<Package>> getPackages() async {

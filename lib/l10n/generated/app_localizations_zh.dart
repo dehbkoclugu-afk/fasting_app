@@ -1874,6 +1874,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glp_backupCopied => 'JSON 备份已复制';
 
   @override
+  String get glp_confirmRestore => '用此备份替换所有本地记录？请核对以下计划。提醒将继续使用此计划。';
+
+  @override
+  String get paywall_pending => '付款等待批准';
+
+  @override
   String get glp_restoreBackupTitle => '恢复 JSON 备份';
 
   @override
@@ -3807,6 +3813,12 @@ class AppLocalizationsZhCn extends AppLocalizationsZh {
 
   @override
   String get glp_backupCopied => 'JSON 备份已复制';
+
+  @override
+  String get glp_confirmRestore => '用此备份替换所有本地记录？请核对以下计划。提醒将继续使用此计划。';
+
+  @override
+  String get paywall_pending => '付款等待批准';
 
   @override
   String get glp_restoreBackupTitle => '恢复 JSON 备份';

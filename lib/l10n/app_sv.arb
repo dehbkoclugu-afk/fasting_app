@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Inget konto behövs. Måltidsfoton lämnar telefonen bara när du skannar ett. Exportera en säkerhetskopia när du vill.",
   "glp_exportBackupBtn": "Kopiera lokal JSON-backup",
   "glp_backupCopied": "JSON-backup kopierad",
+  "glp_confirmRestore": "Ersätta alla lokala poster med den här säkerhetskopian? Kontrollera schemat nedan. Det används fortfarande för påminnelser.",
+  "paywall_pending": "Betalningen väntar på godkännande",
   "glp_restoreBackupTitle": "Återställ JSON-backup",
   "glp_restoreBackupHint": "Klistra in din exporterade JSON-backup här",
   "glp_restoreBackupBtn": "Återställ",

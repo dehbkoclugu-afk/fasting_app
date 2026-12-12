@@ -1881,6 +1881,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get glp_backupCopied => 'JSONをコピーしました';
 
   @override
+  String get glp_confirmRestore =>
+      'すべての端末内の記録をこのバックアップで置き換えますか？以下の予定を確認してください。リマインダーには引き続きこの予定が使われます。';
+
+  @override
+  String get paywall_pending => '支払いは承認待ちです';
+
+  @override
   String get glp_restoreBackupTitle => 'JSONバックアップを復元';
 
   @override

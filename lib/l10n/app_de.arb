@@ -776,6 +776,8 @@
   "glp_privacyLocalDesc": "Kein Konto nötig. Essensfotos verlassen dein Handy nur, wenn du scannst. Jederzeit Backup exportieren.",
   "glp_exportBackupBtn": "Lokales JSON-Backup kopieren",
   "glp_backupCopied": "JSON-Backup kopiert",
+  "glp_confirmRestore": "Alle lokalen Einträge durch dieses Backup ersetzen? Prüfe den folgenden Plan. Er gilt weiterhin für Erinnerungen.",
+  "paywall_pending": "Zahlung wartet auf Bestätigung",
   "glp_restoreBackupTitle": "JSON-Backup wiederherstellen",
   "glp_restoreBackupHint": "Exportiertes JSON-Backup hier einfügen",
   "glp_restoreBackupBtn": "Wiederherstellen",

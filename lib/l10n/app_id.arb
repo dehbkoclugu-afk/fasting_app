@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Tanpa akun. Foto makanan hanya keluar dari ponsel saat kamu memindainya. Ekspor cadangan kapan saja.",
   "glp_exportBackupBtn": "Salin Cadangan JSON Lokal",
   "glp_backupCopied": "Cadangan JSON disalin",
+  "glp_confirmRestore": "Ganti semua catatan lokal dengan cadangan ini? Periksa jadwal berikut. Pengingat akan tetap menggunakan jadwal ini.",
+  "paywall_pending": "Pembayaran menunggu persetujuan",
   "glp_restoreBackupTitle": "Pulihkan Cadangan JSON",
   "glp_restoreBackupHint": "Tempel cadangan JSON Anda di sini",
   "glp_restoreBackupBtn": "Pulihkan",

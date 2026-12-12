@@ -51,14 +51,19 @@ class AppDatabase extends _$AppDatabase {
   // --- GLP-1 Injections ---
 
   Future<List<GlpInjection>> getAllInjections() {
-    return (select(
-      glpInjections,
-    )..orderBy([(i) => OrderingTerm.desc(i.injectedAt)])).get();
+    return (select(glpInjections)..orderBy([
+          (i) => OrderingTerm.desc(i.injectedAt),
+          (i) => OrderingTerm.desc(i.id),
+        ]))
+        .get();
   }
 
   Future<GlpInjection?> getLatestInjection() {
     return (select(glpInjections)
-          ..orderBy([(i) => OrderingTerm.desc(i.injectedAt)])
+          ..orderBy([
+            (i) => OrderingTerm.desc(i.injectedAt),
+            (i) => OrderingTerm.desc(i.id),
+          ])
           ..limit(1))
         .getSingleOrNull();
   }
@@ -85,7 +90,7 @@ class AppDatabase extends _$AppDatabase {
 
   Future<List<SymptomLog>> getSymptomLogsForDate(DateTime date) {
     final start = DateTime(date.year, date.month, date.day);
-    final end = start.add(const Duration(days: 1));
+    final end = DateTime(start.year, start.month, start.day + 1);
     return (select(symptomLogs)
           ..where(
             (s) =>
@@ -221,7 +226,7 @@ class AppDatabase extends _$AppDatabase {
 
   Future<List<Meal>> getMealsForDate(DateTime date) {
     final start = DateTime(date.year, date.month, date.day);
-    final end = start.add(const Duration(days: 1));
+    final end = DateTime(start.year, start.month, start.day + 1);
     return getMealsInRange(start, end);
   }
 
@@ -252,7 +257,7 @@ class AppDatabase extends _$AppDatabase {
 
   Future<List<WaterIntakeData>> getWaterForDate(DateTime date) {
     final start = DateTime(date.year, date.month, date.day);
-    final end = start.add(const Duration(days: 1));
+    final end = DateTime(start.year, start.month, start.day + 1);
     return getWaterInRange(start, end);
   }
 
@@ -266,7 +271,7 @@ class AppDatabase extends _$AppDatabase {
 
   Stream<int> watchTotalWaterForDate(DateTime date) {
     final start = DateTime(date.year, date.month, date.day);
-    final end = start.add(const Duration(days: 1));
+    final end = DateTime(start.year, start.month, start.day + 1);
     return (selectOnly(waterIntake)
           ..addColumns([waterIntake.amountMl.sum()])
           ..where(

@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "アカウント不要。食事の写真はスキャンしたときだけスマホの外に送られます。いつでもバックアップを書き出せます。",
   "glp_exportBackupBtn": "JSONバックアップをコピー",
   "glp_backupCopied": "JSONをコピーしました",
+  "glp_confirmRestore": "すべての端末内の記録をこのバックアップで置き換えますか？以下の予定を確認してください。リマインダーには引き続きこの予定が使われます。",
+  "paywall_pending": "支払いは承認待ちです",
   "glp_restoreBackupTitle": "JSONバックアップを復元",
   "glp_restoreBackupHint": "エクスポートしたJSONを貼り付けてください",
   "glp_restoreBackupBtn": "復元",

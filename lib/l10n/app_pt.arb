@@ -776,6 +776,8 @@
   "glp_privacyLocalDesc": "Sem conta. As fotos de refeições só saem do telemóvel quando digitaliza uma. Exporte uma cópia quando quiser.",
   "glp_exportBackupBtn": "Copiar backup JSON local",
   "glp_backupCopied": "Backup JSON copiado",
+  "glp_confirmRestore": "Substituir todos os registos locais por esta cópia? Verifique o plano abaixo. Os lembretes continuarão a usá-lo.",
+  "paywall_pending": "Pagamento pendente de aprovação",
   "glp_restoreBackupTitle": "Restaurar backup JSON",
   "glp_restoreBackupHint": "Cole seu backup JSON exportado aqui",
   "glp_restoreBackupBtn": "Restaurar",

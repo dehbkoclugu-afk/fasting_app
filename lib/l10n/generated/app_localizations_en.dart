@@ -1940,6 +1940,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get glp_backupCopied => 'Backup JSON copied to clipboard';
 
   @override
+  String get glp_confirmRestore =>
+      'Replace all local records with this backup? Check the plan below. It will stay in use for reminders.';
+
+  @override
+  String get paywall_pending => 'Payment pending approval';
+
+  @override
   String get glp_restoreBackupTitle => 'Restore Backup';
 
   @override

@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Ei tiliä. Ateriakuvat lähtevät puhelimesta vain, kun skannaat sellaisen. Vie varmuuskopio milloin tahansa.",
   "glp_exportBackupBtn": "Kopioi paikallinen JSON-varmuuskopio",
   "glp_backupCopied": "JSON-varmuuskopio kopioitu",
+  "glp_confirmRestore": "Korvataanko kaikki paikalliset tiedot tällä varmuuskopiolla? Tarkista alla oleva suunnitelma. Muistutukset käyttävät sitä edelleen.",
+  "paywall_pending": "Maksu odottaa hyväksyntää",
   "glp_restoreBackupTitle": "Palauta JSON-varmuuskopio",
   "glp_restoreBackupHint": "Liitä viety JSON-varmuuskopio tähän",
   "glp_restoreBackupBtn": "Palauta",

@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "कोई खाता नहीं चाहिए। भोजन की फ़ोटो केवल स्कैन करने पर ही फ़ोन से बाहर जाती है। कभी भी बैकअप एक्सपोर्ट करें।",
   "glp_exportBackupBtn": "स्थानीय JSON बैकअप कॉपी करें",
   "glp_backupCopied": "JSON बैकअप कॉपी हो गया",
+  "glp_confirmRestore": "क्या इस बैकअप से सभी स्थानीय रिकॉर्ड बदलें? नीचे की योजना जाँचें। रिमाइंडर इसी के अनुसार जारी रहेंगे।",
+  "paywall_pending": "भुगतान स्वीकृति की प्रतीक्षा में है",
   "glp_restoreBackupTitle": "JSON बैकअप रिस्टोर करें",
   "glp_restoreBackupHint": "अपना एक्सपोर्ट किया JSON यहाँ पेस्ट करें",
   "glp_restoreBackupBtn": "रिस्टोर",

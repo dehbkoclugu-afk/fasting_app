@@ -11,6 +11,7 @@ import '../../../core/utils/glp_l10n_helpers.dart';
 import '../../../core/utils/glp_pharmacokinetics.dart';
 import '../../../services/notification_service.dart';
 import '../../profile/providers/settings_provider.dart';
+import '../../paywall/providers/subscription_provider.dart';
 import '../providers/glp_provider.dart';
 import '../widgets/glp_companion_card.dart';
 import '../widgets/lumi_art_card.dart';
@@ -134,11 +135,16 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
       settingsNotifier.completeOnboarding();
 
       if (!mounted) return;
+      final subscription = ref.read(subscriptionProvider);
       final router = GoRouter.of(context);
       router.go('/today');
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        router.push('/paywall');
-      });
+      if (subscription.entitlementVerified &&
+          !subscription.isPremium &&
+          !subscription.paymentPending) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (router.state.uri.path == '/today') router.push('/paywall');
+        });
+      }
     } finally {
       if (mounted) setState(() => _finishing = false);
     }
@@ -210,10 +216,9 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                 child: FilledButton(
                   onPressed:
                       (_finishing ||
-                              (_step == _totalSteps - 1 &&
-                                  !_disclaimerAccepted))
-                          ? null
-                          : _next,
+                          (_step == _totalSteps - 1 && !_disclaimerAccepted))
+                      ? null
+                      : _next,
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
@@ -499,8 +504,8 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                             LumiSelectOption<int>(value: 10, label: '10'),
                           ],
                           selected: _penDoses,
-                          onSelected:
-                              (count) => setState(() => _penDoses = count),
+                          onSelected: (count) =>
+                              setState(() => _penDoses = count),
                         ),
                       ],
                     ),
@@ -656,8 +661,8 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                         min: 50,
                         max: 180,
                         divisions: 26,
-                        onChanged:
-                            (v) => setState(() => _proteinGoal = v.round()),
+                        onChanged: (v) =>
+                            setState(() => _proteinGoal = v.round()),
                       ),
                       const SizedBox(height: 6),
                       _TargetSliderRow(
@@ -668,8 +673,8 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                         min: 15,
                         max: 50,
                         divisions: 35,
-                        onChanged:
-                            (v) => setState(() => _fiberGoal = v.round()),
+                        onChanged: (v) =>
+                            setState(() => _fiberGoal = v.round()),
                       ),
                       const SizedBox(height: 6),
                       _TargetSliderRow(
@@ -680,10 +685,9 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                         min: 1500,
                         max: 4000,
                         divisions: 25,
-                        onChanged:
-                            (v) => setState(
-                              () => _waterGoal = ((v / 100).round() * 100),
-                            ),
+                        onChanged: (v) => setState(
+                          () => _waterGoal = ((v / 100).round() * 100),
+                        ),
                       ),
                     ],
                   ),
@@ -801,9 +805,8 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
                       const SizedBox(height: 10),
                       CheckboxListTile(
                         value: _disclaimerAccepted,
-                        onChanged:
-                            (v) =>
-                                setState(() => _disclaimerAccepted = v ?? false),
+                        onChanged: (v) =>
+                            setState(() => _disclaimerAccepted = v ?? false),
                         controlAffinity: ListTileControlAffinity.leading,
                         contentPadding: EdgeInsets.zero,
                         title: Text(

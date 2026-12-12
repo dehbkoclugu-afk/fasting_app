@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Fiók nélkül. Az ételfotók csak beolvasáskor hagyják el a telefont. Bármikor exportálhatsz biztonsági mentést.",
   "glp_exportBackupBtn": "Helyi JSON mentés másolása",
   "glp_backupCopied": "JSON mentés másolva",
+  "glp_confirmRestore": "Lecseréli az összes helyi bejegyzést erre a mentésre? Ellenőrizze az alábbi tervet. Az emlékeztetők továbbra is ezt használják.",
+  "paywall_pending": "A fizetés jóváhagyásra vár",
   "glp_restoreBackupTitle": "JSON mentés visszaállítása",
   "glp_restoreBackupHint": "Illeszd be ide az exportált JSON mentést",
   "glp_restoreBackupBtn": "Visszaállítás",

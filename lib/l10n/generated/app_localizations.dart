@@ -3730,6 +3730,18 @@ abstract class AppLocalizations {
   /// **'Backup JSON copied to clipboard'**
   String get glp_backupCopied;
 
+  /// No description provided for @glp_confirmRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace all local records with this backup? Check the plan below. It will stay in use for reminders.'**
+  String get glp_confirmRestore;
+
+  /// No description provided for @paywall_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment pending approval'**
+  String get paywall_pending;
+
   /// No description provided for @glp_restoreBackupTitle.
   ///
   /// In en, this message translates to:

@@ -1945,6 +1945,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get glp_backupCopied => 'JSON-varmuuskopio kopioitu';
 
   @override
+  String get glp_confirmRestore =>
+      'Korvataanko kaikki paikalliset tiedot tällä varmuuskopiolla? Tarkista alla oleva suunnitelma. Muistutukset käyttävät sitä edelleen.';
+
+  @override
+  String get paywall_pending => 'Maksu odottaa hyväksyntää';
+
+  @override
   String get glp_restoreBackupTitle => 'Palauta JSON-varmuuskopio';
 
   @override

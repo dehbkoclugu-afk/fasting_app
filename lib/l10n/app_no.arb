@@ -804,6 +804,8 @@
   "glp_privacyLocalDesc": "Ingen konto nødvendig. Måltidsbilder forlater telefonen bare når du skanner et. Eksporter en sikkerhetskopi når som helst.",
   "glp_exportBackupBtn": "Kopier lokal JSON-backup",
   "glp_backupCopied": "JSON-backup kopiert",
+  "glp_confirmRestore": "Erstatte alle lokale oppføringer med denne sikkerhetskopien? Sjekk planen nedenfor. Den brukes fortsatt til påminnelser.",
+  "paywall_pending": "Betaling venter på godkjenning",
   "glp_restoreBackupTitle": "Gjenopprett JSON-backup",
   "glp_restoreBackupHint": "Lim inn din eksporterte JSON-backup her",
   "glp_restoreBackupBtn": "Gjenopprett",

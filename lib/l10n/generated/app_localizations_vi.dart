@@ -1945,6 +1945,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get glp_backupCopied => 'Đã sao chép JSON';
 
   @override
+  String get glp_confirmRestore =>
+      'Thay thế tất cả bản ghi trên thiết bị bằng bản sao lưu này? Hãy kiểm tra lịch bên dưới. Lời nhắc sẽ tiếp tục dùng lịch này.';
+
+  @override
+  String get paywall_pending => 'Thanh toán đang chờ phê duyệt';
+
+  @override
   String get glp_restoreBackupTitle => 'Khôi phục bản sao lưu JSON';
 
   @override
