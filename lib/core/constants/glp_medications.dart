@@ -55,7 +55,7 @@ class GlpMedication {
     absorptionRatePerHour: 0.074,
     defaultIntervalDays: 7,
     presetDosesMg: [2.5, 5.0, 7.5, 10.0, 12.5, 15.0],
-    sourceReference: 'FDA Tirzepatide Prescribing Information (t1/2 ~5 days)',
+    sourceReference: 'FDA · Tirzepatide · §12.3 · t½ ≈ 120 h',
     accentColor: Color(0xFF6E5CE6),
   );
 

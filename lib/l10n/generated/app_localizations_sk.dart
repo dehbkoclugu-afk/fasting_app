@@ -1920,7 +1920,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get glp_symptomCheckInTitle => 'Denný záznam';
 
   @override
-  String get glp_foodNoiseLabel => 'Food Noise';
+  String get glp_foodNoiseLabel => 'Myšlienky na jedlo';
 
   @override
   String get glp_foodNoiseHint => '0 = pokojná myseľ · 5 = stále chute';
@@ -2100,7 +2100,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get glp_cycleInsightsSubtitle =>
-      'Priemerný food noise a príznaky podľa dňa po dávke.';
+      'Priemerná intenzita myšlienok na jedlo a príznakov podľa dňa po dávke.';
 
   @override
   String glp_cycleDayN(int day) {

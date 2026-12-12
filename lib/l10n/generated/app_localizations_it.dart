@@ -21,13 +21,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get greeting_evening => 'Buonasera';
 
   @override
-  String get tab_timer => 'Home';
+  String get tab_timer => 'Oggi';
 
   @override
   String get tab_explore => 'Esplora';
 
   @override
-  String get tab_stats => 'Report';
+  String get tab_stats => 'Andamento';
 
   @override
   String get tab_meals => 'Pasti';
@@ -1932,7 +1932,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get glp_symptomCheckInTitle => 'Check-in giornaliero';
 
   @override
-  String get glp_foodNoiseLabel => 'Food Noise';
+  String get glp_foodNoiseLabel => 'Pensieri sul cibo';
 
   @override
   String get glp_foodNoiseHint => '0 = mente calma · 5 = pensieri costanti';
@@ -2017,7 +2017,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get glp_logShotBtn => 'Registra';
 
   @override
-  String get glp_checkInBtn => 'Check-in';
+  String get glp_checkInBtn => 'Come stai?';
 
   @override
   String get glp_estLevelCurveTitle => 'Livello attivo stimato';
@@ -2113,7 +2113,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get glp_cycleInsightsSubtitle =>
-      'Media di food noise e sintomi per giorno dopo la dose.';
+      'Intensità media dei pensieri sul cibo e degli effetti indesiderati per giorno dopo la dose.';
 
   @override
   String glp_cycleDayN(int day) {

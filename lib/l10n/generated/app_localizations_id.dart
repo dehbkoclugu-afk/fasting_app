@@ -1923,7 +1923,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get glp_symptomCheckInTitle => 'Check-In Harian';
 
   @override
-  String get glp_foodNoiseLabel => 'Food Noise';
+  String get glp_foodNoiseLabel => 'Pikiran tentang makanan';
 
   @override
   String get glp_foodNoiseHint => '0 = tenang · 5 = terus ingin makan';
@@ -2008,7 +2008,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get glp_logShotBtn => 'Catat Dosis';
 
   @override
-  String get glp_checkInBtn => 'Check-In';
+  String get glp_checkInBtn => 'Catat kondisi';
 
   @override
   String get glp_estLevelCurveTitle => 'Estimasi Kadar Aktif';
@@ -2103,7 +2103,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get glp_cycleInsightsSubtitle =>
-      'Rata-rata food noise dan gejala tiap hari pasca-dosis.';
+      'Rata-rata intensitas pikiran tentang makanan dan gejala per hari setelah pemberian dosis.';
 
   @override
   String glp_cycleDayN(int day) {

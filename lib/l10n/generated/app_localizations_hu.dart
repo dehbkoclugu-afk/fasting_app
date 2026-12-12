@@ -1923,7 +1923,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get glp_symptomCheckInTitle => 'Napi bejelentkezés';
 
   @override
-  String get glp_foodNoiseLabel => 'Food Noise';
+  String get glp_foodNoiseLabel => 'Étellel kapcsolatos gondolatok';
 
   @override
   String get glp_foodNoiseHint => '0 = nyugodt elme · 5 = állandó sóvárgás';
@@ -2103,7 +2103,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get glp_cycleInsightsSubtitle =>
-      'Átlagos food noise és tünetek az adag utáni napokon.';
+      'Az étellel kapcsolatos gondolatok és a tünetek átlagos erőssége az adag beadása óta eltelt napok szerint.';
 
   @override
   String glp_cycleDayN(int day) {

@@ -278,21 +278,21 @@ class MealsScreen extends ConsumerWidget {
                       context,
                       l10n.recipe_oatSmoothie,
                       '16g P · 7g ${l10n.glp_fiberShort}',
-                      'assets/lumi_cards/sprite_fiber.webp',
+                      'smoothie',
                     ),
                     const SizedBox(width: 12),
                     _buildRecipeCard(
                       context,
                       l10n.recipe_avocadoToast,
                       '22g P · 7g ${l10n.glp_fiberShort}',
-                      'assets/lumi_cards/sprite_protein.webp',
+                      'toast',
                     ),
                     const SizedBox(width: 12),
                     _buildRecipeCard(
                       context,
                       l10n.recipe_yogurtBowl,
                       '20g P · 4g ${l10n.glp_fiberShort}',
-                      'assets/mascot/companion_hungry.webp',
+                      'yogurt',
                     ),
                   ],
                 ),
@@ -412,7 +412,7 @@ class MealsScreen extends ConsumerWidget {
     BuildContext context,
     String title,
     String cal,
-    String artPath,
+    String recipe,
   ) {
     final theme = Theme.of(context);
     return SizedBox(
@@ -432,9 +432,9 @@ class MealsScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
                 child: Image.asset(
-                  artPath,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.center,
+                  'assets/images/editorial/v2/recipe-$recipe${theme.brightness == Brightness.light ? "-light" : ""}.webp',
+                  fit: BoxFit.cover,
+                  alignment: Alignment.centerRight,
                   filterQuality: FilterQuality.high,
                   errorBuilder: (_, __, ___) =>
                       ColoredBox(color: lumiCardSurface(context)),

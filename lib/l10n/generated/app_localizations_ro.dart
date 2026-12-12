@@ -1928,7 +1928,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get glp_symptomCheckInTitle => 'Check-in zilnic';
 
   @override
-  String get glp_foodNoiseLabel => 'Food Noise';
+  String get glp_foodNoiseLabel => 'Gânduri despre mâncare';
 
   @override
   String get glp_foodNoiseHint => '0 = minte liniștită · 5 = pofte constante';
@@ -2108,7 +2108,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get glp_cycleInsightsSubtitle =>
-      'Media food noise și a simptomelor pe zile după doză.';
+      'Intensitatea medie a gândurilor despre mâncare și a simptomelor în fiecare zi după doză.';
 
   @override
   String glp_cycleDayN(int day) {
