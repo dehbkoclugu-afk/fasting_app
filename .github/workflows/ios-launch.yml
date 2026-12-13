@@ -1,0 +1,52 @@
+name: Lumi iOS 27 launch
+on:
+  push:
+    branches: [test/lumi-37-ios-simulator]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select iOS 27 simulator
+        run: |
+          if test -d /Applications/Xcode_27.2.app; then
+            sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          fi
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          devices=json.load(sys.stdin)["devices"]
+          for runtime in sorted(devices,reverse=True):
+              if "iOS-27-" not in runtime: continue
+              for d in devices[runtime]:
+                  if d["name"].startswith("iPhone"):
+                      print("DEVICE="+d["udid"])
+                      print(runtime,d["name"],file=sys.stderr)
+                      sys.exit(0)
+          sys.exit("Missing iOS 27 simulator")' >> "$GITHUB_ENV"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.38.10
+          channel: stable
+      - name: Build simulator app without signing or private keys
+        run: |
+          flutter config --no-enable-swift-package-manager
+          flutter pub get
+          flutter gen-l10n
+          flutter build ios --simulator --debug --no-pub
+      - name: Compare missing scene with corrected launches
+        run: bash tool/ios_launch.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-launch
+          path: launch-results/*.png
+          retention-days: 2
+          if-no-files-found: ignore
