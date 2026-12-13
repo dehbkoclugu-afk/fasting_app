@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Lumi editorial typography system:
 /// - **Outfit** for expressive geometric display headlines, AppBars & hero metrics
@@ -15,7 +14,8 @@ class AppTypography {
     double? height,
     Color? color,
     List<FontFeature>? fontFeatures,
-  }) => GoogleFonts.outfit(
+  }) => TextStyle(
+    fontFamily: 'Outfit',
     fontSize: fontSize,
     fontWeight: fontWeight,
     letterSpacing: letterSpacing,
@@ -31,7 +31,8 @@ class AppTypography {
     double? height,
     Color? color,
     List<FontFeature>? fontFeatures,
-  }) => GoogleFonts.plusJakartaSans(
+  }) => TextStyle(
+    fontFamily: 'PlusJakartaSans',
     fontSize: fontSize,
     fontWeight: fontWeight,
     letterSpacing: letterSpacing,
@@ -41,90 +42,105 @@ class AppTypography {
   );
 
   static TextTheme get textTheme {
-    return TextTheme(
-      displayLarge: GoogleFonts.outfit(
+    return const TextTheme(
+      displayLarge: TextStyle(
+        fontFamily: 'Outfit',
         fontSize: 54,
         fontWeight: FontWeight.w800,
         letterSpacing: -1.4,
         height: 1.06,
       ),
-      displayMedium: GoogleFonts.outfit(
+      displayMedium: TextStyle(
+        fontFamily: 'Outfit',
         fontSize: 42,
         fontWeight: FontWeight.w800,
         letterSpacing: -1.0,
         height: 1.1,
       ),
-      displaySmall: GoogleFonts.outfit(
+      displaySmall: TextStyle(
+        fontFamily: 'Outfit',
         fontSize: 34,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.8,
         height: 1.12,
       ),
-      headlineLarge: GoogleFonts.outfit(
+      headlineLarge: TextStyle(
+        fontFamily: 'Outfit',
         fontSize: 30,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.65,
         height: 1.16,
       ),
-      headlineMedium: GoogleFonts.outfit(
+      headlineMedium: TextStyle(
+        fontFamily: 'Outfit',
         fontSize: 26,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.55,
         height: 1.18,
       ),
-      headlineSmall: GoogleFonts.outfit(
+      headlineSmall: TextStyle(
+        fontFamily: 'Outfit',
         fontSize: 22,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.45,
         height: 1.2,
       ),
-      titleLarge: GoogleFonts.outfit(
+      titleLarge: TextStyle(
+        fontFamily: 'Outfit',
         fontSize: 20,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.35,
         height: 1.24,
       ),
-      titleMedium: GoogleFonts.plusJakartaSans(
+      titleMedium: TextStyle(
+        fontFamily: 'PlusJakartaSans',
         fontSize: 16,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.2,
         height: 1.3,
       ),
-      titleSmall: GoogleFonts.plusJakartaSans(
+      titleSmall: TextStyle(
+        fontFamily: 'PlusJakartaSans',
         fontSize: 14,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.1,
         height: 1.32,
       ),
-      bodyLarge: GoogleFonts.plusJakartaSans(
+      bodyLarge: TextStyle(
+        fontFamily: 'PlusJakartaSans',
         fontSize: 15.5,
         fontWeight: FontWeight.w400,
         letterSpacing: 0.0,
         height: 1.48,
       ),
-      bodyMedium: GoogleFonts.plusJakartaSans(
+      bodyMedium: TextStyle(
+        fontFamily: 'PlusJakartaSans',
         fontSize: 14,
         fontWeight: FontWeight.w400,
         letterSpacing: 0.0,
         height: 1.45,
       ),
-      bodySmall: GoogleFonts.plusJakartaSans(
+      bodySmall: TextStyle(
+        fontFamily: 'PlusJakartaSans',
         fontSize: 12.5,
         fontWeight: FontWeight.w500,
         letterSpacing: 0.0,
         height: 1.4,
       ),
-      labelLarge: GoogleFonts.plusJakartaSans(
+      labelLarge: TextStyle(
+        fontFamily: 'PlusJakartaSans',
         fontSize: 14,
         fontWeight: FontWeight.w700,
         letterSpacing: -0.1,
       ),
-      labelMedium: GoogleFonts.plusJakartaSans(
+      labelMedium: TextStyle(
+        fontFamily: 'PlusJakartaSans',
         fontSize: 12,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.1,
       ),
-      labelSmall: GoogleFonts.plusJakartaSans(
+      labelSmall: TextStyle(
+        fontFamily: 'PlusJakartaSans',
         fontSize: 11,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.15,
@@ -133,7 +149,8 @@ class AppTypography {
   }
 
   // Hero metric / tabular numeric styles
-  static TextStyle timerLarge(Color color) => GoogleFonts.outfit(
+  static TextStyle timerLarge(Color color) => TextStyle(
+    fontFamily: 'Outfit',
     fontSize: 64,
     fontWeight: FontWeight.w800,
     color: color,
@@ -142,7 +159,8 @@ class AppTypography {
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 
-  static TextStyle timerMedium(Color color) => GoogleFonts.outfit(
+  static TextStyle timerMedium(Color color) => TextStyle(
+    fontFamily: 'Outfit',
     fontSize: 48,
     fontWeight: FontWeight.w800,
     color: color,
@@ -151,7 +169,8 @@ class AppTypography {
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 
-  static TextStyle timerSmall(Color color) => GoogleFonts.plusJakartaSans(
+  static TextStyle timerSmall(Color color) => TextStyle(
+    fontFamily: 'PlusJakartaSans',
     fontSize: 18,
     fontWeight: FontWeight.w600,
     color: color,

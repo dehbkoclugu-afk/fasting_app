@@ -12,6 +12,8 @@ class AdmobService {
 
   // Banner Ad Unit IDs
   static String get bannerAdUnitId {
+    // Do not enable ATT on iOS just because this is a debug build.
+    if (Platform.isIOS && BuildConfig.admobBannerId.isEmpty) return '';
     if (kDebugMode) {
       return Platform.isAndroid
           ? 'ca-app-pub-3940256099942544/6300978111'
@@ -22,6 +24,7 @@ class AdmobService {
 
   // Interstitial Ad Unit IDs
   static String get interstitialAdUnitId {
+    if (Platform.isIOS && BuildConfig.admobInterstitialId.isEmpty) return '';
     if (kDebugMode) {
       return Platform.isAndroid
           ? 'ca-app-pub-3940256099942544/1033173712'
