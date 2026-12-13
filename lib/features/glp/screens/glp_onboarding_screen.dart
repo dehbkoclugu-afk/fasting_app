@@ -35,43 +35,6 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
   static const _privacy = ExactAssetImage(
     'assets/lumi_cards/sprite_privacy.webp',
   );
-  bool _startedLoading = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_startedLoading && Theme.of(context).platform == TargetPlatform.iOS) {
-      _startedLoading = true;
-      _prepareWelcomeArt();
-    }
-  }
-
-  Future<void> _prepareWelcomeArt() async {
-    final binding = WidgetsBinding.instance;
-    binding.deferFirstFrame();
-    try {
-      await Future.wait([
-        for (final image in [
-          ExactAssetImage(GlpCompanionMood.happy.assetPath),
-          _levels,
-          _protein,
-          _privacy,
-        ])
-          precacheImage(
-            image,
-            context,
-            onError: (error, _) {
-              debugPrint('Welcome image unavailable: $error');
-            },
-          ),
-      ]).timeout(const Duration(milliseconds: 1500));
-    } catch (error) {
-      // Slow decodes may finish later. Never block the first frame indefinitely.
-      debugPrint('Welcome image preparation: $error');
-    } finally {
-      binding.allowFirstFrame();
-    }
-  }
 
   final _pageController = PageController();
   int _step = 0;
