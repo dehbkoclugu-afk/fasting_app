@@ -20,14 +20,18 @@ for pass in first restart second-restart; do
   for frame in a b c; do
     if [[ $frame == a ]]; then sleep 8; else sleep 22; fi
     sim io screenshot "launch-results/$pass-$frame.png"
+    if [[ "$frame" == c && $(stat -f%z "launch-results/$pass-$frame.png") -lt 300000 ]]; then
+      echo "Check for blank or stuck splash screen"
+      failed=1
+    fi
     if ! kill -0 "$pid" 2>/dev/null; then
       echo "Exited during $pass-$frame"
       failed=1
       break
     fi
   done
-  if [[ $failed == 1 ]]; then
-    sim spawn log show --last 90s --style compact --predicate 'process == "Runner"' 2>/dev/null | grep -Eih 'exception|failed assertion|terminating app|fatal error|UIScene lifecycle|error:flutter|unhandled' | cut -c1-280 | head -10 || true
+  if [[ $failed == 1 || $pass == first ]]; then
+    sim spawn log show --last 90s --style compact --predicate 'process == "Runner"' 2>/dev/null | grep -Eih 'error:|exception|failed assertion|terminating app|fatal error|UIScene lifecycle|error:flutter|unhandled' | cut -c1-280 | head -10 || true
   fi
   echo "Checked $pass"
   sim terminate "$bundle" || true
