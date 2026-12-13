@@ -13,7 +13,7 @@ sleep 35
 sim io screenshot launch-results/home.png
 failed=0
 for pass in first restart second-restart; do
-  result=$(sim launch --stdout="$RUNNER_TEMP/$pass.out" --stderr="$RUNNER_TEMP/$pass.err" "$bundle" -AppleLanguages '(en)' -AppleLocale en_US)
+  result=$(sim launch "$bundle" -AppleLanguages '(en)' -AppleLocale en_US)
   echo "$pass $result"
   pid=${result##*: }
   for frame in a b c; do
@@ -25,7 +25,9 @@ for pass in first restart second-restart; do
       break
     fi
   done
-  grep -Eih 'exception|failed assertion|terminating app|fatal error|UIScene lifecycle|error:flutter|unhandled' "$RUNNER_TEMP/$pass.out" "$RUNNER_TEMP/$pass.err" | cut -c1-280 | head -10 || true
+  if [[ $failed == 1 ]]; then
+    sim spawn log show --last 90s --style compact --predicate 'process == "Runner"' 2>/dev/null | grep -Eih 'exception|failed assertion|terminating app|fatal error|UIScene lifecycle|error:flutter|unhandled' | cut -c1-280 | head -10 || true
+  fi
   sim terminate "$bundle" || true
   sleep 12
   sim io screenshot "launch-results/$pass-home.png"
