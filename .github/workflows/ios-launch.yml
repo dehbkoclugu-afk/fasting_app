@@ -44,7 +44,7 @@ jobs:
           echo 'ARCHS[sdk=iphonesimulator*] = arm64' > "$RUNNER_TEMP/simulator.xcconfig"
           echo 'EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64 i386' >> "$RUNNER_TEMP/simulator.xcconfig"
           export XCODE_XCCONFIG_FILE="$RUNNER_TEMP/simulator.xcconfig"
-          flutter build ios --simulator --debug --no-pub
+          flutter build ios --simulator --debug --no-pub -t tool/simulator_frame.dart
       - name: Boot standard iPhone
         timeout-minutes: 7
         run: |

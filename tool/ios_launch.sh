@@ -31,7 +31,16 @@ for pass in first restart second-restart; do
   result=$(sim launch "$bundle" -AppleLanguages '(en)' -AppleLocale en_US)
   echo "$pass $result"
   pid=${result##*: }
-  sleep 55
+  sleep 40
+  container=$(sim get_app_container "$bundle" data)
+  if test -f "$container/tmp/frame.txt"; then
+    cat "$container/tmp/frame.txt"
+    echo
+    mv "$container/tmp/frame.txt" "$RUNNER_TEMP/$pass.txt"
+  fi
+  if test -f "$container/tmp/frame.png"; then
+    mv "$container/tmp/frame.png" "launch-results/$pass-flutter.png"
+  fi
   sim io screenshot "launch-results/$pass.png"
   if ! kill -0 "$pid" 2>/dev/null; then
     sim spawn log show --last 25s --style compact --predicate 'process == "Runner"' 2>/dev/null | grep -Ei 'UIScene|exception|assertion|terminating|fatal' | tail -15 || true
@@ -39,5 +48,6 @@ for pass in first restart second-restart; do
   fi
   echo "Verified running: $pass"
   sim terminate "$bundle"
-  sleep 2
+  sleep 12
+  sim io screenshot "launch-results/$pass-home.png"
 done
