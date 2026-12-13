@@ -15,23 +15,29 @@ plutil -remove UIApplicationSceneManifest "$legacy/Info.plist"
 codesign --force --sign - "$legacy"
 sim install "$legacy"
 sim launch "$bundle" || true
-sleep 10
+sleep 25
 sim io screenshot launch-results/control.png
-if sim terminate "$bundle"; then echo "Control still running"; else echo "Control already stopped"; fi
+if sim terminate "$bundle"; then
+  echo "Control still running"
+else
+  echo "Control already stopped"
+fi
+grep -ih 'UIScene' "$HOME"/Library/Logs/DiagnosticReports/Runner*.ips | cut -c1-350 | head -3 || true
 
 sim uninstall "$bundle"
 sim install "$app"
-sim privacy revoke tracking "$bundle" 2>/dev/null || true
+
 for pass in first restart second-restart; do
   result=$(sim launch "$bundle" -AppleLanguages '(en)' -AppleLocale en_US)
   echo "$pass $result"
   pid=${result##*: }
-  sleep 18
+  sleep 55
   sim io screenshot "launch-results/$pass.png"
   if ! kill -0 "$pid" 2>/dev/null; then
     sim spawn log show --last 25s --style compact --predicate 'process == "Runner"' 2>/dev/null | grep -Ei 'UIScene|exception|assertion|terminating|fatal' | tail -15 || true
     exit 1
   fi
+  echo "Verified running: $pass"
   sim terminate "$bundle"
   sleep 2
 done

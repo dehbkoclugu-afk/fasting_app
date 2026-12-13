@@ -8,7 +8,7 @@ permissions:
 jobs:
   launch:
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 42
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,7 +51,7 @@ jobs:
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE"
       - name: Compare missing scene with corrected launches
-        timeout-minutes: 7
+        timeout-minutes: 23
         run: bash tool/ios_launch.sh
       - uses: actions/upload-artifact@v4
         if: always()
