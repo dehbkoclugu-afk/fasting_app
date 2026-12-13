@@ -9,6 +9,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
 import 'app.dart';
+import 'features/glp/screens/glp_onboarding_screen.dart';
 import 'core/config/build_config.dart';
 import 'features/meals/providers/food_scan_provider.dart';
 import 'services/analytics_service.dart';
@@ -87,7 +88,13 @@ void main() async {
       (prefs?.getBool('onboardingCompleted') ?? false) &&
       (prefs?.getBool('glp_disclaimer_accepted') ?? false);
 
-  await _initializeCrashReporting();
+  await Future.wait([
+    _initializeCrashReporting(),
+    if (Platform.isIOS && !onboardingCompleted)
+      GlpOnboardingScreen.prepareArtwork().catchError((Object error) {
+        debugPrint('Welcome art unavailable: $error');
+      }),
+  ]);
 
   runApp(
     ProviderScope(
