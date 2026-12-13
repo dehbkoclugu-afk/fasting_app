@@ -31,7 +31,7 @@ for pass in first restart second-restart; do
     fi
   done
   if [[ $failed == 1 || $pass == first ]]; then
-    sim spawn log show --last 90s --style compact --predicate 'process == "Runner"' 2>/dev/null | grep -Eih 'error:|exception|failed assertion|terminating app|fatal error|UIScene lifecycle|error:flutter|unhandled' | cut -c1-280 | head -10 || true
+    sim spawn log show --last 150s --style compact --predicate 'process == "Runner"' 2>/dev/null | grep -Eih 'Welcome art|error:|exception|failed assertion|terminating app|fatal error|UIScene lifecycle|error:flutter|unhandled' | cut -c1-280 | head -20 || true
   fi
   echo "Checked $pass"
   sim terminate "$bundle" || true
