@@ -44,13 +44,13 @@ jobs:
           echo 'ARCHS[sdk=iphonesimulator*] = arm64' > "$RUNNER_TEMP/simulator.xcconfig"
           echo 'EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64 i386' >> "$RUNNER_TEMP/simulator.xcconfig"
           export XCODE_XCCONFIG_FILE="$RUNNER_TEMP/simulator.xcconfig"
-          flutter build ios --simulator --debug --no-pub -t tool/simulator_frame.dart
+          flutter build ios --simulator --debug --no-pub
       - name: Boot standard iPhone
         timeout-minutes: 7
         run: |
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE"
-      - name: Compare missing scene with corrected launches
+      - name: Test unmodified Lumi launches and capture diagnostic evidence
         timeout-minutes: 23
         run: bash tool/ios_launch.sh
       - uses: actions/upload-artifact@v4
