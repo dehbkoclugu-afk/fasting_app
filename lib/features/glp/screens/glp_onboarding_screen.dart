@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,12 +22,6 @@ import '../widgets/lumi_selectors.dart';
 class GlpOnboardingScreen extends ConsumerStatefulWidget {
   const GlpOnboardingScreen({super.key});
 
-  @override
-  ConsumerState<GlpOnboardingScreen> createState() =>
-      _GlpOnboardingScreenState();
-}
-
-class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
   static const _levels = ExactAssetImage(
     'assets/lumi_cards/sprite_levels.webp',
   );
@@ -36,6 +32,51 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
     'assets/lumi_cards/sprite_privacy.webp',
   );
 
+  // Resolve before runApp on cold starts, independently of the first UI frame.
+  static Future<void> prepareArtwork() async {
+    await Future.wait([
+      for (final image in [
+        ExactAssetImage(GlpCompanionMood.happy.assetPath),
+        _levels,
+        _protein,
+        _privacy,
+      ])
+        _warm(image),
+    ]);
+  }
+
+  static Future<void> _warm(ExactAssetImage image) async {
+    final ready = Completer<void>();
+    final stream = image.resolve(ImageConfiguration.empty);
+    final listener = ImageStreamListener(
+      (info, _) {
+        info.dispose();
+        if (!ready.isCompleted) ready.complete();
+      },
+      onError: (Object error, StackTrace? stack) {
+        if (!ready.isCompleted) ready.completeError(error, stack);
+      },
+    );
+    try {
+      stream.addListener(listener);
+      await ready.future.timeout(const Duration(seconds: 2));
+      assert(() {
+        debugPrint('Welcome art ready: ${image.assetName}');
+        return true;
+      }());
+    } catch (error) {
+      debugPrint('Welcome art delayed: ${image.assetName} $error');
+    } finally {
+      stream.removeListener(listener);
+    }
+  }
+
+  @override
+  ConsumerState<GlpOnboardingScreen> createState() =>
+      _GlpOnboardingScreenState();
+}
+
+class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
   final _pageController = PageController();
   int _step = 0;
   static const _totalSteps = 5;
@@ -305,7 +346,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
           child: Column(
             children: [
               _WelcomeFeatureRow(
-                sprite: _levels,
+                sprite: GlpOnboardingScreen._levels,
                 fallback: Icons.show_chart_rounded,
                 color: AppColors.levelViolet,
                 title: l10n.glp_onboardingFeatLevelsTitle,
@@ -313,7 +354,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
               ),
               Divider(height: 1, indent: 64, color: lumiCardBorder(context)),
               _WelcomeFeatureRow(
-                sprite: _protein,
+                sprite: GlpOnboardingScreen._protein,
                 fallback: Icons.restaurant_rounded,
                 color: AppColors.secondary,
                 title: l10n.glp_onboardingFeatProteinTitle,
@@ -321,7 +362,7 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
               ),
               Divider(height: 1, indent: 64, color: lumiCardBorder(context)),
               _WelcomeFeatureRow(
-                sprite: _privacy,
+                sprite: GlpOnboardingScreen._privacy,
                 fallback: Icons.shield_outlined,
                 color: AppColors.primary,
                 title: l10n.glp_onboardingFeatPrivacyTitle,
