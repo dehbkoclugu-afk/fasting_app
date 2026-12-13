@@ -74,13 +74,17 @@ workflows:
             --dart-define=POSTHOG_KEY=$POSTHOG_KEY \
             --dart-define=GEMINI_API_KEY=$GEMINI_API_KEY \
             --export-options-plist=/Users/builder/export_options.plist
+      - name: Verify exported iOS launch configuration
+        script: python3 tool/check_ios_launch.py build/ios/ipa/*.ipa
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # Upload for internal testing only. Both review steps require approval.
+        submit_to_testflight: false
+        submit_to_app_store: false
       email:
         recipients:
           - berkaydumangoz@gmail.com
