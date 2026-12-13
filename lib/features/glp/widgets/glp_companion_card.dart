@@ -196,12 +196,19 @@ class _GlpCompanionAvatarState extends State<GlpCompanionAvatar>
             duration: const Duration(milliseconds: 280),
             switchInCurve: Curves.easeOutCubic,
             switchOutCurve: Curves.easeInCubic,
-            child: Image.asset(
-              widget.mood.assetPath,
+            child: Image(
+              image: ExactAssetImage(widget.mood.assetPath),
               key: ValueKey(widget.mood),
               width: widget.size,
               height: widget.size,
               fit: BoxFit.contain,
+              frameBuilder: (_, child, frame, _) => frame == null
+                  ? Icon(
+                      Icons.pets_rounded,
+                      size: widget.size * 0.48,
+                      color: accent,
+                    )
+                  : child,
               errorBuilder: (_, __, ___) => Icon(
                 Icons.pets_rounded,
                 size: widget.size * 0.48,

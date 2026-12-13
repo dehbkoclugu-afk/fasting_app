@@ -18,6 +18,12 @@ def check(path):
             sys.exit("Missing Flutter window scene for iOS 27")
         if not any(p.startswith(root + "Base.lproj/Main.storyboardc/") for p in archive.namelist()):
             sys.exit("Missing compiled Main storyboard")
+        assets = root + "Frameworks/App.framework/flutter_assets/assets/"
+        for name in ("mascot/companion_happy.webp", "lumi_cards/sprite_levels.webp",
+                     "lumi_cards/sprite_protein.webp", "lumi_cards/sprite_privacy.webp"):
+            if archive.read(assets + name)[8:12] != b"WEBP":
+                sys.exit("Invalid welcome image: " + name)
+        print("All four welcome images verified")
         engine = archive.read(root + "Frameworks/Flutter.framework/Flutter")
         if b"FlutterSceneDelegate" not in engine:
             sys.exit("Flutter engine lacks scene support")

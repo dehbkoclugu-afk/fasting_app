@@ -26,6 +26,53 @@ class GlpOnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
+  static const _levels = ExactAssetImage(
+    'assets/lumi_cards/sprite_levels.webp',
+  );
+  static const _protein = ExactAssetImage(
+    'assets/lumi_cards/sprite_protein.webp',
+  );
+  static const _privacy = ExactAssetImage(
+    'assets/lumi_cards/sprite_privacy.webp',
+  );
+  bool _startedLoading = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_startedLoading && Theme.of(context).platform == TargetPlatform.iOS) {
+      _startedLoading = true;
+      _prepareWelcomeArt();
+    }
+  }
+
+  Future<void> _prepareWelcomeArt() async {
+    final binding = WidgetsBinding.instance;
+    binding.deferFirstFrame();
+    try {
+      await Future.wait([
+        for (final image in [
+          ExactAssetImage(GlpCompanionMood.happy.assetPath),
+          _levels,
+          _protein,
+          _privacy,
+        ])
+          precacheImage(
+            image,
+            context,
+            onError: (error, _) {
+              debugPrint('Welcome image unavailable: $error');
+            },
+          ),
+      ]).timeout(const Duration(milliseconds: 1500));
+    } catch (error) {
+      // Slow decodes may finish later. Never block the first frame indefinitely.
+      debugPrint('Welcome image preparation: $error');
+    } finally {
+      binding.allowFirstFrame();
+    }
+  }
+
   final _pageController = PageController();
   int _step = 0;
   static const _totalSteps = 5;
@@ -295,21 +342,24 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
           child: Column(
             children: [
               _WelcomeFeatureRow(
-                spritePath: 'assets/lumi_cards/sprite_levels.webp',
+                sprite: _levels,
+                fallback: Icons.show_chart_rounded,
                 color: AppColors.levelViolet,
                 title: l10n.glp_onboardingFeatLevelsTitle,
                 subtitle: l10n.glp_onboardingFeatLevelsDesc,
               ),
               Divider(height: 1, indent: 64, color: lumiCardBorder(context)),
               _WelcomeFeatureRow(
-                spritePath: 'assets/lumi_cards/sprite_protein.webp',
+                sprite: _protein,
+                fallback: Icons.restaurant_rounded,
                 color: AppColors.secondary,
                 title: l10n.glp_onboardingFeatProteinTitle,
                 subtitle: l10n.glp_onboardingFeatProteinDesc,
               ),
               Divider(height: 1, indent: 64, color: lumiCardBorder(context)),
               _WelcomeFeatureRow(
-                spritePath: 'assets/lumi_cards/sprite_privacy.webp',
+                sprite: _privacy,
+                fallback: Icons.shield_outlined,
                 color: AppColors.primary,
                 title: l10n.glp_onboardingFeatPrivacyTitle,
                 subtitle: l10n.glp_onboardingFeatPrivacyDesc,
@@ -832,13 +882,15 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
 }
 
 class _WelcomeFeatureRow extends StatelessWidget {
-  final String spritePath;
+  final ExactAssetImage sprite;
+  final IconData fallback;
   final Color color;
   final String title;
   final String subtitle;
 
   const _WelcomeFeatureRow({
-    required this.spritePath,
+    required this.sprite,
+    required this.fallback,
     required this.color,
     required this.title,
     required this.subtitle,
@@ -869,12 +921,14 @@ class _WelcomeFeatureRow extends StatelessWidget {
                 color: color.withValues(alpha: isDark ? 0.24 : 0.16),
               ),
             ),
-            child: Image.asset(
-              spritePath,
+            child: Image(
+              image: sprite,
               fit: BoxFit.contain,
               filterQuality: FilterQuality.high,
               excludeFromSemantics: true,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              frameBuilder: (_, child, frame, _) =>
+                  frame == null ? Icon(fallback, color: color) : child,
+              errorBuilder: (_, __, ___) => Icon(fallback, color: color),
             ),
           ),
           const SizedBox(width: 14),
