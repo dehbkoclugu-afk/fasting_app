@@ -6,7 +6,6 @@ sim() { xcrun simctl "$1" "$DEVICE" "${@:2}"; }
 mkdir -p launch-results
 plutil -extract UIApplicationSceneManifest xml1 -o - "$app/Info.plist"
 plutil -extract DTSDKName raw "$app/Info.plist"
-sim boot
 sim bootstatus -b
 trap 'sim shutdown || true' EXIT
 # Keep the code identical and remove only the scene on a disposable copy.

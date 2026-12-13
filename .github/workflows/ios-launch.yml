@@ -40,6 +40,10 @@ jobs:
           flutter config --no-enable-swift-package-manager
           flutter pub get
           flutter gen-l10n
+          # This simulator runs on Apple silicon. Do not build an Intel slice.
+          echo 'ARCHS[sdk=iphonesimulator*] = arm64' > "$RUNNER_TEMP/simulator.xcconfig"
+          echo 'EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64 i386' >> "$RUNNER_TEMP/simulator.xcconfig"
+          export XCODE_XCCONFIG_FILE="$RUNNER_TEMP/simulator.xcconfig"
           flutter build ios --simulator --debug --no-pub
       - name: Compare missing scene with corrected launches
         run: bash tool/ios_launch.sh
