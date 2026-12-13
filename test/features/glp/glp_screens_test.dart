@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Value;
@@ -18,11 +17,9 @@ import 'package:fasting_app/features/paywall/providers/subscription_provider.dar
 import 'package:fasting_app/features/timer/providers/water_provider.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _TestSubscription extends SubscriptionNotifier {
@@ -31,31 +28,6 @@ class _TestSubscription extends SubscriptionNotifier {
 }
 
 void main() {
-  setUpAll(() {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    GoogleFonts.config.allowRuntimeFetching = false;
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMessageHandler('flutter/assets', (ByteData? message) async {
-          final key = utf8.decode(message!.buffer.asUint8List());
-          // Serve the bundled fonts so google_fonts finds them offline,
-          // as the release app does.
-          final fonts = [
-            for (final f in Directory('assets/fonts').listSync())
-              if (f.path.endsWith('.ttf'))
-                'assets/fonts/${f.uri.pathSegments.last}',
-          ];
-          if (key == 'AssetManifest.json') {
-            return ByteData.sublistView(utf8.encode(jsonEncode({
-              for (final f in fonts) f: [f],
-            })));
-          }
-          if (fonts.contains(key)) {
-            return ByteData.sublistView(File(key).readAsBytesSync());
-          }
-          return null;
-        });
-  });
-
   setUp(() {
     SharedPreferences.setMockInitialValues({
       'onboardingCompleted': true,
