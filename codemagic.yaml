@@ -18,6 +18,12 @@
 workflows:
   ios-testflight:
     name: FastTrack iOS → TestFlight
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: 'ci/lumi-38-internal-d8d34b7'
+          include: true
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
