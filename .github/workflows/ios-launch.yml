@@ -24,8 +24,8 @@ jobs:
           import json,sys
           devices=json.load(sys.stdin)["devices"]
           for runtime in sorted(devices,reverse=True):
-              if "iOS-27-" not in runtime: continue
-              for d in devices[runtime]:
+              if not runtime.endswith("iOS-27-2"): continue
+              for d in sorted(devices[runtime],key=lambda d:d["name"]!="iPhone 17"):
                   if d["name"].startswith("iPhone"):
                       print("DEVICE="+d["udid"])
                       print(runtime,d["name"],file=sys.stderr)
@@ -45,7 +45,13 @@ jobs:
           echo 'EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64 i386' >> "$RUNNER_TEMP/simulator.xcconfig"
           export XCODE_XCCONFIG_FILE="$RUNNER_TEMP/simulator.xcconfig"
           flutter build ios --simulator --debug --no-pub
+      - name: Boot standard iPhone
+        timeout-minutes: 7
+        run: |
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE"
       - name: Compare missing scene with corrected launches
+        timeout-minutes: 7
         run: bash tool/ios_launch.sh
       - uses: actions/upload-artifact@v4
         if: always()
