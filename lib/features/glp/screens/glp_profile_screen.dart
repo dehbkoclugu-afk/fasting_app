@@ -10,6 +10,8 @@ import '../../../core/config/build_config.dart';
 import '../../../core/constants/glp_medications.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/glp_l10n_helpers.dart';
+import '../../../services/notification_service.dart';
+import '../../../services/revenue_cat_service.dart';
 import '../../paywall/providers/subscription_provider.dart';
 import '../../profile/providers/delete_user_data.dart';
 import '../../profile/providers/settings_provider.dart';
@@ -82,7 +84,21 @@ class GlpProfileScreen extends ConsumerWidget {
     var medId = settings.medicationId;
     var dose = settings.currentDoseMg;
     var interval = settings.shotIntervalDays;
+    var shotWeekday = settings.preferredShotWeekday;
+    var reminderTime = TimeOfDay(
+      hour: settings.shotReminderHour,
+      minute: settings.shotReminderMinute,
+    );
     var penSize = settings.penDosesPerPen;
+    final weekdays = [
+      (DateTime.monday, l10n.glp_weekdayMon),
+      (DateTime.tuesday, l10n.glp_weekdayTue),
+      (DateTime.wednesday, l10n.glp_weekdayWed),
+      (DateTime.thursday, l10n.glp_weekdayThu),
+      (DateTime.friday, l10n.glp_weekdayFri),
+      (DateTime.saturday, l10n.glp_weekdaySat),
+      (DateTime.sunday, l10n.glp_weekdaySun),
+    ];
 
     await showDialog<void>(
       context: context,
@@ -146,7 +162,50 @@ class GlpProfileScreen extends ConsumerWidget {
                       isSelected: (d) => (dose - d).abs() < 0.001,
                       onSelected: (d) => setState(() => dose = d),
                     ),
+                    if (interval > 1) ...[
+                      const SizedBox(height: 14),
+                      Text(
+                        l10n.glp_shotDayLabel,
+                        style: Theme.of(ctx).textTheme.labelLarge,
+                      ),
+                      const SizedBox(height: 8),
+                      LumiSegmentedSelector<int>(
+                        height: 42,
+                        options: [
+                          for (final day in weekdays)
+                            LumiSelectOption<int>(value: day.$1, label: day.$2),
+                        ],
+                        selected: shotWeekday,
+                        onSelected: (day) => setState(() => shotWeekday = day),
+                      ),
+                    ],
                     const SizedBox(height: 14),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                      leading: const Icon(
+                        PhosphorIconsDuotone.bellRinging,
+                        color: AppColors.primary,
+                      ),
+                      title: Text(l10n.glp_reminderTimeLabel),
+                      trailing: Text(
+                        reminderTime.format(ctx),
+                        style: Theme.of(ctx).textTheme.titleSmall?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      onTap: () async {
+                        final picked = await showTimePicker(
+                          context: ctx,
+                          initialTime: reminderTime,
+                        );
+                        if (picked != null && ctx.mounted) {
+                          setState(() => reminderTime = picked);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 10),
                     Text(
                       l10n.glp_penDosesPerPenLabel,
                       style: Theme.of(ctx).textTheme.labelLarge,
@@ -182,6 +241,9 @@ class GlpProfileScreen extends ConsumerWidget {
                         medicationLabel: med.genericName,
                         currentDoseMg: dose,
                         shotIntervalDays: interval,
+                        preferredShotWeekday: shotWeekday,
+                        shotReminderHour: reminderTime.hour,
+                        shotReminderMinute: reminderTime.minute,
                         penDosesPerPen: penSize,
                       );
                   Navigator.pop(ctx);
@@ -198,98 +260,133 @@ class GlpProfileScreen extends ConsumerWidget {
   Future<void> _editTargetsDialog(BuildContext context, WidgetRef ref) async {
     final l10n = AppLocalizations.of(context)!;
     final settings = ref.read(settingsProvider);
-    final proteinCtrl = TextEditingController(
-      text: '${settings.proteinGoalGrams}',
-    );
-    final fiberCtrl = TextEditingController(text: '${settings.fiberGoalGrams}');
-    final waterCtrl = TextEditingController(text: '${settings.waterGoalMl}');
-    final targetWCtrl = TextEditingController(
-      text: settings.targetWeight?.toStringAsFixed(1) ?? '',
-    );
+    var proteinRaw = '${settings.proteinGoalGrams}';
+    var fiberRaw = '${settings.fiberGoalGrams}';
+    var waterRaw = '${settings.waterGoalMl}';
+    var targetWRaw = settings.targetWeight?.toStringAsFixed(1) ?? '';
 
-    try {
-      await showDialog<void>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(l10n.glp_dailyTargetsTitle),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: proteinCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: '${l10n.meals_protein} (g)',
-                  ),
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.glp_dailyTargetsTitle),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                initialValue: proteinRaw,
+                keyboardType: TextInputType.number,
+                onChanged: (v) => proteinRaw = v,
+                decoration: InputDecoration(
+                  labelText: '${l10n.meals_protein} (g)',
                 ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: fiberCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: '${l10n.glp_fiberLabel} (g)',
-                  ),
+              ),
+              const SizedBox(height: 10),
+              TextFormField(
+                initialValue: fiberRaw,
+                keyboardType: TextInputType.number,
+                onChanged: (v) => fiberRaw = v,
+                decoration: InputDecoration(
+                  labelText: '${l10n.glp_fiberLabel} (g)',
                 ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: waterCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    labelText: '${l10n.water_title} (ml)',
-                  ),
+              ),
+              const SizedBox(height: 10),
+              TextFormField(
+                initialValue: waterRaw,
+                keyboardType: TextInputType.number,
+                onChanged: (v) => waterRaw = v,
+                decoration: InputDecoration(
+                  labelText: '${l10n.water_title} (ml)',
                 ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: targetWCtrl,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(
-                    labelText: '${l10n.profile_targetWeight} (kg)',
-                  ),
+              ),
+              const SizedBox(height: 10),
+              TextFormField(
+                initialValue: targetWRaw,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
                 ),
-              ],
-            ),
+                onChanged: (v) => targetWRaw = v,
+                decoration: InputDecoration(
+                  labelText: '${l10n.profile_targetWeight} (kg)',
+                ),
+              ),
+            ],
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(l10n.common_cancel),
-            ),
-            FilledButton(
-              onPressed: () {
-                final p = int.tryParse(proteinCtrl.text);
-                final f = int.tryParse(fiberCtrl.text);
-                final w = int.tryParse(waterCtrl.text);
-                final tw = double.tryParse(
-                  targetWCtrl.text.replaceAll(',', '.'),
-                );
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.common_cancel),
+          ),
+          FilledButton(
+            onPressed: () {
+              final p = int.tryParse(proteinRaw.trim());
+              final f = int.tryParse(fiberRaw.trim());
+              final w = int.tryParse(waterRaw.trim());
+              final tw = double.tryParse(
+                targetWRaw.trim().replaceAll(',', '.'),
+              );
+              ref
+                  .read(settingsProvider.notifier)
+                  .setDailyTargets(
+                    proteinGoalGrams: p?.clamp(30, 300),
+                    fiberGoalGrams: f?.clamp(10, 100),
+                    waterGoalMl: w?.clamp(1000, 6000),
+                  );
+              if (tw != null && tw.isFinite && tw > 25 && tw < 350) {
                 ref
                     .read(settingsProvider.notifier)
-                    .setDailyTargets(
-                      proteinGoalGrams: p?.clamp(30, 300),
-                      fiberGoalGrams: f?.clamp(10, 100),
-                      waterGoalMl: w?.clamp(1000, 6000),
-                    );
-                if (tw != null && tw > 25 && tw < 350) {
-                  ref
-                      .read(settingsProvider.notifier)
-                      .setBodyInfo(targetWeight: tw);
-                }
-                Navigator.pop(ctx);
-              },
-              child: Text(l10n.common_save),
-            ),
-          ],
-        ),
-      );
-    } finally {
-      proteinCtrl.dispose();
-      fiberCtrl.dispose();
-      waterCtrl.dispose();
-      targetWCtrl.dispose();
+                    .setBodyInfo(targetWeight: tw);
+              }
+              Navigator.pop(ctx);
+            },
+            child: Text(l10n.common_save),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _toggleNotifications(
+    BuildContext context,
+    WidgetRef ref,
+    bool enabled,
+  ) async {
+    if (!enabled) {
+      ref.read(settingsProvider.notifier).setNotifications(false);
+      return;
     }
+    var granted = false;
+    try {
+      granted = await NotificationService().requestPermission();
+    } catch (_) {
+      granted = false;
+    }
+    ref.read(settingsProvider.notifier).setNotifications(granted);
+    if (!granted && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.common_retry)),
+      );
+    }
+  }
+
+  Future<void> _restorePurchases(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final outcome = await ref.read(subscriptionProvider.notifier).restore();
+    if (!context.mounted) return;
+    final message = switch (outcome) {
+      RestoreOutcome.success => l10n.paywall_restoreSuccess,
+      RestoreOutcome.nothingToRestore => l10n.paywall_nothingToRestore,
+      RestoreOutcome.notConfigured => l10n.paywall_storeUnavailable,
+      RestoreOutcome.failed => l10n.paywall_restoreFailed,
+    };
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor:
+            outcome == RestoreOutcome.success ? AppColors.success : null,
+      ),
+    );
   }
 
   Future<void> _exportBackup(BuildContext context, WidgetRef ref) async {
@@ -377,7 +474,7 @@ class GlpProfileScreen extends ConsumerWidget {
         '',
         '${l10n.glp_shotsTabLabel} · ${backup.injections.length}',
         if (latest != null)
-          '${latest.brandLabel.value} ${formatDoseMg(latest.doseMg.value)} mg',
+          '${latest.brandLabel.value.trim().isNotEmpty ? latest.brandLabel.value.trim() : GlpMedication.byId(latest.medicationId.value).genericName} ${formatDoseMg(latest.doseMg.value)} mg',
         '${l10n.glp_symptomCheckInTitle} · ${backup.symptoms.length}',
         '${l10n.profile_weight} · ${backup.metrics.length}',
         '${l10n.meals_title} · ${backup.meals.length}',
@@ -610,7 +707,10 @@ class GlpProfileScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              settings.medicationLabel,
+                              localizedMedicationName(
+                                settings.medication,
+                                Localizations.localeOf(context).languageCode,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.labelSmall?.copyWith(
@@ -618,7 +718,9 @@ class GlpProfileScreen extends ConsumerWidget {
                               ),
                             ),
                             Text(
-                              '${settings.shotIntervalDays} ${l10n.common_days}',
+                              settings.shotIntervalDays == 1
+                                  ? l10n.glp_perDay
+                                  : '${settings.shotIntervalDays} ${l10n.common_days}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.labelSmall?.copyWith(
@@ -708,9 +810,15 @@ class GlpProfileScreen extends ConsumerWidget {
                   secondary: const Icon(PhosphorIconsDuotone.bellRinging),
                   title: Text(l10n.profile_notifications),
                   value: settings.notificationsEnabled,
-                  onChanged: ref
-                      .read(settingsProvider.notifier)
-                      .setNotifications,
+                  onChanged: (enabled) =>
+                      _toggleNotifications(context, ref, enabled),
+                ),
+                const Divider(height: 1, indent: 54),
+                ListTile(
+                  leading: const Icon(PhosphorIconsDuotone.scales),
+                  title: Text(l10n.profile_bodyMetrics),
+                  trailing: const Icon(PhosphorIconsRegular.caretRight),
+                  onTap: () => context.push('/body-metrics'),
                 ),
                 const Divider(height: 1, indent: 54),
                 SwitchListTile(
@@ -871,6 +979,20 @@ class GlpProfileScreen extends ConsumerWidget {
                   title: Text(l10n.glp_medicalDisclaimerTitle),
                   trailing: const Icon(PhosphorIconsRegular.caretRight),
                   onTap: () => _showMedicalSources(context),
+                ),
+                const Divider(height: 1, indent: 54),
+                ListTile(
+                  leading: const Icon(PhosphorIconsRegular.arrowCounterClockwise),
+                  title: Text(l10n.paywall_restore),
+                  onTap: () => _restorePurchases(context, ref),
+                ),
+                const Divider(height: 1, indent: 54),
+                ListTile(
+                  leading: const Icon(PhosphorIconsRegular.envelope),
+                  title: Text(l10n.profile_about),
+                  subtitle: const Text('berkaydumangoz@gmail.com'),
+                  trailing: const Icon(PhosphorIconsRegular.arrowSquareOut),
+                  onTap: () => _openUrl('mailto:berkaydumangoz@gmail.com'),
                 ),
                 const Divider(height: 1, indent: 54),
                 ListTile(

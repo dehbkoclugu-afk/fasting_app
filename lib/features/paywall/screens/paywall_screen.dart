@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -14,7 +15,6 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/gradient_button.dart';
 import '../../../shared/widgets/skeleton_loader.dart';
 import '../../glp/widgets/lumi_art_card.dart';
-import '../../../services/admob_service.dart';
 import '../../../services/revenue_cat_service.dart';
 import '../providers/subscription_provider.dart';
 
@@ -126,6 +126,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         _ => package.storeProduct.title,
       };
 
+  void _close() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/today');
+    }
+  }
+
   Future<void> _purchase() async {
     final package = _selected(ref.read(subscriptionProvider));
     if (package == null) return;
@@ -141,7 +149,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           backgroundColor: AppColors.success,
         ),
       );
-      Navigator.pop(context);
+      _close();
     }
     // A cancel is not an error — the paywall just stays open.
   }
@@ -155,12 +163,20 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         backgroundColor: AppColors.success,
       ),
     );
-    Navigator.pop(context);
+    _close();
   }
 
   Future<void> _open(String value) async {
     final uri = Uri.tryParse(value);
-    if (uri != null) await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (uri == null) return;
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.common_retry)),
+      );
+    }
   }
 
   String _errorText(AppLocalizations l10n, String error) => switch (error) {
@@ -198,7 +214,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                         tooltip: MaterialLocalizations.of(
                           context,
                         ).closeButtonTooltip,
-                        onPressed: () => Navigator.pop(context),
+                        onPressed: _close,
                         icon: const Icon(PhosphorIconsBold.x, size: 18),
                       ),
                     ),
@@ -310,7 +326,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 const SizedBox(height: 20),
                 GradientButton(
                   text: l10n.common_ok,
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: _close,
                 ),
               ],
             ),
@@ -383,13 +399,6 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         l10n.glp_paywallFeatInsightsTitle,
         l10n.glp_paywallFeatInsightsDesc,
       ),
-      if (AdmobService.hasAdUnits)
-        (
-          'assets/lumi_cards/sprite_privacy.webp',
-          AppColors.fiberGreen,
-          l10n.paywall_noAds,
-          l10n.paywall_noAdsDesc,
-        ),
     ];
     return LumiSectionCard(
       accentColor: AppColors.primary,
@@ -750,14 +759,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
       '\\d[\\d.,\u00A0 ]*\\d|\\d',
     ).firstMatch(template)?.group(0);
     if (amount == null) return value.toStringAsFixed(2);
-    // The decimal separator is the last '.' or ',' with exactly two digits
-    // after it — everything else in the amount is a grouping separator.
-    final decimal = RegExp(r'[.,](?=\d{2}$)').firstMatch(amount)?.group(0);
+    // The decimal separator is the last '.' or ',' with 2 or 3 digits
+    // after it (supporting standard 2-decimal and 3-decimal currencies like KWD/BHD).
+    final decimalMatch = RegExp(r'([.,])(\d{2,3})$').firstMatch(amount);
+    final decimal = decimalMatch?.group(1);
+    final digits = decimalMatch?.group(2)?.length ?? 0;
     final formatted = decimal == null
         ? value
               .round()
               .toString() // zero-decimal currency (e.g. ¥, ₩)
-        : value.toStringAsFixed(2).replaceFirst('.', decimal);
+        : value.toStringAsFixed(digits).replaceFirst('.', decimal);
     return template.replaceFirst(amount, formatted);
   }
 }

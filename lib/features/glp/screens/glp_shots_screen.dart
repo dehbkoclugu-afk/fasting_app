@@ -17,8 +17,15 @@ import '../widgets/log_shot_sheet.dart';
 import '../widgets/log_symptom_sheet.dart';
 import '../widgets/lumi_art_card.dart';
 
-class GlpShotsScreen extends ConsumerWidget {
+class GlpShotsScreen extends ConsumerStatefulWidget {
   const GlpShotsScreen({super.key});
+
+  @override
+  ConsumerState<GlpShotsScreen> createState() => _GlpShotsScreenState();
+}
+
+class _GlpShotsScreenState extends ConsumerState<GlpShotsScreen> {
+  bool _showAllSymptoms = false;
 
   Future<void> _openShotSheet(
     BuildContext context, {
@@ -69,8 +76,35 @@ class GlpShotsScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _confirmStartNewPen(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.glp_newPenBtn),
+        content: Text(
+          l10n.glp_penDosesLeft(ref.read(settingsProvider).penDosesPerPen),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.common_cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.common_ok),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      HapticFeedback.lightImpact();
+      ref.read(settingsProvider.notifier).startNewPen();
+    }
+  }
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
@@ -93,7 +127,8 @@ class GlpShotsScreen extends ConsumerWidget {
         actions: [
           IconButton.filledTonal(
             tooltip: l10n.glp_checkInBtn,
-            onPressed: () => _openSymptomSheet(context),
+            onPressed: () =>
+                _openSymptomSheet(context, existing: glp.todaySymptom),
             style: IconButton.styleFrom(
               minimumSize: const Size(38, 38),
               backgroundColor: cs.surfaceContainerHigh,
@@ -275,10 +310,7 @@ class GlpShotsScreen extends ConsumerWidget {
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
                   child: OutlinedButton.icon(
-                    onPressed: () {
-                      HapticFeedback.lightImpact();
-                      ref.read(settingsProvider.notifier).startNewPen();
-                    },
+                    onPressed: () => _confirmStartNewPen(context),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(0, 34),
                       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -349,7 +381,7 @@ class GlpShotsScreen extends ConsumerWidget {
                 ),
                 onEdit: () => _openShotSheet(context, existing: inj),
                 onDelete: () async {
-                  if (await _confirmDelete(context)) {
+                  if (await _confirmDelete(context) && mounted) {
                     await ref.read(glpProvider.notifier).deleteShot(inj.id);
                   }
                 },
@@ -371,7 +403,8 @@ class GlpShotsScreen extends ConsumerWidget {
                 ),
               ),
               TextButton.icon(
-                onPressed: () => _openSymptomSheet(context),
+                onPressed: () =>
+                    _openSymptomSheet(context, existing: glp.todaySymptom),
                 icon: const Icon(PhosphorIconsRegular.plus, size: 16),
                 label: Text(l10n.glp_checkInBtn),
               ),
@@ -384,7 +417,8 @@ class GlpShotsScreen extends ConsumerWidget {
               accentColor: AppColors.levelViolet,
               minHeight: 108,
               artReserveWidth: 112,
-              onTap: () => _openSymptomSheet(context),
+              onTap: () =>
+                  _openSymptomSheet(context, existing: glp.todaySymptom),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -406,21 +440,31 @@ class GlpShotsScreen extends ConsumerWidget {
                 ],
               ),
             )
-          else
-            for (final log in glp.symptoms.take(15)) ...[
+          else ...[
+            for (final log in _showAllSymptoms
+                ? glp.symptoms
+                : glp.symptoms.take(15)) ...[
               _SymptomHistoryCard(
                 log: log,
                 localeTag: localeTag,
                 l10n: l10n,
                 onEdit: () => _openSymptomSheet(context, existing: log),
                 onDelete: () async {
-                  if (await _confirmDelete(context)) {
+                  if (await _confirmDelete(context) && mounted) {
                     await ref.read(glpProvider.notifier).deleteSymptom(log.id);
                   }
                 },
               ),
               const SizedBox(height: 8),
             ],
+            if (glp.symptoms.length > 15 && !_showAllSymptoms)
+              Center(
+                child: TextButton(
+                  onPressed: () => setState(() => _showAllSymptoms = true),
+                  child: Text('+${glp.symptoms.length - 15}'),
+                ),
+              ),
+          ],
         ],
       ),
     );
@@ -603,9 +647,10 @@ class _ShotHistoryCard extends StatelessWidget {
           ),
         ),
         title: Text(
-          injection.brandLabel.isNotEmpty
-              ? injection.brandLabel
-              : GlpMedication.byId(injection.medicationId).genericName,
+          localizedMedicationName(
+            GlpMedication.byId(injection.medicationId),
+            Localizations.localeOf(context).languageCode,
+          ),
           style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w700,
           ),

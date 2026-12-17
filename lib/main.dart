@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,7 +15,6 @@ import 'services/analytics_service.dart';
 import 'services/notification_service.dart';
 import 'services/background_service.dart';
 import 'services/revenue_cat_service.dart';
-import 'services/admob_service.dart';
 import 'services/widget_service.dart';
 
 void main() async {
@@ -140,27 +138,20 @@ Future<void> _initializeOptionalServices() async {
   await _runOptional('legacy fasting cleanup', () async {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.getBool('legacy_fasting_cleaned') == true) return;
+    final hasLegacyFasting =
+        prefs.getBool('fasting_active') == true ||
+        prefs.containsKey('fasting_start_time');
     if (prefs.getBool('fasting_active') == true) {
       await prefs.setBool('fasting_active', false);
+      await BackgroundService().initialize();
       await BackgroundService().stopFastingTimer();
     }
-    await NotificationService().cancelFastingNotifications();
-    await NotificationService().cancelLegacyStreakNotification();
+    if (hasLegacyFasting) {
+      await NotificationService().cancelLegacyFastingOnlyNotifications();
+    }
     await prefs.setBool('legacy_fasting_cleaned', true);
   });
   await _runOptional('purchases', RevenueCatService().initialize);
-
-  // Ask for tracking only when this build can show ads; a prompt for
-  // tracking the app never does is an App Review rejection.
-  if (Platform.isIOS && AdmobService.hasAdUnits) {
-    await Future.delayed(const Duration(milliseconds: 200));
-    await _runOptional(
-      'tracking authorization',
-      AppTrackingTransparency.requestTrackingAuthorization,
-    );
-  }
-
-  await _runOptional('ads', AdmobService().initialize);
   await _runOptional('home widget', WidgetService().initialize);
 }
 

@@ -5,7 +5,7 @@ SUBTITLE
 Dosis, nivel y proteína IA
 
 PLAY STORE SHORT DESCRIPTION
-Registra dosis GLP-1, nivel estimado, síntomas y proteína IA 100% en tu dispositivo.
+Registra dosis GLP-1, nivel estimado, síntomas y proteína IA en tu dispositivo.
 
 FULL DESCRIPTION
 Organiza tu rutina GLP-1 con calma y privacidad total con Lumi.

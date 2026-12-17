@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
@@ -194,7 +195,7 @@ class MealsScreen extends ConsumerWidget {
                   accentColor: AppColors.fiberGreen,
                   minHeight: 118,
                   artReserveWidth: 116,
-                  onTap: () => BuildConfig.isFoodScanEnabled
+                  onTap: () => (isPremium && BuildConfig.isFoodScanEnabled)
                       ? context.push('/food-scan')
                       : _showAddMealSheet(context),
                   child: Column(
@@ -217,7 +218,7 @@ class MealsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        BuildConfig.isFoodScanEnabled
+                        (isPremium && BuildConfig.isFoodScanEnabled)
                             ? l10n.foodScan_scanCta
                             : l10n.meals_addMeal,
                         style: theme.textTheme.bodySmall?.copyWith(
@@ -277,22 +278,52 @@ class MealsScreen extends ConsumerWidget {
                     _buildRecipeCard(
                       context,
                       l10n.recipe_oatSmoothie,
-                      '16g P · 7g ${l10n.glp_fiberShort}',
+                      '16g ${l10n.meals_protein} · 7g ${l10n.glp_fiberShort}',
                       'assets/lumi_cards/sprite_fiber.webp',
+                      onTap: () => _quickAddRecipe(
+                        context,
+                        ref,
+                        name: l10n.recipe_oatSmoothie,
+                        calories: 320,
+                        protein: 16,
+                        fiber: 7,
+                        carbs: 46,
+                        fat: 8,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     _buildRecipeCard(
                       context,
                       l10n.recipe_avocadoToast,
-                      '22g P · 7g ${l10n.glp_fiberShort}',
+                      '22g ${l10n.meals_protein} · 7g ${l10n.glp_fiberShort}',
                       'assets/lumi_cards/sprite_protein.webp',
+                      onTap: () => _quickAddRecipe(
+                        context,
+                        ref,
+                        name: l10n.recipe_avocadoToast,
+                        calories: 390,
+                        protein: 22,
+                        fiber: 7,
+                        carbs: 30,
+                        fat: 18,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     _buildRecipeCard(
                       context,
                       l10n.recipe_yogurtBowl,
-                      '20g P · 4g ${l10n.glp_fiberShort}',
+                      '20g ${l10n.meals_protein} · 4g ${l10n.glp_fiberShort}',
                       'assets/mascot/companion_hungry.webp',
+                      onTap: () => _quickAddRecipe(
+                        context,
+                        ref,
+                        name: l10n.recipe_yogurtBowl,
+                        calories: 240,
+                        protein: 20,
+                        fiber: 4,
+                        carbs: 24,
+                        fat: 6,
+                      ),
                     ),
                   ],
                 ),
@@ -408,64 +439,99 @@ class MealsScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _quickAddRecipe(
+    BuildContext context,
+    WidgetRef ref, {
+    required String name,
+    required int calories,
+    required double protein,
+    required double fiber,
+    required double carbs,
+    required double fat,
+  }) async {
+    final l10n = AppLocalizations.of(context)!;
+    HapticFeedback.lightImpact();
+    await ref
+        .read(mealProvider.notifier)
+        .addMeal(
+          name: name,
+          calories: calories,
+          protein: protein,
+          fiber: fiber,
+          carbs: carbs,
+          fat: fat,
+          mealType: 'breakfast',
+        );
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.meals_added(name))));
+  }
+
   Widget _buildRecipeCard(
     BuildContext context,
     String title,
     String cal,
-    String artPath,
-  ) {
+    String artPath, {
+    required VoidCallback onTap,
+  }) {
     final theme = Theme.of(context);
     return SizedBox(
       width: 156,
-      child: Container(
-        height: 184,
-        clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(
-          color: lumiCardSurface(context),
+      height: 184,
+      child: Material(
+        color: lumiCardSurface(context),
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: lumiCardBorder(context)),
+          side: BorderSide(color: lumiCardBorder(context)),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-                child: Image.asset(
-                  artPath,
-                  fit: BoxFit.contain,
-                  alignment: Alignment.center,
-                  filterQuality: FilterQuality.high,
-                  errorBuilder: (_, __, ___) =>
-                      ColoredBox(color: lumiCardSurface(context)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+                  child: Image.asset(
+                    artPath,
+                    fit: BoxFit.contain,
+                    alignment: Alignment.center,
+                    filterQuality: FilterQuality.high,
+                    errorBuilder: (_, __, ___) =>
+                        ColoredBox(color: lumiCardSurface(context)),
+                  ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(11, 8, 11, 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  fontWeight: FontWeight.w800,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(11, 8, 11, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      cal,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 3),
-              Text(
-                cal,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-                ],
-              ),
-            ),
-          ],
+            ],
           ),
+        ),
       ),
     );
   }

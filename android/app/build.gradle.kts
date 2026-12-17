@@ -37,7 +37,6 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {
@@ -54,7 +53,6 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release")
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-2554058432197193~9748460094"
             proguardFiles("proguard-rules.pro")
             // -PsideloadSuffix (or ORG_GRADLE_PROJECT_sideloadSuffix) builds a
             // test APK under its own application id, so installing it next to

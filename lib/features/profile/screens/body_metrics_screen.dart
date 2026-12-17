@@ -9,6 +9,7 @@ import '../../../core/utils/calculations.dart';
 import '../../../data/database/app_database.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../../../shared/widgets/gradient_button.dart';
+import '../../glp/providers/glp_provider.dart';
 import '../../glp/widgets/lumi_art_card.dart';
 import '../../stats/widgets/weight_chart.dart';
 import '../../timer/providers/water_provider.dart';
@@ -56,10 +57,13 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final settings = ref.watch(settingsProvider);
-    final bmi =
-        (settings.weight != null && settings.height != null)
+    final rawBmi =
+        (settings.weight != null &&
+                settings.height != null &&
+                settings.height! > 0)
             ? Calculations.calculateBMI(settings.weight!, settings.height!)
             : null;
+    final bmi = (rawBmi != null && rawBmi > 0) ? rawBmi : null;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.bodyMetrics_title)),
@@ -173,11 +177,11 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
             ),
             const SizedBox(height: 24),
 
-            // Weight chart
+            // Weight chart (chronological oldest -> newest)
             Text(l10n.stats_weightChange, style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
             WeightChart(
-              weightData: _weightHistory,
+              weightData: _weightHistory.reversed.toList(),
               targetWeight: settings.targetWeight,
             ),
 
@@ -257,10 +261,13 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
         date: Value(DateTime.now()),
       ),
     );
+    if (!mounted) return;
 
     ref.read(settingsProvider.notifier).setBodyInfo(weight: weight);
     ref.invalidate(latestWeightProvider);
     ref.invalidate(weightHistoryProvider);
+    await ref.read(glpProvider.notifier).loadAll();
+    if (!mounted) return;
     _weightController.clear();
     await _loadWeightHistory();
 
@@ -278,20 +285,19 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
 
   Future<void> _showTargetWeightDialog(double? current) async {
     final l10n = AppLocalizations.of(context)!;
-    final controller = TextEditingController(
-      text: current != null ? current.toStringAsFixed(1) : '',
-    );
+    var raw = current != null ? current.toStringAsFixed(1) : '';
     await showDialog<void>(
       context: context,
       builder:
           (ctx) => AlertDialog(
             title: Text(l10n.profile_targetWeight),
-            content: TextField(
-              controller: controller,
+            content: TextFormField(
+              initialValue: raw,
               autofocus: true,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
+              onChanged: (value) => raw = value,
               decoration: InputDecoration(
                 hintText: l10n.bodyMetrics_hintWeight,
                 suffixText: 'kg',
@@ -305,9 +311,9 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
               FilledButton(
                 onPressed: () {
                   final target = double.tryParse(
-                    controller.text.trim().replaceAll(',', '.'),
+                    raw.trim().replaceAll(',', '.'),
                   );
-                  if (target == null || target <= 0 || target > 500) {
+                  if (target == null || !target.isFinite || target <= 0 || target > 400) {
                     ScaffoldMessenger.of(ctx).showSnackBar(
                       SnackBar(content: Text(l10n.bodyMetrics_invalidWeight)),
                     );
@@ -327,20 +333,37 @@ class _BodyMetricsScreenState extends ConsumerState<BodyMetricsScreen> {
 
   Future<void> _showHeightDialog(double? current) async {
     final l10n = AppLocalizations.of(context)!;
-    final controller = TextEditingController(text: current?.toStringAsFixed(0) ?? '');
-    await showDialog<void>(context: context, builder: (ctx) => AlertDialog(
-      title: Text(l10n.profile_height),
-      content: TextField(controller: controller, autofocus: true, keyboardType: TextInputType.number, decoration: const InputDecoration(suffixText: 'cm')),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.common_cancel)),
-        FilledButton(onPressed: () {
-          final height = double.tryParse(controller.text.trim().replaceAll(',', '.'));
-          if (height == null || height < 100 || height > 250) return;
-          ref.read(settingsProvider.notifier).setBodyInfo(height: height);
-          Navigator.pop(ctx);
-        }, child: Text(l10n.bodyMetrics_save)),
-      ],
-    ));
+    var raw = current?.toStringAsFixed(0) ?? '';
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.profile_height),
+        content: TextFormField(
+          initialValue: raw,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          onChanged: (value) => raw = value,
+          decoration: const InputDecoration(suffixText: 'cm'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.common_cancel),
+          ),
+          FilledButton(
+            onPressed: () {
+              final height = double.tryParse(raw.trim().replaceAll(',', '.'));
+              if (height == null || !height.isFinite || height < 100 || height > 250) {
+                return;
+              }
+              ref.read(settingsProvider.notifier).setBodyInfo(height: height);
+              Navigator.pop(ctx);
+            },
+            child: Text(l10n.bodyMetrics_save),
+          ),
+        ],
+      ),
+    );
   }
 
   Color _getBmiColor(double? bmi) {

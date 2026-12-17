@@ -1646,7 +1646,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_paywallFeatInsightsDesc =>
-      'Yan etki ve yemek gürültüsü döngüsünü izle, 1 sayfalık doktor özeti çıkar.';
+      'Yan etkilerin ve yemek düşüncelerinin zamanla nasıl değiştiğini izle, 1 sayfalık doktor özeti çıkar.';
 
   @override
   String get glp_siteAbdomenLeft => 'Sol Karın';
@@ -1718,7 +1718,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get glp_symptomCheckInTitle => 'Günlük Kontrol';
 
   @override
-  String get glp_foodNoiseLabel => 'Yemek Gürültüsü';
+  String get glp_foodNoiseLabel => 'Yemek düşünceleri';
 
   @override
   String get glp_foodNoiseHint => '0 = sakin zihin · 5 = sürekli yeme isteği';
@@ -1819,7 +1819,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get glp_scanProteinBtn => 'AI Tabak Tara';
 
   @override
-  String get glp_todayFeelTitle => 'Bugünkü Yemek Gürültüsü ve Belirtiler';
+  String get glp_todayFeelTitle => 'Bugünkü yemek düşünceleri ve belirtiler';
 
   @override
   String get glp_todayFeelEmpty =>
@@ -1827,7 +1827,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String glp_todayFeelSummary(int foodNoise, int appetite) {
-    return 'Yemek Gürültüsü: $foodNoise/5 · İştah: $appetite/5';
+    return 'Yemek düşünceleri: $foodNoise/5 · İştah: $appetite/5';
   }
 
   @override
@@ -1900,7 +1900,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get glp_cycleInsightsSubtitle =>
-      'Doz sonrası günlere göre ortalama yemek gürültüsü ve yan etkiler.';
+      'Doz sonrası günlere göre yemek düşüncelerinin ve yan etkilerin ortalama yoğunluğu.';
 
   @override
   String glp_cycleDayN(int day) {

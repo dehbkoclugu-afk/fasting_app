@@ -43,13 +43,11 @@ workflows:
       groups:
         - fasttrack_release
       # Values live in the "fasttrack_release" group in the Codemagic UI:
-      #   REVENUECAT_IOS_API_KEY, ADMOB_IOS_BANNER_ID,
-      #   ADMOB_IOS_INTERSTITIAL_ID, PRIVACY_POLICY_URL,
+      #   REVENUECAT_IOS_API_KEY, PRIVACY_POLICY_URL,
       #   TERMS_OF_USE_URL, IOS_STORE_URL, GEMINI_API_KEY
     scripts:
       - name: Disable Swift Package Manager
-        # google_mobile_ads still uses CocoaPods; SPM (auto-enabled by newer
-        # Flutter) conflicts with it via webview_flutter_wkwebview. Force pods.
+        # Keep CocoaPods enabled for native iOS plugins (e.g. facebook_app_events).
         script: flutter config --no-enable-swift-package-manager
       - name: Get Flutter packages
         script: flutter pub get
@@ -63,10 +61,17 @@ workflows:
         script: xcode-project use-profiles --project ios/Runner.xcodeproj
       - name: Build IPA
         script: |
+          set -e
+          test -n "${REVENUECAT_IOS_API_KEY:-}" || {
+            echo "Missing REVENUECAT_IOS_API_KEY in the fasttrack_release variable group"
+            exit 1
+          }
+          test -n "${GEMINI_API_KEY:-}" || {
+            echo "Missing GEMINI_API_KEY in the fasttrack_release variable group"
+            exit 1
+          }
           flutter build ipa --release \
             --dart-define=REVENUECAT_IOS_API_KEY=$REVENUECAT_IOS_API_KEY \
-            --dart-define=ADMOB_IOS_BANNER_ID=$ADMOB_IOS_BANNER_ID \
-            --dart-define=ADMOB_IOS_INTERSTITIAL_ID=$ADMOB_IOS_INTERSTITIAL_ID \
             --dart-define=PRIVACY_POLICY_URL=$PRIVACY_POLICY_URL \
             --dart-define=TERMS_OF_USE_URL=$TERMS_OF_USE_URL \
             --dart-define=IOS_STORE_URL=$IOS_STORE_URL \
@@ -154,8 +159,6 @@ workflows:
           }
           flutter build appbundle --release \
             --dart-define=REVENUECAT_ANDROID_API_KEY=$REVENUECAT_ANDROID_API_KEY \
-            --dart-define=ADMOB_ANDROID_BANNER_ID=$ADMOB_ANDROID_BANNER_ID \
-            --dart-define=ADMOB_ANDROID_INTERSTITIAL_ID=$ADMOB_ANDROID_INTERSTITIAL_ID \
             --dart-define=PRIVACY_POLICY_URL=$PRIVACY_POLICY_URL \
             --dart-define=TERMS_OF_USE_URL=$TERMS_OF_USE_URL \
             --dart-define=ANDROID_STORE_URL=$ANDROID_STORE_URL \
@@ -168,8 +171,6 @@ workflows:
         script: |
           flutter build apk --release \
             --dart-define=REVENUECAT_ANDROID_API_KEY=$REVENUECAT_ANDROID_API_KEY \
-            --dart-define=ADMOB_ANDROID_BANNER_ID=$ADMOB_ANDROID_BANNER_ID \
-            --dart-define=ADMOB_ANDROID_INTERSTITIAL_ID=$ADMOB_ANDROID_INTERSTITIAL_ID \
             --dart-define=PRIVACY_POLICY_URL=$PRIVACY_POLICY_URL \
             --dart-define=TERMS_OF_USE_URL=$TERMS_OF_USE_URL \
             --dart-define=ANDROID_STORE_URL=$ANDROID_STORE_URL \

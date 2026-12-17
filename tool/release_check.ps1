@@ -2,8 +2,6 @@ param([string]$Config = "release.json")
 
 $errors = @()
 $required = @(
-  "ADMOB_ANDROID_BANNER_ID", "ADMOB_IOS_BANNER_ID",
-  "ADMOB_ANDROID_INTERSTITIAL_ID", "ADMOB_IOS_INTERSTITIAL_ID",
   "PRIVACY_POLICY_URL", "TERMS_OF_USE_URL",
   "ANDROID_STORE_URL", "IOS_STORE_URL"
 )

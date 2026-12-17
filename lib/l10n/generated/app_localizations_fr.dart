@@ -651,7 +651,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get drink => 'Boire';
 
   @override
-  String get log_weight => 'Poids du journal';
+  String get log_weight => 'Enregistrer le poids';
 
   @override
   String get bmi => 'IMC';
@@ -1664,7 +1664,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get glp_paywallFeatInsightsDesc =>
-      'Suivez effets secondaires et food noise par jour + résumé 1 page.';
+      'Suivez effets secondaires et envies alimentaires par jour + résumé 1 page.';
 
   @override
   String get glp_siteAbdomenLeft => 'Abdomen gauche';

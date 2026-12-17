@@ -54,49 +54,53 @@ class _LogSymptomSheetState extends ConsumerState<LogSymptomSheet> {
   Future<void> _save() async {
     if (_saving) return;
     setState(() => _saving = true);
-    HapticFeedback.mediumImpact();
-    await ref
-        .read(glpProvider.notifier)
-        .logSymptoms(
-          loggedAt: _loggedAt,
-          nausea: _nausea,
-          fatigue: _fatigue,
-          constipation: _constipation,
-          reflux: _reflux,
-          headache: _headache,
-          foodNoise: _foodNoise,
-          appetite: _appetite,
-          notes: _notesCtrl.text.trim(),
-          existingId: widget.existing?.id,
-        );
-    if (!mounted) return;
-    // Any side effect rated at the top of the scale gets a safety prompt
-    // before the sheet closes. The app is not a medical device; this only
-    // points the user to their prescriber and the label's urgent signs.
-    final severe = [_nausea, _fatigue, _constipation, _reflux, _headache]
-        .any((v) => v >= 3);
-    if (severe) {
-      final l10n = AppLocalizations.of(context)!;
-      await showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-          icon: const Icon(
-            PhosphorIconsDuotone.warningCircle,
-            color: AppColors.error,
-          ),
-          title: Text(l10n.glp_redFlagTitle),
-          content: Text(l10n.glp_redFlagBody),
-          actions: [
-            FilledButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(l10n.common_ok),
-            ),
-          ],
-        ),
-      );
+    try {
+      HapticFeedback.mediumImpact();
+      await ref
+          .read(glpProvider.notifier)
+          .logSymptoms(
+            loggedAt: _loggedAt,
+            nausea: _nausea,
+            fatigue: _fatigue,
+            constipation: _constipation,
+            reflux: _reflux,
+            headache: _headache,
+            foodNoise: _foodNoise,
+            appetite: _appetite,
+            notes: _notesCtrl.text.trim(),
+            existingId: widget.existing?.id,
+          );
       if (!mounted) return;
+      // Any side effect rated at the top of the scale gets a safety prompt
+      // before the sheet closes. The app is not a medical device; this only
+      // points the user to their prescriber and the label's urgent signs.
+      final severe = [_nausea, _fatigue, _constipation, _reflux, _headache]
+          .any((v) => v >= 3);
+      if (severe) {
+        final l10n = AppLocalizations.of(context)!;
+        await showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            icon: const Icon(
+              PhosphorIconsDuotone.warningCircle,
+              color: AppColors.error,
+            ),
+            title: Text(l10n.glp_redFlagTitle),
+            content: Text(l10n.glp_redFlagBody),
+            actions: [
+              FilledButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(l10n.common_ok),
+              ),
+            ],
+          ),
+        );
+        if (!mounted) return;
+      }
+      Navigator.pop(context, true);
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
-    Navigator.pop(context, true);
   }
 
   @override
@@ -322,7 +326,7 @@ class _ScaleCard extends StatelessWidget {
             ],
           ),
           Slider(
-            value: value.toDouble(),
+            value: value.toDouble().clamp(0, max.toDouble()),
             min: 0,
             max: max.toDouble(),
             divisions: max,

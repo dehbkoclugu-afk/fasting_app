@@ -48,6 +48,7 @@ class MealNotifier extends StateNotifier<DailyMealState> {
   Future<void> loadToday() async {
     final today = DateTime.now();
     final meals = await _db.getMealsForDate(today);
+    if (!mounted) return;
 
     int totalCal = 0;
     double totalP = 0, totalFib = 0, totalC = 0, totalF = 0;

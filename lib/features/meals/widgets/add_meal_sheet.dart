@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 
+import '../../../core/config/build_config.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/gradient_button.dart';
 import '../../glp/widgets/lumi_art_card.dart';
@@ -30,6 +31,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
   final _quickMeals = const [
     {
       'name': 'Berry Protein Oats',
+      'tr': 'Orman Meyveli Protein Yulaf',
       'cal': 320,
       'p': 16.0,
       'fib': 7.0,
@@ -39,6 +41,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Greek Yogurt & Berries',
+      'tr': 'Süzme Yoğurt & Meyveler',
       'cal': 240,
       'p': 20.0,
       'fib': 4.0,
@@ -48,6 +51,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Egg & Avocado Toast',
+      'tr': 'Yumurta & Avokadolu Tost',
       'cal': 390,
       'p': 22.0,
       'fib': 7.0,
@@ -57,6 +61,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Chicken Quinoa Bowl',
+      'tr': 'Tavuklu Kinoa Kasesi',
       'cal': 430,
       'p': 42.0,
       'fib': 6.0,
@@ -66,6 +71,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Red Lentil Soup',
+      'tr': 'Kırmızı Mercimek Çorbası',
       'cal': 310,
       'p': 18.0,
       'fib': 10.0,
@@ -75,6 +81,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Salmon & Broccoli',
+      'tr': 'Somon & Brokoli',
       'cal': 520,
       'p': 38.0,
       'fib': 5.0,
@@ -84,6 +91,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Turkey Veggie Wrap',
+      'tr': 'Hindili Sebze Dürüm',
       'cal': 360,
       'p': 32.0,
       'fib': 6.0,
@@ -93,6 +101,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Chickpea Tahini Bowl',
+      'tr': 'Nohutlu Tahin Kasesi',
       'cal': 410,
       'p': 19.0,
       'fib': 11.0,
@@ -102,6 +111,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Tuna White Bean Salad',
+      'tr': 'Ton Balıklı Fasulye Salatası',
       'cal': 350,
       'p': 35.0,
       'fib': 8.0,
@@ -111,6 +121,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Cottage Cheese & Apple',
+      'tr': 'Lor Peyniri & Elma',
       'cal': 230,
       'p': 24.0,
       'fib': 4.0,
@@ -120,6 +131,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Hummus & Crisp Veggies',
+      'tr': 'Humus & Çıtır Sebzeler',
       'cal': 280,
       'p': 12.0,
       'fib': 8.0,
@@ -129,6 +141,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     },
     {
       'name': 'Kefir & Chia Bowl',
+      'tr': 'Kefir & Chia Kasesi',
       'cal': 300,
       'p': 16.0,
       'fib': 7.0,
@@ -137,6 +150,12 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
       'art': 'assets/images/editorial/v4/quick/kefir.webp',
     },
   ];
+
+  String _localizedMealName(BuildContext context, Map<String, Object> meal) {
+    final lang = Localizations.localeOf(context).languageCode;
+    if (lang == 'tr' && meal['tr'] is String) return meal['tr']! as String;
+    return meal['name']! as String;
+  }
 
   @override
   void dispose() {
@@ -168,7 +187,9 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
             20,
             4,
             20,
-            MediaQuery.viewPaddingOf(context).bottom + 32,
+            MediaQuery.viewInsetsOf(context).bottom +
+                MediaQuery.viewPaddingOf(context).bottom +
+                32,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,53 +213,56 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
-              LumiArtCard(
-                assetPath: 'assets/lumi_cards/card_protein.webp',
-                accentColor: AppColors.primary,
-                minHeight: 158,
-                artReserveWidth: 118,
-                onTap: _openPhotoScan,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.foodScan_scanCta,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      l10n.foodScan_scanCtaDesc,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurface.withValues(
-                          alpha: 0.72,
+              if (BuildConfig.isFoodScanEnabled) ...[
+                const SizedBox(height: 14),
+                LumiArtCard(
+                  assetPath: 'assets/lumi_cards/card_protein.webp',
+                  accentColor: AppColors.primary,
+                  minHeight: 158,
+                  artReserveWidth: 118,
+                  onTap: _openPhotoScan,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.foodScan_scanCta,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: [
-                        _scanAction(
-                          icon: PhosphorIcons.camera(PhosphorIconsStyle.fill),
-                          label: l10n.foodScan_takePhoto,
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.foodScan_scanCtaDesc,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.72,
+                          ),
                         ),
-                        _scanAction(
-                          icon: PhosphorIcons.images(PhosphorIconsStyle.fill),
-                          label: l10n.foodScan_chooseFromGallery,
-                        ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          _scanAction(
+                            icon: PhosphorIcons.camera(PhosphorIconsStyle.fill),
+                            label: l10n.foodScan_takePhoto,
+                          ),
+                          _scanAction(
+                            icon: PhosphorIcons.images(PhosphorIconsStyle.fill),
+                            label: l10n.foodScan_chooseFromGallery,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 24),
+                const SizedBox(height: 24),
+              ] else
+                const SizedBox(height: 16),
               _sectionTitle(
                 context,
                 l10n.meals_mealType,
@@ -342,7 +366,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                           child: _field(
                             l10n.meals_protein,
                             _proteinController,
-                            TextInputType.number,
+                            const TextInputType.numberWithOptions(decimal: true),
                             suffix: 'g',
                           ),
                         ),
@@ -355,7 +379,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                           child: _field(
                             l10n.meals_carbohydrate,
                             _carbsController,
-                            TextInputType.number,
+                            const TextInputType.numberWithOptions(decimal: true),
                             suffix: 'g',
                           ),
                         ),
@@ -364,7 +388,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                           child: _field(
                             l10n.meals_fat,
                             _fatController,
-                            TextInputType.number,
+                            const TextInputType.numberWithOptions(decimal: true),
                             suffix: 'g',
                           ),
                         ),
@@ -374,8 +398,9 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                     _field(
                       l10n.glp_fiberLabel,
                       _fiberController,
-                      TextInputType.number,
+                      const TextInputType.numberWithOptions(decimal: true),
                       suffix: 'g',
+                      textInputAction: TextInputAction.done,
                     ),
                     const SizedBox(height: 16),
                     GradientButton(
@@ -557,7 +582,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    meal['name']! as String,
+                    _localizedMealName(context, meal),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
@@ -621,12 +646,13 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
 
   Future<void> _quickAdd(Map<String, Object> meal) async {
     if (_saving) return;
+    final mealName = _localizedMealName(context, meal);
     setState(() => _saving = true);
     try {
       await ref
           .read(mealProvider.notifier)
           .addMeal(
-            name: meal['name']! as String,
+            name: mealName,
             calories: meal['cal']! as int,
             protein: meal['p']! as double,
             fiber: (meal['fib'] as double?) ?? 0.0,
@@ -641,7 +667,7 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
       HapticFeedback.lightImpact();
       navigator.pop();
       messenger.showSnackBar(
-        SnackBar(content: Text(l10n.meals_added(meal['name']! as String))),
+        SnackBar(content: Text(l10n.meals_added(mealName))),
       );
     } catch (error) {
       if (mounted) {
@@ -658,14 +684,16 @@ class _AddMealSheetState extends ConsumerState<AddMealSheet> {
     if (_saving) return;
     final l10n = AppLocalizations.of(context)!;
     final name = _nameController.text.trim();
-    final calories = int.tryParse(_caloriesController.text) ?? 0;
+    final calories = int.tryParse(_caloriesController.text.trim()) ?? 0;
     final protein = _parseMacro(_proteinController.text);
-    final fiber = _parseMacro(_fiberController.text) ?? 0;
+    final fiber = _parseMacro(_fiberController.text);
     final carbs = _parseMacro(_carbsController.text);
     final fat = _parseMacro(_fatController.text);
     if (name.isEmpty ||
         calories <= 0 ||
+        calories > 100000 ||
         protein == null ||
+        fiber == null ||
         carbs == null ||
         fat == null) {
       ScaffoldMessenger.of(

@@ -153,11 +153,14 @@ class SubscriptionNotifier extends StateNotifier<SubscriptionState> {
       final configured = _service.isConfigured;
       final canApply = configured && revision == _entitlementRevision;
       if (canApply) _entitlementRevision++;
+      final effectivePremium = canApply ? isPremium : state.isPremium;
       state = state.copyWith(
         isPremium: canApply ? isPremium : null,
         entitlementVerified: canApply ? true : null,
         availablePackages: packages,
-        eligibleTrialIds: canApply ? eligible : const {},
+        eligibleTrialIds: effectivePremium
+            ? const {}
+            : (eligible.isNotEmpty ? eligible : state.eligibleTrialIds),
         isStoreAvailable: configured,
         isLoadingProducts: false,
       );

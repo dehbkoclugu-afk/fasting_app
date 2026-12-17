@@ -53,18 +53,12 @@
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
 		</array>
-		<key>GADApplicationIdentifier</key>
-		<string>ca-app-pub-3940256099942544~1458002511</string>
 		<key>NSCameraUsageDescription</key>
 		<string>Lumi uses the camera so you can photograph a meal and get an AI estimate of its protein, fiber, and calories.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>Lumi needs access to your photos so you can pick a meal picture to analyse for protein, fiber, and calories.</string>
 		<key>SKAdNetworkItems</key>
 		<array>
-			<dict>
-				<key>SKAdNetworkIdentifier</key>
-				<string>cstr6suwn9.skadnetwork</string>
-			</dict>
 			<dict>
 				<key>SKAdNetworkIdentifier</key>
 				<string>v9wttpbfk9.skadnetwork</string>

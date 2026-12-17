@@ -833,7 +833,7 @@ class _FoodScanScreenState extends ConsumerState<FoodScanScreen> {
       if (context.canPop()) {
         context.pop();
       } else {
-        context.go('/timer');
+        context.go('/today');
       }
       messenger.showSnackBar(SnackBar(content: Text(l10n.meals_added(name))));
     } catch (error) {

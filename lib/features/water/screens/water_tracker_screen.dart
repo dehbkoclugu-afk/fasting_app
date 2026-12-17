@@ -41,7 +41,7 @@ class WaterTrackerScreen extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  '${_volume(water.totalMl)} / ${_volume(water.goalMl)}',
+                  '${formatVolume(water.totalMl)} / ${formatVolume(water.goalMl)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.headlineMedium?.copyWith(
@@ -73,7 +73,7 @@ class WaterTrackerScreen extends ConsumerWidget {
                 Text(
                   remaining == 0
                       ? l10n.timer_completed
-                      : '${l10n.timer_remaining}: ${_volume(remaining)}',
+                      : '${l10n.timer_remaining}: ${formatVolume(remaining)}',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w700,
@@ -127,7 +127,7 @@ class WaterTrackerScreen extends ConsumerWidget {
                 ),
               ),
               Text(
-                '${water.entries.length} • ${_volume(water.totalMl)}',
+                '${water.entries.length} • ${formatVolume(water.totalMl)}',
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: AppColors.tertiary,
                   fontWeight: FontWeight.w900,
@@ -189,11 +189,15 @@ class WaterTrackerScreen extends ConsumerWidget {
     );
   }
 
-  static String _volume(int ml) {
+  static String formatVolume(int ml) {
     if (ml < 1000) return '$ml ml';
     final liters = ml / 1000;
-    final digits = liters.truncateToDouble() == liters ? 0 : 2;
-    return '${liters.toStringAsFixed(digits).replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '')} L';
+    if (liters == liters.truncateToDouble()) return '${liters.toInt()} L';
+    final formatted = liters
+        .toStringAsFixed(2)
+        .replaceFirst(RegExp(r'0+$'), '')
+        .replaceFirst(RegExp(r'\.$'), '');
+    return '$formatted L';
   }
 
   static IconData _amountIcon(int amount) => switch (amount) {
@@ -219,29 +223,31 @@ class WaterTrackerScreen extends ConsumerWidget {
         content: Text('-${entry.amountMl} ml'),
         action: SnackBarAction(
           label: AppLocalizations.of(context)!.common_cancel,
-          onPressed: () =>
-              ref.read(waterProvider.notifier).addWater(entry.amountMl),
+          onPressed: () {
+            if (!context.mounted) return;
+            ref.read(waterProvider.notifier).addWater(entry.amountMl);
+          },
         ),
       ),
     );
   }
 
   Future<void> _showCustomAmount(BuildContext context, WidgetRef ref) async {
-    final controller = TextEditingController();
+    var raw = '';
     final amount = await showDialog<int>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(AppLocalizations.of(context)!.water_addWater),
-        content: TextField(
-          controller: controller,
+        content: TextFormField(
           autofocus: true,
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          onChanged: (value) => raw = value,
           decoration: InputDecoration(
             suffixText: AppLocalizations.of(context)!.water_ml,
           ),
-          onSubmitted: (_) =>
-              Navigator.pop(dialogContext, int.tryParse(controller.text)),
+          onFieldSubmitted: (_) =>
+              Navigator.pop(dialogContext, int.tryParse(raw.trim())),
         ),
         actions: [
           TextButton(
@@ -250,13 +256,13 @@ class WaterTrackerScreen extends ConsumerWidget {
           ),
           FilledButton(
             onPressed: () =>
-                Navigator.pop(dialogContext, int.tryParse(controller.text)),
+                Navigator.pop(dialogContext, int.tryParse(raw.trim())),
             child: Text(AppLocalizations.of(context)!.common_save),
           ),
         ],
       ),
     );
-    controller.dispose();
+    if (!context.mounted) return;
     if (amount != null && amount > 0 && amount <= 5000) {
       await _add(ref, amount);
     }

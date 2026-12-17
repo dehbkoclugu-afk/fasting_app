@@ -92,13 +92,17 @@ class GlpState {
       GlpPharmacokinetics.levelPercentAt(shotRecords, now ?? DateTime.now());
 
   /// Correlates symptom severity & food noise against day of shot cycle (Day 1..7).
-  List<CycleDaySummary> cycleCorrelation(int intervalDays) {
+  List<CycleDaySummary> cycleCorrelation(int intervalDays, {DateTime? since}) {
     final maxDay = intervalDays.clamp(1, 7);
     final sumsSide = List<double>.filled(maxDay, 0);
     final sumsNoise = List<double>.filled(maxDay, 0);
     final counts = List<int>.filled(maxDay, 0);
 
-    if (injections.isEmpty || symptoms.isEmpty) {
+    final filteredSymptoms = since == null
+        ? symptoms
+        : symptoms.where((s) => !s.loggedAt.isBefore(since)).toList();
+
+    if (injections.isEmpty || filteredSymptoms.isEmpty) {
       return List.generate(
         maxDay,
         (i) => CycleDaySummary(
@@ -113,7 +117,7 @@ class GlpState {
     final sortedShots = [...injections]
       ..sort((a, b) => a.injectedAt.compareTo(b.injectedAt));
 
-    for (final log in symptoms) {
+    for (final log in filteredSymptoms) {
       GlpInjection? prior;
       for (final shot in sortedShots) {
         if (!shot.injectedAt.isAfter(log.loggedAt)) {
@@ -177,6 +181,7 @@ class GlpNotifier extends StateNotifier<GlpState> {
       _db.getAllSymptomLogs(),
       _db.getWeightHistory(),
     ]);
+    if (!mounted) return;
     state = GlpState(
       injections: results[0] as List<GlpInjection>,
       symptoms: results[1] as List<SymptomLog>,
@@ -221,7 +226,9 @@ class GlpNotifier extends StateNotifier<GlpState> {
   Future<void> _reloadAfterShotChange({int? editedId}) async {
     final previous = state.latestInjection;
     await loadAll(syncReminders: false);
+    if (!mounted) return;
     await _ref.read(settingsProvider.notifier).ready;
+    if (!mounted) return;
     final latest = state.latestInjection;
     // Editing a historical record must not override a separately saved plan.
     if (latest != null &&
@@ -350,7 +357,7 @@ class GlpNotifier extends StateNotifier<GlpState> {
       now: now,
     );
 
-    if (settings.notificationsEnabled) {
+    if (settings.notificationsEnabled && settings.onboardingCompleted) {
       await NotificationService().scheduleGlpShotReminder(
         nextShotTime: nextShot,
         medicationName: settings.medicationLabel,
@@ -362,7 +369,9 @@ class GlpNotifier extends StateNotifier<GlpState> {
     final diff = nextShot.difference(now);
     final remainingLabel = diff.isNegative
         ? '0d'
-        : (diff.inDays >= 1 ? '${diff.inDays}d' : '${diff.inHours}h');
+        : (diff.inDays >= 1
+            ? '${diff.inDays}d'
+            : '${(diff.inMinutes / 60).ceil().clamp(1, 24)}h');
     final levelPercent = state.levelPercentNow(now);
     final totalHours = settings.shotIntervalDays.clamp(1, 30) * 24.0;
     final elapsedHours = state.latestShotRecord == null

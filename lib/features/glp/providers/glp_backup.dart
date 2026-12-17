@@ -57,7 +57,7 @@ class GlpBackup {
         if (med.id != id ||
             !InjectionSite.values.any((s) => s.key == site) ||
             med.isOral != (site == InjectionSite.oral.key) ||
-            time.isAfter(DateTime.now())) {
+            time.isAfter(DateTime.now().add(const Duration(hours: 24)))) {
           throw const FormatException('Invalid injection');
         }
         return GlpInjectionsCompanion(

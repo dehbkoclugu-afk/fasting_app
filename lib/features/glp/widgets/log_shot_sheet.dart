@@ -81,11 +81,16 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
   GlpMedication get _med => GlpMedication.byId(_medicationId);
 
   Future<void> _pickDateTime() async {
+    final now = DateTime.now();
+    final minDate = DateTime(2020);
+    final clampedInitial = _injectedAt.isBefore(minDate)
+        ? minDate
+        : (_injectedAt.isAfter(now) ? now : _injectedAt);
     final date = await showDatePicker(
       context: context,
-      initialDate: _injectedAt,
-      firstDate: DateTime(2020),
-      lastDate: DateTime.now(),
+      initialDate: clampedInitial,
+      firstDate: minDate,
+      lastDate: now,
     );
     if (date == null || !mounted) return;
     final time = await showTimePicker(
@@ -100,71 +105,84 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
       time?.hour ?? _injectedAt.hour,
       time?.minute ?? _injectedAt.minute,
     );
-    final now = DateTime.now();
+    final saveNow = DateTime.now();
     // A future shot shifts the next reminder and hides from the level curve.
-    setState(() => _injectedAt = picked.isAfter(now) ? now : picked);
+    setState(() => _injectedAt = picked.isAfter(saveNow) ? saveNow : picked);
   }
 
   Future<void> _save() async {
     if (_saving) return;
-    final parsed = double.tryParse(_customDoseCtrl.text.replaceAll(',', '.'));
-    final dose = (parsed != null && parsed > 0) ? parsed : _doseMg;
-    // Typo guard: 25 instead of 2.5 mg would be logged silently otherwise.
-    final maxPreset = _med.presetDosesMg.reduce((a, b) => a > b ? a : b);
-    if (dose > maxPreset * 1.5) {
-      final l10n = AppLocalizations.of(context)!;
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text('${formatDoseMg(dose)} mg?'),
-          content: Text(
-            '${_med.genericName}: ${formatDoseMg(_med.presetDosesMg.first)}'
-            '–${formatDoseMg(maxPreset)} mg',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(l10n.common_cancel),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(l10n.common_save),
-            ),
-          ],
-        ),
+    final raw = _customDoseCtrl.text.trim().replaceAll(',', '.');
+    final parsed = double.tryParse(raw);
+    if (raw.isNotEmpty && (parsed == null || !parsed.isFinite || parsed <= 0 || parsed > 1000)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.common_retry)),
       );
-      if (ok != true || !mounted) return;
+      return;
     }
+    final dose = (parsed != null && parsed.isFinite && parsed > 0)
+        ? parsed
+        : _doseMg;
     setState(() => _saving = true);
-    HapticFeedback.mediumImpact();
+    try {
+      // Typo guard: 25 instead of 2.5 mg would be logged silently otherwise.
+      final maxPreset = _med.presetDosesMg.reduce((a, b) => a > b ? a : b);
+      if (dose > maxPreset * 1.5) {
+        final l10n = AppLocalizations.of(context)!;
+        final ok = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text('${formatDoseMg(dose)} mg?'),
+            content: Text(
+              '${_med.genericName}: ${formatDoseMg(_med.presetDosesMg.first)}'
+              '–${formatDoseMg(maxPreset)} mg',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(l10n.common_cancel),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(l10n.common_save),
+              ),
+            ],
+          ),
+        );
+        if (ok != true || !mounted) return;
+      }
+      HapticFeedback.mediumImpact();
 
-    final notifier = ref.read(glpProvider.notifier);
-    if (widget.existing != null) {
-      await notifier.editShot(
-        widget.existing!.copyWith(
+      final notifier = ref.read(glpProvider.notifier);
+      if (widget.existing != null) {
+        await notifier.editShot(
+          widget.existing!.copyWith(
+            medicationId: _medicationId,
+            brandLabel: _med.genericName,
+            doseMg: dose,
+            site: _site.key,
+            injectedAt: _injectedAt,
+            painLevel: Value(_painLevel),
+            notes: _notesCtrl.text.trim(),
+          ),
+        );
+      } else {
+        await notifier.logShot(
           medicationId: _medicationId,
           brandLabel: _med.genericName,
           doseMg: dose,
-          site: _site.key,
+          site: _site,
           injectedAt: _injectedAt,
-          painLevel: Value(_painLevel),
+          painLevel: _painLevel,
           notes: _notesCtrl.text.trim(),
-        ),
-      );
-    } else {
-      await notifier.logShot(
-        medicationId: _medicationId,
-        brandLabel: _med.genericName,
-        doseMg: dose,
-        site: _site,
-        injectedAt: _injectedAt,
-        painLevel: _painLevel,
-        notes: _notesCtrl.text.trim(),
-        decrementPen: _decrementPen,
-      );
-      unawaited(ReviewPromptService.onShotLogged());
+          decrementPen: _decrementPen,
+        );
+        unawaited(ReviewPromptService.onShotLogged());
+      }
+      if (mounted) Navigator.pop(context, true);
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
-    if (mounted) Navigator.pop(context, true);
   }
 
   @override
@@ -303,6 +321,14 @@ class _LogShotSheetState extends ConsumerState<LogShotSheet> {
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
+                      onChanged: (raw) {
+                        final v = double.tryParse(
+                          raw.trim().replaceAll(',', '.'),
+                        );
+                        if (v != null && v.isFinite && v > 0) {
+                          setState(() => _doseMg = v);
+                        }
+                      },
                       decoration: InputDecoration(
                         labelText: l10n.glp_customDoseHint,
                         suffixText: 'mg',

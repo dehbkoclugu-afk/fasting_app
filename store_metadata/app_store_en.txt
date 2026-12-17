@@ -5,7 +5,7 @@ SUBTITLE
 Shot log, levels & AI protein
 
 PLAY STORE SHORT DESCRIPTION
-Track GLP-1 shots, estimated levels, side effects & AI protein privately on-device.
+Track GLP-1 shots, estimated levels, symptoms & AI protein privately on-device.
 
 FULL DESCRIPTION
 Stay calm and organized on your GLP-1 wellness journey with Lumi.

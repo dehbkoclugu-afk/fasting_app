@@ -5,7 +5,7 @@ SUBTITLE
 İğne, seviye ve AI protein
 
 PLAY STORE SHORT DESCRIPTION
-GLP-1 dozlarını, tahmini seviyeyi, yan etkileri ve AI proteini cihazında gizlice takip et.
+GLP-1 dozları, tahmini seviye, yan etki ve AI protein takibi cihazında gizli.
 
 FULL DESCRIPTION
 Lumi ile GLP-1 sağlık günlüğünü sakin, düzenli ve tamamen gizli şekilde takip et.

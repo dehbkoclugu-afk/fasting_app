@@ -100,6 +100,16 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
   GlpMedication get _med => GlpMedication.byId(_medicationId);
 
   @override
+  void initState() {
+    super.initState();
+    // Warm entitlement & offerings in the background during onboarding so the
+    // post-onboarding paywall decision has verified store state ready.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(subscriptionProvider);
+    });
+  }
+
+  @override
   void dispose() {
     _pageController.dispose();
     _weightCtrl.dispose();
@@ -152,7 +162,17 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
       final height = parse(_heightCtrl, 100, 250);
 
       final settingsNotifier = ref.read(settingsProvider.notifier);
-      settingsNotifier.setGlpPlan(
+
+      if (weight != null && weight > 0) {
+        await ref.read(glpProvider.notifier).addWeight(weight);
+      }
+      var notificationsGranted = false;
+      try {
+        notificationsGranted = await NotificationService().requestPermission();
+      } catch (_) {
+        // Permission prompt failure must never block onboarding completion.
+      }
+      await settingsNotifier.completeGlpOnboarding(
         medicationId: _medicationId,
         medicationLabel: _med.genericName,
         currentDoseMg: _doseMg,
@@ -161,30 +181,26 @@ class _GlpOnboardingScreenState extends ConsumerState<GlpOnboardingScreen> {
         shotReminderHour: _reminderTime.hour,
         shotReminderMinute: _reminderTime.minute,
         penDosesPerPen: _penDoses,
-        penDosesRemaining: _penDoses,
-      );
-      settingsNotifier.setBodyInfo(
+        proteinGoalGrams: _proteinGoal,
+        fiberGoalGrams: _fiberGoal,
+        waterGoalMl: _waterGoal,
+        notificationsEnabled: notificationsGranted,
         weight: weight,
         targetWeight: targetWeight,
         height: height,
       );
-      settingsNotifier.setDailyTargets(
-        proteinGoalGrams: _proteinGoal,
-        fiberGoalGrams: _fiberGoal,
-        waterGoalMl: _waterGoal,
-      );
-      settingsNotifier.acceptMedicalDisclaimer();
 
-      if (weight != null && weight > 0) {
-        await ref.read(glpProvider.notifier).addWeight(weight);
+      if (!mounted) return;
+      if (!ref.read(subscriptionProvider).entitlementVerified) {
+        try {
+          await ref
+              .read(subscriptionProvider.notifier)
+              .loadProducts()
+              .timeout(const Duration(seconds: 3));
+        } catch (_) {
+          // Never stall onboarding completion on slow store lookups.
+        }
       }
-      try {
-        await NotificationService().requestPermission();
-      } catch (_) {
-        // Permission prompt failure must never block onboarding completion.
-      }
-      settingsNotifier.completeOnboarding();
-
       if (!mounted) return;
       final subscription = ref.read(subscriptionProvider);
       final router = GoRouter.of(context);

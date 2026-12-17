@@ -5,8 +5,10 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/calculations.dart';
 import '../../../data/database/app_database.dart';
 import '../widgets/bmi_gauge_painter.dart';
+import '../../glp/providers/glp_provider.dart';
 import '../../profile/providers/settings_provider.dart';
 import '../../timer/providers/water_provider.dart';
 import '../../stats/providers/stats_provider.dart';
@@ -232,7 +234,7 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
                   child: Column(
                     children: [
                       Text(
-                        'BMI',
+                        l10n.bmi,
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -251,7 +253,7 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
                         ),
                       ),
                       Text(
-                        _bmiCategory(bmi),
+                        Calculations.getBMICategory(bmi, l10n),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: _bmiColor(bmi),
                           fontWeight: FontWeight.w600,
@@ -387,13 +389,6 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
     );
   }
 
-  String _bmiCategory(double bmi) {
-    if (bmi < 18.5) return 'Underweight';
-    if (bmi < 25) return 'Normal';
-    if (bmi < 30) return 'Overweight';
-    return 'Obese';
-  }
-
   Color _bmiColor(double bmi) {
     if (bmi < 18.5) return AppColors.tertiary;
     if (bmi < 25) return AppColors.success;
@@ -417,7 +412,10 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(ctx),
+            onPressed: () {
+              _weightController.clear();
+              Navigator.pop(ctx);
+            },
             child: Text(l10n.common_cancel),
           ),
           FilledButton(
@@ -428,7 +426,7 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
               if (weight == null ||
                   !weight.isFinite ||
                   weight <= 0 ||
-                  weight > 500 ||
+                  weight > 400 ||
                   _savingWeight) {
                 return;
               }
@@ -447,6 +445,8 @@ class _WeightTrackerScreenState extends ConsumerState<WeightTrackerScreen> {
                 ref.read(settingsProvider.notifier).setBodyInfo(weight: weight);
                 ref.invalidate(latestWeightProvider);
                 ref.invalidate(weightHistoryProvider);
+                await ref.read(glpProvider.notifier).loadAll();
+                if (!mounted) return;
                 _weightController.clear();
                 if (ctx.mounted) Navigator.pop(ctx);
                 await _loadWeightHistory();

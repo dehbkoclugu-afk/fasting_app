@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:fasting_app/l10n/generated/app_localizations.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz_data;
 
@@ -19,7 +20,7 @@ class NotificationService {
 
   static const _channelId = 'fasting_channel';
   String get _channelName => _l10n.profile_notifications;
-  String get _channelDesc => _l10n.profile_phaseNotifications;
+  String get _channelDesc => _l10n.glp_notifShotDueTitle;
 
   void setLocale(String locale) => _locale = locale;
   set notificationTapHandler(VoidCallback? handler) {
@@ -64,6 +65,12 @@ class NotificationService {
   Future<void> _initialize() async {
     try {
       tz_data.initializeTimeZones();
+      try {
+        final localTimezone = await FlutterTimezone.getLocalTimezone();
+        tz.setLocalLocation(tz.getLocation(localTimezone));
+      } catch (error) {
+        debugPrint('Local timezone lookup failed, using default: $error');
+      }
 
       const androidSettings = AndroidInitializationSettings(
         '@drawable/notification_icon',
@@ -295,6 +302,7 @@ class NotificationService {
           title: _l10n.notification_waterTitle,
           body: _l10n.notification_waterBody,
           scheduledTime: target,
+          matchDateTimeComponents: DateTimeComponents.time,
         );
       }
     }
@@ -364,6 +372,24 @@ class NotificationService {
     await _cancelScheduledFastingNotifications();
   }
 
+  /// Cancels only legacy v1.x fasting reminders without touching Lumi's
+  /// active GLP-1 dose or daily hydration reminders.
+  Future<void> cancelLegacyFastingOnlyNotifications() async {
+    await initialize();
+    if (!_initialized) return;
+    await _plugin.cancel(fastingStartId);
+    await _plugin.cancel(fastingEndId);
+    await _plugin.cancel(halfwayId);
+    await _plugin.cancel(windowClosingId);
+    for (var id = 3; id <= 6; id++) {
+      await _plugin.cancel(id);
+    }
+    for (var id = phaseChangeId; id < phaseChangeId + 4; id++) {
+      await _plugin.cancel(id);
+    }
+    await _plugin.cancel(streakId);
+  }
+
   /// v1.x fasting streak reminder; nothing schedules it any more.
   Future<void> cancelLegacyStreakNotification() async {
     await initialize();
@@ -399,6 +425,7 @@ class NotificationService {
     required String title,
     required String body,
     required DateTime scheduledTime,
+    DateTimeComponents? matchDateTimeComponents,
   }) async {
     final androidDetails = AndroidNotificationDetails(
       _channelId,
@@ -429,6 +456,7 @@ class NotificationService {
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
+      matchDateTimeComponents: matchDateTimeComponents,
     );
   }
 

@@ -53,22 +53,25 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
   Future<void> _logWeightDialog(BuildContext context) async {
     final l10n = AppLocalizations.of(context)!;
     final current = ref.read(settingsProvider).weight;
-    final ctrl = TextEditingController(
-      text: current != null ? current.toStringAsFixed(1) : '',
-    );
-    double? saved;
-    try {
-      saved = await showDialog<double>(
-        context: context,
-        builder: (ctx) => AlertDialog(
+    var raw = current != null ? current.toStringAsFixed(1) : '';
+    var invalid = false;
+    final saved = await showDialog<double>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
           title: Text(l10n.glp_logWeightTitle),
-          content: TextField(
-            controller: ctrl,
+          content: TextFormField(
+            initialValue: raw,
             autofocus: true,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            onChanged: (value) {
+              raw = value;
+              if (invalid) setDialogState(() => invalid = false);
+            },
             decoration: InputDecoration(
               labelText: '${l10n.profile_weight} (kg)',
               suffixText: 'kg',
+              errorText: invalid ? '20–400 kg' : null,
             ),
           ),
           actions: [
@@ -78,19 +81,20 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
             ),
             FilledButton(
               onPressed: () {
-                final v = double.tryParse(ctrl.text.replaceAll(',', '.'));
-                if (v != null && v > 20 && v < 400) {
+                final v = double.tryParse(raw.trim().replaceAll(',', '.'));
+                if (v != null && v.isFinite && v > 20 && v < 400) {
                   Navigator.pop(ctx, v);
+                } else {
+                  setDialogState(() => invalid = true);
                 }
               },
               child: Text(l10n.common_save),
             ),
           ],
         ),
-      );
-    } finally {
-      ctrl.dispose();
-    }
+      ),
+    );
+    if (!mounted) return;
     if (saved != null) {
       await ref.read(glpProvider.notifier).addWeight(saved);
     }
@@ -132,6 +136,7 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
               await Clipboard.setData(ClipboardData(text: text));
               if (!ctx.mounted) return;
               Navigator.pop(ctx);
+              if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(l10n.glp_copiedToClipboard)),
               );
@@ -163,17 +168,27 @@ class _GlpProgressScreenState extends ConsumerState<GlpProgressScreen> {
       points: 56,
     );
 
-    final weights = glp.weightHistory;
+    final periodWeights = glp.weightHistory
+        .where((w) => !w.date.isBefore(curveStart))
+        .toList();
+    final weights = periodWeights;
     final startWeight = weights.isNotEmpty
         ? weights.first.weight
-        : settings.weight;
+        : (glp.weightHistory.isNotEmpty
+            ? glp.weightHistory.first.weight
+            : settings.weight);
     final currentWeight = weights.isNotEmpty
         ? weights.last.weight
-        : settings.weight;
+        : (glp.weightHistory.isNotEmpty
+            ? glp.weightHistory.last.weight
+            : settings.weight);
     final weightDelta = (startWeight != null && currentWeight != null)
         ? currentWeight - startWeight
         : null;
-    final correlation = glp.cycleCorrelation(settings.shotIntervalDays);
+    final correlation = glp.cycleCorrelation(
+      settings.shotIntervalDays,
+      since: curveStart,
+    );
 
     return Scaffold(
       appBar: AppBar(

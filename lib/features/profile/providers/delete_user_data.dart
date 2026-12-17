@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../data/database/app_database.dart';
 import '../../../services/analytics_service.dart';
 import '../../../services/notification_service.dart';
+import '../../../services/widget_service.dart';
 import '../../glp/providers/glp_provider.dart';
 import '../../meals/providers/food_scan_provider.dart';
 import '../../meals/providers/meal_provider.dart';
@@ -30,6 +31,11 @@ Future<void> deleteAllUserData(WidgetRef ref) async {
     await NotificationService().cancelAll();
   } catch (error) {
     debugPrint('Post-erasure notification cleanup failed: $error');
+  }
+  try {
+    await WidgetService().updateIdleWidget();
+  } catch (error) {
+    debugPrint('Post-erasure widget cleanup failed: $error');
   }
 
   ref

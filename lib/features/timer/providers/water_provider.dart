@@ -40,6 +40,7 @@ class WaterNotifier extends StateNotifier<WaterState> {
   Future<void> loadToday() async {
     final today = DateTime.now();
     final entries = await _db.getWaterForDate(today);
+    if (!mounted) return;
     final total = entries.fold<int>(0, (sum, e) => sum + e.amountMl);
     state = state.copyWith(totalMl: total, entries: entries);
   }
@@ -62,7 +63,9 @@ class WaterNotifier extends StateNotifier<WaterState> {
 }
 
 final databaseProvider = Provider<AppDatabase>((ref) {
-  return AppDatabase();
+  final db = AppDatabase();
+  ref.onDispose(db.close);
+  return db;
 });
 
 final waterProvider = StateNotifierProvider<WaterNotifier, WaterState>((ref) {

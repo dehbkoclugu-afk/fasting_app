@@ -233,6 +233,24 @@ void main() {
 
     expect(notifier.state.isLoadingProducts, isFalse);
   });
+
+  test('non-premium listener update during load preserves eligibleTrialIds', () async {
+    final store = FakeSubscriptionStore()
+      ..packages = Completer<List<Package>>()
+      ..eligibleTrials = {'monthly'};
+    final notifier = notifierFor(store);
+    addTearDown(notifier.dispose);
+
+    final load = notifier.loadProducts();
+    await pumpEventQueue();
+    store.listener!(false);
+    store.packages!.complete([monthly]);
+    await load;
+
+    expect(notifier.state.isPremium, isFalse);
+    expect(notifier.state.entitlementVerified, isTrue);
+    expect(notifier.state.eligibleTrialIds, {'monthly'});
+  });
 }
 
 class FakeSubscriptionStore implements SubscriptionStore {
@@ -252,6 +270,7 @@ class FakeSubscriptionStore implements SubscriptionStore {
   int listenerAdds = 0;
   int listenerRemoves = 0;
   void Function(bool)? listener;
+  Set<String> eligibleTrials = const {};
 
   @override
   bool get isConfigured => configured;
@@ -282,7 +301,8 @@ class FakeSubscriptionStore implements SubscriptionStore {
   }
 
   @override
-  Future<Set<String>> eligibleTrialIds(List<Package> packages) async => const {};
+  Future<Set<String>> eligibleTrialIds(List<Package> packages) async =>
+      eligibleTrials;
 
   @override
   Future<List<Package>> getPackages() async {

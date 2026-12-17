@@ -153,6 +153,8 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
   }
 
   final AppDatabase Function()? _database;
+  bool _dirty = false;
+  Future<void> _saveQueue = Future<void>.value();
 
   /// FastTrack 1.3.x moved name, height, weight, target weight and age out of
   /// preferences into the encrypted settings table as `profile_<key>`.
@@ -179,6 +181,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
 
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted || _dirty) return;
     final medId = prefs.getString('glp_medication_id') ?? 'semaglutide';
     final med = GlpMedication.byId(medId);
     final weight = prefs.getDouble('weight');
@@ -228,7 +231,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     // ponytail: body info returns to plaintext prefs (Lumi's store); move it
     // into the encrypted settings table if that guarantee matters again.
     final legacy = await _legacyProfile();
-    if (legacy.isEmpty || !mounted) return;
+    if (legacy.isEmpty || !mounted || _dirty) return;
     double? number(String key) => double.tryParse(legacy[key] ?? '');
     state = state.copyWith(
       userName: state.userName.isEmpty ? legacy['userName'] : null,
@@ -240,94 +243,150 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     await _save();
   }
 
-  Future<void> _save() async {
+  Future<void> _save() {
+    final snapshot = state;
+    final next = _saveQueue.then((_) => _writePrefs(snapshot));
+    _saveQueue = next.catchError((_) {});
+    return next;
+  }
+
+  Future<void> _writePrefs(AppSettings snapshot) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('themeMode', state.themeMode.index);
-    await prefs.setBool('notificationsEnabled', state.notificationsEnabled);
-    await prefs.setBool('waterReminders', state.waterReminders);
-    await prefs.setBool('phaseNotifications', state.phaseNotifications);
-    await prefs.setBool('sound_enabled', state.soundEnabled);
-    await prefs.setBool('calm_gamification', state.calmGamification);
-    await prefs.setBool('onboardingCompleted', state.onboardingCompleted);
-    await prefs.setString('selectedPlanId', state.selectedPlanId);
-    await prefs.setString('userName', state.userName);
-    if (state.height != null) await prefs.setDouble('height', state.height!);
-    if (state.weight != null) await prefs.setDouble('weight', state.weight!);
-    if (state.targetWeight != null) {
-      await prefs.setDouble('targetWeight', state.targetWeight!);
+    await prefs.setInt('themeMode', snapshot.themeMode.index);
+    await prefs.setBool('notificationsEnabled', snapshot.notificationsEnabled);
+    await prefs.setBool('waterReminders', snapshot.waterReminders);
+    await prefs.setBool('phaseNotifications', snapshot.phaseNotifications);
+    await prefs.setBool('sound_enabled', snapshot.soundEnabled);
+    await prefs.setBool('calm_gamification', snapshot.calmGamification);
+    await prefs.setBool('onboardingCompleted', snapshot.onboardingCompleted);
+    await prefs.setString('selectedPlanId', snapshot.selectedPlanId);
+    await prefs.setString('userName', snapshot.userName);
+    if (snapshot.height != null) await prefs.setDouble('height', snapshot.height!);
+    if (snapshot.weight != null) await prefs.setDouble('weight', snapshot.weight!);
+    if (snapshot.targetWeight != null) {
+      await prefs.setDouble('targetWeight', snapshot.targetWeight!);
     }
-    if (state.age != null) await prefs.setInt('age', state.age!);
-    await prefs.setBool('isMale', state.isMale);
-    await prefs.setString('glp_medication_id', state.medicationId);
-    await prefs.setString('glp_medication_label', state.medicationLabel);
-    await prefs.setDouble('glp_current_dose_mg', state.currentDoseMg);
-    await prefs.setInt('glp_shot_interval_days', state.shotIntervalDays);
+    if (snapshot.age != null) await prefs.setInt('age', snapshot.age!);
+    await prefs.setBool('isMale', snapshot.isMale);
+    await prefs.setString('glp_medication_id', snapshot.medicationId);
+    await prefs.setString('glp_medication_label', snapshot.medicationLabel);
+    await prefs.setDouble('glp_current_dose_mg', snapshot.currentDoseMg);
+    await prefs.setInt('glp_shot_interval_days', snapshot.shotIntervalDays);
     await prefs.setInt(
       'glp_preferred_shot_weekday',
-      state.preferredShotWeekday,
+      snapshot.preferredShotWeekday,
     );
-    await prefs.setInt('glp_reminder_hour', state.shotReminderHour);
-    await prefs.setInt('glp_reminder_minute', state.shotReminderMinute);
-    await prefs.setInt('glp_protein_goal_g', state.proteinGoalGrams);
-    await prefs.setInt('glp_fiber_goal_g', state.fiberGoalGrams);
-    await prefs.setInt('glp_water_goal_ml', state.waterGoalMl);
-    await prefs.setInt('glp_pen_doses_remaining', state.penDosesRemaining);
-    await prefs.setInt('glp_pen_doses_per_pen', state.penDosesPerPen);
+    await prefs.setInt('glp_reminder_hour', snapshot.shotReminderHour);
+    await prefs.setInt('glp_reminder_minute', snapshot.shotReminderMinute);
+    await prefs.setInt('glp_protein_goal_g', snapshot.proteinGoalGrams);
+    await prefs.setInt('glp_fiber_goal_g', snapshot.fiberGoalGrams);
+    await prefs.setInt('glp_water_goal_ml', snapshot.waterGoalMl);
+    await prefs.setInt('glp_pen_doses_remaining', snapshot.penDosesRemaining);
+    await prefs.setInt('glp_pen_doses_per_pen', snapshot.penDosesPerPen);
     await prefs.setBool(
       'glp_disclaimer_accepted',
-      state.medicalDisclaimerAccepted,
+      snapshot.medicalDisclaimerAccepted,
     );
-    await prefs.setBool('glp_show_companion', state.showCompanion);
-    if (state.locale == null) {
+    await prefs.setBool('glp_show_companion', snapshot.showCompanion);
+    if (snapshot.locale == null) {
       await prefs.remove('locale');
     } else {
-      await prefs.setString('locale', state.locale!);
+      await prefs.setString('locale', snapshot.locale!);
     }
+  }
+
+  void _update(AppSettings next) {
+    _dirty = true;
+    state = next;
   }
 
   void setThemeMode(ThemeMode mode) {
-    state = state.copyWith(themeMode: mode);
-    _save();
+    _update(state.copyWith(themeMode: mode));
+    unawaited(_save());
   }
 
   void setNotifications(bool enabled) {
-    state = state.copyWith(notificationsEnabled: enabled);
+    _update(state.copyWith(notificationsEnabled: enabled));
     unawaited(_saveAndRefreshNotifications());
   }
 
   void setWaterReminders(bool enabled) {
-    state = state.copyWith(waterReminders: enabled);
+    _update(state.copyWith(waterReminders: enabled));
     unawaited(_saveAndRefreshNotifications());
   }
 
   void setPhaseNotifications(bool enabled) {
-    state = state.copyWith(phaseNotifications: enabled);
+    _update(state.copyWith(phaseNotifications: enabled));
     unawaited(_saveAndRefreshNotifications());
   }
 
   void setSoundEnabled(bool enabled) {
-    state = state.copyWith(soundEnabled: enabled);
-    _save();
+    _update(state.copyWith(soundEnabled: enabled));
+    unawaited(_save());
   }
 
   void setCalmGamification(bool enabled) {
-    state = state.copyWith(calmGamification: enabled);
-    _save();
+    _update(state.copyWith(calmGamification: enabled));
+    unawaited(_save());
   }
 
-  void completeOnboarding() {
-    state = state.copyWith(onboardingCompleted: true);
-    unawaited(_saveAndRefreshNotifications());
+  Future<void> completeOnboarding() {
+    _update(state.copyWith(onboardingCompleted: true));
+    return _saveAndRefreshNotifications();
+  }
+
+  /// Atomically persists all GLP onboarding fields and refreshes reminders
+  /// once, avoiding multi-write races before navigating to `/today`.
+  Future<void> completeGlpOnboarding({
+    required String medicationId,
+    required String medicationLabel,
+    required double currentDoseMg,
+    required int shotIntervalDays,
+    required int preferredShotWeekday,
+    required int shotReminderHour,
+    required int shotReminderMinute,
+    required int penDosesPerPen,
+    required int proteinGoalGrams,
+    required int fiberGoalGrams,
+    required int waterGoalMl,
+    required bool notificationsEnabled,
+    double? weight,
+    double? targetWeight,
+    double? height,
+  }) {
+    _update(
+      state.copyWith(
+        medicationId: medicationId,
+        medicationLabel: medicationLabel,
+        currentDoseMg: currentDoseMg,
+        shotIntervalDays: shotIntervalDays,
+        preferredShotWeekday: preferredShotWeekday,
+        shotReminderHour: shotReminderHour,
+        shotReminderMinute: shotReminderMinute,
+        penDosesPerPen: penDosesPerPen,
+        penDosesRemaining: penDosesPerPen,
+        weight: weight,
+        targetWeight: targetWeight,
+        height: height,
+        proteinGoalGrams: proteinGoalGrams,
+        fiberGoalGrams: fiberGoalGrams,
+        waterGoalMl: waterGoalMl,
+        notificationsEnabled: notificationsEnabled,
+        medicalDisclaimerAccepted: true,
+        onboardingCompleted: true,
+      ),
+    );
+    return _saveAndRefreshNotifications();
   }
 
   void setSelectedPlan(String planId) {
-    state = state.copyWith(selectedPlanId: planId);
-    _save();
+    _update(state.copyWith(selectedPlanId: planId));
+    unawaited(_save());
   }
 
   void setUserName(String name) {
-    state = state.copyWith(userName: name);
-    _save();
+    _update(state.copyWith(userName: name));
+    unawaited(_save());
   }
 
   void setBodyInfo({
@@ -337,14 +396,16 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     int? age,
     bool? isMale,
   }) {
-    state = state.copyWith(
-      height: height,
-      weight: weight,
-      targetWeight: targetWeight,
-      age: age,
-      isMale: isMale,
+    _update(
+      state.copyWith(
+        height: height,
+        weight: weight,
+        targetWeight: targetWeight,
+        age: age,
+        isMale: isMale,
+      ),
     );
-    _save();
+    unawaited(_save());
   }
 
   Future<void> setGlpPlan({
@@ -365,16 +426,18 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
         (state.penDosesRemaining > effectivePerPen
             ? effectivePerPen
             : state.penDosesRemaining);
-    state = state.copyWith(
-      medicationId: medicationId,
-      medicationLabel: medicationLabel,
-      currentDoseMg: currentDoseMg,
-      shotIntervalDays: shotIntervalDays,
-      preferredShotWeekday: preferredShotWeekday,
-      shotReminderHour: shotReminderHour,
-      shotReminderMinute: shotReminderMinute,
-      penDosesRemaining: effectiveRemaining,
-      penDosesPerPen: effectivePerPen,
+    _update(
+      state.copyWith(
+        medicationId: medicationId,
+        medicationLabel: medicationLabel,
+        currentDoseMg: currentDoseMg,
+        shotIntervalDays: shotIntervalDays,
+        preferredShotWeekday: preferredShotWeekday,
+        shotReminderHour: shotReminderHour,
+        shotReminderMinute: shotReminderMinute,
+        penDosesRemaining: effectiveRemaining,
+        penDosesPerPen: effectivePerPen,
+      ),
     );
     return refreshNotifications ? _saveAndRefreshNotifications() : _save();
   }
@@ -384,44 +447,48 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     int? fiberGoalGrams,
     int? waterGoalMl,
   }) {
-    state = state.copyWith(
-      proteinGoalGrams: proteinGoalGrams,
-      fiberGoalGrams: fiberGoalGrams,
-      waterGoalMl: waterGoalMl,
+    _update(
+      state.copyWith(
+        proteinGoalGrams: proteinGoalGrams,
+        fiberGoalGrams: fiberGoalGrams,
+        waterGoalMl: waterGoalMl,
+      ),
     );
-    _save();
+    unawaited(_save());
   }
 
   void decrementPenDose() {
     if (state.penDosesRemaining <= 0) return;
-    state = state.copyWith(penDosesRemaining: state.penDosesRemaining - 1);
-    _save();
+    _update(state.copyWith(penDosesRemaining: state.penDosesRemaining - 1));
+    unawaited(_save());
   }
 
   void startNewPen({int? dosesPerPen}) {
     final total = (dosesPerPen ?? state.penDosesPerPen).clamp(1, 30);
-    state = state.copyWith(penDosesPerPen: total, penDosesRemaining: total);
-    _save();
+    _update(state.copyWith(penDosesPerPen: total, penDosesRemaining: total));
+    unawaited(_save());
   }
 
   void acceptMedicalDisclaimer() {
-    state = state.copyWith(medicalDisclaimerAccepted: true);
-    _save();
+    _update(state.copyWith(medicalDisclaimerAccepted: true));
+    unawaited(_save());
   }
 
   void setShowCompanion(bool show) {
-    state = state.copyWith(showCompanion: show);
-    _save();
+    _update(state.copyWith(showCompanion: show));
+    unawaited(_save());
   }
 
   void setLocale(String? locale) {
-    state = state.copyWith(locale: locale);
+    _update(state.copyWith(locale: locale));
     unawaited(_saveAndRefreshNotifications());
   }
 
   Future<void> _saveAndRefreshNotifications() async {
     await _save();
+    if (!mounted) return;
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
     final notifications = NotificationService();
     final locale =
         state.locale ??
@@ -431,6 +498,7 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
       await notifications.cancelAll();
       return;
     }
+    if (!state.onboardingCompleted) return;
     final lastShotMs = prefs.getInt('glp_last_shot_ms');
     final lastShot = lastShotMs != null
         ? ShotRecord(

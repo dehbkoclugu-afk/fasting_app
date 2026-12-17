@@ -9,7 +9,7 @@ import 'dart:io';
 /// how 1.0.0+5 reached the Play Store.
 ///
 /// Everything here is public information that ships inside the binary anyway:
-/// RevenueCat *public* SDK keys, AdMob unit ids, and public URLs. None of it
+/// RevenueCat *public* SDK keys and public URLs. None of it
 /// can read or change account data.
 ///
 /// NEVER put a RevenueCat secret key (`sk_…`), the Play service account JSON,
@@ -28,18 +28,6 @@ class BuildConfig {
   /// RevenueCat > Project settings > Apps > fasttrack (Play Store) > Show key.
   static const _revenueCatAndroidKeyFallback =
       'goog_pbvdYlYnKpjUqxDiMCCdBOJhjuP';
-
-  /// AdMob > Apps > FastTrack > Ad units. Format: ca-app-pub-…/…
-  ///
-  /// Matched on the unit's *format*, not its name: the Android banner unit is
-  /// the one AdMob calls "FastTrack Android Interstitial", and the interstitial
-  /// is "FastTrack Android Interstitial2".
-  static const _admobAndroidBannerFallback =
-      'ca-app-pub-2554058432197193/6471439925';
-  static const _admobIosBannerFallback = '';
-  static const _admobAndroidInterstitialFallback =
-      'ca-app-pub-2554058432197193/5809215089';
-  static const _admobIosInterstitialFallback = '';
 
   /// App Store listing URL, from App Store Connect once the app is live.
   static const _iosStoreUrlFallback = '';
@@ -101,18 +89,6 @@ class BuildConfig {
   static const _revenueCatAndroidKeyEnv = String.fromEnvironment(
     'REVENUECAT_ANDROID_API_KEY',
   );
-  static const _admobAndroidBannerEnv = String.fromEnvironment(
-    'ADMOB_ANDROID_BANNER_ID',
-  );
-  static const _admobIosBannerEnv = String.fromEnvironment(
-    'ADMOB_IOS_BANNER_ID',
-  );
-  static const _admobAndroidInterstitialEnv = String.fromEnvironment(
-    'ADMOB_ANDROID_INTERSTITIAL_ID',
-  );
-  static const _admobIosInterstitialEnv = String.fromEnvironment(
-    'ADMOB_IOS_INTERSTITIAL_ID',
-  );
   static const _androidStoreUrlEnv = String.fromEnvironment(
     'ANDROID_STORE_URL',
   );
@@ -134,19 +110,6 @@ class BuildConfig {
   /// The dart-define name for the current platform's key, for error messages.
   static String get revenueCatApiKeyName =>
       Platform.isIOS ? 'REVENUECAT_IOS_API_KEY' : 'REVENUECAT_ANDROID_API_KEY';
-
-  static String get admobBannerId =>
-      Platform.isAndroid
-          ? _pick(_admobAndroidBannerEnv, _admobAndroidBannerFallback)
-          : _pick(_admobIosBannerEnv, _admobIosBannerFallback);
-
-  static String get admobInterstitialId =>
-      Platform.isAndroid
-          ? _pick(
-            _admobAndroidInterstitialEnv,
-            _admobAndroidInterstitialFallback,
-          )
-          : _pick(_admobIosInterstitialEnv, _admobIosInterstitialFallback);
 
   /// Store listing for the current platform, used by rate and share.
   static String get storeUrl =>

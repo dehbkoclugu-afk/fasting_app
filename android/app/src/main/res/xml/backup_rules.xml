@@ -4,6 +4,8 @@
 <full-backup-content>
     <exclude domain="root" path="app_flutter/fasting_app.sqlite" />
     <exclude domain="root" path="app_flutter/fasting_app.sqlite-journal" />
+    <exclude domain="root" path="app_flutter/fasting_app.sqlite-wal" />
+    <exclude domain="root" path="app_flutter/fasting_app.sqlite-shm" />
     <exclude domain="root" path="app_flutter/fasting_app.sqlite.encrypting" />
     <exclude domain="root" path="app_flutter/fasting_app.sqlite.unreadable" />
     <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:fasting_app/l10n/generated/app_localizations.dart';
 
 import '../../../core/constants/glp_medications.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/glp_l10n_helpers.dart';
 
 /// Minimalist Apple-Health-inspired 6-site anatomical silhouette map for
 /// GLP-1 subcutaneous injection rotation (arms, abdomen, thighs).
@@ -54,8 +56,8 @@ class LumiBodySiteMap extends StatelessWidget {
           for (final entry in _sitePositions.entries)
             _SiteHotspot(
               site: entry.key,
-              left: entry.value.dx * width - 16,
-              top: entry.value.dy * height - 16,
+              left: entry.value.dx * width - 22,
+              top: entry.value.dy * height - 22,
               isRecommended: entry.key == recommendedSite,
               isUsed: lastUsedBySite.containsKey(entry.key),
               onTap: () {
@@ -96,42 +98,50 @@ class _SiteHotspot extends StatelessWidget {
             ? AppColors.levelViolet.withValues(alpha: 0.78)
             : cs.onSurface.withValues(alpha: 0.32);
 
+    final l10n = AppLocalizations.of(context);
+    final label = l10n != null ? localizedSiteName(l10n, site) : site.key;
+
     return Positioned(
       left: left,
       top: top,
-      width: 32,
-      height: 32,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Center(
-          child: Container(
-            width: isRecommended ? 22 : 14,
-            height: isRecommended ? 22 : 14,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color:
-                  isRecommended
-                      ? AppColors.primary.withValues(alpha: 0.24)
-                      : Colors.transparent,
-              border:
-                  isRecommended
-                      ? Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.65),
-                        width: 1.4,
-                      )
-                      : null,
-            ),
-            child: Center(
-              child: Container(
-                width: isRecommended ? 10 : 8,
-                height: isRecommended ? 10 : 8,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: dotColor,
-                  border: Border.all(
-                    color: cs.surface,
-                    width: 1.4,
+      width: 44,
+      height: 44,
+      child: Semantics(
+        button: true,
+        selected: isRecommended,
+        label: label,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Center(
+            child: Container(
+              width: isRecommended ? 22 : 14,
+              height: isRecommended ? 22 : 14,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color:
+                    isRecommended
+                        ? AppColors.primary.withValues(alpha: 0.24)
+                        : Colors.transparent,
+                border:
+                    isRecommended
+                        ? Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.65),
+                          width: 1.4,
+                        )
+                        : null,
+              ),
+              child: Center(
+                child: Container(
+                  width: isRecommended ? 10 : 8,
+                  height: isRecommended ? 10 : 8,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: dotColor,
+                    border: Border.all(
+                      color: cs.surface,
+                      width: 1.4,
+                    ),
                   ),
                 ),
               ),

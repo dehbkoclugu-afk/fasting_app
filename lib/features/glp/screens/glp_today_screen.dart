@@ -50,6 +50,13 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
   Future<void> _loadDailyChecklist() async {
     final key = _todayKey();
     final prefs = await SharedPreferences.getInstance();
+    final staleKeys = prefs
+        .getKeys()
+        .where((k) => k.startsWith('glp_checklist_') && k != key)
+        .toList();
+    for (final stale in staleKeys) {
+      await prefs.remove(stale);
+    }
     final stored = prefs.getStringList(key) ?? const <String>[];
     if (!mounted) return;
     setState(() {
@@ -217,6 +224,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () async {
+            await _loadDailyChecklist();
             await ref.read(glpProvider.notifier).loadAll();
             await ref.read(mealProvider.notifier).loadToday();
             await ref.read(waterProvider.notifier).loadToday();
@@ -326,7 +334,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                     icon: PhosphorIconsFill.syringe,
                     color: med.accentColor,
                     text:
-                        '${settings.medicationLabel} · ${formatDoseMg(settings.currentDoseMg)} mg',
+                        '${localizedMedicationName(med, Localizations.localeOf(context).languageCode)} · ${formatDoseMg(settings.currentDoseMg)} mg',
                   ),
                   _InfoPill(
                     icon: PhosphorIconsFill.dropHalfBottom,
@@ -672,6 +680,7 @@ class _GlpTodayScreenState extends ConsumerState<GlpTodayScreen> {
                       totalMl: water.totalMl,
                       goalMl: waterGoal,
                       progress: waterProgress,
+                      onTap: () => context.push('/water-tracker'),
                       onQuickAdd: () {
                         HapticFeedback.lightImpact();
                         ref.read(waterProvider.notifier).addWater(250);
@@ -1202,6 +1211,7 @@ class _WaterBentoCard extends StatelessWidget {
   final int totalMl;
   final int goalMl;
   final double progress;
+  final VoidCallback onTap;
   final VoidCallback onQuickAdd;
 
   const _WaterBentoCard({
@@ -1209,6 +1219,7 @@ class _WaterBentoCard extends StatelessWidget {
     required this.totalMl,
     required this.goalMl,
     required this.progress,
+    required this.onTap,
     required this.onQuickAdd,
   });
 
@@ -1221,6 +1232,7 @@ class _WaterBentoCard extends StatelessWidget {
       accentColor: AppColors.tertiary,
       height: 152,
       spriteSize: 78,
+      onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

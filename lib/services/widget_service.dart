@@ -64,7 +64,7 @@ class WidgetService implements FastingWidgetService {
     await updateWidget(
       isFasting: false,
       planName: '',
-      remainingTime: '--:--:--',
+      remainingTime: '--',
       progress: 0,
       phaseName: '',
     );
